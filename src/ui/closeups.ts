@@ -4,6 +4,8 @@ const evidence = new Map(chapter.evidence.flatMap(card => card.asset ? [[card.as
 const safe = chapter.puzzles.find(p => p.type === 'dial-lock')
 const cipher = chapter.puzzles.find(p => p.type === 'grid-cipher')
 
+export const projectLog = chapter.evidence.find(card => card.id === 'ev.deleted')
+
 export const getItem = (id: string) => chapter.items.find(item => item.id === id)
 
 export const binderGrid = cipher?.grid

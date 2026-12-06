@@ -27,3 +27,21 @@ Each close-up used this framing and style around its subject prompt.
 | `card.webp` | Small blank cream handwritten-note card lying on ash desktop, no writing, facing camera. |
 | `radio.webp` | Matte navy radio receiver front, main tuning dial and little glowing red message light. |
 | `roster.webp` | Blank ivory printed team list page on navy clipboard, open space for HTML team roster. |
+
+## Team photo correction
+
+Built-in ImageGen edited `photo-front.webp` to produce `photo-front-v2.webp`.
+
+> Precise object edit to a fictional game asset, preserving the square framed research team photo. Edit only the second researcher from the left, Dr. Orion, to depict an adult man with dark short hair, in the same position, navy coat and cream sweater, with a blank rectangular badge in the same location. Give him a clean-shaven face distinct from the bearded adjacent researcher. Preserve the original image framing, lighting, landscape, desk, all four badges, and the other three fictional researchers including the third researcher, the woman in glasses. Keep four people and the original left-to-right positions. Keep all badges blank so the UI can supply names and numbers. No text, logos or watermarks.
+
+## Project log thumbnail
+
+Built-in ImageGen generated `project-log.webp`.
+
+> Create a square realistic game evidence thumbnail for Agent Z, in the established 2020s coastal research office style. Show a single physical desktop monitor at close range, face-on, centered with generous margins. The monitor displays one simple amber outlined envelope with a small deletion mark on a dark matte navy audit interface, with a couple of faint horizontal interface rules only. Pale ash desk, cool dusk and restrained warm desk light. Strong clear silhouette at 64 pixels, calm, no animation, no people, no legible text, dates, digits, logos or watermark. The UI draws the actual log text beside this illustration.
+
+## Missions map
+
+Built-in ImageGen generated `mission-map.webp` for the Missions header.
+
+> A wide 3:2 dark decorative reconnaissance map texture for the Agent Z mission timeline header. Fictional, abstract coastal terrain on the right half only: intricately etched muted teal contour lines, delicate sonar arcs and a handful of small restrained amber survey marks over deep charcoal navy. Left 42 percent nearly blank dark navy negative space for an HTML title. Right-side contour detail should still read as texture when cropped to a short horizontal banner. Sophisticated, tactile cartographic ink and modern research terminal aesthetic, crisp static detail, not a screen mockup. No people, no words, letters, numbers, flags, legible locations, specific itinerary, borders or logos.

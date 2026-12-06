@@ -36,9 +36,12 @@ On a tablet in landscape the dialogue area moves to a left column about one thir
 - ◀ sends `dialogueBack`, ▶ sends `dialogueForward`, "Replay" sends `dialogueReplay`. Show `index / total`.
 - When the spoken line finishes, wait 1.5 s, then send `dialogueEnded` with the line id; the engine moves to the next line. Do not send it while `browsing` is true (the player went back).
 - Choices (`view.dialogue.choices`) appear as buttons along the bottom edge of the dialogue area. Send `choose` with the option id.
-- Hint lines arrive as normal lines with `hintLevel` 1–3; show a small "Hint 1/2/3" tag before the text.
+- No Hint button (parent request). Hints stay in the content and the engine still supports the `hint` action, but the UI does not offer it. If a hint line ever arrives (`hintLevel` 1–3), show a small "Hint 1/2/3" tag before the text.
 - The area can collapse to a one-line strip for large puzzles (1.4 route map); it expands automatically when a new line arrives.
 - `fullScreen: true` (opening call): the dialogue fills the screen, using the existing incoming-call look.
+- Screens own their lines. Entering a hotspot, close-up or puzzle, or going back to the room, drops the unplayed lines of the screen left behind, and the new screen's lines play again on every visit. Show `dialogue.current` as it is; no UI-side filtering is needed.
+- Feedback and trigger lines (a wrong answer, a mark that NOVA notices) become the current line immediately.
+- `view.review` (tap a finished object, e.g. the unlocked computer): show a "Solved" card with one entry per puzzle (`title`, `recap`) and a Close button that sends `back`. NOVA says the recap line and then the next step.
 - Speech and puzzle sound effects never overlap: when the player plays a beep (1.8) or a station (1.7), pause speech and resume after.
 
 ## Events the UI must send
@@ -48,9 +51,8 @@ Most story reactions are worked out by the engine from Actions and drafts. The U
 | Event | When |
 |---|---|
 | `puzzle.idle:1.2:30` | 1.2 has been open 30 s with no marks. |
-| `puzzle.idle:1.3:30` | 1.3 has been open 30 s. If the player is in the middle of an action, wait until it ends. |
+| `puzzle.idle:1.3:30` | 1.3 has been open 30 s, or the player taps a folder before NOVA's guess. If the player is in the middle of an action, wait until it ends. The engine plays it once per visit. |
 | `p.1.3.verify` | Player presses Verify in 1.3. |
-| `p.1.7.listen` | Player presses Listen in 1.7 (plays the current frequency). |
 
 Everything else (taps, flips, drafts, submits, choices) goes through the other Action types. The engine raises story events such as `hotspot.tap:computer` or `puzzle.fail:1.5` itself.
 
@@ -70,10 +72,10 @@ One widget per puzzle type, all receiving `PuzzleWidgetProps` from `src/contract
 | Puzzle | Type | Widget notes | Reuse |
 |---|---|---|---|
 | 1.1 Office Search | `sort` | 6 sentence cards, two buckets (Record, Guess). Drag, or tap card then bucket. Check enabled when all are placed. | — |
-| 1.2 Computer Access | `pin-deduction` | Attempt log with exact/misplaced dots, digit marks (unknown/out/in), position marks, keypad. | `TerminalTools`, `.keypad`, `.attempts` |
+| 1.2 Computer Access | `pin-deduction` | Attempt log with exact/misplaced counts as numbers, a notepad of digit marks (unknown/out/in) that also tints the log, keypad. | `TerminalTools`, `.keypad`, `.attempts` |
 | 1.3 Project Investigation | `evidence-filter` | 6 folder cards. After the challenge choice, two evidence slots and a Verify button appear above the folders; tapping a slot opens the journal drawer (`context.evidence`). No right/wrong feedback while loading. Folders are tappable only after Verify passes; tap to grey out, tap again to restore, then Open folder. | `.case-board` styles |
 | 1.4 The Backup Run | `graph-route` | Route map with energy bar (18, red below 2) and the three required stops ticked off. Undo, Reset, Send scout. | `Scout`, `.schematic`, `.route-status` |
-| 1.5 Rebuild the Note | `sequence` | 5 slots, 5 piece cards, each with a speaker icon. No colour or link feedback while arranging. Check when full. | — |
+| 1.5 Rebuild the Note | `sequence` | One list of 5 piece cards in the draft's order (starts shuffled); drag up/down to reorder; each has a speaker icon. No colour or link feedback while arranging. | — |
 | 1.6 The Locked Safe | `dial-lock` | 4 dials (0–9, up/down or swipe). The note text above the dials. No reference cards. | — |
 | 1.7 Radio Frequency | `tuner` | Log list, manual card, slider 88.0–108.0 with −0.1/+0.1, big frequency readout, Listen, Tune in. | — |
 | 1.8 Signal Reconstruction | `lookup-fill` | 9 slots (3×3 on phones), each with a play button; the 13-row beep table, each row playable; tap a row to fill the current slot. Patterns are strings of `S` (short) and `L` (long); draw them as ▪ and ▬. | — |

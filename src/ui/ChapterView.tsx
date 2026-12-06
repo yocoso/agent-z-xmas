@@ -4,8 +4,13 @@ import campaign from '../../content/campaign.json'
 import type { Action, ViewModel } from '../contracts/view'
 import { playNarration, stopAudio } from '../audio'
 import { HoldButton } from '../HoldButton'
+import { Avatar, ToolIcon } from './Avatar'
+import { MissionBriefing, todayIso } from './BriefingArt'
+import { MissionComplete } from './MissionComplete'
+import { MissionTimeline } from './MissionTimeline'
 import { CipherTable, hasCipherReference, Widgets } from './Widgets'
-import { binderGrid, getCloseup, getItem } from './closeups'
+import { binderGrid, getCloseup, getItem, projectLog } from './closeups'
+import { useDialogueReview } from './dialogueReview'
 import './chapter.css'
 
 const assets = new Map(registry.assets.map(asset => [asset.id, asset]))
@@ -18,12 +23,14 @@ function picture(id: string) {
   return file ? pictures[file.replace(/^src\//, '../')] : undefined
 }
 
-type Card = { title: string; text?: string; asset?: string }
+type Card = { id?: string; title: string; text?: string; asset?: string }
 
-function AssetCard({ title, text, asset }: Card) {
-  const url = asset && picture(asset)
-  const overlay = !!url && !!text && (asset === 'art.photo.back' || asset === 'art.card' || asset === 'art.roster')
-  return <figure className={`ch-card ${overlay ? 'ch-card-overlay' : ''}`}>
+function AssetCard({ id, title, text, asset }: Card) {
+  const isProjectLog = id ? id === projectLog?.id : title === projectLog?.title
+  const thumbnail = asset === 'art.roster' || isProjectLog
+  const url = asset ? picture(asset) : isProjectLog ? pictures['../assets/ch01/project-log.webp'] : undefined
+  const overlay = !!url && !!text && (asset === 'art.photo.back' || asset === 'art.card')
+  return <figure className={`ch-card${overlay ? ' ch-card-overlay' : ''}${thumbnail ? ' ch-card-evidence-thumb' : ''}`}>
     {url && <div className="ch-card-image"><img src={url} alt="" />
       {overlay && <p>{text}</p>}
     </div>}
@@ -32,44 +39,50 @@ function AssetCard({ title, text, asset }: Card) {
 }
 
 function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: Action) => void }) {
-  const hotspots = scene.hotspots.filter(h => h.status !== 'hidden')
-  function control(h: typeof hotspots[number], onArt = false) {
+  const hotspots = scene.hotspots.filter(h => h.status !== 'hidden' && h.id !== 'summary')
+  function control(h: typeof hotspots[number]) {
     const rect = assets.get(h.asset)?.rect as { x: number; y: number; w: number; h: number } | null
-    const style = rect ? {
+    if (!rect) return null
+    const style = {
       '--spot-x': `${rect.x + rect.w / 2}%`, '--spot-y': `${rect.y + rect.h / 2}%`,
       '--spot-w': `${rect.w}%`, '--spot-h': `${rect.h}%`,
-    } as CSSProperties : undefined
-    if (onArt && !rect) return null
+    } as CSSProperties
     return <button key={h.id} className={`hotspot hotspot-${h.status} ${h.attention ? 'hotspot-new-lead' : ''} ch-${h.id}`}
-      style={style} data-testid={onArt ? undefined : `hotspot-${h.id}`} aria-label={h.label}
+      style={style} data-testid={`hotspot-${h.id}`} aria-label={h.label} title={h.label}
       onClick={() => dispatch({ type: 'tapHotspot', id: h.id })}>
       {h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && <span aria-label="New">•</span>}
     </button>
   }
   return <>
-    <div className="illustrated-room ch-office" style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
-      {hotspots.filter(h => h.id !== 'summary').map(h => control(h, true))}
+    <p className="ch-office-pan">Swipe to look around</p>
+    <div className="ch-office-scroll" role="region" aria-label="Office illustration" tabIndex={0}>
+      <div className="illustrated-room ch-office" style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
+        {hotspots.map(control)}
+      </div>
     </div>
-    <div className="ch-object-list">{hotspots.map(h => control(h))}</div>
   </>
 }
 
-export function ChapterView({ view, dispatch, preview = false, onParent }: {
+export function ChapterView({ view, dispatch, preview = false, onParent, revealAnswer }: {
   view: ViewModel
   dispatch: (a: Action) => void
   preview?: boolean
   onParent?: () => void
+  /** Debug only: the current puzzle's answer, shown under the bottom bar. */
+  revealAnswer?: (puzzleId: string) => string
 }) {
   const { dialogue, puzzle, closeup, rewardCards, milestone, scene, topBar } = view
-  const [panel, setPanel] = useState<'journal' | 'items' | 'pause' | 'missions'>()
-  const [collapsed, setCollapsed] = useState(false)
+  const [panel, setPanel] = useState<'journal' | 'items' | 'pause' | 'missions' | 'briefing'>()
   const [sound, setSound] = useState(false)
   const [status, setStatus] = useState('')
   const timer = useRef<number>()
   const current = useRef(dispatch)
   current.current = dispatch
   const line = dialogue.current
-  const blocked = !!panel || sound || preview
+  const review = useDialogueReview(view)
+  const liveLine = review.liveOnScreen || dialogue.choices.length ? line : null
+  const displayedLine = review.line ?? liveLine ?? review.lastLine ?? review.fallbackLine
+  const blocked = !!panel || sound || preview || !!review.line || !liveLine
   const advance = !dialogue.browsing && !dialogue.choices.length
 
   function read() {
@@ -82,8 +95,10 @@ export function ChapterView({ view, dispatch, preview = false, onParent }: {
   }
 
   useEffect(() => {
-    setCollapsed(false)
-  }, [line?.id])
+    if (!preview && !panel && line && !review.liveOnScreen && !dialogue.choices.length) {
+      current.current({ type: 'dialogueEnded', lineId: line.id })
+    }
+  }, [line?.id, review.liveOnScreen, dialogue.choices.length, preview, panel])
 
   useEffect(() => {
     setStatus('')
@@ -123,17 +138,29 @@ export function ChapterView({ view, dispatch, preview = false, onParent }: {
     className={dialogue.fullScreen ? 'call-answer' : 'primary'} data-testid={`choice-${choice.id}`}
     onClick={() => dispatch({ type: 'choose', optionId: choice.id })}>{choice.label}</button>)
 
-  const dialogueControls = <div className="row ch-dialogue-controls">
-    <button data-testid="dialogue-back" aria-label="Previous line" disabled={!dialogue.canBack}
-      onClick={() => dispatch({ type: 'dialogueBack' })}>◀</button>
-    <span>{dialogue.index} / {dialogue.total}</span>
-    <button data-testid="dialogue-forward" aria-label="Next line" disabled={!dialogue.canForward && (!line || !!choices.length)}
-      onClick={() => dialogue.canForward ? dispatch({ type: 'dialogueForward' }) : line && dispatch({ type: 'dialogueEnded', lineId: line.id })}>▶</button>
-    <button data-testid="dialogue-replay" disabled={!line || sound} onClick={() => { dispatch({ type: 'dialogueReplay' }); read() }}>Replay</button>
-  </div>
+  // › moves to the next line; on the last line it finishes the conversation (needed without narration, e.g. to
+  // reach the chapter-end page after the final reveal). The finished line stays on screen as the last line.
+  const canAdvance = !!liveLine && !choices.length
+  const canGoForward = review.line ? review.canForward : canAdvance
+
+  function nextDialogue() {
+    if (review.line && review.canForward) review.forward()
+    else if (!review.line && liveLine && !choices.length) {
+      dispatch(dialogue.canForward ? { type: 'dialogueForward' } : { type: 'dialogueEnded', lineId: liveLine.id })
+    }
+  }
+
+  const dialogueArrows = <span className="ch-review-buttons" role="group" aria-label="Dialogue on this screen">
+    <button type="button" data-testid="dialogue-back" aria-label="Previous line"
+      disabled={dialogue.fullScreen ? !dialogue.canBack : !review.canBack}
+      onClick={() => dialogue.fullScreen ? dispatch({ type: 'dialogueBack' }) : review.back()}>‹</button>
+    <button type="button" data-testid="dialogue-forward" aria-label="Next line"
+      disabled={!canGoForward}
+      onClick={nextDialogue}>›</button>
+  </span>
 
   if (view.incomingCall && !preview) return <main className="incoming-call ch-opening ch-ringing" aria-labelledby="ch-call-title">
-    <div className="call-signal"><div className="call-seal">Z</div></div>
+    <div className="call-signal"><Avatar speaker="HQ" size="large" /></div>
     <div className="call-copy"><p className="call-source"><span aria-hidden="true" />Incoming call · {view.incomingCall.caller}</p>
       <h1 id="ch-call-title">{view.incomingCall.greeting}</h1>
       <button type="button" className="call-answer" data-testid="answer-call"
@@ -144,67 +171,106 @@ export function ChapterView({ view, dispatch, preview = false, onParent }: {
   </main>
 
   if (view.incomingCall && preview) return <main className="incoming-call ch-opening ch-ringing">
+    <div className="call-signal"><Avatar speaker="HQ" size="large" /></div>
     <div className="call-copy"><p className="call-source">Incoming call · {view.incomingCall.caller}</p>
       <h1>{view.incomingCall.greeting}</h1><button className="call-answer" disabled>Agent Z, receiving</button></div>
   </main>
 
   if (dialogue.fullScreen && line && !panel) return <main className="incoming-call ch-opening">
-    <div className="call-signal"><div className="call-seal">Z</div></div>
+    <div className="call-signal"><Avatar speaker={line.speaker} size="large" /></div>
     <div className="call-copy"><div className="call-source">{line.speaker} · on the line</div>
-      <p className="ch-call-line">{line.text}</p>
-      {dialogueControls}{status && <p role="status">{status}</p>}{choices}
+      <p className="ch-call-line">{line.text} {dialogueArrows}</p>
+      {status && <p role="status">{status}</p>}{choices}
     </div>
   </main>
 
   const cards = panel === 'journal' ? view.journal.evidence : view.journal.items
-  return <div className="ch-shell">
+  const nextChapter = campaign.chapters[1]
+  const showOffice = !panel && !puzzle && !closeup && !view.review && !rewardCards.length && !milestone
+  const summary = showOffice && scene.hotspots.find(h => h.id === 'summary' && h.status !== 'hidden')
+  return <div className={showOffice ? 'ch-shell ch-shell-office' : 'ch-shell'}>
     <header className="masthead">
       <div className="identity">
-        <button data-testid="back" disabled={!panel && !puzzle && !closeup}
-          onClick={() => panel ? setPanel(undefined) : dispatch({ type: 'back' })}>Back</button>
-        <div><strong>{topBar.title}</strong><small>{topBar.place}</small></div>
+        <button type="button" className="masthead-icon ch-back" data-testid="back" aria-label="Back" title="Back" disabled={!panel && !puzzle && !closeup && !view.review}
+          onClick={() => panel ? setPanel(undefined) : dispatch({ type: 'back' })}><ToolIcon name="back" /></button>
+        {panel === 'briefing' && nextChapter
+          // Looking at the next mission's briefing: the top bar shows that mission
+          ? <button type="button" className="ch-mission-button ch-mission-button-next" data-testid="missions"
+              aria-label={`Missions. Mission ${nextChapter.day}, ${nextChapter.title}, not open yet`} onClick={() => setPanel('missions')}>
+              <strong>{nextChapter.title}</strong>
+              <small><span>Mission {nextChapter.day} · Not open yet</span></small>
+            </button>
+          : <button type="button" className="ch-mission-button" data-testid="missions" aria-pressed={panel === 'missions'}
+              aria-label={`Missions. Mission 1, ${topBar.progress.solved} of ${topBar.progress.total} puzzles solved`}
+              onClick={() => setPanel(panel === 'missions' ? undefined : 'missions')}>
+              <strong>{topBar.title}</strong>
+              <small><span>Mission 1 · {topBar.progress.solved}/{topBar.progress.total}</span>
+                <progress max={topBar.progress.total} value={topBar.progress.solved} aria-hidden="true" /></small>
+            </button>}
       </div>
-      <nav aria-label="Mission tools">
-        <button onClick={() => { dispatch({ type: 'openJournal' }); setPanel('journal') }}>
-          Journal {topBar.journalNew > 0 && <span className="count">({topBar.journalNew})</span>}
+      <nav aria-label="Mission tools" className="ch-tools">
+        <button className="masthead-icon" aria-label={topBar.journalNew > 0 ? `Journal, ${topBar.journalNew} new` : 'Journal'}
+          aria-pressed={panel === 'journal'} onClick={() => { dispatch({ type: 'openJournal' }); setPanel('journal') }}>
+          <ToolIcon name="journal" />{topBar.journalNew > 0 && <span className="journal-count">{topBar.journalNew}</span>}
         </button>
-        <button onClick={() => setPanel('items')}>Items</button>
-        <button onClick={() => dispatch({ type: 'setMode', mode: topBar.mode === 'look' ? 'listen' : 'look' })}>
-          {topBar.mode === 'look' ? 'Listen mode' : 'Look mode'}
+        <button className="masthead-icon" aria-label="Items" aria-pressed={panel === 'items'} onClick={() => setPanel('items')}>
+          <ToolIcon name="items" />
         </button>
-        <button onClick={() => setPanel('pause')}>Pause</button>
+        <button className="masthead-icon" aria-label="Pause" aria-pressed={panel === 'pause'} onClick={() => setPanel('pause')}>
+          <ToolIcon name="pause" />
+        </button>
       </nav>
     </header>
     <div className="ch-zones">
-      <section aria-label="Dialogue" className="ch-dialogue">
+      {!panel && !milestone && <section aria-label="Dialogue" className="ch-dialogue">
         <div className="ch-line" aria-live="polite">
-          {line && <><b data-speaker={line.speaker}>{line.speaker}</b>
-            {dialogue.hintLevel && <small>Hint {dialogue.hintLevel}</small>}
-            <p className={collapsed ? 'ch-collapsed' : undefined}>{line.text}</p></>}
+          {(displayedLine || review.canBack) && <>
+            {displayedLine && <b data-speaker={displayedLine.speaker}><Avatar speaker={displayedLine.speaker} />{displayedLine.speaker}</b>}
+            {!review.line && dialogue.hintLevel && <small>Hint {dialogue.hintLevel}</small>}
+            <p>{displayedLine?.text}{' '}{dialogueArrows}</p>
+          </>}
         </div>
-        {(line || dialogue.canBack) && dialogueControls}
-        {puzzle?.puzzle.type === 'graph-route' && line &&
-          <button onClick={() => setCollapsed(!collapsed)}>{collapsed ? 'Expand dialogue' : 'Collapse dialogue'}</button>}
         {status && <p role="status">{status}</p>}
-        {!!choices.length && <div className="row">{choices}</div>}
-      </section>
-      <main className="ch-main" onPointerDown={() => { busy.current = true }}
+        {!review.line && !!choices.length && <div className="row">{choices}</div>}
+        {summary && <div className="ch-line ch-summary-entry">
+          {displayedLine?.speaker !== 'NOVA' && <b data-speaker="NOVA"><Avatar speaker="NOVA" />NOVA</b>}
+          <div className="row">
+            <button type="button" className="primary" data-testid={`hotspot-${summary.id}`}
+              onClick={() => dispatch({ type: 'tapHotspot', id: summary.id })}>{summary.label}</button>
+          </div>
+        </div>}
+      </section>}
+      <main className={showOffice ? 'ch-main ch-main-office' : 'ch-main'} onPointerDown={() => { busy.current = true }}
         onPointerUp={() => { busy.current = false }} onPointerCancel={() => { busy.current = false }}
         onPointerLeave={() => { busy.current = false }}>
-        {panel === 'missions' ? <section><h2>Missions</h2><ol className="ch-missions">
-          {campaign.chapters.map((day, i) => <li key={day.id}>{day.title ?? day.context} · {i === 0 ? 'Complete' : 'Planned'}</li>)}
-        </ol></section> : panel === 'pause' ? <section><h2>Paused</h2><div className="row">
+        {panel === 'missions' ? <MissionTimeline chapterTitle={topBar.title} progress={topBar.progress} clues={view.journal.evidence.length}
+          onOpen={index => {
+            const done = topBar.progress.solved >= topBar.progress.total
+            if (index === 0) { setPanel(undefined); if (done) dispatch({ type: 'openMilestone' }); return }
+            // The next mission: on its day and built, enter it; otherwise show its briefing
+            const chapter = campaign.chapters[index]
+            if (chapter.status === 'playable' && todayIso() >= chapter.date) { setPanel(undefined); return }
+            setPanel('briefing')
+          }} />
+        : panel === 'briefing' && nextChapter ? <section className="ch-briefing-panel">
+          <MissionBriefing chapter={nextChapter} objective={nextChapter.briefing ?? ''} />
+          <button className="primary" onClick={() => setPanel('missions')}>Back to missions</button>
+        </section> : panel === 'pause' ? <section><h2>Paused</h2><div className="row">
           <button className="primary" onClick={() => setPanel(undefined)}>Resume</button>
           {onParent && <HoldButton onHold={onParent} />}
-        </div></section> : panel ? <section><h2>{panel === 'journal' ? 'Journal' : 'Items'}</h2>
+        </div></section> : panel ? <section className="ch-journal"><h2>{panel === 'journal' ? 'Journal' : 'Items'}</h2>
           {cards.length ? cards.map(card => <AssetCard key={card.id} {...card} />) : <p>{panel === 'journal' ? 'Nothing in your journal yet. Look around the office.' : 'No items yet.'}</p>}
         </section> : rewardCards.length ? <section aria-label="New evidence">
           {rewardCards.map((card, i) => <AssetCard key={i} {...card} />)}
           <button className="primary" data-testid="rewards-ok" onClick={() => dispatch({ type: 'acknowledgeRewards' })}>Continue</button>
-        </section> : milestone ? <section className="ch-milestone">
-          <h2>{milestone.title}</h2>{milestone.evidence.map(card => <AssetCard key={card.title} {...card} />)}
-          <p className="ch-next">{milestone.nextMission}</p>
-          <button className="primary" data-testid="milestone-continue" onClick={() => setPanel('missions')}>Back to mission list</button>
+        </section> : milestone ? <MissionComplete milestone={milestone} nextChapter={nextChapter}
+          returnLabel="Back to the office" onReturn={() => dispatch({ type: 'closeMilestone' })} />
+        : view.review ? <section className="ch-review" aria-label="Solved">
+          <h2>{view.review.title}</h2>
+          {view.review.items.map(item => <article key={item.puzzleId} className="ch-review-item">
+            <h3><span aria-hidden="true">✓</span> {item.title}</h3><p>{item.recap}</p>
+          </article>)}
+          <button data-testid="review-close" onClick={() => dispatch({ type: 'back' })}>Close</button>
         </section> : closeup ? <section>
           <AssetCard title={closeup.title} asset={closeup.asset} text={closeup.text ?? getCloseup(closeup.asset)?.text} />
           {(closeup.grid ?? (closeup.asset === 'art.binder' ? binderGrid : undefined)) && <CipherTable grid={(closeup.grid ?? binderGrid)!} />}
@@ -213,14 +279,17 @@ export function ChapterView({ view, dispatch, preview = false, onParent }: {
             <button data-testid="closeup-close" onClick={() => dispatch({ type: 'closeCloseup' })}>Close</button></div>
         </section> : puzzle ? <section>
           <h2>{puzzle.puzzle.title}</h2>
+          {puzzle.puzzle.goal && <p className="ch-goal">{puzzle.puzzle.goal}</p>}
           <Widgets key={puzzleId} view={puzzle} mode={topBar.mode} onDraft={draft => dispatch({ type: 'draft', puzzleId: puzzle.puzzle.id, draft })}
             onSubmit={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}
             onEvent={name => dispatch({ type: 'event', name })} onSound={setSound} preview={preview} />
         </section> : <Office scene={scene} dispatch={dispatch} />}
       </main>
       {!panel && puzzle && !closeup && !rewardCards.length && !milestone && <footer className="ch-bottom">
-        <button data-testid="hint" disabled={!view.bottomBar.hint} onClick={() => dispatch({ type: 'hint' })}>Hint</button>
-        <button className="primary" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
+        {revealAnswer && <details className="ch-debug-answer" key={puzzle.puzzle.id}>
+          <summary data-testid="debug-answer">Answer (debug)</summary><p>{revealAnswer(puzzle.puzzle.id)}</p>
+        </details>}
+        <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
           onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>
       </footer>}
     </div>
