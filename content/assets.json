@@ -175,6 +175,90 @@
    "file": "src/assets/ch01/roster.webp",
    "status": "new",
    "note": "Voyager team list. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.hall",
+   "kind": "scene",
+   "file": null,
+   "status": "needs-art",
+   "note": "Chapter 2 Endeavour hall. See docs/art/ch02-art-brief.md."
+  },
+  {
+   "id": "hs.shuttle",
+   "kind": "hotspot",
+   "scene": "art.hall",
+   "rect": { "x": 8, "y": 18, "w": 46, "h": 40 },
+   "note": "Placeholder rect. The UI side replaces it once art.hall is final."
+  },
+  {
+   "id": "hs.badges",
+   "kind": "hotspot",
+   "scene": "art.hall",
+   "rect": { "x": 58, "y": 14, "w": 30, "h": 26 },
+   "note": "Placeholder rect. The UI side replaces it once art.hall is final."
+  },
+  {
+   "id": "hs.timeline",
+   "kind": "hotspot",
+   "scene": "art.hall",
+   "rect": { "x": 58, "y": 44, "w": 30, "h": 14 },
+   "note": "Placeholder rect. The UI side replaces it once art.hall is final."
+  },
+  {
+   "id": "hs.terminal",
+   "kind": "hotspot",
+   "scene": "art.hall",
+   "rect": { "x": 12, "y": 64, "w": 22, "h": 26 },
+   "note": "Placeholder rect. The UI side replaces it once art.hall is final."
+  },
+  {
+   "id": "hs.rules",
+   "kind": "hotspot",
+   "scene": "art.hall",
+   "rect": { "x": 36, "y": 66, "w": 16, "h": 12 },
+   "note": "Placeholder rect. The UI side replaces it once art.hall is final."
+  },
+  {
+   "id": "hs.guide",
+   "kind": "hotspot",
+   "scene": "art.hall",
+   "rect": { "x": 36, "y": 80, "w": 16, "h": 12 },
+   "note": "Placeholder rect. The UI side replaces it once art.hall is final."
+  },
+  {
+   "id": "hs.compass2",
+   "kind": "hotspot",
+   "scene": "art.hall",
+   "rect": { "x": 62, "y": 66, "w": 18, "h": 24 },
+   "note": "Placeholder rect. The UI side replaces it once art.hall is final."
+  },
+  {
+   "id": "art.shuttle",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "Close-up of Endeavour."
+  },
+  {
+   "id": "art.badges",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "Badge wall background; badges are drawn by the UI."
+  },
+  {
+   "id": "art.timeline",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "Timeline display background; text is drawn by the UI."
+  },
+  {
+   "id": "art.compass.on",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "Star Compass awake: arrow and signal screen (text drawn by the UI)."
   }
  ]
 }

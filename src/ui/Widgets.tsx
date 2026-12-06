@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { PlayMode, Puzzle } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { playNarration, stopAudio } from '../audio'
+import { CodeEntry, RuleTable, TextCompare } from './ArchiveWidgets'
 
 type PublicWidgetPuzzle = { [Kind in Puzzle['type']]: PublicPuzzle<Extract<Puzzle, { type: Kind }>> }[Puzzle['type']]
 type InputProps = PuzzleWidgetProps & { mode: PlayMode; onSound: (active: boolean) => void; preview: boolean }
@@ -508,6 +509,7 @@ function Grid({ view, onDraft }: Props) {
 }
 
 const widgets = {
+  'code-entry': CodeEntry, 'text-compare': TextCompare, 'rule-table': RuleTable,
   sort: Sort, 'pin-deduction': Pin, 'evidence-filter': EvidenceFilter, 'graph-route': Route,
   sequence: Sequence, 'dial-lock': Dials, tuner: Tuner, 'lookup-fill': Lookup, 'grid-cipher': Grid,
 }

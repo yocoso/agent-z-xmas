@@ -8,13 +8,14 @@ import { Avatar, ToolIcon } from './Avatar'
 import { MissionBriefing, todayIso } from './BriefingArt'
 import { MissionComplete } from './MissionComplete'
 import { MissionTimeline } from './MissionTimeline'
+import type { MissionInfo } from './chapters'
 import { CipherTable, hasCipherReference, Widgets } from './Widgets'
 import { binderGrid, getCloseup, getItem, projectLog } from './closeups'
 import { useDialogueReview } from './dialogueReview'
 import './chapter.css'
 
 const assets = new Map(registry.assets.map(asset => [asset.id, asset]))
-const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../office-modern.webp'], {
+const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../office-modern.webp'], {
   eager: true, query: '?url', import: 'default',
 })
 
@@ -55,7 +56,7 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
   }
   return <>
     <p className="ch-office-pan">Swipe to look around</p>
-    <div className="ch-office-scroll" role="region" aria-label="Office illustration" tabIndex={0}>
+    <div className="ch-office-scroll" role="region" aria-label="Scene illustration" tabIndex={0}>
       <div className="illustrated-room ch-office" style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
         {hotspots.map(control)}
       </div>
@@ -63,16 +64,23 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
   </>
 }
 
-export function ChapterView({ view, dispatch, preview = false, onParent, revealAnswer }: {
+export function ChapterView({ view, dispatch, preview = false, onParent, revealAnswer, missions = [], activeDay, onEnterChapter, onOpenReport }: {
   view: ViewModel
   dispatch: (a: Action) => void
   preview?: boolean
   onParent?: () => void
+  /** Every mission and the one being played (from ChapterApp); the gallery leaves them out. */
+  missions?: MissionInfo[]
+  activeDay?: string
+  onEnterChapter?: (day: string) => void
+  onOpenReport?: (day: string) => void
   /** Debug only: the current puzzle's answer, shown under the bottom bar. */
   revealAnswer?: (puzzleId: string) => string
 }) {
   const { dialogue, puzzle, closeup, rewardCards, milestone, scene, topBar } = view
   const [panel, setPanel] = useState<'journal' | 'items' | 'pause' | 'missions' | 'briefing'>()
+  // Which mission's briefing is open (from the mission list)
+  const [briefing, setBriefing] = useState(1)
   const [sound, setSound] = useState(false)
   const [status, setStatus] = useState('')
   const timer = useRef<number>()
@@ -185,7 +193,10 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   </main>
 
   const cards = panel === 'journal' ? view.journal.evidence : view.journal.items
-  const nextChapter = campaign.chapters[1]
+  const activeIndex = Math.max(0, campaign.chapters.findIndex(c => c.id === activeDay))
+  const activeChapter = campaign.chapters[activeIndex]
+  const nextChapter = campaign.chapters[activeIndex + 1]
+  const briefed = campaign.chapters[briefing]
   const showOffice = !panel && !puzzle && !closeup && !view.review && !rewardCards.length && !milestone
   const summary = showOffice && scene.hotspots.find(h => h.id === 'summary' && h.status !== 'hidden')
   return <div className={showOffice ? 'ch-shell ch-shell-office' : 'ch-shell'}>
@@ -193,18 +204,18 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
       <div className="identity">
         <button type="button" className="masthead-icon ch-back" data-testid="back" aria-label="Back" title="Back" disabled={!panel && !puzzle && !closeup && !view.review}
           onClick={() => panel ? setPanel(undefined) : dispatch({ type: 'back' })}><ToolIcon name="back" /></button>
-        {panel === 'briefing' && nextChapter
-          // Looking at the next mission's briefing: the top bar shows that mission
+        {panel === 'briefing' && briefed
+          // Looking at a mission's briefing: the top bar shows that mission
           ? <button type="button" className="ch-mission-button ch-mission-button-next" data-testid="missions"
-              aria-label={`Missions. Mission ${nextChapter.day}, ${nextChapter.title}, not open yet`} onClick={() => setPanel('missions')}>
-              <strong>{nextChapter.title}</strong>
-              <small><span>Mission {nextChapter.day} · Not open yet</span></small>
+              aria-label={`Missions. Mission ${briefed.day}, ${briefed.title}, not open yet`} onClick={() => setPanel('missions')}>
+              <strong>{briefed.title}</strong>
+              <small><span>Mission {briefed.day} · Not open yet</span></small>
             </button>
           : <button type="button" className="ch-mission-button" data-testid="missions" aria-pressed={panel === 'missions'}
-              aria-label={`Missions. Mission 1, ${topBar.progress.solved} of ${topBar.progress.total} puzzles solved`}
+              aria-label={`Missions. Mission ${activeChapter.day}, ${topBar.progress.solved} of ${topBar.progress.total} puzzles solved`}
               onClick={() => setPanel(panel === 'missions' ? undefined : 'missions')}>
               <strong>{topBar.title}</strong>
-              <small><span>Mission 1 · {topBar.progress.solved}/{topBar.progress.total}</span>
+              <small><span>Mission {activeChapter.day} · {topBar.progress.solved}/{topBar.progress.total}</span>
                 <progress max={topBar.progress.total} value={topBar.progress.solved} aria-hidden="true" /></small>
             </button>}
       </div>
@@ -243,23 +254,29 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
       <main className={showOffice ? 'ch-main ch-main-office' : 'ch-main'} onPointerDown={() => { busy.current = true }}
         onPointerUp={() => { busy.current = false }} onPointerCancel={() => { busy.current = false }}
         onPointerLeave={() => { busy.current = false }}>
-        {panel === 'missions' ? <MissionTimeline chapterTitle={topBar.title} progress={topBar.progress} clues={view.journal.evidence.length}
-          onOpen={index => {
-            const done = topBar.progress.solved >= topBar.progress.total
-            if (index === 0) { setPanel(undefined); if (done) dispatch({ type: 'openMilestone' }); return }
-            // The next mission: on its day and built, enter it; otherwise show its briefing
+        {panel === 'missions' ? <MissionTimeline missions={missions} activeDay={activeChapter.id}
+          onOpen={(index, state) => {
             const chapter = campaign.chapters[index]
-            if (chapter.status === 'playable' && todayIso() >= chapter.date) { setPanel(undefined); return }
+            if (state === 'active') { setPanel(undefined); return }
+            if (state === 'solved') {
+              setPanel(undefined)
+              if (index === activeIndex) dispatch({ type: 'openMilestone' })
+              else onOpenReport?.(chapter.id)
+              return
+            }
+            // The next mission: on its day and built, enter it; otherwise show its briefing
+            if (missions[index]?.built && todayIso() >= chapter.date && onEnterChapter) { setPanel(undefined); onEnterChapter(chapter.id); return }
+            setBriefing(index)
             setPanel('briefing')
           }} />
-        : panel === 'briefing' && nextChapter ? <section className="ch-briefing-panel">
-          <MissionBriefing chapter={nextChapter} objective={nextChapter.briefing ?? ''} />
+        : panel === 'briefing' && briefed ? <section className="ch-briefing-panel">
+          <MissionBriefing chapter={briefed} objective={briefed.briefing ?? ''} />
           <button className="primary" onClick={() => setPanel('missions')}>Back to missions</button>
         </section> : panel === 'pause' ? <section><h2>Paused</h2><div className="row">
           <button className="primary" onClick={() => setPanel(undefined)}>Resume</button>
           {onParent && <HoldButton onHold={onParent} />}
         </div></section> : panel ? <section className="ch-journal"><h2>{panel === 'journal' ? 'Journal' : 'Items'}</h2>
-          {cards.length ? cards.map(card => <AssetCard key={card.id} {...card} />) : <p>{panel === 'journal' ? 'Nothing in your journal yet. Look around the office.' : 'No items yet.'}</p>}
+          {cards.length ? cards.map(card => <AssetCard key={card.id} {...card} />) : <p>{panel === 'journal' ? 'Nothing in your journal yet. Look around.' : 'No items yet.'}</p>}
         </section> : rewardCards.length ? <section aria-label="New evidence">
           {rewardCards.map((card, i) => <AssetCard key={i} {...card} />)}
           <button className="primary" data-testid="rewards-ok" onClick={() => dispatch({ type: 'acknowledgeRewards' })}>Continue</button>
@@ -274,6 +291,15 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
         </section> : closeup ? <section>
           <AssetCard title={closeup.title} asset={closeup.asset} text={closeup.text ?? getCloseup(closeup.asset)?.text} />
           {(closeup.grid ?? (closeup.asset === 'art.binder' ? binderGrid : undefined)) && <CipherTable grid={(closeup.grid ?? binderGrid)!} />}
+          {closeup.lines && <ol className="ch-closeup-lines">{closeup.lines.map(l => <li key={l}>{l}</li>)}</ol>}
+          {closeup.cards && <div className="ch-flip-cards" role="group" aria-label={closeup.title}>
+            {closeup.cards.map((c, i) => <button key={c.front} type="button" data-testid={`card-${i}`}
+              className={c.back ? 'ch-flip-card ch-flip-card-turned' : 'ch-flip-card'} aria-pressed={Boolean(c.back)}
+              aria-label={c.back ? `${c.front}, ${c.back}` : `${c.front}, tap to turn over`}
+              onClick={() => !c.back && dispatch({ type: 'flipCard', index: i })}>
+              <strong>{c.front}</strong>{c.back && <span>{c.back}</span>}
+            </button>)}
+          </div>}
           <div className="row">{closeup.take && <button className="primary" data-testid="closeup-take" onClick={() => dispatch({ type: 'takeFromCloseup' })}>{closeup.take.label}</button>}
             {closeup.canFlip && <button data-testid="closeup-flip" onClick={() => dispatch({ type: 'flipCloseup' })}>Flip</button>}
             <button data-testid="closeup-close" onClick={() => dispatch({ type: 'closeCloseup' })}>Close</button></div>
@@ -285,12 +311,14 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
             onEvent={name => dispatch({ type: 'event', name })} onSound={setSound} preview={preview} />
         </section> : <Office scene={scene} dispatch={dispatch} />}
       </main>
+      {/* 2.3's later steps have their own controls (Ask NOVA, hold to sign, the Compass ring) */}
       {!panel && puzzle && !closeup && !rewardCards.length && !milestone && <footer className="ch-bottom">
         {revealAnswer && <details className="ch-debug-answer" key={puzzle.puzzle.id}>
           <summary data-testid="debug-answer">Answer (debug)</summary><p>{revealAnswer(puzzle.puzzle.id)}</p>
         </details>}
-        <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
-          onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>
+        {!(puzzle.puzzle.type === 'rule-table' && puzzle.context.stage !== 'rule') &&
+          <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
+            onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>}
       </footer>}
     </div>
   </div>

@@ -1,0 +1,27 @@
+/**
+ * Which content each mission uses. A mission without content here is planned, not playable.
+ * Add a line when a chapter is built (and set its `status` to "playable" in content/campaign.json).
+ */
+import campaign from '../../content/campaign.json'
+import ch01 from '../../content/ch01/chapter.json'
+import ch02 from '../../content/ch02/chapter.json'
+import type { Chapter } from '../contracts/chapter'
+
+export const chapterContent: Record<string, Chapter> = {
+  'day-01': ch01 as unknown as Chapter,
+  'day-02': ch02 as unknown as Chapter,
+}
+
+export type CampaignChapter = (typeof campaign.chapters)[number]
+
+/** One mission as the mission list and the debug menu see it. */
+export interface MissionInfo {
+  chapter: CampaignChapter
+  /** Content exists, so the mission can be played once it opens. */
+  built: boolean
+  progress: { solved: number; total: number }
+  complete: boolean
+  clues: number
+}
+
+export const missions = campaign.chapters
