@@ -1,0 +1,180 @@
+{
+ "note": "Asset registry. Content refers to assets by id only. The UI side (Codex) owns file paths and hotspot rects; the logic side owns the ids.",
+ "assets": [
+  {
+   "id": "art.office",
+   "kind": "scene",
+   "file": "src/office-modern.webp",
+   "status": "needs-update",
+   "note": "Current office art. Needs the props listed in docs/art/ch01-art-brief.md (calendar, safe, radio, coffee cup, plaque, team photo)."
+  },
+  {
+   "id": "hs.photo",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Team photo' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.calendar",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Calendar' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.plaque",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Desk plaque' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.coffee",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Coffee cup' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.bookshelf",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Bookshelf' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.safe",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Safe' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.computer",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Computer' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.wallscreen",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Wall screen' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.radio",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Radio' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.door",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'Lab door' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final."
+  },
+  {
+   "id": "hs.summary",
+   "kind": "hotspot",
+   "scene": "art.office",
+   "rect": null,
+   "note": "Region of 'NOVA's summary' in the office art, as percentages {x,y,w,h}. Filled in by the UI side after the art is final. Not drawn in the art: a card the UI places itself."
+  },
+  {
+   "id": "art.photo.front",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Team photo, front. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.photo.back",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Team photo, back. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.calendar",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Wall calendar. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.plaque",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Desk plaque. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.coffee",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Coffee cup. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.bookshelf",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Bookshelf with brass bookend. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.binder",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Binder page with the 5×5 table. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.safe",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Safe, closed. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.safe.open",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Safe, open. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.compass",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Brass instrument (Star Compass). See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.card",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Dr. Orion's handwritten card. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.radio",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Radio receiver. See docs/art/ch01-art-brief.md."
+  },
+  {
+   "id": "art.roster",
+   "kind": "closeup",
+   "file": null,
+   "status": "new",
+   "note": "Voyager team list. See docs/art/ch01-art-brief.md."
+  }
+ ]
+}

@@ -19,3 +19,7 @@ See the [game design](GAME_DESIGN.md), [validation record](PUZZLE_VALIDATION.md)
 ## Day 1 expansion
 
 The office, laboratory and virtual research base are implemented, with eight core puzzles and an evidence-board finale. The lab branches may be investigated in either order. This is a playable first-day story arc, with the 90–120 minute target still subject to family playtesting. Days 2–10 remain planned.
+
+## Chapter 1 rewrite (2026-12-05)
+
+Chapter 1 has been rescripted from the parent's outline (`docs/STORY_OUTLINE.md`) as nine puzzles: `docs/chapters/ch01-script.md`, with data in `content/ch01/chapter.json` and proofs in `tests/ch01-content.test.ts`. Work is split between a logic side and a UI side; see `AGENTS.md` and `docs/handoff.md`. The playable build still runs the older Day 1 until the new engine and screens replace it.

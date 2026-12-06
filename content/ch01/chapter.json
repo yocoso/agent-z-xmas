@@ -1,0 +1,2301 @@
+{
+ "id": "ch01",
+ "title": "The Missing Scientist",
+ "date": "2026-12-19",
+ "startScene": "office",
+ "scenes": [
+  {
+   "id": "office",
+   "title": "Dr. Orion's office",
+   "art": "art.office",
+   "hotspots": [
+    {
+     "id": "photo",
+     "label": "Team photo",
+     "asset": "hs.photo",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.photo.front",
+       "reward": {
+        "evidence": [
+         "ev.photo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "calendar",
+     "label": "Calendar",
+     "asset": "hs.calendar",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.calendar",
+       "reward": {
+        "evidence": [
+         "ev.calendar"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "plaque",
+     "label": "Desk plaque",
+     "asset": "hs.plaque",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.plaque",
+       "reward": {
+        "evidence": [
+         "ev.plaque"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "coffee",
+     "label": "Coffee cup",
+     "asset": "hs.coffee",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.coffee",
+       "reward": {
+        "evidence": [
+         "ev.coffee"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "bookshelf",
+     "label": "Bookshelf",
+     "asset": "hs.bookshelf",
+     "states": [
+      {
+       "when": {
+        "hasItem": "binder"
+       },
+       "status": "done",
+       "closeup": "art.bookshelf"
+      },
+      {
+       "when": {
+        "solved": "1.5"
+       },
+       "status": "available",
+       "closeup": "art.binder",
+       "reward": {
+        "items": [
+         "binder"
+        ]
+       }
+      },
+      {
+       "status": "available",
+       "closeup": "art.bookshelf",
+       "reward": {
+        "evidence": [
+         "ev.bookshelf"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "safe",
+     "label": "Safe",
+     "asset": "hs.safe",
+     "states": [
+      {
+       "when": {
+        "solved": "1.6"
+       },
+       "status": "done",
+       "closeup": "art.safe.open"
+      },
+      {
+       "when": {
+        "solved": "1.3"
+       },
+       "status": "available",
+       "puzzle": "1.6"
+      },
+      {
+       "status": "locked",
+       "reward": {
+        "evidence": [
+         "ev.safe"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "computer",
+     "label": "Computer",
+     "asset": "hs.computer",
+     "states": [
+      {
+       "when": {
+        "solved": "1.3"
+       },
+       "status": "done"
+      },
+      {
+       "when": {
+        "solved": "1.2"
+       },
+       "status": "available",
+       "puzzle": "1.3"
+      },
+      {
+       "when": {
+        "solved": "1.1"
+       },
+       "status": "available",
+       "puzzle": "1.2"
+      },
+      {
+       "status": "locked"
+      }
+     ]
+    },
+    {
+     "id": "wallscreen",
+     "label": "Wall screen",
+     "asset": "hs.wallscreen",
+     "states": [
+      {
+       "when": {
+        "solved": "1.5"
+       },
+       "status": "done"
+      },
+      {
+       "when": {
+        "solved": "1.4"
+       },
+       "status": "available",
+       "puzzle": "1.5"
+      },
+      {
+       "when": {
+        "solved": "1.3"
+       },
+       "status": "available",
+       "puzzle": "1.4"
+      },
+      {
+       "status": "locked"
+      }
+     ]
+    },
+    {
+     "id": "radio",
+     "label": "Radio",
+     "asset": "hs.radio",
+     "states": [
+      {
+       "when": {
+        "solved": "1.9"
+       },
+       "status": "done"
+      },
+      {
+       "when": {
+        "solved": "1.8"
+       },
+       "status": "available",
+       "puzzle": "1.9"
+      },
+      {
+       "when": {
+        "solved": "1.7"
+       },
+       "status": "available",
+       "puzzle": "1.8"
+      },
+      {
+       "when": {
+        "solved": "1.1"
+       },
+       "status": "available",
+       "puzzle": "1.7"
+      },
+      {
+       "status": "available",
+       "reward": {
+        "evidence": [
+         "ev.radio"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "door",
+     "label": "Lab door",
+     "asset": "hs.door",
+     "states": [
+      {
+       "status": "locked"
+      }
+     ]
+    },
+    {
+     "id": "summary",
+     "label": "NOVA's summary",
+     "asset": "hs.summary",
+     "states": [
+      {
+       "when": {
+        "solved": "1.1"
+       },
+       "status": "hidden"
+      },
+      {
+       "when": {
+        "seenHotspots": 6
+       },
+       "status": "available",
+       "puzzle": "1.1"
+      },
+      {
+       "status": "hidden"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "1.1",
+   "type": "sort",
+   "title": "Office Search",
+   "minutes": 10,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "hotspot": "summary"
+   },
+   "requires": {
+    "seenHotspots": 6
+   },
+   "hints": [
+    "A record is something you can point to in the office.",
+    "For each sentence, ask: which object proves it?",
+    "Two of the sentences can't be proved by anything in the office. Which two?"
+   ],
+   "reward": {
+    "flags": [
+     "sorted"
+    ]
+   },
+   "next": "scene",
+   "buckets": [
+    {
+     "id": "record",
+     "label": "Record"
+    },
+    {
+     "id": "guess",
+     "label": "Guess"
+    }
+   ],
+   "items": [
+    {
+     "id": "s1",
+     "text": "The calendar has December 18 circled."
+    },
+    {
+     "id": "s2",
+     "text": "Orion went on vacation."
+    },
+    {
+     "id": "s3",
+     "text": "The safe has four dials."
+    },
+    {
+     "id": "s4",
+     "text": "The photo shows four researchers."
+    },
+    {
+     "id": "s5",
+     "text": "Someone broke into the office."
+    },
+    {
+     "id": "s6",
+     "text": "The radio has one message it cannot read."
+    }
+   ],
+   "solution": {
+    "bucketOf": {
+     "s1": "record",
+     "s2": "guess",
+     "s3": "record",
+     "s4": "record",
+     "s5": "guess",
+     "s6": "record"
+    }
+   }
+  },
+  {
+   "id": "1.2",
+   "type": "pin-deduction",
+   "title": "Computer Access",
+   "minutes": 10,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "hotspot": "computer"
+   },
+   "requires": {
+    "solved": "1.1"
+   },
+   "hints": [
+    "Exactly two digits come from 1234 and two from 5678.",
+    "So 0 and 9 can't be in the code. Look again at 2590.",
+    "Two digits from 2590 must be in the code. Which positions are they not allowed to be in?"
+   ],
+   "reward": {},
+   "next": [
+    {
+     "puzzle": "1.3"
+    }
+   ],
+   "length": 4,
+   "distinctDigits": true,
+   "attempts": [
+    {
+     "guess": "1234",
+     "exact": 1,
+     "misplaced": 1
+    },
+    {
+     "guess": "5678",
+     "exact": 1,
+     "misplaced": 1
+    },
+    {
+     "guess": "2590",
+     "exact": 0,
+     "misplaced": 2
+    },
+    {
+     "guess": "8051",
+     "exact": 1,
+     "misplaced": 2
+    }
+   ],
+   "solution": {
+    "code": "5281"
+   }
+  },
+  {
+   "id": "1.3",
+   "type": "evidence-filter",
+   "title": "Project Investigation",
+   "minutes": 12,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "after": "1.2"
+   },
+   "requires": {
+    "solved": "1.2"
+   },
+   "hints": [
+    "Which cards in your journal say something about Dr. Orion's work?",
+    "Load the team photo and the calendar. Did you look at both sides of the photo?",
+    "Ask three questions about each folder: Is it Dr. Orion's? Did it start in the right year? Is it still running?"
+   ],
+   "reward": {
+    "evidence": [
+     "ev.roster",
+     "ev.deleted"
+    ]
+   },
+   "next": "scene",
+   "challenge": {
+    "novaPick": "P-14",
+    "options": [
+     {
+      "id": "accept",
+      "label": "Accept NOVA's answer"
+     },
+     {
+      "id": "check",
+      "label": "Check NOVA against our evidence"
+     },
+     {
+      "id": "newest",
+      "label": "Pick the newest folder"
+     }
+    ]
+   },
+   "slots": 2,
+   "folders": [
+    {
+     "id": "P-07",
+     "name": "Harbor",
+     "lead": "Dr. Lin",
+     "started": 2016,
+     "updated": 2019
+    },
+    {
+     "id": "P-11",
+     "name": "Aurora",
+     "lead": "Dr. Orion",
+     "started": 2012,
+     "updated": 2017
+    },
+    {
+     "id": "P-12",
+     "name": "Voyager",
+     "lead": "Dr. Orion",
+     "started": 2018,
+     "updated": 2026
+    },
+    {
+     "id": "P-13",
+     "name": "Lantern",
+     "lead": "Dr. Orion",
+     "started": 2018,
+     "updated": 2020
+    },
+    {
+     "id": "P-14",
+     "name": "Tidewater",
+     "lead": "Dr. Orion",
+     "started": 2020,
+     "updated": 2026
+    },
+    {
+     "id": "P-15",
+     "name": "Beacon",
+     "lead": "Dr. Patel",
+     "started": 2018,
+     "updated": 2026
+    }
+   ],
+   "solution": {
+    "challengeOption": "check",
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "needsFlag": "photo.flipped"
+     },
+     {
+      "id": "ev.calendar"
+     }
+    ],
+    "folder": "P-12"
+   }
+  },
+  {
+   "id": "1.4",
+   "type": "graph-route",
+   "title": "The Backup Run",
+   "minutes": 8,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "hotspot": "wallscreen"
+   },
+   "requires": {
+    "solved": "1.3"
+   },
+   "hints": [
+    "Some tunnels cost less if you go through the Junction. You can visit a room twice.",
+    "Keep two units in reserve. Compare the different ways into the Workshop.",
+    "The direct tunnel from the Workshop to Comms costs 7. Is there a cheaper way around?"
+   ],
+   "reward": {},
+   "next": [
+    {
+     "puzzle": "1.5"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "dock",
+     "label": "Dock",
+     "x": 56,
+     "y": 190
+    },
+    {
+     "id": "workshop",
+     "label": "Workshop",
+     "x": 155,
+     "y": 65
+    },
+    {
+     "id": "hub",
+     "label": "Junction",
+     "x": 200,
+     "y": 205
+    },
+    {
+     "id": "comms",
+     "label": "Comms",
+     "x": 330,
+     "y": 86
+    },
+    {
+     "id": "control",
+     "label": "Control",
+     "x": 348,
+     "y": 233
+    },
+    {
+     "id": "exit",
+     "label": "Exit",
+     "x": 469,
+     "y": 157
+    },
+    {
+     "id": "bypass",
+     "label": "Service Bay",
+     "x": 152,
+     "y": 305
+    }
+   ],
+   "edges": [
+    [
+     "dock",
+     "workshop",
+     6
+    ],
+    [
+     "dock",
+     "hub",
+     2
+    ],
+    [
+     "dock",
+     "bypass",
+     3
+    ],
+    [
+     "workshop",
+     "hub",
+     2
+    ],
+    [
+     "workshop",
+     "comms",
+     7
+    ],
+    [
+     "hub",
+     "comms",
+     3
+    ],
+    [
+     "hub",
+     "control",
+     4
+    ],
+    [
+     "hub",
+     "bypass",
+     2
+    ],
+    [
+     "bypass",
+     "control",
+     5
+    ],
+    [
+     "comms",
+     "control",
+     3
+    ],
+    [
+     "comms",
+     "exit",
+     6
+    ],
+    [
+     "control",
+     "exit",
+     3
+    ]
+   ],
+   "start": "dock",
+   "finish": "exit",
+   "requiredOrder": [
+    "workshop",
+    "comms",
+    "control"
+   ],
+   "energy": 18,
+   "minimumRemaining": 2,
+   "solution": {
+    "example": [
+     "dock",
+     "hub",
+     "workshop",
+     "hub",
+     "comms",
+     "control",
+     "exit"
+    ]
+   }
+  },
+  {
+   "id": "1.5",
+   "type": "sequence",
+   "title": "Rebuild the Note",
+   "minutes": 6,
+   "modes": [
+    "listen"
+   ],
+   "entry": {
+    "after": "1.4"
+   },
+   "requires": {
+    "solved": "1.4"
+   },
+   "hints": [
+    "Look closely at the words at the edges of each piece.",
+    "The last two words of one piece are the same as the first two words of the next.",
+    "Dr. Orion's messages start with IF and end with his signature, O. Start there."
+   ],
+   "reward": {
+    "evidence": [
+     "ev.note"
+    ]
+   },
+   "next": "scene",
+   "pieces": [
+    {
+     "id": "A",
+     "text": "NUMBERS, LOOK BEHIND THE"
+    },
+    {
+     "id": "B",
+     "text": "IF THE RADIO EVER"
+    },
+    {
+     "id": "C",
+     "text": "BEHIND THE BRASS BOOKEND. — O."
+    },
+    {
+     "id": "D",
+     "text": "RADIO EVER SPEAKS IN"
+    },
+    {
+     "id": "E",
+     "text": "SPEAKS IN NUMBERS, LOOK"
+    }
+   ],
+   "solution": {
+    "order": [
+     "B",
+     "D",
+     "E",
+     "A",
+     "C"
+    ]
+   }
+  },
+  {
+   "id": "1.6",
+   "type": "dial-lock",
+   "title": "The Locked Safe",
+   "minutes": 10,
+   "modes": [
+    "listen"
+   ],
+   "entry": {
+    "hotspot": "safe"
+   },
+   "requires": {
+    "solved": "1.3"
+   },
+   "hints": [
+    "Your journal has two things about the team: the photo and the team list.",
+    "The team list tells you who joined before whom. The photo shows their badge numbers.",
+    "Orion is first. Use the other two clues to work out who comes second."
+   ],
+   "reward": {
+    "items": [
+     "compass"
+    ],
+    "evidence": [
+     "ev.card"
+    ]
+   },
+   "next": "scene",
+   "dials": 4,
+   "note": "Our badges, in the order we joined.",
+   "watchedCodes": [
+    "4692"
+   ],
+   "solution": {
+    "code": "6294"
+   }
+  },
+  {
+   "id": "1.7",
+   "type": "tuner",
+   "title": "Radio Frequency",
+   "minutes": 10,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "hotspot": "radio"
+   },
+   "requires": {
+    "solved": "1.1"
+   },
+   "hints": [
+    "Ordinary stations stay put. Which frequencies appear more than once?",
+    "Cross those out. How much does the moving signal go up each time?",
+    "Your next number will be past 108.0. Remember what the manual says about going past the top."
+   ],
+   "reward": {},
+   "next": [
+    {
+     "puzzle": "1.8"
+    }
+   ],
+   "min": 88.0,
+   "max": 108.0,
+   "step": 0.1,
+   "log": [
+    {
+     "time": "19:20",
+     "frequency": 94.9
+    },
+    {
+     "time": "19:30",
+     "frequency": 101.5
+    },
+    {
+     "time": "20:00",
+     "frequency": 98.6
+    },
+    {
+     "time": "20:15",
+     "frequency": 92.3
+    },
+    {
+     "time": "20:30",
+     "frequency": 101.5
+    },
+    {
+     "time": "20:40",
+     "frequency": 102.3
+    },
+    {
+     "time": "21:15",
+     "frequency": 92.3
+    },
+    {
+     "time": "21:20",
+     "frequency": 106.0
+    }
+   ],
+   "manual": [
+    "This radio tunes from 88.0 to 108.0.",
+    "If a number goes past 108.0, start again from 88.0 and count the rest.",
+    "Ordinary stations stay on one frequency. The research network hops every 40 minutes and always steps up by the same amount."
+   ],
+   "stations": [
+    {
+     "frequency": 101.5,
+     "sound": "music"
+    },
+    {
+     "frequency": 92.3,
+     "sound": "weather"
+    }
+   ],
+   "solution": {
+    "frequency": 89.7
+   }
+  },
+  {
+   "id": "1.8",
+   "type": "lookup-fill",
+   "title": "Signal Reconstruction",
+   "minutes": 10,
+   "modes": [
+    "listen"
+   ],
+   "entry": {
+    "after": "1.7"
+   },
+   "requires": {
+    "solved": "1.7"
+   },
+   "hints": [
+    "Listen to one group at a time. Count the beeps.",
+    "Then listen for which beeps are long. Find that pattern in the table.",
+    "Some patterns look alike, like short-long-long and long-long-short. Listen to the order carefully."
+   ],
+   "reward": {
+    "evidence": [
+     "ev.numbers"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "1.9",
+     "when": {
+      "hasItem": "binder"
+     }
+    }
+   ],
+   "table": [
+    {
+     "value": "11",
+     "pattern": "SS"
+    },
+    {
+     "value": "12",
+     "pattern": "SSS"
+    },
+    {
+     "value": "14",
+     "pattern": "SL"
+    },
+    {
+     "value": "15",
+     "pattern": "LS"
+    },
+    {
+     "value": "24",
+     "pattern": "LLL"
+    },
+    {
+     "value": "33",
+     "pattern": "LL"
+    },
+    {
+     "value": "34",
+     "pattern": "SSL"
+    },
+    {
+     "value": "35",
+     "pattern": "SLL"
+    },
+    {
+     "value": "42",
+     "pattern": "SLS"
+    },
+    {
+     "value": "43",
+     "pattern": "LSL"
+    },
+    {
+     "value": "45",
+     "pattern": "LSS"
+    },
+    {
+     "value": "51",
+     "pattern": "LLS"
+    },
+    {
+     "value": "53",
+     "pattern": "SSSL"
+    }
+   ],
+   "groups": [
+    "LS",
+    "LL",
+    "SL",
+    "LS",
+    "SS",
+    "LLS",
+    "SSL",
+    "LSS",
+    "SLS"
+   ],
+   "solution": {
+    "values": [
+     "15",
+     "33",
+     "14",
+     "15",
+     "11",
+     "51",
+     "34",
+     "45",
+     "42"
+    ]
+   }
+  },
+  {
+   "id": "1.9",
+   "type": "grid-cipher",
+   "title": "Radio Decryption",
+   "minutes": 15,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "hotspot": "radio"
+   },
+   "requires": {
+    "solved": "1.8"
+   },
+   "hints": [
+    "Each pair of numbers points to one square in the table.",
+    "The first number is the row, the second is the column. I and J share a square.",
+    "15 means row 1, column 5. Do every pair the same way."
+   ],
+   "reward": {
+    "evidence": [
+     "ev.endeavour"
+    ]
+   },
+   "next": "scene",
+   "needsItem": "binder",
+   "grid": [
+    [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    [
+     "F",
+     "G",
+     "H",
+     "I/J",
+     "K"
+    ],
+    [
+     "L",
+     "M",
+     "N",
+     "O",
+     "P"
+    ],
+    [
+     "Q",
+     "R",
+     "S",
+     "T",
+     "U"
+    ],
+    [
+     "V",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ]
+   ],
+   "message": [
+    15,
+    33,
+    14,
+    15,
+    11,
+    51,
+    34,
+    45,
+    42
+   ],
+   "followUp": {
+    "prompt": "Which museum keeps Endeavour?",
+    "options": [
+     {
+      "id": "ksc",
+      "label": "Kennedy Space Center Visitor Complex — Atlantis"
+     },
+     {
+      "id": "udvar",
+      "label": "Smithsonian Udvar-Hazy Center — Discovery"
+     },
+     {
+      "id": "csc",
+      "label": "California Science Center — Endeavour"
+     }
+    ]
+   },
+   "solution": {
+    "word": "ENDEAVOUR",
+    "followUp": "csc"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ev.photo",
+   "title": "Team photo",
+   "asset": "art.photo.front",
+   "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead.",
+   "upgrades": [
+    {
+     "flag": "photo.flipped",
+     "text": "On the back: \"Year one of our new project. 2018.\""
+    }
+   ]
+  },
+  {
+   "id": "ev.calendar",
+   "title": "Wall calendar",
+   "asset": "art.calendar",
+   "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\"."
+  },
+  {
+   "id": "ev.plaque",
+   "title": "Desk plaque",
+   "asset": "art.plaque",
+   "text": "\"Trust only records you can check twice.\""
+  },
+  {
+   "id": "ev.coffee",
+   "title": "Coffee cup",
+   "asset": "art.coffee",
+   "text": "Still half full."
+  },
+  {
+   "id": "ev.bookshelf",
+   "title": "Bookshelf",
+   "asset": "art.bookshelf",
+   "text": "Rows of binders held up by a brass bookend."
+  },
+  {
+   "id": "ev.safe",
+   "title": "Safe",
+   "asset": "art.safe",
+   "text": "A safe with four number dials."
+  },
+  {
+   "id": "ev.radio",
+   "title": "Radio",
+   "asset": "art.radio",
+   "text": "One message it cannot read."
+  },
+  {
+   "id": "ev.roster",
+   "title": "Voyager team list",
+   "asset": "art.roster",
+   "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz."
+  },
+  {
+   "id": "ev.deleted",
+   "title": "Project log",
+   "text": "Message deleted, 23:52, last night."
+  },
+  {
+   "id": "ev.note",
+   "title": "Dr. Orion's note",
+   "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+  },
+  {
+   "id": "ev.card",
+   "title": "Dr. Orion's card",
+   "asset": "art.card",
+   "text": "When all three are home, the third goes before the first. The other two keep their order."
+  },
+  {
+   "id": "ev.numbers",
+   "title": "Radio numbers",
+   "text": "15 33 14 15 11 51 34 45 42"
+  },
+  {
+   "id": "ev.endeavour",
+   "title": "Archive beacon",
+   "text": "Original design copy held with Endeavour flight records. The flight number was lost in the static."
+  }
+ ],
+ "items": [
+  {
+   "id": "binder",
+   "title": "Binder from the bookshelf",
+   "asset": "art.binder",
+   "text": "A five by five table of letters."
+  },
+  {
+   "id": "compass",
+   "title": "Brass instrument",
+   "asset": "art.compass",
+   "text": "Three empty sockets. The screen says NO RELAY SIGNAL."
+  }
+ ],
+ "beats": [
+  {
+   "id": "b.open",
+   "event": "chapter.start",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.open.1",
+     "speaker": "HQ",
+     "text": "Agent Z, this is Headquarters. We have a case for you."
+    },
+    {
+     "id": "b.open.2",
+     "speaker": "HQ",
+     "text": "Do you know Dr. Orion? He's one of our top scientists. His team built one of the most powerful computer systems in the world."
+    },
+    {
+     "id": "b.open.3",
+     "speaker": "HQ",
+     "text": "Yesterday morning, he didn't come to work. His phone is turned off. His coffee cup is still on his desk, half full. It looks like he left in a hurry."
+    },
+    {
+     "id": "b.open.4",
+     "speaker": "HQ",
+     "text": "Nobody knows where he went. That's why we called you. You notice things other people miss."
+    }
+   ],
+   "choices": [
+    {
+     "id": "in",
+     "label": "I'm in!"
+    }
+   ]
+  },
+  {
+   "id": "b.open2",
+   "event": "choice:b.open:in",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.open2.1",
+     "speaker": "HQ",
+     "text": "Great. We made a copy of his office on your screen, so you can look around from the car. Tap anything that looks interesting."
+    },
+    {
+     "id": "b.open2.2",
+     "speaker": "HQ",
+     "text": "His office is full of files and numbers, so we're sending you a helper. It's called NOVA."
+    },
+    {
+     "id": "b.open2.3",
+     "speaker": "NOVA",
+     "text": "Hi, Agent Z! I'm NOVA. I'm really fast at sorting and counting. I'll help you whenever you need me."
+    },
+    {
+     "id": "b.open2.4",
+     "speaker": "HQ",
+     "text": "Your first job: find out what Dr. Orion was working on. Take your time. Headquarters out."
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.intro",
+   "event": "scene.enter:office",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.1.intro.1",
+     "speaker": "NOVA",
+     "text": "Okay, Agent Z. This is Dr. Orion's office, exactly the way he left it."
+    },
+    {
+     "id": "b.1.1.intro.2",
+     "speaker": "NOVA",
+     "text": "Detectives start by looking. Tap anything that catches your eye. I'll save everything you find in your journal."
+    },
+    {
+     "id": "b.1.1.intro.3",
+     "speaker": "NOVA",
+     "text": "If something is locked or switched off, that's okay. We can come back to it later."
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.tap.computer",
+   "event": "hotspot.tap:computer",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.tap.computer.1",
+     "speaker": "NOVA",
+     "text": "It wants a password. Let's look around first. People often leave clues on their desks."
+    }
+   ],
+   "when": {
+    "notSolved": "1.1"
+   }
+  },
+  {
+   "id": "b.1.1.tap.safe",
+   "event": "hotspot.tap:safe",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.tap.safe.1",
+     "speaker": "NOVA",
+     "text": "Four dials. We need a clue before we try."
+    }
+   ],
+   "when": {
+    "notSolved": "1.3"
+   }
+  },
+  {
+   "id": "b.1.1.tap.wallscreen",
+   "event": "hotspot.tap:wallscreen",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.tap.wallscreen.1",
+     "speaker": "NOVA",
+     "text": "It's dark. Something else must switch it on."
+    }
+   ],
+   "when": {
+    "notSolved": "1.3"
+   }
+  },
+  {
+   "id": "b.1.1.tap.radio",
+   "event": "hotspot.tap:radio",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.tap.radio.1",
+     "speaker": "NOVA",
+     "text": "One message, but it can't read it. Hmm."
+    }
+   ],
+   "when": {
+    "notSolved": "1.1"
+   }
+  },
+  {
+   "id": "b.1.1.tap.coffee",
+   "event": "hotspot.tap:coffee",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.tap.coffee.1",
+     "speaker": "NOVA",
+     "text": "Still half full. He really did leave in a hurry."
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.tap.photo",
+   "event": "hotspot.tap:photo",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.tap.photo.1",
+     "speaker": "NOVA",
+     "text": "Four researchers, all wearing badges with numbers. Dr. Orion's badge says Team Lead."
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.tap.calendar",
+   "event": "hotspot.tap:calendar",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.tap.calendar.1",
+     "speaker": "NOVA",
+     "text": "December 18 is circled: DS, 7:00. And on Wednesday it says Team meeting. So his project was still going this week."
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.tap.plaque",
+   "event": "hotspot.tap:plaque",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.tap.plaque.1",
+     "speaker": "NOVA",
+     "text": "\"Trust only records you can check twice.\" A record is something we can check, like a photo or a log."
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.photo.back",
+   "event": "closeup.open:photo",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.photo.back.1",
+     "speaker": "NOVA",
+     "text": "Wait, there's writing on the back. Can you flip it over?"
+    }
+   ],
+   "when": {
+    "notFlag": "photo.flipped"
+   }
+  },
+  {
+   "id": "b.1.1.photo.flip",
+   "event": "closeup.flip:photo",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.photo.flip.1",
+     "speaker": "NOVA",
+     "text": "\"Year one of our new project. 2018.\" So the team started something new in 2018."
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.door",
+   "event": "hotspot.tap:door",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.door.1",
+     "speaker": "NOVA",
+     "text": "Locked. That's not part of today's search."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.1.summary",
+   "event": "unlock:1.1",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.1.summary.1",
+     "speaker": "NOVA",
+     "text": "I wrote a quick summary of what we found. But I mixed up things we saw with things I guessed."
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.open",
+   "event": "puzzle.open:1.1",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.1.open.1",
+     "speaker": "NOVA",
+     "text": "A record is something you can point to: a photo, a calendar, a log. A guess is an idea that nothing proves yet."
+    },
+    {
+     "id": "b.1.1.open.2",
+     "speaker": "NOVA",
+     "text": "Guesses aren't bad. We just have to check them. Can you sort my sentences into Record and Guess?"
+    }
+   ]
+  },
+  {
+   "id": "b.1.1.done",
+   "event": "puzzle.solved:1.1",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.1.done.1",
+     "speaker": "NOVA",
+     "text": "Nice sorting. Now we know which clues we can trust. Let's try that computer."
+    }
+   ]
+  },
+  {
+   "id": "b.1.2.open",
+   "event": "puzzle.open:1.2",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.2.open.1",
+     "speaker": "NOVA",
+     "text": "The computer wants a four-digit password. Someone already tried four times this morning, and the computer kept a log."
+    },
+    {
+     "id": "b.1.2.open.2",
+     "speaker": "NOVA",
+     "text": "For each try, the computer shows two numbers."
+    },
+    {
+     "id": "b.1.2.open.3",
+     "speaker": "NOVA",
+     "text": "The first number counts digits that are right and in the right spot. The second counts digits that are in the password, but in the wrong spot."
+    },
+    {
+     "id": "b.1.2.open.4",
+     "speaker": "NOVA",
+     "text": "Every digit in the password is different. And if a digit isn't counted at all, it isn't in the password."
+    },
+    {
+     "id": "b.1.2.open.5",
+     "speaker": "NOVA",
+     "text": "Tap a digit to cross it out, or mark where you think it goes. I'll remember your marks."
+    }
+   ]
+  },
+  {
+   "id": "b.1.2.idle",
+   "event": "puzzle.idle:1.2:30",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.2.idle.1",
+     "speaker": "NOVA",
+     "text": "I could list all 5,040 possible codes, but reading them out would take all day. The log will get us there faster."
+    }
+   ]
+  },
+  {
+   "id": "b.1.2.marks",
+   "event": "p.1.2.excluded-0-9",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.2.marks.1",
+     "speaker": "NOVA",
+     "text": "Nice! Why can't 0 and 9 be in it? You just found the trick."
+    }
+   ]
+  },
+  {
+   "id": "b.1.2.fail",
+   "event": "puzzle.fail:1.2",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.2.fail.1",
+     "speaker": "NOVA",
+     "text": "Close. Check your guess against each line of the log, one line at a time."
+    }
+   ]
+  },
+  {
+   "id": "b.1.2.done",
+   "event": "puzzle.solved:1.2",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.2.done.1",
+     "speaker": "NOVA",
+     "text": "We're in! And look: there's a folder for every project Dr. Orion worked on."
+    }
+   ]
+  },
+  {
+   "id": "b.1.3.open",
+   "event": "puzzle.open:1.3",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.3.open.1",
+     "speaker": "NOVA",
+     "text": "Six projects. Take a look at them. Which one was Dr. Orion working on right before he left?"
+    }
+   ]
+  },
+  {
+   "id": "b.1.3.pick",
+   "event": "puzzle.idle:1.3:30",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.3.pick.1",
+     "speaker": "NOVA",
+     "text": "Oh! I sorted them by date. Tidewater is Dr. Orion's, and it was updated this year. That must be it!"
+    },
+    {
+     "id": "b.1.3.pick.2",
+     "speaker": "NOVA",
+     "text": "What do you want to do with my answer?"
+    }
+   ],
+   "choices": [
+    {
+     "id": "accept",
+     "label": "Accept NOVA's answer"
+    },
+    {
+     "id": "check",
+     "label": "Check NOVA against our evidence"
+    },
+    {
+     "id": "newest",
+     "label": "Pick the newest folder"
+    }
+   ]
+  },
+  {
+   "id": "b.1.3.accept",
+   "event": "choice:1.3:accept",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.3.accept.1",
+     "speaker": "HQ",
+     "text": "Before we accept it: what evidence did you check?"
+    },
+    {
+     "id": "b.1.3.accept.2",
+     "speaker": "NOVA",
+     "text": "Good question. I only looked at the dates."
+    }
+   ],
+   "once": false,
+   "choices": [
+    {
+     "id": "accept",
+     "label": "Accept NOVA's answer"
+    },
+    {
+     "id": "check",
+     "label": "Check NOVA against our evidence"
+    },
+    {
+     "id": "newest",
+     "label": "Pick the newest folder"
+    }
+   ]
+  },
+  {
+   "id": "b.1.3.newest",
+   "event": "choice:1.3:newest",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.3.newest.1",
+     "speaker": "HQ",
+     "text": "Before we accept it: what evidence did you check?"
+    },
+    {
+     "id": "b.1.3.newest.2",
+     "speaker": "NOVA",
+     "text": "Good question. I only looked at the dates."
+    }
+   ],
+   "once": false,
+   "choices": [
+    {
+     "id": "accept",
+     "label": "Accept NOVA's answer"
+    },
+    {
+     "id": "check",
+     "label": "Check NOVA against our evidence"
+    },
+    {
+     "id": "newest",
+     "label": "Pick the newest folder"
+    }
+   ]
+  },
+  {
+   "id": "b.1.3.check",
+   "event": "choice:1.3:check",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.3.check.1",
+     "speaker": "NOVA",
+     "text": "Good idea. Load two pieces of evidence that tell us about his project. When you're ready, press Verify."
+    }
+   ]
+  },
+  {
+   "id": "b.1.3.irrelevant",
+   "event": "p.1.3.verify:irrelevant",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.3.irrelevant.1",
+     "speaker": "NOVA",
+     "text": "Let's see. This one doesn't tell us anything about a project. Try a different card."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.3.unflipped",
+   "event": "p.1.3.verify:photo-unflipped",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.3.unflipped.1",
+     "speaker": "NOVA",
+     "text": "The badge says Team Lead, so it's one of Dr. Orion's projects. Was there anything else on this photo?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.3.verified",
+   "event": "p.1.3.verify:ok",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.3.verified.1",
+     "speaker": "NOVA",
+     "text": "The badge says Team Lead, so it's one of Dr. Orion's projects. And the back says year one was 2018."
+    },
+    {
+     "id": "b.1.3.verified.2",
+     "speaker": "NOVA",
+     "text": "And a team meeting this week. So the project was still running this year."
+    },
+    {
+     "id": "b.1.3.verified.3",
+     "speaker": "NOVA",
+     "text": "Wait. Tidewater started in 2020. So it can't be Tidewater. I stopped too early."
+    },
+    {
+     "id": "b.1.3.verified.4",
+     "speaker": "NOVA",
+     "text": "Now use the evidence. Tap a folder to grey it out if it doesn't fit. Tap it again to bring it back."
+    }
+   ]
+  },
+  {
+   "id": "b.1.3.wrong.lead",
+   "event": "p.1.3.wrong:lead",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.3.wrong.lead.1",
+     "speaker": "NOVA",
+     "text": "Hmm. Are you sure that's Dr. Orion's project?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.3.wrong.start",
+   "event": "p.1.3.wrong:started",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.3.wrong.start.1",
+     "speaker": "NOVA",
+     "text": "Did that one start at the right time?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.3.wrong.updated",
+   "event": "p.1.3.wrong:updated",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.3.wrong.updated.1",
+     "speaker": "NOVA",
+     "text": "Is that one still running this year?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.3.done",
+   "event": "puzzle.solved:1.3",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.3.done.1",
+     "speaker": "NOVA",
+     "text": "Project Voyager. Most of it is locked, but two things open."
+    },
+    {
+     "id": "b.1.3.done.2",
+     "speaker": "NOVA",
+     "text": "One is the team list. Four names, and some notes about who joined when. I'll put it in your journal."
+    },
+    {
+     "id": "b.1.3.done.3",
+     "speaker": "NOVA",
+     "text": "The other is a log. Look at this line: \"Message deleted, 23:52, last night.\""
+    },
+    {
+     "id": "b.1.3.done.4",
+     "speaker": "HQ",
+     "text": "Deleted the night before he vanished. We need to see that message."
+    },
+    {
+     "id": "b.1.3.done.5",
+     "speaker": "NOVA",
+     "text": "Look, the wall screen just switched on. And we have the team list now. Maybe it helps with the safe."
+    }
+   ]
+  },
+  {
+   "id": "b.1.4.open",
+   "event": "puzzle.open:1.4",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.4.open.1",
+     "speaker": "HQ",
+     "text": "Orion wrote a message last night. Someone deleted it at 23:52."
+    },
+    {
+     "id": "b.1.4.open.2",
+     "speaker": "NOVA",
+     "text": "Good news: the research base keeps a backup of every file. We just have to go and get it."
+    },
+    {
+     "id": "b.1.4.open.3",
+     "speaker": "NOVA",
+     "text": "A backup is a spare copy, kept somewhere safe in case the first one gets lost."
+    },
+    {
+     "id": "b.1.4.open.4",
+     "speaker": "NOVA",
+     "text": "Dr. Orion has a little robot scout at the base. Every tunnel uses some of its power. The number on a tunnel is how much."
+    },
+    {
+     "id": "b.1.4.open.5",
+     "speaker": "NOVA",
+     "text": "Here's the plan. Pick up a relay battery in the Workshop. Open the backup in Comms. Send it home from Control. Then leave by the Exit."
+    },
+    {
+     "id": "b.1.4.open.6",
+     "speaker": "NOVA",
+     "text": "The scout starts with 18 units, and it should keep at least 2 for emergencies."
+    },
+    {
+     "id": "b.1.4.open.7",
+     "speaker": "NOVA",
+     "text": "You can go through a room more than once. Tap the rooms in order. If you change your mind, press Undo."
+    }
+   ]
+  },
+  {
+   "id": "b.1.4.low",
+   "event": "p.1.4.low-energy",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.4.low.1",
+     "speaker": "NOVA",
+     "text": "We're getting low. Is there a cheaper way?"
+    }
+   ]
+  },
+  {
+   "id": "b.1.4.short",
+   "event": "p.1.4.exit-short",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.4.short.1",
+     "speaker": "NOVA",
+     "text": "We made it, but there's nothing left for emergencies. Can we save a bit more?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.4.order",
+   "event": "p.1.4.comms-before-workshop",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.4.order.1",
+     "speaker": "NOVA",
+     "text": "The backup is in Comms, but we need the battery from the Workshop first."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.4.done",
+   "event": "puzzle.solved:1.4",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.4.done.1",
+     "speaker": "NOVA",
+     "text": "Upload complete! Uh-oh. The file came back in pieces."
+    }
+   ]
+  },
+  {
+   "id": "b.1.5.open",
+   "event": "puzzle.open:1.5",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.5.open.1",
+     "speaker": "NOVA",
+     "text": "The backup broke into five pieces. Can you put Dr. Orion's message back together?"
+    },
+    {
+     "id": "b.1.5.open.2",
+     "speaker": "NOVA",
+     "text": "Tap a piece to hear it. Drag it into a slot."
+    }
+   ]
+  },
+  {
+   "id": "b.1.5.fail",
+   "event": "puzzle.fail:1.5",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.5.fail.1",
+     "speaker": "NOVA",
+     "text": "Hmm, that doesn't read quite right yet. Try moving some pieces around."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.5.fail3",
+   "event": "puzzle.fail3:1.5",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.5.fail3.1",
+     "speaker": "NOVA",
+     "text": "Need a hand? The hint button is there if you want it."
+    }
+   ]
+  },
+  {
+   "id": "b.1.5.done",
+   "event": "puzzle.solved:1.5",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.5.done.1",
+     "speaker": "NOVA",
+     "text": "\"If the radio ever speaks in numbers, look behind the brass bookend.\""
+    },
+    {
+     "id": "b.1.5.done.2",
+     "speaker": "NOVA",
+     "text": "The radio! And the bookshelf has a brass bookend."
+    }
+   ]
+  },
+  {
+   "id": "b.1.5.binder",
+   "event": "closeup.open:binder",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.5.binder.1",
+     "speaker": "NOVA",
+     "text": "There's a thin binder hidden behind it. It's a table of letters and numbers. Let's keep it. I have a feeling we'll need it."
+    }
+   ]
+  },
+  {
+   "id": "b.1.6.open",
+   "event": "puzzle.open:1.6",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.6.open.1",
+     "speaker": "NOVA",
+     "text": "Four dials. And there's a sticky note on the safe door in Dr. Orion's handwriting: \"Our badges, in the order we joined.\""
+    },
+    {
+     "id": "b.1.6.open.2",
+     "speaker": "NOVA",
+     "text": "Hmm. Badges… and who joined when. Have we seen anything like that?"
+    }
+   ]
+  },
+  {
+   "id": "b.1.6.fail",
+   "event": "puzzle.fail:1.6",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.6.fail.1",
+     "speaker": "NOVA",
+     "text": "The dials won't budge."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.6.photo-order",
+   "event": "p.1.6.code:4692",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.6.photo-order.1",
+     "speaker": "NOVA",
+     "text": "That's the order they're standing in the photo. Is it the order they joined?"
+    }
+   ]
+  },
+  {
+   "id": "b.1.6.fail3",
+   "event": "puzzle.fail3:1.6",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.6.fail3.1",
+     "speaker": "NOVA",
+     "text": "Need a hand? The hint button is there if you want it."
+    }
+   ]
+  },
+  {
+   "id": "b.1.6.done",
+   "event": "puzzle.solved:1.6",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.6.done.1",
+     "speaker": "NOVA",
+     "text": "It's open! What is that?"
+    },
+    {
+     "id": "b.1.6.done.2",
+     "speaker": "COMPASS",
+     "text": "NO RELAY SIGNAL."
+    },
+    {
+     "id": "b.1.6.done.3",
+     "speaker": "NOVA",
+     "text": "Some kind of brass instrument, with three empty sockets. It won't switch on yet."
+    },
+    {
+     "id": "b.1.6.done.4",
+     "speaker": "NOVA",
+     "text": "There's a card, too: \"When all three are home…\" I don't understand it yet. I'll save it to your journal."
+    }
+   ]
+  },
+  {
+   "id": "b.1.7.open",
+   "event": "puzzle.open:1.7",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.7.open.1",
+     "speaker": "NOVA",
+     "text": "The radio has one message it couldn't read. Maybe it just isn't tuned to the right station."
+    },
+    {
+     "id": "b.1.7.open.2",
+     "speaker": "NOVA",
+     "text": "Every radio station has its own number, called a frequency. To hear a station, you turn the dial to its number."
+    },
+    {
+     "id": "b.1.7.open.3",
+     "speaker": "NOVA",
+     "text": "Ordinary stations stay on the same number all the time. But the research network moves. It jumps to a new frequency every 40 minutes, so nobody can listen for long."
+    },
+    {
+     "id": "b.1.7.open.4",
+     "speaker": "NOVA",
+     "text": "This radio only goes from 88.0 up to 108.0. It works a bit like a clock: after 12 comes 1 again."
+    },
+    {
+     "id": "b.1.7.open.5",
+     "speaker": "NOVA",
+     "text": "So if a number goes past 108.0, you start again from 88.0. For example, 1 past 108.0 lands on 89.0."
+    },
+    {
+     "id": "b.1.7.open.6",
+     "speaker": "NOVA",
+     "text": "Here's tonight's log. Which signals are ordinary stations, and which one keeps moving? Then: where will it jump next?"
+    }
+   ]
+  },
+  {
+   "id": "b.1.7.music",
+   "event": "p.1.7.tune:music",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.7.music.1",
+     "speaker": "RADIO",
+     "text": "Music…"
+    },
+    {
+     "id": "b.1.7.music.2",
+     "speaker": "NOVA",
+     "text": "That's just the music station."
+    }
+   ]
+  },
+  {
+   "id": "b.1.7.static",
+   "event": "p.1.7.tune:static",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.7.static.1",
+     "speaker": "RADIO",
+     "text": "Static…"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.7.over",
+   "event": "p.1.7.tune:109.7",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.7.over.1",
+     "speaker": "NOVA",
+     "text": "Nothing. This radio stops at 108.0. Remember the clock?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.7.done",
+   "event": "puzzle.solved:1.7",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.7.done.1",
+     "speaker": "RADIO",
+     "text": "Beep… beep-beep…"
+    },
+    {
+     "id": "b.1.7.done.2",
+     "speaker": "NOVA",
+     "text": "Something's coming through!"
+    }
+   ]
+  },
+  {
+   "id": "b.1.8.open",
+   "event": "puzzle.open:1.8",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.8.open.1",
+     "speaker": "NOVA",
+     "text": "It's the research network! But it isn't talking. It's sending beeps."
+    },
+    {
+     "id": "b.1.8.open.2",
+     "speaker": "NOVA",
+     "text": "The radio manual has a table. Each pattern of long and short beeps stands for a two-digit number. Listen to each group and find it in the table."
+    }
+   ]
+  },
+  {
+   "id": "b.1.8.fail",
+   "event": "puzzle.fail:1.8",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.8.fail.1",
+     "speaker": "NOVA",
+     "text": "Hmm, some of those numbers don't match their beeps. Listen again."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.8.fail3",
+   "event": "puzzle.fail3:1.8",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.8.fail3.1",
+     "speaker": "NOVA",
+     "text": "Need a hand? The hint button is there if you want it."
+    }
+   ]
+  },
+  {
+   "id": "b.1.8.done",
+   "event": "puzzle.solved:1.8",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.8.done.1",
+     "speaker": "NOVA",
+     "text": "Got it! Fifteen, thirty-three, fourteen… It's all numbers."
+    },
+    {
+     "id": "b.1.8.done.2",
+     "speaker": "NOVA",
+     "text": "\"If the radio ever speaks in numbers…\" That's Dr. Orion's note!"
+    }
+   ]
+  },
+  {
+   "id": "b.1.8.need-binder",
+   "event": "puzzle.solved:1.8",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.8.need-binder.1",
+     "speaker": "NOVA",
+     "text": "Remember Dr. Orion's note? Something on the bookshelf can turn numbers into letters."
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "solved": "1.5"
+     },
+     {
+      "lacksItem": "binder"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b.1.8.need-note",
+   "event": "puzzle.solved:1.8",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.8.need-note.1",
+     "speaker": "NOVA",
+     "text": "We need something that turns numbers into letters. Let's keep looking around the office."
+    }
+   ],
+   "when": {
+    "notSolved": "1.5"
+   }
+  },
+  {
+   "id": "b.1.9.open",
+   "event": "puzzle.open:1.9",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.9.open.1",
+     "speaker": "NOVA",
+     "text": "Numbers, just like Dr. Orion's note said. Let's open the binder from the bookshelf. There's a five by five table inside."
+    }
+   ],
+   "when": {
+    "hasItem": "binder"
+   }
+  },
+  {
+   "id": "b.1.9.no-binder",
+   "event": "puzzle.open:1.9",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.9.no-binder.1",
+     "speaker": "NOVA",
+     "text": "Remember Dr. Orion's note? Something on the bookshelf can turn numbers into letters."
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "solved": "1.5"
+     },
+     {
+      "lacksItem": "binder"
+     }
+    ]
+   },
+   "once": false
+  },
+  {
+   "id": "b.1.9.no-note",
+   "event": "puzzle.open:1.9",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.9.no-note.1",
+     "speaker": "NOVA",
+     "text": "We need something that turns numbers into letters. Let's keep looking around the office."
+    }
+   ],
+   "when": {
+    "notSolved": "1.5"
+   },
+   "once": false
+  },
+  {
+   "id": "b.1.9.fail",
+   "event": "puzzle.fail:1.9",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.9.fail.1",
+     "speaker": "NOVA",
+     "text": "Hmm, that doesn't spell anything yet. Look at the table again."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.1.9.fail3",
+   "event": "puzzle.fail3:1.9",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "b.1.9.fail3.1",
+     "speaker": "NOVA",
+     "text": "Need a hand? The hint button is there if you want it."
+    }
+   ]
+  },
+  {
+   "id": "b.1.9.word",
+   "event": "p.1.9.word-solved",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "b.1.9.word.1",
+     "speaker": "NOVA",
+     "text": "Endeavour is the name of a real space shuttle. It flew to space 25 times, and now it lives in a museum."
+    },
+    {
+     "id": "b.1.9.word.2",
+     "speaker": "NOVA",
+     "text": "Here are three museums that each keep a space shuttle. Which one has Endeavour?"
+    }
+   ]
+  },
+  {
+   "id": "b.1.9.done",
+   "event": "puzzle.solved:1.9",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "b.1.9.done.1",
+     "speaker": "RADIO",
+     "text": "Archive beacon. Original design copy held with Endeavour flight records. Flight record… [static]…"
+    },
+    {
+     "id": "b.1.9.done.2",
+     "speaker": "HQ",
+     "text": "Endeavour lives right here in Los Angeles. Tomorrow, you visit it."
+    },
+    {
+     "id": "b.1.9.done.3",
+     "speaker": "NOVA",
+     "text": "Tomorrow we can find out which of Endeavour's flights it means. Great work today, Agent Z."
+    }
+   ]
+  }
+ ],
+ "lines": [],
+ "ending": {
+  "milestone": "Mission 1 complete",
+  "keyEvidence": [
+   "ev.photo",
+   "ev.note",
+   "ev.endeavour"
+  ],
+  "nextMission": "Visit Endeavour at the California Science Center and find out which flight holds the original design."
+ }
+}

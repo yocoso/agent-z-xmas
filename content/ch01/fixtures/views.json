@@ -1,0 +1,3118 @@
+[
+ {
+  "name": "opening-call",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "locked",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": null,
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.open.4",
+     "speaker": "HQ",
+     "text": "Nobody knows where he went. That's why we called you. You notice things other people miss."
+    },
+    "index": 4,
+    "total": 4,
+    "canBack": true,
+    "canForward": false,
+    "browsing": false,
+    "choices": [
+     {
+      "id": "in",
+      "label": "I'm in!"
+     }
+    ],
+    "fullScreen": true
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "office-start",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "locked",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": null,
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.1.intro.1",
+     "speaker": "NOVA",
+     "text": "Okay, Agent Z. This is Dr. Orion's office, exactly the way he left it."
+    },
+    "index": 1,
+    "total": 3,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "closeup-photo-front",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "locked",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": null,
+   "closeup": {
+    "asset": "art.photo.front",
+    "title": "Team photo",
+    "canFlip": true,
+    "flipped": false
+   },
+   "dialogue": {
+    "current": {
+     "id": "b.1.1.photo.back.1",
+     "speaker": "NOVA",
+     "text": "Wait, there's writing on the back. Can you flip it over?"
+    },
+    "index": 1,
+    "total": 1,
+    "canBack": false,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "closeup-photo-back",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "locked",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": null,
+   "closeup": {
+    "asset": "art.photo.back",
+    "title": "Team photo",
+    "canFlip": true,
+    "flipped": true
+   },
+   "dialogue": {
+    "current": {
+     "id": "b.1.1.photo.flip.1",
+     "speaker": "NOVA",
+     "text": "\"Year one of our new project. 2018.\" So the team started something new in 2018."
+    },
+    "index": 1,
+    "total": 1,
+    "canBack": false,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "office-summary-ready",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 6,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "locked",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "available",
+      "asset": "hs.summary",
+      "attention": true
+     }
+    ]
+   },
+   "puzzle": null,
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.1.summary.1",
+     "speaker": "NOVA",
+     "text": "I wrote a quick summary of what we found. But I mixed up things we saw with things I guessed."
+    },
+    "index": 1,
+    "total": 1,
+    "canBack": false,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.1",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "listen"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "locked",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "available",
+      "asset": "hs.summary",
+      "attention": true
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.1",
+     "type": "sort",
+     "title": "Office Search",
+     "minutes": 10,
+     "modes": [
+      "listen",
+      "look"
+     ],
+     "entry": {
+      "hotspot": "summary"
+     },
+     "buckets": [
+      {
+       "id": "record",
+       "label": "Record"
+      },
+      {
+       "id": "guess",
+       "label": "Guess"
+      }
+     ],
+     "items": [
+      {
+       "id": "s1",
+       "text": "The calendar has December 18 circled."
+      },
+      {
+       "id": "s2",
+       "text": "Orion went on vacation."
+      },
+      {
+       "id": "s3",
+       "text": "The safe has four dials."
+      },
+      {
+       "id": "s4",
+       "text": "The photo shows four researchers."
+      },
+      {
+       "id": "s5",
+       "text": "Someone broke into the office."
+      },
+      {
+       "id": "s6",
+       "text": "The radio has one message it cannot read."
+      }
+     ]
+    },
+    "draft": {
+     "s1": null,
+     "s2": null,
+     "s3": null,
+     "s4": null,
+     "s5": null,
+     "s6": null
+    },
+    "hintsUsed": 0,
+    "context": {},
+    "submit": {
+     "label": "Check",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.1.open.1",
+     "speaker": "NOVA",
+     "text": "A record is something you can point to: a photo, a calendar, a log. A guess is an idea that nothing proves yet."
+    },
+    "index": 1,
+    "total": 2,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.2",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "available",
+      "asset": "hs.computer",
+      "attention": true
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.2",
+     "type": "pin-deduction",
+     "title": "Computer Access",
+     "minutes": 10,
+     "modes": [
+      "look"
+     ],
+     "entry": {
+      "hotspot": "computer"
+     },
+     "length": 4,
+     "distinctDigits": true,
+     "attempts": [
+      {
+       "guess": "1234",
+       "exact": 1,
+       "misplaced": 1
+      },
+      {
+       "guess": "5678",
+       "exact": 1,
+       "misplaced": 1
+      },
+      {
+       "guess": "2590",
+       "exact": 0,
+       "misplaced": 2
+      },
+      {
+       "guess": "8051",
+       "exact": 1,
+       "misplaced": 2
+      }
+     ]
+    },
+    "draft": {
+     "code": "",
+     "marks": {},
+     "positions": {}
+    },
+    "hintsUsed": 0,
+    "context": {},
+    "submit": {
+     "label": "Unlock",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.2.open.1",
+     "speaker": "NOVA",
+     "text": "The computer wants a four-digit password. Someone already tried four times this morning, and the computer kept a log."
+    },
+    "index": 1,
+    "total": 5,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.3",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "listen"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "available",
+      "asset": "hs.computer",
+      "attention": true
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.3",
+     "type": "evidence-filter",
+     "title": "Project Investigation",
+     "minutes": 12,
+     "modes": [
+      "listen",
+      "look"
+     ],
+     "entry": {
+      "after": "1.2"
+     },
+     "challenge": {
+      "novaPick": "P-14",
+      "options": [
+       {
+        "id": "accept",
+        "label": "Accept NOVA's answer"
+       },
+       {
+        "id": "check",
+        "label": "Check NOVA against our evidence"
+       },
+       {
+        "id": "newest",
+        "label": "Pick the newest folder"
+       }
+      ]
+     },
+     "slots": 2,
+     "folders": [
+      {
+       "id": "P-07",
+       "name": "Harbor",
+       "lead": "Dr. Lin",
+       "started": 2016,
+       "updated": 2019
+      },
+      {
+       "id": "P-11",
+       "name": "Aurora",
+       "lead": "Dr. Orion",
+       "started": 2012,
+       "updated": 2017
+      },
+      {
+       "id": "P-12",
+       "name": "Voyager",
+       "lead": "Dr. Orion",
+       "started": 2018,
+       "updated": 2026
+      },
+      {
+       "id": "P-13",
+       "name": "Lantern",
+       "lead": "Dr. Orion",
+       "started": 2018,
+       "updated": 2020
+      },
+      {
+       "id": "P-14",
+       "name": "Tidewater",
+       "lead": "Dr. Orion",
+       "started": 2020,
+       "updated": 2026
+      },
+      {
+       "id": "P-15",
+       "name": "Beacon",
+       "lead": "Dr. Patel",
+       "started": 2018,
+       "updated": 2026
+      }
+     ]
+    },
+    "draft": {
+     "challenge": null,
+     "slots": [
+      null,
+      null
+     ],
+     "greyed": [],
+     "pick": null
+    },
+    "hintsUsed": 0,
+    "context": {
+     "evidence": [
+      {
+       "id": "ev.photo",
+       "title": "Team photo",
+       "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead.",
+       "asset": "art.photo.front"
+      },
+      {
+       "id": "ev.calendar",
+       "title": "Wall calendar",
+       "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+       "asset": "art.calendar"
+      },
+      {
+       "id": "ev.plaque",
+       "title": "Desk plaque",
+       "text": "\"Trust only records you can check twice.\"",
+       "asset": "art.plaque"
+      },
+      {
+       "id": "ev.coffee",
+       "title": "Coffee cup",
+       "text": "Still half full.",
+       "asset": "art.coffee"
+      },
+      {
+       "id": "ev.bookshelf",
+       "title": "Bookshelf",
+       "text": "Rows of binders held up by a brass bookend.",
+       "asset": "art.bookshelf"
+      },
+      {
+       "id": "ev.safe",
+       "title": "Safe",
+       "text": "A safe with four number dials.",
+       "asset": "art.safe"
+      },
+      {
+       "id": "ev.radio",
+       "title": "Radio",
+       "text": "One message it cannot read.",
+       "asset": "art.radio"
+      }
+     ]
+    },
+    "submit": {
+     "label": "Open folder",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.3.open.1",
+     "speaker": "NOVA",
+     "text": "Six projects. Take a look at them. Which one was Dr. Orion working on right before he left?"
+    },
+    "index": 1,
+    "total": 1,
+    "canBack": false,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.4",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "available",
+      "asset": "hs.safe",
+      "attention": true
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "available",
+      "asset": "hs.wallscreen",
+      "attention": true
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.4",
+     "type": "graph-route",
+     "title": "The Backup Run",
+     "minutes": 8,
+     "modes": [
+      "look"
+     ],
+     "entry": {
+      "hotspot": "wallscreen"
+     },
+     "nodes": [
+      {
+       "id": "dock",
+       "label": "Dock",
+       "x": 56,
+       "y": 190
+      },
+      {
+       "id": "workshop",
+       "label": "Workshop",
+       "x": 155,
+       "y": 65
+      },
+      {
+       "id": "hub",
+       "label": "Junction",
+       "x": 200,
+       "y": 205
+      },
+      {
+       "id": "comms",
+       "label": "Comms",
+       "x": 330,
+       "y": 86
+      },
+      {
+       "id": "control",
+       "label": "Control",
+       "x": 348,
+       "y": 233
+      },
+      {
+       "id": "exit",
+       "label": "Exit",
+       "x": 469,
+       "y": 157
+      },
+      {
+       "id": "bypass",
+       "label": "Service Bay",
+       "x": 152,
+       "y": 305
+      }
+     ],
+     "edges": [
+      [
+       "dock",
+       "workshop",
+       6
+      ],
+      [
+       "dock",
+       "hub",
+       2
+      ],
+      [
+       "dock",
+       "bypass",
+       3
+      ],
+      [
+       "workshop",
+       "hub",
+       2
+      ],
+      [
+       "workshop",
+       "comms",
+       7
+      ],
+      [
+       "hub",
+       "comms",
+       3
+      ],
+      [
+       "hub",
+       "control",
+       4
+      ],
+      [
+       "hub",
+       "bypass",
+       2
+      ],
+      [
+       "bypass",
+       "control",
+       5
+      ],
+      [
+       "comms",
+       "control",
+       3
+      ],
+      [
+       "comms",
+       "exit",
+       6
+      ],
+      [
+       "control",
+       "exit",
+       3
+      ]
+     ],
+     "start": "dock",
+     "finish": "exit",
+     "requiredOrder": [
+      "workshop",
+      "comms",
+      "control"
+     ],
+     "energy": 18,
+     "minimumRemaining": 2
+    },
+    "draft": [
+     "dock"
+    ],
+    "hintsUsed": 0,
+    "context": {},
+    "submit": {
+     "label": "Send scout",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.4.open.1",
+     "speaker": "HQ",
+     "text": "Orion wrote a message last night. Someone deleted it at 23:52."
+    },
+    "index": 1,
+    "total": 7,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.5",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "listen"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "available",
+      "asset": "hs.safe",
+      "attention": true
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "available",
+      "asset": "hs.wallscreen",
+      "attention": true
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.5",
+     "type": "sequence",
+     "title": "Rebuild the Note",
+     "minutes": 6,
+     "modes": [
+      "listen"
+     ],
+     "entry": {
+      "after": "1.4"
+     },
+     "pieces": [
+      {
+       "id": "A",
+       "text": "NUMBERS, LOOK BEHIND THE"
+      },
+      {
+       "id": "B",
+       "text": "IF THE RADIO EVER"
+      },
+      {
+       "id": "C",
+       "text": "BEHIND THE BRASS BOOKEND. — O."
+      },
+      {
+       "id": "D",
+       "text": "RADIO EVER SPEAKS IN"
+      },
+      {
+       "id": "E",
+       "text": "SPEAKS IN NUMBERS, LOOK"
+      }
+     ]
+    },
+    "draft": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "hintsUsed": 0,
+    "context": {},
+    "submit": {
+     "label": "Check",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.5.open.1",
+     "speaker": "NOVA",
+     "text": "The backup broke into five pieces. Can you put Dr. Orion's message back together?"
+    },
+    "index": 1,
+    "total": 2,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.6",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "listen"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "available",
+      "asset": "hs.safe",
+      "attention": true
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "done",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.6",
+     "type": "dial-lock",
+     "title": "The Locked Safe",
+     "minutes": 10,
+     "modes": [
+      "listen"
+     ],
+     "entry": {
+      "hotspot": "safe"
+     },
+     "dials": 4,
+     "note": "Our badges, in the order we joined.",
+     "watchedCodes": [
+      "4692"
+     ]
+    },
+    "draft": "0000",
+    "hintsUsed": 0,
+    "context": {},
+    "submit": {
+     "label": "Open",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.6.open.1",
+     "speaker": "NOVA",
+     "text": "Four dials. And there's a sticky note on the safe door in Dr. Orion's handwriting: \"Our badges, in the order we joined.\""
+    },
+    "index": 1,
+    "total": 2,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.7",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "listen"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "done",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "done",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.7",
+     "type": "tuner",
+     "title": "Radio Frequency",
+     "minutes": 10,
+     "modes": [
+      "listen",
+      "look"
+     ],
+     "entry": {
+      "hotspot": "radio"
+     },
+     "min": 88,
+     "max": 108,
+     "step": 0.1,
+     "log": [
+      {
+       "time": "19:20",
+       "frequency": 94.9
+      },
+      {
+       "time": "19:30",
+       "frequency": 101.5
+      },
+      {
+       "time": "20:00",
+       "frequency": 98.6
+      },
+      {
+       "time": "20:15",
+       "frequency": 92.3
+      },
+      {
+       "time": "20:30",
+       "frequency": 101.5
+      },
+      {
+       "time": "20:40",
+       "frequency": 102.3
+      },
+      {
+       "time": "21:15",
+       "frequency": 92.3
+      },
+      {
+       "time": "21:20",
+       "frequency": 106
+      }
+     ],
+     "manual": [
+      "This radio tunes from 88.0 to 108.0.",
+      "If a number goes past 108.0, start again from 88.0 and count the rest.",
+      "Ordinary stations stay on one frequency. The research network hops every 40 minutes and always steps up by the same amount."
+     ],
+     "stations": [
+      {
+       "frequency": 101.5,
+       "sound": "music"
+      },
+      {
+       "frequency": 92.3,
+       "sound": "weather"
+      }
+     ]
+    },
+    "draft": 88,
+    "hintsUsed": 0,
+    "context": {},
+    "submit": {
+     "label": "Tune in",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.7.open.1",
+     "speaker": "NOVA",
+     "text": "The radio has one message it couldn't read. Maybe it just isn't tuned to the right station."
+    },
+    "index": 1,
+    "total": 6,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.8",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "listen"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "done",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "done",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.8",
+     "type": "lookup-fill",
+     "title": "Signal Reconstruction",
+     "minutes": 10,
+     "modes": [
+      "listen"
+     ],
+     "entry": {
+      "after": "1.7"
+     },
+     "table": [
+      {
+       "value": "11",
+       "pattern": "SS"
+      },
+      {
+       "value": "12",
+       "pattern": "SSS"
+      },
+      {
+       "value": "14",
+       "pattern": "SL"
+      },
+      {
+       "value": "15",
+       "pattern": "LS"
+      },
+      {
+       "value": "24",
+       "pattern": "LLL"
+      },
+      {
+       "value": "33",
+       "pattern": "LL"
+      },
+      {
+       "value": "34",
+       "pattern": "SSL"
+      },
+      {
+       "value": "35",
+       "pattern": "SLL"
+      },
+      {
+       "value": "42",
+       "pattern": "SLS"
+      },
+      {
+       "value": "43",
+       "pattern": "LSL"
+      },
+      {
+       "value": "45",
+       "pattern": "LSS"
+      },
+      {
+       "value": "51",
+       "pattern": "LLS"
+      },
+      {
+       "value": "53",
+       "pattern": "SSSL"
+      }
+     ],
+     "groups": [
+      "LS",
+      "LL",
+      "SL",
+      "LS",
+      "SS",
+      "LLS",
+      "SSL",
+      "LSS",
+      "SLS"
+     ]
+    },
+    "draft": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "hintsUsed": 0,
+    "context": {},
+    "submit": {
+     "label": "Check",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.8.open.1",
+     "speaker": "NOVA",
+     "text": "It's the research network! But it isn't talking. It's sending beeps."
+    },
+    "index": 1,
+    "total": 2,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.9",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "done",
+      "asset": "hs.bookshelf",
+      "attention": false
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "done",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "done",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.9",
+     "type": "grid-cipher",
+     "title": "Radio Decryption",
+     "minutes": 15,
+     "modes": [
+      "look"
+     ],
+     "entry": {
+      "hotspot": "radio"
+     },
+     "needsItem": "binder",
+     "grid": [
+      [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      [
+       "F",
+       "G",
+       "H",
+       "I/J",
+       "K"
+      ],
+      [
+       "L",
+       "M",
+       "N",
+       "O",
+       "P"
+      ],
+      [
+       "Q",
+       "R",
+       "S",
+       "T",
+       "U"
+      ],
+      [
+       "V",
+       "W",
+       "X",
+       "Y",
+       "Z"
+      ]
+     ],
+     "message": [
+      15,
+      33,
+      14,
+      15,
+      11,
+      51,
+      34,
+      45,
+      42
+     ],
+     "followUp": {
+      "prompt": "Which museum keeps Endeavour?",
+      "options": [
+       {
+        "id": "ksc",
+        "label": "Kennedy Space Center Visitor Complex — Atlantis"
+       },
+       {
+        "id": "udvar",
+        "label": "Smithsonian Udvar-Hazy Center — Discovery"
+       },
+       {
+        "id": "csc",
+        "label": "California Science Center — Endeavour"
+       }
+      ]
+     }
+    },
+    "draft": {
+     "letters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "followUp": null
+    },
+    "hintsUsed": 0,
+    "context": {
+     "items": [
+      "binder",
+      "compass"
+     ],
+     "carried": [
+      "15",
+      "33",
+      "14",
+      "15",
+      "11",
+      "51",
+      "34",
+      "45",
+      "42"
+     ]
+    },
+    "submit": {
+     "label": "Check",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.9.open.1",
+     "speaker": "NOVA",
+     "text": "Numbers, just like Dr. Orion's note said. Let's open the binder from the bookshelf. There's a five by five table inside."
+    },
+    "index": 1,
+    "total": 1,
+    "canBack": false,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "puzzle-1.3-choice",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "available",
+      "asset": "hs.computer",
+      "attention": true
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.3",
+     "type": "evidence-filter",
+     "title": "Project Investigation",
+     "minutes": 12,
+     "modes": [
+      "listen",
+      "look"
+     ],
+     "entry": {
+      "after": "1.2"
+     },
+     "challenge": {
+      "novaPick": "P-14",
+      "options": [
+       {
+        "id": "accept",
+        "label": "Accept NOVA's answer"
+       },
+       {
+        "id": "check",
+        "label": "Check NOVA against our evidence"
+       },
+       {
+        "id": "newest",
+        "label": "Pick the newest folder"
+       }
+      ]
+     },
+     "slots": 2,
+     "folders": [
+      {
+       "id": "P-07",
+       "name": "Harbor",
+       "lead": "Dr. Lin",
+       "started": 2016,
+       "updated": 2019
+      },
+      {
+       "id": "P-11",
+       "name": "Aurora",
+       "lead": "Dr. Orion",
+       "started": 2012,
+       "updated": 2017
+      },
+      {
+       "id": "P-12",
+       "name": "Voyager",
+       "lead": "Dr. Orion",
+       "started": 2018,
+       "updated": 2026
+      },
+      {
+       "id": "P-13",
+       "name": "Lantern",
+       "lead": "Dr. Orion",
+       "started": 2018,
+       "updated": 2020
+      },
+      {
+       "id": "P-14",
+       "name": "Tidewater",
+       "lead": "Dr. Orion",
+       "started": 2020,
+       "updated": 2026
+      },
+      {
+       "id": "P-15",
+       "name": "Beacon",
+       "lead": "Dr. Patel",
+       "started": 2018,
+       "updated": 2026
+      }
+     ]
+    },
+    "draft": {
+     "challenge": null,
+     "slots": [
+      null,
+      null
+     ],
+     "greyed": [],
+     "pick": null
+    },
+    "hintsUsed": 0,
+    "context": {},
+    "submit": {
+     "label": "Open folder",
+     "enabled": false
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.3.pick.2",
+     "speaker": "NOVA",
+     "text": "What do you want to do with my answer?"
+    },
+    "index": 2,
+    "total": 2,
+    "canBack": true,
+    "canForward": false,
+    "browsing": false,
+    "choices": [
+     {
+      "id": "accept",
+      "label": "Accept NOVA's answer"
+     },
+     {
+      "id": "check",
+      "label": "Check NOVA against our evidence"
+     },
+     {
+      "id": "newest",
+      "label": "Pick the newest folder"
+     }
+    ],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "hint-level-2",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "available",
+      "asset": "hs.safe",
+      "attention": true
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "done",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": {
+    "puzzle": {
+     "id": "1.6",
+     "type": "dial-lock",
+     "title": "The Locked Safe",
+     "minutes": 10,
+     "modes": [
+      "listen"
+     ],
+     "entry": {
+      "hotspot": "safe"
+     },
+     "dials": 4,
+     "note": "Our badges, in the order we joined.",
+     "watchedCodes": [
+      "4692"
+     ]
+    },
+    "draft": "4692",
+    "hintsUsed": 2,
+    "context": {},
+    "submit": {
+     "label": "Open",
+     "enabled": true
+    }
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "hint.1.6.2",
+     "speaker": "NOVA",
+     "text": "The team list tells you who joined before whom. The photo shows their badge numbers."
+    },
+    "index": 1,
+    "total": 1,
+    "canBack": false,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false,
+    "hintLevel": 2
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "reward-1.6",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "done",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "done",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": null,
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.6.done.3",
+     "speaker": "NOVA",
+     "text": "Some kind of brass instrument, with three empty sockets. It won't switch on yet."
+    },
+    "index": 3,
+    "total": 4,
+    "canBack": true,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [
+    {
+     "title": "Brass instrument",
+     "text": "Three empty sockets. The screen says NO RELAY SIGNAL.",
+     "asset": "art.compass"
+    },
+    {
+     "title": "Dr. Orion's card",
+     "text": "When all three are home, the third goes before the first. The other two keep their order.",
+     "asset": "art.card"
+    }
+   ],
+   "milestone": null
+  }
+ },
+ {
+  "name": "office-after-1.3",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "available",
+      "asset": "hs.safe",
+      "attention": true
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "available",
+      "asset": "hs.wallscreen",
+      "attention": true
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": null,
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.3.done.5",
+     "speaker": "NOVA",
+     "text": "Look, the wall screen just switched on. And we have the team list now. Maybe it helps with the safe."
+    },
+    "index": 5,
+    "total": 5,
+    "canBack": true,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": null
+  }
+ },
+ {
+  "name": "chapter-complete",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "done",
+      "asset": "hs.bookshelf",
+      "attention": false
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "done",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "done",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "done",
+      "asset": "hs.radio",
+      "attention": false
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "puzzle": null,
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "b.1.9.done.3",
+     "speaker": "NOVA",
+     "text": "Tomorrow we can find out which of Endeavour's flights it means. Great work today, Agent Z."
+    },
+    "index": 3,
+    "total": 3,
+    "canBack": true,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": true
+   },
+   "rewardCards": [],
+   "milestone": {
+    "title": "Mission 1 complete",
+    "evidence": [
+     {
+      "title": "Team photo",
+      "asset": "art.photo.front"
+     },
+     {
+      "title": "Dr. Orion's note"
+     },
+     {
+      "title": "Archive beacon"
+     }
+    ],
+    "nextMission": "Visit Endeavour at the California Science Center and find out which flight holds the original design."
+   }
+  }
+ }
+]

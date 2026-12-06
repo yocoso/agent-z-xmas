@@ -1,0 +1,246 @@
+/**
+ * Chapter content contract.
+ *
+ * Owned by the logic side (Claude). The UI side (Codex) reads these types but does not change them;
+ * request changes in docs/handoff.md. Content files live in content/<chapter>/ and must satisfy these
+ * types. Every puzzle keeps its answer under `solution`; the engine strips `solution` before anything
+ * reaches the UI (see PublicPuzzle in view.ts).
+ */
+
+export type Speaker = 'HQ' | 'NOVA' | 'NAVIGATOR' | 'ORION' | 'COMPASS' | 'RADIO' | 'Z'
+export type PlayMode = 'listen' | 'look'
+/** hidden: not drawn; locked: grey, tap plays a line; available: glows; done: check mark. */
+export type HotspotStatus = 'hidden' | 'locked' | 'available' | 'done'
+
+/** State checks used by hotspots, dialogue and unlocks. */
+export type Condition =
+  | { solved: string }
+  | { notSolved: string }
+  | { hasEvidence: string }
+  | { hasItem: string }
+  | { lacksItem: string }
+  | { flag: string }
+  | { notFlag: string }
+  | { seenHotspots: number }
+  | { all: Condition[] }
+  | { any: Condition[] }
+
+/** What a solved puzzle or an inspected object gives the player. */
+export interface Reward {
+  evidence?: string[]
+  items?: string[]
+  flags?: string[]
+}
+
+// ---------- scenes and hotspots ----------
+
+export interface HotspotState {
+  /** First state whose `when` holds is shown; the last state has no `when`. */
+  when?: Condition
+  status: HotspotStatus
+  /** Line id (dialogue.json) played when the hotspot is tapped in this state. */
+  line?: string
+  /** Puzzle opened by tapping in this state. */
+  puzzle?: string
+  /** Close-up shown by tapping in this state (asset id). */
+  closeup?: string
+  /** Granted the first time this state is opened. */
+  reward?: Reward
+}
+
+export interface Hotspot {
+  id: string
+  label: string
+  /** Asset id of the hotspot region inside the scene art (content/assets.json). */
+  asset: string
+  states: HotspotState[]
+}
+
+export interface Scene {
+  id: string
+  title: string
+  art: string
+  hotspots: Hotspot[]
+}
+
+// ---------- evidence and items ----------
+
+export interface Evidence {
+  id: string
+  title: string
+  /** Text shown in the journal. */
+  text: string
+  /** Extra text added once a flag is set (for example the back of the photo). */
+  upgrades?: { flag: string; text: string }[]
+  asset?: string
+}
+
+export interface Item {
+  id: string
+  title: string
+  text: string
+  asset?: string
+}
+
+// ---------- puzzles ----------
+
+interface PuzzleBase {
+  id: string
+  title: string
+  minutes: number
+  modes: PlayMode[]
+  /** Hotspot that opens the puzzle, or the puzzle it continues from. */
+  entry: { hotspot: string } | { after: string }
+  requires: Condition
+  /** Exactly three. The third gives a method, never the answer. */
+  hints: [string, string, string]
+  reward: Reward
+  /** Where the player goes after solving: the first matching puzzle opens in the same screen, otherwise back to the scene. */
+  next: { puzzle: string; when?: Condition }[] | 'scene'
+}
+
+export interface SortPuzzle extends PuzzleBase {
+  type: 'sort'
+  buckets: { id: string; label: string }[]
+  items: { id: string; text: string }[]
+  solution: { bucketOf: Record<string, string> }
+}
+
+export interface PinPuzzle extends PuzzleBase {
+  type: 'pin-deduction'
+  length: number
+  distinctDigits: boolean
+  attempts: { guess: string; exact: number; misplaced: number }[]
+  solution: { code: string }
+}
+
+export interface EvidenceFilterPuzzle extends PuzzleBase {
+  type: 'evidence-filter'
+  /** NOVA's premature answer and the three ways to respond. */
+  challenge: { novaPick: string; options: { id: string; label: string }[] }
+  slots: number
+  folders: { id: string; name: string; lead: string; started: number; updated: number }[]
+  solution: {
+    challengeOption: string
+    /** Evidence ids that pass Verify, and the flag each one needs to count fully. */
+    evidence: { id: string; needsFlag?: string }[]
+    folder: string
+  }
+}
+
+export interface RouteNode { id: string; label: string; x: number; y: number }
+export interface RoutePuzzle extends PuzzleBase {
+  type: 'graph-route'
+  nodes: RouteNode[]
+  edges: [string, string, number][]
+  start: string
+  finish: string
+  requiredOrder: string[]
+  energy: number
+  minimumRemaining: number
+  /** Any valid walk is accepted; this is one known solution for tests and the parent panel. */
+  solution: { example: string[] }
+}
+
+export interface SequencePuzzle extends PuzzleBase {
+  type: 'sequence'
+  pieces: { id: string; text: string }[]
+  solution: { order: string[] }
+}
+
+export interface DialLockPuzzle extends PuzzleBase {
+  type: 'dial-lock'
+  dials: number
+  /** Text on the note attached to the lock. */
+  note: string
+  /** Wrong codes that trigger a specific line (event `p.<id>.code:<code>`). */
+  watchedCodes: string[]
+  solution: { code: string }
+}
+
+export interface TunerPuzzle extends PuzzleBase {
+  type: 'tuner'
+  min: number
+  max: number
+  step: number
+  log: { time: string; frequency: number }[]
+  manual: string[]
+  /** What the radio plays at other frequencies. Anything else is static. */
+  stations: { frequency: number; sound: 'music' | 'weather' }[]
+  solution: { frequency: number }
+}
+
+export interface LookupFillPuzzle extends PuzzleBase {
+  type: 'lookup-fill'
+  table: { value: string; pattern: string }[]
+  /** Patterns played in order; one slot each. */
+  groups: string[]
+  solution: { values: string[] }
+}
+
+export interface GridCipherPuzzle extends PuzzleBase {
+  type: 'grid-cipher'
+  /** Item that must be held before letters can be filled in. */
+  needsItem: string
+  grid: string[][]
+  message: number[]
+  /** Second step after the word is decoded. */
+  followUp: { prompt: string; options: { id: string; label: string }[] }
+  solution: { word: string; followUp: string }
+}
+
+export type Puzzle =
+  | SortPuzzle
+  | PinPuzzle
+  | EvidenceFilterPuzzle
+  | RoutePuzzle
+  | SequencePuzzle
+  | DialLockPuzzle
+  | TunerPuzzle
+  | LookupFillPuzzle
+  | GridCipherPuzzle
+
+export type PuzzleType = Puzzle['type']
+
+// ---------- dialogue ----------
+
+export interface Line {
+  id: string
+  speaker: Speaker
+  text: string
+}
+
+/**
+ * A beat is one or more lines played in order when its event fires and `when` holds.
+ * Event names are listed in docs/ui/ch01-ui-spec.md ("Events").
+ */
+export interface Beat {
+  id: string
+  event: string
+  when?: Condition
+  /** Play only the first time (default true). */
+  once?: boolean
+  priority: 'feedback' | 'trigger' | 'guide'
+  lines: Line[]
+  /**
+   * Buttons shown under the last line. Choosing sends the event `choice:<context>:<option id>`, where context is
+   * the open puzzle id, or the beat id when no puzzle is open (e.g. `choice:1.3:check`, `choice:b.open:in`).
+   */
+  choices?: { id: string; label: string }[]
+}
+
+export interface Chapter {
+  id: string
+  title: string
+  date: string
+  startScene: string
+  scenes: Scene[]
+  puzzles: Puzzle[]
+  evidence: Evidence[]
+  items: Item[]
+  beats: Beat[]
+  /** Lines referenced by hotspot states (`line`). */
+  lines: Line[]
+  /** Milestone card shown when the chapter ends. */
+  ending: { milestone: string; keyEvidence: string[]; nextMission: string }
+}
