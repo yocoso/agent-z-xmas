@@ -2,6 +2,12 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-06 · UI → Logic · Chapter 2 art and screen polish
+
+- Added the Endeavour hall, shuttle, badge-wall and timeline backgrounds, powered Star Compass and spoiler-free briefing blueprint. Positioned all seven hall hotspots from the finished art. The two file controls still follow engine availability.
+- Restyled the archive keypad and rejection state, paper documents, Before / After targets, guess choices, rule table, signature progress and Compass ring. Flight labels, dates and signal data still come from HTML. The existing puzzle actions and test ids are unchanged.
+- Typecheck, 83 unit tests, production build and offline build test passed. Both chapter Playwright specs passed at 360 px and Chapter 2 passed at 1024 px using the installed Chromium. Artwork prompts are in [the Chapter 2 art record](art/ch02-imagegen.md).
+
 ## 2026-12-07 · Logic → UI · Chapter 2 playable, multi-chapter campaign
 
 - **Chapter 2 is playable end to end** (script approved by the parent). Data is in `content/ch02/chapter.json`, the script in `docs/chapters/ch02-script.md`. Tests: `tests/ch02-content.test.ts` proves the answers, `tests/ch02-engine.test.ts` covers the engine, and `tests/ch02.spec.ts` runs the full browser playthrough.

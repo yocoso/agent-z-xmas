@@ -1,41 +1,9 @@
-/**
- * Blueprint-style picture for the next mission's briefing card, drawn inline so it works offline.
- * Chapter 2 (the Endeavour archive): a space shuttle under a target reticle. Other chapters get a radar scope until
- * they have their own picture. The UI side may replace any of them with art; none may hint at the chapter's answers.
- */
+import endeavourBlueprint from '../assets/ch02/briefing.webp'
+
 export function BriefingArt({ chapterId }: { chapterId: string }) {
   if (chapterId !== 'day-02') return <RadarArt chapterId={chapterId} />
-  return <svg className="ch-briefing-art" viewBox="0 0 320 180" role="img" aria-label="Blueprint of a space shuttle">
-    <defs>
-      <pattern id="bp-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-        <path d="M16 0H0V16" fill="none" stroke="#5fb3c7" strokeOpacity=".18" strokeWidth="1" />
-      </pattern>
-    </defs>
-    <rect width="320" height="180" fill="#0b2a3a" />
-    <rect width="320" height="180" fill="url(#bp-grid)" />
-    {/* shuttle, side view, nose to the right */}
-    <g fill="none" stroke="#bfe9f5" strokeWidth="1.6" strokeLinejoin="round">
-      <path d="M58 104 L92 92 L214 88 Q246 88 262 98 Q246 108 214 108 L92 108 Z" />
-      <path d="M118 108 L156 136 L196 136 L182 108" />
-      <path d="M92 92 L74 62 L104 62 L130 90" />
-      <path d="M214 88 L226 92 L238 92" opacity=".7" />
-      <circle cx="236" cy="96" r="2.4" />
-      <path d="M58 104 L44 98 M58 104 L44 110" />
-      <path d="M100 98 H200" strokeDasharray="4 4" opacity=".6" />
-    </g>
-    {/* target reticle */}
-    <g stroke="#ffc77d" strokeWidth="1.4" fill="none">
-      <circle cx="176" cy="98" r="30" opacity=".85" />
-      <circle cx="176" cy="98" r="44" opacity=".35" strokeDasharray="3 5" />
-      <path d="M176 58 V74 M176 122 V138 M136 98 H152 M200 98 H216" />
-    </g>
-    {/* labels */}
-    <g fill="#bfe9f5" fontFamily="ui-monospace, monospace" fontSize="9" letterSpacing=".08em">
-      <text x="12" y="20">CASE 02 · TARGET FILE</text>
-      <text x="12" y="168">34.0157° N · 118.2863° W</text>
-      <text x="236" y="20" fill="#ffc77d">TARGET</text>
-    </g>
-  </svg>
+  return <img className="ch-briefing-art" src={endeavourBlueprint} alt="Blueprint of a space shuttle"
+    width={1536} height={1024} />
 }
 
 const longDate = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })

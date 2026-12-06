@@ -55,7 +55,7 @@ export function CodeEntry({ view, onDraft }: Base) {
       </output>
     </div>
     {wrong && <p className="ch-terminal-note" role="status">No archive under that flight number.</p>}
-    <div className="ch-key-grid keypad" role="group" aria-label="Number keypad">
+    <div className="ch-key-grid ch-archive-keypad keypad" role="group" aria-label="Number keypad">
       {digits.map(d => <button key={d} data-testid={`code-key-${d}`} disabled={code.length >= puzzle.digits}
         aria-label={`Enter ${d}`} onClick={() => onDraft(code + d)}>{d}</button>)}
     </div>
@@ -174,6 +174,7 @@ export function RuleTable({ view, onDraft, onEvent, onSubmit }: Base) {
             </td>
             <td>{checking
               ? <input aria-label={`Row ${i + 1} result`} data-testid={`check-${i}`} inputMode="numeric" maxLength={4}
+                  aria-invalid={row.check === 'wrong' || undefined}
                   className={row.check === 'ok' ? 'ch-check-ok' : row.check === 'wrong' ? 'ch-check-wrong' : undefined}
                   value={draft.checks[i] ?? ''} onChange={e => onDraft({ ...draft, checks: { ...draft.checks, [i]: e.target.value.replace(/\D/g, '') } })} />
               : <strong>{row.result ?? '—'}</strong>}</td>

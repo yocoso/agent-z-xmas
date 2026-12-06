@@ -40,6 +40,7 @@ function AssetCard({ id, title, text, asset }: Card) {
 }
 
 function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: Action) => void }) {
+  const hall = scene.art === 'art.hall'
   const hotspots = scene.hotspots.filter(h => h.status !== 'hidden' && h.id !== 'summary')
   function control(h: typeof hotspots[number]) {
     const rect = assets.get(h.asset)?.rect as { x: number; y: number; w: number; h: number } | null
@@ -51,13 +52,13 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
     return <button key={h.id} className={`hotspot hotspot-${h.status} ${h.attention ? 'hotspot-new-lead' : ''} ch-${h.id}`}
       style={style} data-testid={`hotspot-${h.id}`} aria-label={h.label} title={h.label}
       onClick={() => dispatch({ type: 'tapHotspot', id: h.id })}>
-      {h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && <span aria-label="New">•</span>}
+      {hall ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && <span aria-label="New">•</span>}
     </button>
   }
   return <>
     <p className="ch-office-pan">Swipe to look around</p>
     <div className="ch-office-scroll" role="region" aria-label="Scene illustration" tabIndex={0}>
-      <div className="illustrated-room ch-office" style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
+      <div className={hall ? 'illustrated-room ch-office ch-hall' : 'illustrated-room ch-office'} style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
         {hotspots.map(control)}
       </div>
     </div>
@@ -195,6 +196,8 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const cards = panel === 'journal' ? view.journal.evidence : view.journal.items
   const activeIndex = Math.max(0, campaign.chapters.findIndex(c => c.id === activeDay))
   const activeChapter = campaign.chapters[activeIndex]
+  const exhibitArt = closeup && (closeup.asset === 'art.badges' || closeup.asset === 'art.timeline') ? picture(closeup.asset) : undefined
+  const exhibitStyle = exhibitArt ? { '--exhibit-art': `url("${exhibitArt}")` } as CSSProperties : undefined
   const nextChapter = campaign.chapters[activeIndex + 1]
   const briefed = campaign.chapters[briefing]
   const showOffice = !panel && !puzzle && !closeup && !view.review && !rewardCards.length && !milestone
@@ -289,10 +292,12 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           </article>)}
           <button data-testid="review-close" onClick={() => dispatch({ type: 'back' })}>Close</button>
         </section> : closeup ? <section>
-          <AssetCard title={closeup.title} asset={closeup.asset} text={closeup.text ?? getCloseup(closeup.asset)?.text} />
+          {exhibitArt ? <header className="ch-archive-closeup">
+            <h2>{closeup.title}</h2>{closeup.text && <p>{closeup.text}</p>}
+          </header> : <AssetCard title={closeup.title} asset={closeup.asset} text={closeup.text ?? getCloseup(closeup.asset)?.text} />}
           {(closeup.grid ?? (closeup.asset === 'art.binder' ? binderGrid : undefined)) && <CipherTable grid={(closeup.grid ?? binderGrid)!} />}
-          {closeup.lines && <ol className="ch-closeup-lines">{closeup.lines.map(l => <li key={l}>{l}</li>)}</ol>}
-          {closeup.cards && <div className="ch-flip-cards" role="group" aria-label={closeup.title}>
+          {closeup.lines && <ol className="ch-closeup-lines" style={exhibitStyle}>{closeup.lines.map(l => <li key={l}>{l}</li>)}</ol>}
+          {closeup.cards && <div className="ch-flip-cards" style={exhibitStyle} role="group" aria-label={closeup.title}>
             {closeup.cards.map((c, i) => <button key={c.front} type="button" data-testid={`card-${i}`}
               className={c.back ? 'ch-flip-card ch-flip-card-turned' : 'ch-flip-card'} aria-pressed={Boolean(c.back)}
               aria-label={c.back ? `${c.front}, ${c.back}` : `${c.front}, tap to turn over`}

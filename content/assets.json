@@ -179,7 +179,7 @@
   {
    "id": "art.hall",
    "kind": "scene",
-   "file": null,
+   "file": "src/assets/ch02/hall.webp",
    "status": "needs-art",
    "note": "Chapter 2 Endeavour hall. See docs/art/ch02-art-brief.md."
   },
@@ -187,76 +187,76 @@
    "id": "hs.shuttle",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 8, "y": 18, "w": 46, "h": 40 },
+   "rect": { "x": 8, "y": 11, "w": 50, "h": 31 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.badges",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 58, "y": 14, "w": 30, "h": 26 },
+   "rect": { "x": 66, "y": 11, "w": 31, "h": 31 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.timeline",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 58, "y": 44, "w": 30, "h": 14 },
+   "rect": { "x": 7, "y": 48, "w": 50, "h": 14 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.terminal",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 12, "y": 64, "w": 22, "h": 26 },
+   "rect": { "x": 65, "y": 45, "w": 19, "h": 17 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.rules",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 36, "y": 66, "w": 16, "h": 12 },
+   "rect": { "x": 64, "y": 64, "w": 19, "h": 10 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.guide",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 36, "y": 80, "w": 16, "h": 12 },
+   "rect": { "x": 64, "y": 77, "w": 19, "h": 10 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.compass2",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 62, "y": 66, "w": 18, "h": 24 },
+   "rect": { "x": 21, "y": 66, "w": 29, "h": 20 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "art.shuttle",
    "kind": "closeup",
-   "file": null,
+   "file": "src/assets/ch02/shuttle.webp",
    "status": "needs-art",
    "note": "Close-up of Endeavour."
   },
   {
    "id": "art.badges",
    "kind": "closeup",
-   "file": null,
+   "file": "src/assets/ch02/badges.webp",
    "status": "needs-art",
    "note": "Badge wall background; badges are drawn by the UI."
   },
   {
    "id": "art.timeline",
    "kind": "closeup",
-   "file": null,
+   "file": "src/assets/ch02/timeline.webp",
    "status": "needs-art",
    "note": "Timeline display background; text is drawn by the UI."
   },
   {
    "id": "art.compass.on",
    "kind": "closeup",
-   "file": null,
+   "file": "src/assets/ch02/compass-on.webp",
    "status": "needs-art",
    "note": "Star Compass awake: arrow and signal screen (text drawn by the UI)."
   }
