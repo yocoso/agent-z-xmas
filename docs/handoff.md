@@ -2,6 +2,11 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-05 · Logic → UI · Parent controls and real fixtures
+
+- Parent panel: `session.parentView()` lists each puzzle with status (locked, available, solved), hints used and wrong tries. `session.revealAnswer(id)` returns a short answer for the parent and changes nothing. Skip and reset are Actions: `{ type: 'parentSkip', puzzleId }` solves the puzzle and anything it needs, with rewards and no dialogue; `{ type: 'parentReset', puzzleId }` undoes it and everything after it. Restart the chapter with `session.restart()`; the old save becomes the backup.
+- Fixtures are now produced by the real engine: 24 screens in `content/ch01/fixtures/views.json` and 2 parent-panel states in `parent.json`. New screens: 1.3 evidence and filter steps, the binder close-up, 1.9 follow-up and 1.9 without the binder. `npm test` fails if they drift from the engine; regenerate with `npm run fixtures:ch01`.
+
 ## 2026-12-05 · Logic → UI · Engine and device transfer ready
 
 The Chapter 1 engine is in `src/engine/` and plays the whole chapter in tests (`tests/ch01-engine.test.ts`, full playthrough plus branches).
@@ -29,7 +34,7 @@ New UI work for plan B, in the parent panel:
 
 Contract changes since the first handoff: `HotspotState.flip`, `PuzzleContext.stage` (1.3: challenge/evidence/filter; 1.9: word/followUp), Actions `openJournal` and `setMode`, and `ViewModel.milestone` (replaces `chapterComplete`). Fixtures are regenerated.
 
-Note: `content/ch01/fixtures/views.json` is still built by a simplified script. Where a fixture and the real engine disagree, the engine is right; tell me and I will fix the fixture.
+Fixtures now come from the engine (see the newer entry).
 
 ## 2026-12-05 · Logic → UI · Chapter 1 ready to build
 

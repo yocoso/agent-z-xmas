@@ -98,6 +98,10 @@ export type Action =
   | { type: 'acknowledgeRewards' }
   | { type: 'openJournal' }
   | { type: 'setMode'; mode: PlayMode }
+  /** Parent panel only: mark a puzzle solved (and anything it needs), giving its rewards. */
+  | { type: 'parentSkip'; puzzleId: string }
+  /** Parent panel only: undo a puzzle and everything that depends on it. */
+  | { type: 'parentReset'; puzzleId: string }
   /** Widget-level events the story reacts to, e.g. 'p.1.7.listen' (see the Events list in the UI spec). */
   | { type: 'event'; name: string }
 
@@ -123,4 +127,18 @@ export interface Drafts {
   tuner: number
   'lookup-fill': (string | null)[]
   'grid-cipher': { letters: (string | null)[]; followUp: string | null }
+}
+
+/** Parent panel data. Never shown to the child; answers are fetched on demand with `session.revealAnswer`. */
+export interface ParentView {
+  chapterId: string
+  chapterTitle: string
+  puzzles: {
+    id: string
+    title: string
+    status: 'locked' | 'available' | 'solved'
+    hintsUsed: number
+    fails: number
+  }[]
+  hasBackup: boolean
 }

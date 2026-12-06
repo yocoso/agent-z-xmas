@@ -181,6 +181,93 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   return fire(ch, s, name)
 }
 
+// ---------- parent controls ----------
+
+/** Puzzles a puzzle needs first: `solved` conditions in its requirements, and the puzzle it continues from. */
+function needs(ch: Chapter, p: Puzzle): string[] {
+  const out: string[] = []
+  const walk = (c: Condition | undefined) => {
+    if (!c) return
+    if ('solved' in c) out.push(c.solved)
+    if ('all' in c) c.all.forEach(walk)
+    if ('any' in c && c.any.length) walk(c.any[0])
+  }
+  walk(p.requires)
+  if ('after' in p.entry) out.push(p.entry.after)
+  return [...new Set(out)].filter(id => findPuzzle(ch, id))
+}
+
+/** The puzzle and everything it needs, prerequisites first. */
+function withPrerequisites(ch: Chapter, id: string, seen = new Set<string>()): string[] {
+  if (seen.has(id)) return []
+  seen.add(id)
+  const p = findPuzzle(ch, id)
+  if (!p) return []
+  return [...needs(ch, p).flatMap(n => withPrerequisites(ch, n, seen)), id]
+}
+
+/** The puzzle and every puzzle that (directly or not) needs it. */
+function withDependents(ch: Chapter, id: string): string[] {
+  const out = new Set([id])
+  let grew = true
+  while (grew) {
+    grew = false
+    for (const p of ch.puzzles) {
+      if (!out.has(p.id) && needs(ch, p).some(n => out.has(n))) { out.add(p.id); grew = true }
+    }
+  }
+  return [...out]
+}
+
+function parentSkip(ch: Chapter, s: Save, id: string): Save {
+  let next = s
+  for (const pid of withPrerequisites(ch, id)) {
+    if (next.solved.includes(pid)) continue
+    const p = findPuzzle(ch, pid)!
+    next = grant(ch, { ...next, solved: add(next.solved, pid) }, p.reward, false)
+  }
+  if (next.openPuzzle && next.solved.includes(next.openPuzzle)) next = { ...next, openPuzzle: null }
+  if (ch.puzzles.every(x => next.solved.includes(x.id))) next = { ...next, milestone: true }
+  return announceUnlocks(ch, next)
+}
+
+function parentReset(ch: Chapter, s: Save, id: string): Save {
+  const ids = withDependents(ch, id)
+  const touches = (event: string) => ids.some(pid =>
+    event === `puzzle.open:${pid}` || event === `puzzle.solved:${pid}` || event === `unlock:${pid}` ||
+    event.startsWith(`p.${pid}.`) || event.startsWith(`choice:${pid}:`) || event.startsWith(`puzzle.fail`) && event.endsWith(`:${pid}`) ||
+    event.startsWith(`puzzle.idle:${pid}:`))
+  const rewards = ids.map(pid => findPuzzle(ch, pid)!.reward)
+  const drop = (xs: string[], key: 'evidence' | 'items' | 'flags') => xs.filter(x => !rewards.some(r => (r[key] ?? []).includes(x)))
+  const omit = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([k]) => !ids.includes(k)))
+  let next: Save = {
+    ...s,
+    solved: s.solved.filter(x => !ids.includes(x)),
+    evidence: drop(s.evidence, 'evidence'),
+    items: drop(s.items, 'items'),
+    flags: drop(s.flags, 'flags').filter(f => !ids.some(pid => f === `verified:${pid}` || f === `word:${pid}`)),
+    drafts: omit(s.drafts), hintsUsed: omit(s.hintsUsed), fails: omit(s.fails), choices: omit(s.choices),
+    firedBeats: s.firedBeats.filter(b => !ch.beats.some(x => x.id === b && touches(x.event))),
+    firedEvents: s.firedEvents.filter(e => !touches(e)),
+    openPuzzle: s.openPuzzle && ids.includes(s.openPuzzle) ? null : s.openPuzzle,
+    milestone: false,
+  }
+  // Hotspot rewards that only made sense after a reset puzzle (e.g. the binder after 1.5) are taken back too.
+  for (const h of allHotspots(ch)) {
+    h.states.forEach((st, i) => {
+      const key = `${h.id}#${i}`
+      if (!next.openedStates.includes(key) || holds(st.when, next)) return
+      next = {
+        ...next,
+        openedStates: next.openedStates.filter(k => k !== key),
+        evidence: next.evidence.filter(e => !(st.reward?.evidence ?? []).includes(e)),
+        items: next.items.filter(e => !(st.reward?.items ?? []).includes(e)),
+      }
+    })
+  }
+  return next
+}
+
 // ---------- public API ----------
 
 export function start(ch: Chapter, now = new Date()): Save {
@@ -292,5 +379,9 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       return s.mode === a.mode ? s : { ...s, mode: a.mode }
     case 'event':
       return widgetEvent(ch, s, a.name)
+    case 'parentSkip':
+      return parentSkip(ch, s, a.puzzleId)
+    case 'parentReset':
+      return parentReset(ch, s, a.puzzleId)
   }
 }

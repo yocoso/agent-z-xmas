@@ -8,8 +8,9 @@
  * Storage can be evicted by the browser, so the parent panel should still offer export (transfer.ts).
  */
 import type { Chapter } from '../contracts/chapter'
-import type { Action, ViewModel } from '../contracts/view'
+import type { Action, ParentView, ViewModel } from '../contracts/view'
 import { reduce, start } from './game'
+import { parentView, revealAnswer } from './parent'
 import { SAVE_VERSION, type Save } from './save'
 import { decodeTransfer, encodeTransfer, importSave, summarize } from './transfer'
 import { buildView } from './view'
@@ -28,6 +29,10 @@ export interface Session {
   importCode(code: string): Promise<ViewModel>
   hasBackup(): boolean
   restoreBackup(): ViewModel
+  /** Parent panel: puzzle status. Skip and reset go through dispatch (parentSkip, parentReset). */
+  parentView(): ParentView
+  /** Parent panel: the answer to one puzzle. Does not change progress. */
+  revealAnswer(puzzleId: string): string
 }
 
 export function createSession(ch: Chapter, store: Store): Session {
@@ -72,6 +77,8 @@ export function createSession(ch: Chapter, store: Store): Session {
       return buildView(ch, save)
     },
     hasBackup: () => read(backupKey) !== null,
+    parentView: () => parentView(ch, save, read(backupKey) !== null),
+    revealAnswer: id => revealAnswer(ch, id),
     restoreBackup() {
       const b = read(backupKey)
       if (!b) return buildView(ch, save)

@@ -1,0 +1,148 @@
+[
+ {
+  "name": "parent-start",
+  "view": {
+   "chapterId": "ch01",
+   "chapterTitle": "The Missing Scientist",
+   "puzzles": [
+    {
+     "id": "1.1",
+     "title": "Office Search",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.2",
+     "title": "Computer Access",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.3",
+     "title": "Project Investigation",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.4",
+     "title": "The Backup Run",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.5",
+     "title": "Rebuild the Note",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.6",
+     "title": "The Locked Safe",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.7",
+     "title": "Radio Frequency",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.8",
+     "title": "Signal Reconstruction",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.9",
+     "title": "Radio Decryption",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    }
+   ],
+   "hasBackup": false
+  }
+ },
+ {
+  "name": "parent-mid-chapter",
+  "view": {
+   "chapterId": "ch01",
+   "chapterTitle": "The Missing Scientist",
+   "puzzles": [
+    {
+     "id": "1.1",
+     "title": "Office Search",
+     "status": "solved",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.2",
+     "title": "Computer Access",
+     "status": "solved",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.3",
+     "title": "Project Investigation",
+     "status": "solved",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.4",
+     "title": "The Backup Run",
+     "status": "available",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.5",
+     "title": "Rebuild the Note",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.6",
+     "title": "The Locked Safe",
+     "status": "available",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.7",
+     "title": "Radio Frequency",
+     "status": "available",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.8",
+     "title": "Signal Reconstruction",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    },
+    {
+     "id": "1.9",
+     "title": "Radio Decryption",
+     "status": "locked",
+     "hintsUsed": 0,
+     "fails": 0
+    }
+   ],
+   "hasBackup": true
+  }
+ }
+]
