@@ -71,6 +71,13 @@ export interface PuzzleContext {
    * (1.2: red PIN box); it clears as soon as the player edits the draft.
    */
   rejected?: boolean
+  /** 2.2 after the changes are found: indexes of the changed sentences in `current`, for the Before / After table. */
+  changed?: number[]
+  /** 2.3: the table as it stands (results only where the player may see them) and every rule test so far. */
+  ruleTable?: {
+    rows: { values: [number, number, number]; result: number | null; check?: 'ok' | 'wrong' | null }[]
+    trials: { rule: string; row: number; value: number; ok: boolean }[]
+  }
 }
 
 export interface ViewModel {
@@ -94,6 +101,10 @@ export interface ViewModel {
     text?: string
     /** Letter table to draw as HTML (the binder). */
     grid?: string[][]
+    /** Paragraphs or timeline entries to draw as HTML (2.1 timeline). */
+    lines?: string[]
+    /** Cards to turn over one at a time with `flipCard` (2.1 badge wall). `back` is null until the card is turned. */
+    cards?: { front: string; back: string | null }[]
     /** Button such as "Take the binder"; send `takeFromCloseup`. */
     take?: { label: string }
   } | null
@@ -117,6 +128,8 @@ export type Action =
   | { type: 'tapHotspot'; id: string }
   | { type: 'back' }
   | { type: 'flipCloseup' }
+  /** Turn over one card on the open close-up (2.1 badge wall). Turned cards stay turned. */
+  | { type: 'flipCard'; index: number }
   | { type: 'closeCloseup' }
   | { type: 'takeFromCloseup' }
   | { type: 'answerCall' }
@@ -155,6 +168,9 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  * and checks it on submit.
  */
 export interface Drafts {
+  'code-entry': string
+  'text-compare': { selected: number[]; table: Record<string, { before: string | null; after: string | null }>; guess: string | null }
+  'rule-table': { trials: { rule: string; row: number }[]; rule: string | null; checks: Record<string, string> }
   sort: Record<string, string | null>
   'pin-deduction': { code: string; marks: Record<string, 'unknown' | 'out' | 'in'>; positions: Record<number, string[]> }
   'evidence-filter': { challenge: string | null; slots: (string | null)[]; greyed: string[]; pick: string | null }

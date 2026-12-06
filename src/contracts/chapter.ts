@@ -52,6 +52,10 @@ export interface HotspotState {
   reward?: Reward
   /** Solved puzzles recapped when the hotspot is tapped in this state (a "done" computer shows its answers). */
   review?: string[]
+  /** Words shown with the close-up, one paragraph or timeline entry each (e.g. 2.1 timeline display). */
+  lines?: string[]
+  /** Cards on the close-up that the player turns over one by one; turned cards stay turned (e.g. 2.1 badge wall). */
+  cards?: { front: string; back: string }[]
 }
 
 export interface Hotspot {
@@ -199,7 +203,59 @@ export interface GridCipherPuzzle extends PuzzleBase {
   solution: { word: string; followUp: string }
 }
 
+/** Type a code after a fixed prefix (2.1: STS- and a flight number). */
+export interface CodeEntryPuzzle extends PuzzleBase {
+  type: 'code-entry'
+  prefix: string
+  /** Longest code the keypad accepts. */
+  digits: number
+  /** Real codes that are not the answer: they fail with reason `known` instead of `unknown`. */
+  known: string[]
+  submitLabel: string
+  solution: { code: string }
+}
+
+/**
+ * Compare two versions of a text (2.2). Steps: find the changed sentences, then say who decided before and
+ * after each change, then a guess that is not graded.
+ */
+export interface TextComparePuzzle extends PuzzleBase {
+  type: 'text-compare'
+  original: string[]
+  current: string[]
+  /** Tags placed in the Before / After table. */
+  labels: string[]
+  guess: { prompt: string; options: { id: string; label: string }[] }
+  solution: {
+    /** Indexes of changed sentences in `current`. */
+    changed: number[]
+    /** For each changed sentence (by index in `current`): who decided before and after. */
+    decide: Record<string, { before: string; after: string }>
+  }
+}
+
+/** A rule turns three readings into one number. Worked out by the engine, never by the UI. */
+export type RuleId = 'sum' | 'range' | 'middle' | 'max-minus-first'
+
+/**
+ * Find the rule behind a table (2.3). Steps: test rule cards on the given rows and pick one, let NOVA fill the
+ * table, check two rows by hand and sign, then tune the Compass ring.
+ */
+export interface RuleTablePuzzle extends PuzzleBase {
+  type: 'rule-table'
+  rows: [number, number, number][]
+  /** The first `given` rows show their result from the start. */
+  given: number
+  rules: { id: RuleId; label: string }[]
+  /** Rows (0-based) the player must work out before signing. Not secret. */
+  checkRows: number[]
+  solution: { rule: RuleId }
+}
+
 export type Puzzle =
+  | CodeEntryPuzzle
+  | TextComparePuzzle
+  | RuleTablePuzzle
   | SortPuzzle
   | PinPuzzle
   | EvidenceFilterPuzzle
@@ -254,6 +310,8 @@ export interface Chapter {
   beats: Beat[]
   /** Lines referenced by hotspot states (`line`). */
   lines: Line[]
+  /** Items the player already carries when the chapter starts (e.g. the Star Compass from Chapter 1). */
+  start?: { items?: string[] }
   /** The chapter opens with an incoming call from this caller; the story starts when the player answers. */
   opening: { caller: string; greeting: string }
   /**

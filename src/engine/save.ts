@@ -31,6 +31,8 @@ export interface Save {
   firedEvents: string[]
   openPuzzle: string | null
   closeup: { hotspot: string; asset: string; flipped: boolean } | null
+  /** Close-up cards already turned over, by hotspot id. */
+  cardsTurned?: Record<string, number[]>
   /** Hotspot whose solved-puzzle recap is open. */
   review?: string | null
   drafts: Record<string, unknown>

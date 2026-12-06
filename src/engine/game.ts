@@ -5,7 +5,7 @@
  */
 import type { Beat, Chapter, Condition, Hotspot, HotspotState, Puzzle, Reward, RoutePuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
-import { canSubmit, check, emptyDraft, routeCost } from './puzzles'
+import { applyRule, canSubmit, check, emptyDraft, routeCost } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
 
 const FULL_SCREEN_EVENTS = /^(chapter\.start|choice:b\.open:)/
@@ -46,6 +46,13 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
     return 'challenge'
   }
   if (p?.type === 'grid-cipher') return s.flags.includes(`word:${id}`) ? 'followUp' : 'word'
+  if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
+  if (p?.type === 'rule-table') {
+    if (s.flags.includes(`signed:${id}`)) return 'tune'
+    if (s.flags.includes(`filled:${id}`)) return 'check'
+    if (s.flags.includes(`rule:${id}`)) return 'fill'
+    return 'rule'
+  }
   return undefined
 }
 
@@ -186,7 +193,7 @@ function fail(ch: Chapter, s: Save, p: Puzzle, reason?: string): Save {
 }
 
 /** Story events that come from looking at a draft while the player works. */
-function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown): Save {
+function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?: unknown): Save {
   let next = s
   if (p.type === 'pin-deduction') {
     const marks = (draft as Drafts['pin-deduction']).marks
@@ -206,6 +213,16 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown): Save {
     if (walk.at(-1) === q.finish && remaining < q.minimumRemaining) next = fire(ch, next, `p.${p.id}.exit-short`)
   }
   if (p.type === 'tuner') next = tunerHears(ch, next, p, draft as number)
+  if (p.type === 'rule-table' && puzzleStage(ch, s, p.id) === 'check') {
+    const before = previous as Drafts['rule-table'] | undefined
+    const d = draft as Drafts['rule-table']
+    for (const r of p.checkRows) {
+      const want = String(applyRule(p.solution.rule, p.rows[r]))
+      const typed = d.checks[r] ?? ''
+      // Only when the player has typed as many digits as the answer has, and the value just changed
+      if (typed !== (before?.checks[r] ?? '') && typed.length >= want.length && typed !== want) next = fire(ch, next, `p.${p.id}.check-wrong`)
+    }
+  }
   return next
 }
 
@@ -230,6 +247,13 @@ function tunerHears(ch: Chapter, s: Save, p: Extract<Puzzle, { type: 'tuner' }>,
 function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   const id = s.openPuzzle
   const p = id ? findPuzzle(ch, id) : undefined
+  if (p?.type === 'rule-table') {
+    const stage = puzzleStage(ch, s, p.id)
+    // NOVA fills the table once the rule is chosen; the Compass ring locks once the key is signed
+    if (name === `p.${p.id}.fill` && stage === 'fill') return fire(ch, { ...s, flags: add(s.flags, `filled:${p.id}`) }, name)
+    if (name === `p.${p.id}.lock` && stage === 'tune') return solve(ch, s, p)
+    if (name === `p.${p.id}.fill` || name === `p.${p.id}.lock`) return s
+  }
   if (p?.type === 'evidence-filter' && name === `p.${p.id}.verify`) {
     // Verify only means something on the evidence step (after "Check NOVA against our evidence")
     if (puzzleStage(ch, s, p.id) !== 'evidence') return s
@@ -339,7 +363,9 @@ function parentReset(ch: Chapter, s: Save, id: string): Save {
 
 /** A new chapter starts with the phone ringing; nothing is said until the player answers. */
 export function start(ch: Chapter, now = new Date()): Save {
-  return { ...emptySave(ch.id), updatedAt: now.toISOString() }
+  const s = emptySave(ch.id)
+  const items = ch.start?.items ?? []
+  return { ...s, items: [...items], journalSeen: items.length, updatedAt: now.toISOString() }
 }
 
 /** True until the player answers the opening call. */
@@ -371,6 +397,15 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
         next = fire(ch, next, `closeup.open:${h.id}`)
       }
       return announceUnlocks(ch, next)
+    }
+    case 'flipCard': {
+      if (!s.closeup) return s
+      const h = allHotspots(ch).find(x => x.id === s.closeup!.hotspot)!
+      const { state } = hotspotState(h, s)
+      if (!state.cards?.[a.index]) return s
+      const turned = s.cardsTurned?.[h.id] ?? []
+      if (turned.includes(a.index)) return s
+      return { ...s, cardsTurned: { ...s.cardsTurned, [h.id]: [...turned, a.index] } }
     }
     case 'flipCloseup': {
       if (!s.closeup) return s
@@ -441,7 +476,7 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
     case 'draft': {
       const p = findPuzzle(ch, a.puzzleId)
       if (!p || s.openPuzzle !== p.id) return s
-      return draftEvents(ch, { ...s, drafts: { ...s.drafts, [p.id]: a.draft } }, p, a.draft)
+      return draftEvents(ch, { ...s, drafts: { ...s.drafts, [p.id]: a.draft } }, p, a.draft, s.drafts[p.id])
     }
     case 'submit': {
       const p = findPuzzle(ch, a.puzzleId)
@@ -453,6 +488,18 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       if (!result.ok) return fail(ch, s, p, result.reason)
       if (p.type === 'grid-cipher' && stage === 'word') {
         return fire(ch, { ...s, flags: add(s.flags, `word:${p.id}`) }, `p.${p.id}.word-solved`)
+      }
+      // Multi-step puzzles: each step's success sets a flag (which moves the stage on) and fires its own event
+      const step: Record<string, [string, string]> = {
+        'text-compare:find': ['found', 'found'], 'text-compare:decide': ['decided', 'decided'],
+        'rule-table:rule': ['rule', 'rule-ok'], 'rule-table:check': ['signed', 'signed'],
+      }
+      const next = step[`${p.type}:${stage}`]
+      if (next) return fire(ch, { ...s, flags: add(s.flags, `${next[0]}:${p.id}`) }, `p.${p.id}.${next[1]}`)
+      if (p.type === 'text-compare') {
+        // The guess is kept (Chapter 9 looks back at it); any answer is fine
+        const guess = (draft as Drafts['text-compare']).guess!
+        return solve(ch, { ...s, choices: { ...s.choices, [`${p.id}:guess`]: guess } }, p)
       }
       return solve(ch, s, p)
     }

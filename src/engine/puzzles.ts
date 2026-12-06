@@ -3,13 +3,29 @@
  * Pure functions; no story text here.
  */
 import type {
-  DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
-  RoutePuzzle, SequencePuzzle, SortPuzzle, TunerPuzzle,
+  CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
+  RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle,
 } from '../contracts/chapter'
 import type { Drafts } from '../contracts/view'
 
+/** What a rule card makes of three readings (2.3). */
+export function applyRule(rule: RuleId | string, row: [number, number, number]): number {
+  const [a, b, c] = row
+  const sorted = [...row].sort((x, y) => x - y)
+  switch (rule) {
+    case 'sum': return a + b + c
+    case 'range': return sorted[2] - sorted[0]
+    case 'middle': return sorted[1]
+    case 'max-minus-first': return sorted[2] - a
+    default: return NaN
+  }
+}
+
 export function emptyDraft(p: Puzzle): unknown {
   switch (p.type) {
+    case 'code-entry': return '' satisfies Drafts['code-entry']
+    case 'text-compare': return { selected: [], table: {}, guess: null } satisfies Drafts['text-compare']
+    case 'rule-table': return { trials: [], rule: null, checks: {} } satisfies Drafts['rule-table']
     case 'sort': return Object.fromEntries(p.items.map(i => [i.id, null])) satisfies Drafts['sort']
     case 'pin-deduction': return { code: '', marks: {}, positions: {} } satisfies Drafts['pin-deduction']
     case 'evidence-filter': return { challenge: null, slots: Array(p.slots).fill(null), greyed: [], pick: null } satisfies Drafts['evidence-filter']
@@ -46,6 +62,20 @@ const letter = (cell: string) => cell.split('/')
 /** Can the submit button be pressed? */
 export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
   switch (p.type) {
+    case 'code-entry': return (draft as string).length > 0
+    case 'text-compare': {
+      const d = draft as Drafts['text-compare']
+      if (stage === 'find') return d.selected.length > 0
+      if (stage === 'decide') return p.solution.changed.every(i => d.table[i]?.before && d.table[i]?.after)
+      return Boolean(d.guess)
+    }
+    case 'rule-table': {
+      const d = draft as Drafts['rule-table']
+      if (stage === 'rule') return Boolean(d.rule)
+      // Sign lights up only when both checked rows agree with the rule
+      if (stage === 'check') return p.checkRows.every(r => Number(d.checks[r]) === applyRule(p.solution.rule, p.rows[r]))
+      return false
+    }
     case 'sort': return Object.values(draft as Drafts['sort']).every(Boolean)
     case 'pin-deduction': return (draft as Drafts['pin-deduction']).code.length === p.length
     case 'evidence-filter': return stage === 'filter' && Boolean((draft as Drafts['evidence-filter']).pick)
@@ -66,6 +96,31 @@ export type Check = { ok: true } | { ok: false; reason?: string }
 
 export function check(p: Puzzle, draft: unknown, stage?: string): Check {
   switch (p.type) {
+    case 'code-entry': {
+      const q = p as CodeEntryPuzzle
+      const code = draft as string
+      if (code === q.solution.code) return { ok: true }
+      return { ok: false, reason: q.known.includes(code) ? 'known' : 'unknown' }
+    }
+    case 'text-compare': {
+      const q = p as TextComparePuzzle
+      const d = draft as Drafts['text-compare']
+      if (stage === 'find') {
+        const want = [...q.solution.changed].sort().join()
+        return [...d.selected].sort().join() === want ? { ok: true } : { ok: false, reason: 'find' }
+      }
+      if (stage === 'decide') {
+        const ok = q.solution.changed.every(i => d.table[i]?.before === q.solution.decide[i].before && d.table[i]?.after === q.solution.decide[i].after)
+        return ok ? { ok: true } : { ok: false, reason: 'decide' }
+      }
+      return { ok: Boolean(d.guess) }
+    }
+    case 'rule-table': {
+      const q = p as RuleTablePuzzle
+      const d = draft as Drafts['rule-table']
+      if (stage === 'rule') return d.rule === q.solution.rule ? { ok: true } : { ok: false, reason: `rule:${d.rule}` }
+      return { ok: canSubmit(p, draft, stage) }
+    }
     case 'sort': {
       const d = draft as Drafts['sort']
       return { ok: (p as SortPuzzle).items.every(i => d[i.id] === p.solution.bucketOf[i.id]) }

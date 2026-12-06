@@ -2,6 +2,13 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic → UI · Chapter 2 playable, multi-chapter campaign
+
+- **Chapter 2 is playable end to end** (script approved by the parent). Data is in `content/ch02/chapter.json`, the script in `docs/chapters/ch02-script.md`. Tests: `tests/ch02-content.test.ts` proves the answers, `tests/ch02-engine.test.ts` covers the engine, and `tests/ch02.spec.ts` runs the full browser playthrough.
+- **Engine and contracts.** New puzzle types `code-entry`, `text-compare` and `rule-table` (rule results are worked out by the engine with `applyRule`). New close-up `lines` and `cards` (plus the `flipCard` action), and `Chapter.start.items`.
+- **Multi-chapter.** There is one save per chapter, registered in `src/ui/chapters.ts`; `ChapterApp` remembers the active chapter. The mission timeline reads every chapter's progress, and Jump to… lists Start and Complete per built chapter.
+- **For UI.** I built the Chapter 2 widgets to the guidelines (`src/ui/ArchiveWidgets.tsx`, plus a "Chapter 2" section in `chapter.css`). Please draw `art.hall` and the close-ups, fill in the paths and rects in `content/assets.json`, and restyle freely. See `docs/ui/ch02-ui-spec.md` and `docs/art/ch02-art-brief.md`.
+
 ## 2026-12-07 · Logic · Two content fixes (parent decisions)
 
 - 1.3: on the second Verify with the photo still unflipped, NOVA says "Photos sometimes have writing on the back. Let's go back to the office and flip it over." (new event `p.1.3.verify:photo-unflipped-again`). The first try keeps the gentle question.

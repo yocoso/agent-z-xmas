@@ -6,6 +6,7 @@
 import type { Chapter, Puzzle } from '../contracts/chapter'
 import type { Action, ParentView } from '../contracts/view'
 import { findPuzzle, holds, reduce, start } from './game'
+import { applyRule } from './puzzles'
 import type { Save } from './save'
 
 export function parentView(ch: Chapter, s: Save, hasBackup = false): ParentView {
@@ -32,6 +33,18 @@ export function revealAnswer(ch: Chapter, id: string): string {
 
 function answerText(ch: Chapter, p: Puzzle): string {
   switch (p.type) {
+    case 'code-entry':
+      return `${p.prefix}${p.solution.code}`
+    case 'text-compare': {
+      const changed = p.solution.changed.map(i => `"${p.current[i]}"`).join(' ')
+      const table = p.solution.changed.map(i => `${p.solution.decide[i].before} → ${p.solution.decide[i].after}`).join(', ')
+      return `Changed: ${changed} Who decides: ${table}. Any guess is fine.`
+    }
+    case 'rule-table': {
+      const rule = p.rules.find(r => r.id === p.solution.rule)?.label ?? p.solution.rule
+      const checks = p.checkRows.map(r => `row ${r + 1}: ${applyRule(p.solution.rule, p.rows[r])}`).join(', ')
+      return `${rule}. Ask NOVA to fill the rest, then ${checks}. Hold Sign, then turn the ring until it locks.`
+    }
     case 'sort': {
       const by = (b: string) => p.items.filter(i => p.solution.bucketOf[i.id] === b).map(i => `"${i.text}"`).join(', ')
       return p.buckets.map(b => `${b.label}: ${by(b.id)}`).join('. ')

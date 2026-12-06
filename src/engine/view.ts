@@ -3,14 +3,22 @@
  * puzzles are passed through `toPublic`, which drops `solution`, `hints`, `reward`, `next` and `requires`.
  */
 import type { Chapter, Puzzle } from '../contracts/chapter'
-import type { HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
+import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
 import { findPuzzle, hotspotState, puzzleStage, ringing } from './game'
-import { canSubmit, emptyDraft } from './puzzles'
+import { applyRule, canSubmit, emptyDraft } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
+  'code-entry': 'Open', 'text-compare': 'Check', 'rule-table': 'Use this rule',
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
+}
+
+function submitLabel(p: Puzzle, stage: string | undefined): string {
+  if (p.type === 'code-entry') return p.submitLabel
+  if (stage === 'followUp' || stage === 'guess') return 'Choose'
+  if (p.type === 'rule-table') return stage === 'check' ? 'Sign' : 'Use this rule'
+  return SUBMIT_LABEL[p.type]
 }
 
 export function toPublic<T extends Puzzle>(p: T): PublicPuzzle<T> {
@@ -27,6 +35,28 @@ function evidenceText(ch: Chapter, s: Save, id: string) {
 function context(ch: Chapter, s: Save, p: Puzzle): PuzzleContext {
   const c: PuzzleContext = { stage: puzzleStage(ch, s, p.id) }
   if (p.type === 'tuner' && s.cues?.[p.id]) c.cue = s.cues[p.id]
+  if (p.type === 'text-compare' && c.stage !== 'find') c.changed = [...p.solution.changed]
+  if (p.type === 'rule-table') {
+    const d = (s.drafts[p.id] ?? { trials: [], rule: null, checks: {} }) as Drafts['rule-table']
+    const filled = s.flags.includes(`filled:${p.id}`)
+    const signed = s.flags.includes(`signed:${p.id}`)
+    c.ruleTable = {
+      rows: p.rows.map((values, i) => {
+        const checking = p.checkRows.includes(i)
+        // Given rows always show; after NOVA fills, every row shows except the ones the player must check (until signed)
+        const visible = i < p.given || (filled && (!checking || signed))
+        const typed = d.checks[i]
+        const want = applyRule(p.solution.rule, values)
+        const check = filled && checking && !signed ? (typed && typed.length >= String(want).length ? (Number(typed) === want ? 'ok' : 'wrong') : null) : undefined
+        return { values, result: visible ? applyRule(p.solution.rule, values) : null, ...(check !== undefined ? { check } : {}) }
+      }),
+      // Rule tests on the given rows: the value the card gives and whether it matches Dr. Orion's result
+      trials: d.trials.filter(t => t.row < p.given).map(t => {
+        const value = applyRule(t.rule, p.rows[t.row])
+        return { rule: t.rule, row: t.row, value, ok: value === applyRule(p.solution.rule, p.rows[t.row]) }
+      }),
+    }
+  }
   if (s.rejected && p.id in s.rejected) {
     // Only the answer part counts: in 1.2 the notepad marks change freely without clearing "wrong"
     const answer = (d: unknown) => JSON.stringify(p.type === 'pin-deduction' ? (d as { code?: string } | undefined)?.code : d)
@@ -89,6 +119,11 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
     const flipped = s.closeup.flipped && Boolean(state.flip)
     const asset = flipped ? state.flip!.asset : s.closeup.asset
     closeup = { asset, title: h.label, canFlip: Boolean(state.flip), flipped, ...closeupCopy(ch, s, s.closeup.asset, flipped) }
+    if (state.lines) closeup.lines = [...state.lines]
+    if (state.cards) {
+      const turned = s.cardsTurned?.[h.id] ?? []
+      closeup.cards = state.cards.map((c, i) => ({ front: c.front, back: turned.includes(i) ? c.back : null }))
+    }
     if (state.take && !s.openedStates.includes(`${h.id}#${index}#take`)) closeup.take = { label: state.take.label }
   }
 
@@ -108,7 +143,7 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
       draft,
       hintsUsed: s.hintsUsed[p.id] ?? 0,
       context: context(ch, s, p),
-      submit: { label: stage === 'followUp' ? 'Choose' : SUBMIT_LABEL[p.type], enabled: canSubmit(p, draft, stage) },
+      submit: { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage) },
     } : null,
     review: reviewCard(ch, s),
     closeup,

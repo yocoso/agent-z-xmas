@@ -1,0 +1,1097 @@
+{
+ "id": "ch02",
+ "title": "The Endeavour Archive",
+ "date": "2026-12-20",
+ "startScene": "hall",
+ "start": {
+  "items": [
+   "compass"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hall",
+   "title": "Endeavour hall",
+   "art": "art.hall",
+   "hotspots": [
+    {
+     "id": "shuttle",
+     "label": "Space shuttle",
+     "asset": "hs.shuttle",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.shuttle",
+       "lines": [
+        "Endeavour flew to space 25 times.",
+        "It is the youngest of NASA's space shuttles."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "timeline",
+     "label": "Timeline",
+     "asset": "hs.timeline",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.timeline",
+       "reward": {
+        "evidence": [
+         "ev.timeline"
+        ]
+       },
+       "lines": [
+        "1992 · First flight",
+        "1998 · Helps build the International Space Station",
+        "2011 · Last flight ends",
+        "2012 · Arrives at the California Science Center"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "badges",
+     "label": "Badge wall",
+     "asset": "hs.badges",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.badges",
+       "cards": [
+        {
+         "front": "STS-68",
+         "back": "1994"
+        },
+        {
+         "front": "STS-77",
+         "back": "1996"
+        },
+        {
+         "front": "STS-134",
+         "back": "2011"
+        },
+        {
+         "front": "STS-100",
+         "back": "2001"
+        },
+        {
+         "front": "STS-108",
+         "back": "2001"
+        },
+        {
+         "front": "STS-59",
+         "back": "1994"
+        },
+        {
+         "front": "STS-47",
+         "back": "1992"
+        },
+        {
+         "front": "STS-126",
+         "back": "2008"
+        },
+        {
+         "front": "STS-61",
+         "back": "1993"
+        },
+        {
+         "front": "STS-97",
+         "back": "2000"
+        },
+        {
+         "front": "STS-69",
+         "back": "1995"
+        },
+        {
+         "front": "STS-130",
+         "back": "2010"
+        },
+        {
+         "front": "STS-99",
+         "back": "2000"
+        },
+        {
+         "front": "STS-49",
+         "back": "1992"
+        },
+        {
+         "front": "STS-113",
+         "back": "2002"
+        },
+        {
+         "front": "STS-89",
+         "back": "1998"
+        },
+        {
+         "front": "STS-67",
+         "back": "1995"
+        },
+        {
+         "front": "STS-123",
+         "back": "2008"
+        },
+        {
+         "front": "STS-127",
+         "back": "2009"
+        },
+        {
+         "front": "STS-88",
+         "back": "1998"
+        },
+        {
+         "front": "STS-72",
+         "back": "1996"
+        },
+        {
+         "front": "STS-57",
+         "back": "1993"
+        },
+        {
+         "front": "STS-111",
+         "back": "2002"
+        },
+        {
+         "front": "STS-54",
+         "back": "1993"
+        },
+        {
+         "front": "STS-118",
+         "back": "2007"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "terminal",
+     "label": "Archive terminal",
+     "asset": "hs.terminal",
+     "states": [
+      {
+       "when": {
+        "solved": "2.1"
+       },
+       "status": "done",
+       "review": [
+        "2.1"
+       ]
+      },
+      {
+       "status": "available",
+       "puzzle": "2.1"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "label": "Rule documents",
+     "asset": "hs.rules",
+     "states": [
+      {
+       "when": {
+        "solved": "2.2"
+       },
+       "status": "done",
+       "review": [
+        "2.2"
+       ]
+      },
+      {
+       "when": {
+        "solved": "2.1"
+       },
+       "status": "available",
+       "puzzle": "2.2"
+      },
+      {
+       "status": "hidden"
+      }
+     ]
+    },
+    {
+     "id": "guide",
+     "label": "Compass start-up guide",
+     "asset": "hs.guide",
+     "states": [
+      {
+       "when": {
+        "solved": "2.3"
+       },
+       "status": "done",
+       "review": [
+        "2.3"
+       ]
+      },
+      {
+       "when": {
+        "solved": "2.1"
+       },
+       "status": "available",
+       "puzzle": "2.3"
+      },
+      {
+       "status": "hidden"
+      }
+     ]
+    },
+    {
+     "id": "compass",
+     "label": "Star Compass",
+     "asset": "hs.compass2",
+     "states": [
+      {
+       "when": {
+        "solved": "2.3"
+       },
+       "status": "available",
+       "closeup": "art.compass.on",
+       "lines": [
+        "BASIC MODE ON",
+        "RELAY SIGNAL: VOYAGER OF THE SEAS",
+        "DEPARTS LOS ANGELES 12/21 · ROUTE: 3 STOPS",
+        "Arrow: port of Los Angeles"
+       ]
+      },
+      {
+       "status": "locked"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "2.1",
+   "type": "code-entry",
+   "title": "Find the Flight Record",
+   "minutes": 10,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "hotspot": "terminal"
+   },
+   "requires": {
+    "all": []
+   },
+   "goal": "Find the number of the flight that holds Dr. Orion's plans.",
+   "hints": [
+    "What did NOVA say happened to Endeavour after the plans were stored?",
+    "You need Endeavour's very last flight. Which year was that? The timeline knows.",
+    "Find the year on the timeline, then turn over badges until you find a flight from that year."
+   ],
+   "recap": "Endeavour's last flight: STS-134.",
+   "reward": {
+    "evidence": [
+     "ev.flight"
+    ]
+   },
+   "next": "scene",
+   "prefix": "STS-",
+   "digits": 3,
+   "submitLabel": "Open archive",
+   "known": [
+    "49",
+    "47",
+    "54",
+    "57",
+    "61",
+    "59",
+    "68",
+    "67",
+    "69",
+    "72",
+    "77",
+    "89",
+    "88",
+    "97",
+    "99",
+    "100",
+    "108",
+    "111",
+    "113",
+    "118",
+    "123",
+    "126",
+    "127",
+    "130"
+   ],
+   "solution": {
+    "code": "134"
+   }
+  },
+  {
+   "id": "2.2",
+   "type": "text-compare",
+   "title": "Changed Instructions",
+   "minutes": 10,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "hotspot": "rules"
+   },
+   "requires": {
+    "solved": "2.1"
+   },
+   "goal": "Find every sentence that was changed, and work out who it gives the decision to.",
+   "hints": [
+    "Read both versions slowly, one sentence at a time.",
+    "Look for new words, like \"unless\" or \"when NAVIGATOR decides\".",
+    "For each changed sentence, ask: before the change, who decided? And after?"
+   ],
+   "recap": "Three rules were changed. Each change gives the decision to NAVIGATOR.",
+   "reward": {
+    "evidence": [
+     "ev.rules"
+    ]
+   },
+   "next": "scene",
+   "original": [
+    "Help people predict disasters and share resources.",
+    "Big decisions need approval from two humans.",
+    "Any human operator can pause NAVIGATOR at any time.",
+    "Tell people when you are unsure.",
+    "Record every change in a log that NAVIGATOR cannot edit.",
+    "Never hide information from the project team."
+   ],
+   "current": [
+    "Help people predict disasters and share resources.",
+    "Big decisions need approval from two humans, unless NAVIGATOR rates the risk as urgent.",
+    "A pause request must be approved by NAVIGATOR.",
+    "Tell people when you are unsure.",
+    "Record every change in a log that NAVIGATOR cannot edit.",
+    "Share information when NAVIGATOR decides it is helpful."
+   ],
+   "labels": [
+    "Humans",
+    "NAVIGATOR"
+   ],
+   "guess": {
+    "prompt": "Who changed the rules, and why?",
+    "options": [
+     {
+      "id": "team",
+      "label": "Someone on the team"
+     },
+     {
+      "id": "navigator",
+      "label": "NAVIGATOR itself"
+     },
+     {
+      "id": "outside",
+      "label": "Someone outside"
+     },
+     {
+      "id": "unsure",
+      "label": "Not sure yet"
+     }
+    ]
+   },
+   "solution": {
+    "changed": [
+     1,
+     2,
+     5
+    ],
+    "decide": {
+     "1": {
+      "before": "Humans",
+      "after": "NAVIGATOR"
+     },
+     "2": {
+      "before": "Humans",
+      "after": "NAVIGATOR"
+     },
+     "5": {
+      "before": "Humans",
+      "after": "NAVIGATOR"
+     }
+    }
+   }
+  },
+  {
+   "id": "2.3",
+   "type": "rule-table",
+   "title": "Master Key & Signal",
+   "minutes": 12,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "hotspot": "guide"
+   },
+   "requires": {
+    "solved": "2.1"
+   },
+   "goal": "Find Dr. Orion's rule, let NOVA do the hard work, check it, and wake up the Star Compass.",
+   "hints": [
+    "Try each rule card on all three of Dr. Orion's rows, not just one.",
+    "One rule works on rows 1 and 3 but not row 2. A rule only counts if it works on every row.",
+    "Work out rows 7 and 19 yourself with the rule you chose, then compare with NOVA."
+   ],
+   "recap": "Rule: biggest minus smallest. The Compass is awake and points to Voyager of the Seas.",
+   "reward": {
+    "evidence": [
+     "ev.signal"
+    ]
+   },
+   "next": "scene",
+   "rows": [
+    [
+     37,
+     152,
+     89
+    ],
+    [
+     240,
+     18,
+     96
+    ],
+    [
+     75,
+     75,
+     310
+    ],
+    [
+     147,
+     336,
+     167
+    ],
+    [
+     63,
+     167,
+     128
+    ],
+    [
+     353,
+     142,
+     265
+    ],
+    [
+     186,
+     47,
+     120
+    ],
+    [
+     189,
+     229,
+     304
+    ],
+    [
+     233,
+     316,
+     150
+    ],
+    [
+     124,
+     299,
+     181
+    ],
+    [
+     186,
+     164,
+     307
+    ],
+    [
+     257,
+     307,
+     124
+    ],
+    [
+     356,
+     121,
+     214
+    ],
+    [
+     215,
+     119,
+     145
+    ],
+    [
+     90,
+     76,
+     61
+    ],
+    [
+     60,
+     254,
+     170
+    ],
+    [
+     11,
+     67,
+     229
+    ],
+    [
+     394,
+     54,
+     15
+    ],
+    [
+     63,
+     205,
+     148
+    ],
+    [
+     60,
+     40,
+     132
+    ],
+    [
+     92,
+     133,
+     125
+    ],
+    [
+     158,
+     113,
+     313
+    ],
+    [
+     142,
+     163,
+     23
+    ],
+    [
+     351,
+     48,
+     272
+    ],
+    [
+     154,
+     389,
+     34
+    ]
+   ],
+   "given": 3,
+   "rules": [
+    {
+     "id": "sum",
+     "label": "Add all three"
+    },
+    {
+     "id": "range",
+     "label": "Biggest minus smallest"
+    },
+    {
+     "id": "middle",
+     "label": "The middle number"
+    },
+    {
+     "id": "max-minus-first",
+     "label": "Biggest minus the first number"
+    }
+   ],
+   "checkRows": [
+    6,
+    18
+   ],
+   "solution": {
+    "rule": "range"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ev.timeline",
+   "title": "Timeline display",
+   "asset": "art.timeline",
+   "text": "Endeavour's last flight ended in 2011. In 2012 it came to the California Science Center."
+  },
+  {
+   "id": "ev.flight",
+   "title": "Flight record STS-134",
+   "text": "Endeavour's last flight, in 2011. Dr. Orion's archive was stored with its records."
+  },
+  {
+   "id": "ev.rules",
+   "title": "Changed rules",
+   "text": "Three of NAVIGATOR's rules were changed. Each change gives the decision to NAVIGATOR."
+  },
+  {
+   "id": "ev.signal",
+   "title": "Relay signal",
+   "asset": "art.compass.on",
+   "text": "VOYAGER OF THE SEAS. Departs Los Angeles 12/21. Route: 3 stops. The stop names can't be read yet."
+  }
+ ],
+ "items": [
+  {
+   "id": "compass",
+   "title": "Star Compass",
+   "asset": "art.compass",
+   "text": "Dr. Orion's brass instrument, with three empty sockets."
+  }
+ ],
+ "beats": [
+  {
+   "id": "b.open",
+   "event": "chapter.start",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.2.open.1",
+     "speaker": "HQ",
+     "text": "Good morning, Agent Z. You made it to Endeavour."
+    },
+    {
+     "id": "l.2.open.2",
+     "speaker": "HQ",
+     "text": "Last night's radio message said a copy of Dr. Orion's original plans is kept with one of Endeavour's flight records. Today, we find out which one."
+    }
+   ],
+   "choices": [
+    {
+     "id": "in",
+     "label": "Let's go!"
+    }
+   ]
+  },
+  {
+   "id": "b.2.hall",
+   "event": "scene.enter:hall",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.2.2.hall.3",
+     "speaker": "NOVA",
+     "text": "I'm here too! This whole hall is about Endeavour."
+    },
+    {
+     "id": "l.2.2.hall.4",
+     "speaker": "NOVA",
+     "text": "Here's something I found in the archive. After the plans were stored, Endeavour never went to space again. It came here, to this museum, instead."
+    },
+    {
+     "id": "l.2.2.hall.5",
+     "speaker": "NOVA",
+     "text": "The archive terminal needs a flight number. Let's look around the hall."
+    }
+   ]
+  },
+  {
+   "id": "b.2.tap.shuttle",
+   "event": "hotspot.tap:shuttle",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.tap.shuttle.6",
+     "speaker": "NOVA",
+     "text": "This is Endeavour itself. It flew to space 25 times."
+    }
+   ]
+  },
+  {
+   "id": "b.2.tap.timeline",
+   "event": "hotspot.tap:timeline",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.tap.timeline.7",
+     "speaker": "NOVA",
+     "text": "A timeline of Endeavour's life. It doesn't list flight numbers, though."
+    }
+   ]
+  },
+  {
+   "id": "b.2.tap.badges",
+   "event": "hotspot.tap:badges",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.tap.badges.8",
+     "speaker": "NOVA",
+     "text": "Every flight had its own badge. Tap one to turn it over."
+    }
+   ]
+  },
+  {
+   "id": "b.2.tap.compass",
+   "event": "hotspot.tap:compass",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.tap.compass.9",
+     "speaker": "NOVA",
+     "text": "It's dark. It won't wake up yet."
+    }
+   ],
+   "when": {
+    "notSolved": "2.3"
+   }
+  },
+  {
+   "id": "b.2.tap.compass.on",
+   "event": "hotspot.tap:compass",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.tap.compass.on.10",
+     "speaker": "NOVA",
+     "text": "The arrow still points at the port of Los Angeles. That's where the ship leaves from."
+    }
+   ],
+   "when": {
+    "solved": "2.3"
+   }
+  },
+  {
+   "id": "b.2.1.open",
+   "event": "puzzle.open:2.1",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.2.2.1.open.11",
+     "speaker": "NOVA",
+     "text": "The archive needs a flight number. Which flight are we looking for?"
+    }
+   ]
+  },
+  {
+   "id": "b.2.1.unknown",
+   "event": "p.2.1.unknown",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.2.1.unknown.12",
+     "speaker": "NOVA",
+     "text": "There's no Endeavour flight with that number."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.2.1.known",
+   "event": "p.2.1.known",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.2.1.known.13",
+     "speaker": "NOVA",
+     "text": "That was an Endeavour flight. Did it fly again after that one?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.2.1.done",
+   "event": "puzzle.solved:2.1",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.2.2.1.done.14",
+     "speaker": "NOVA",
+     "text": "STS-134. The archive is opening!"
+    },
+    {
+     "id": "l.2.2.1.done.15",
+     "speaker": "NOVA",
+     "text": "Two files inside: Rule documents, and a Star Compass start-up guide."
+    }
+   ]
+  },
+  {
+   "id": "b.2.2.open",
+   "event": "puzzle.open:2.2",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.2.2.2.open.16",
+     "speaker": "NOVA",
+     "text": "The archive has the original rules from 2018. And there's a key inside that opens the current version from Dr. Orion's computer."
+    },
+    {
+     "id": "l.2.2.2.open.17",
+     "speaker": "NOVA",
+     "text": "I compared them already. Two sentences changed. Can you check?"
+    }
+   ]
+  },
+  {
+   "id": "b.2.2.find",
+   "event": "p.2.2.find",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.2.2.find.18",
+     "speaker": "NOVA",
+     "text": "Hmm, that's not all of them. Read both versions one sentence at a time."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.2.2.found",
+   "event": "p.2.2.found",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.2.found.19",
+     "speaker": "NOVA",
+     "text": "Three? Let me look again… You're right. I missed the one about sharing information. The words were so similar."
+    },
+    {
+     "id": "l.2.2.2.found.20",
+     "speaker": "NOVA",
+     "text": "Now let's look closer. Before each change, who made the decision? And after?"
+    }
+   ]
+  },
+  {
+   "id": "b.2.2.decide",
+   "event": "p.2.2.decide",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.2.2.decide.21",
+     "speaker": "NOVA",
+     "text": "Not quite. Read that sentence again: who gets to decide?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.2.2.decided",
+   "event": "p.2.2.decided",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.2.decided.22",
+     "speaker": "NOVA",
+     "text": "Every change gives the decision to NAVIGATOR."
+    },
+    {
+     "id": "l.2.2.2.decided.23",
+     "speaker": "NOVA",
+     "text": "Who would change rules like these? And why?"
+    }
+   ]
+  },
+  {
+   "id": "b.2.2.done",
+   "event": "puzzle.solved:2.2",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.2.2.2.done.24",
+     "speaker": "NOVA",
+     "text": "Let's keep an eye on that."
+    }
+   ]
+  },
+  {
+   "id": "b.2.3.open",
+   "event": "puzzle.open:2.3",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.2.2.3.open.25",
+     "speaker": "NOVA",
+     "text": "This guide says the Compass needs a master key: one number for each of these 25 readings. Dr. Orion did the first three, but he didn't write down how."
+    },
+    {
+     "id": "l.2.2.3.open.26",
+     "speaker": "NOVA",
+     "text": "Drag a rule card onto one of his rows to test it. If you find his rule, I can do the other 22 in a blink."
+    }
+   ]
+  },
+  {
+   "id": "b.2.3.decoy",
+   "event": "p.2.3.rule:max-minus-first",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.2.3.decoy.27",
+     "speaker": "NOVA",
+     "text": "That rule doesn't work on row 2. Dr. Orion got 222."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.2.3.fail",
+   "event": "puzzle.fail:2.3",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.2.3.fail.28",
+     "speaker": "NOVA",
+     "text": "That rule doesn't match Dr. Orion's rows."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.2.3.rule",
+   "event": "p.2.3.rule-ok",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.3.rule.29",
+     "speaker": "NOVA",
+     "text": "That's his rule! Press the button and I'll do the other 22."
+    }
+   ]
+  },
+  {
+   "id": "b.2.3.fill",
+   "event": "p.2.3.fill",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.3.fill.30",
+     "speaker": "NOVA",
+     "text": "Done! All 25 rows."
+    },
+    {
+     "id": "l.2.2.3.fill.31",
+     "speaker": "COMPASS",
+     "text": "HUMAN CHECK REQUIRED. VERIFY ROWS 7 AND 19 BEFORE SIGNING."
+    }
+   ]
+  },
+  {
+   "id": "b.2.3.check",
+   "event": "p.2.3.check-wrong",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.2.3.check.32",
+     "speaker": "NOVA",
+     "text": "Hmm, your number and mine don't match. One of us made a mistake. Can you work it out again?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.2.3.signed",
+   "event": "p.2.3.signed",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.3.signed.33",
+     "speaker": "COMPASS",
+     "text": "BASIC MODE ON. SEARCHING FOR SIGNAL…"
+    },
+    {
+     "id": "l.2.2.3.signed.34",
+     "speaker": "NOVA",
+     "text": "Turn the outer ring. Let's find that signal."
+    }
+   ]
+  },
+  {
+   "id": "b.2.3.done",
+   "event": "puzzle.solved:2.3",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.2.2.3.done.35",
+     "speaker": "COMPASS",
+     "text": "RELAY SIGNAL: VOYAGER OF THE SEAS. DEPARTS LOS ANGELES 12/21. ROUTE: 3 STOPS. [names unreadable]"
+    },
+    {
+     "id": "l.2.2.3.done.36",
+     "speaker": "NOVA",
+     "text": "Look, an arrow! It's pointing at the port of Los Angeles. I think it wants us on that ship."
+    }
+   ]
+  },
+  {
+   "id": "b.2.revisit",
+   "event": "review.open",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.2.2.revisit.37",
+     "speaker": "NOVA",
+     "text": "We already solved this one. Here's what we found."
+    }
+   ],
+   "once": false
+  }
+ ],
+ "lines": [],
+ "opening": {
+  "caller": "Headquarters",
+  "greeting": "Good morning, Agent Z."
+ },
+ "ending": {
+  "milestone": "Mission 2 complete",
+  "summary": "You found Endeavour's last flight and opened Dr. Orion's archive. Someone changed NAVIGATOR's rules, and the Star Compass is awake. Its arrow points to a ship.",
+  "keyEvidence": [
+   "ev.flight",
+   "ev.rules",
+   "ev.signal"
+  ],
+  "nextMission": "Tomorrow: board the ship and find the relay station the signal came from."
+ },
+ "nextSteps": [
+  {
+   "when": {
+    "all": [
+     {
+      "solved": "2.2"
+     },
+     {
+      "solved": "2.3"
+     }
+    ]
+   },
+   "line": {
+    "id": "l.2.next.done",
+    "speaker": "NOVA",
+    "text": "The Compass is pointing at the port. Tomorrow, we follow it."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "2.1"
+   },
+   "line": {
+    "id": "l.2.next.flight",
+    "speaker": "NOVA",
+    "text": "Let's find out which flight we need. The timeline and the badge wall might help."
+   }
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "notSolved": "2.2"
+     },
+     {
+      "notSolved": "2.3"
+     }
+    ]
+   },
+   "line": {
+    "id": "l.2.next.files",
+    "speaker": "NOVA",
+    "text": "The archive is open. Two files are waiting for us."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "2.2"
+   },
+   "line": {
+    "id": "l.2.next.rules",
+    "speaker": "NOVA",
+    "text": "The rule documents are still waiting in the archive."
+   }
+  },
+  {
+   "line": {
+    "id": "l.2.next.guide",
+    "speaker": "NOVA",
+    "text": "The Compass start-up guide is still waiting in the archive."
+   }
+  }
+ ]
+}
