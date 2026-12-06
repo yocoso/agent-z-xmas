@@ -1,14 +1,94 @@
 {
-  "chapters": [
-    { "id": "day-01", "day": 1, "date": "2026-12-19", "title": "The Intercepted Message", "context": "Drive: San Jose to Los Angeles", "status": "playable" },
-    { "id": "day-02", "day": 2, "date": "2026-12-20", "context": "California Science Center", "status": "planned" },
-    { "id": "day-03", "day": 3, "date": "2026-12-21", "context": "Embarkation day", "status": "planned" },
-    { "id": "day-04", "day": 4, "date": "2026-12-22", "context": "Sea day", "status": "planned" },
-    { "id": "day-05", "day": 5, "date": "2026-12-23", "context": "Cabo San Lucas", "status": "planned" },
-    { "id": "day-06", "day": 6, "date": "2026-12-24", "context": "Mazatlán", "status": "planned" },
-    { "id": "day-07", "day": 7, "date": "2026-12-25", "context": "Puerto Vallarta", "status": "planned" },
-    { "id": "day-08", "day": 8, "date": "2026-12-26", "context": "Sea day", "status": "planned" },
-    { "id": "day-09", "day": 9, "date": "2026-12-27", "context": "Sea day", "status": "planned" },
-    { "id": "day-10", "day": 10, "date": "2026-12-28", "context": "Drive: Los Angeles to San Jose", "status": "planned" }
-  ]
+ "chapters": [
+  {
+   "id": "day-01",
+   "day": 1,
+   "date": "2026-12-19",
+   "title": "The Missing Scientist",
+   "context": "Drive: San Jose to Los Angeles",
+   "status": "playable",
+   "briefing": "Dr. Orion is missing. Search his office and find out what he was working on."
+  },
+  {
+   "id": "day-02",
+   "day": 2,
+   "date": "2026-12-20",
+   "title": "The Endeavour Archive",
+   "context": "California Science Center",
+   "status": "planned",
+   "briefing": "Visit the space shuttle Endeavour at the California Science Center and find out which flight has the original plans."
+  },
+  {
+   "id": "day-03",
+   "day": 3,
+   "date": "2026-12-21",
+   "title": "The Mobile Relay Station",
+   "context": "Embarkation day",
+   "status": "planned",
+   "briefing": "Board the ship and find the relay station the signal came from. Connect to it and see who answers."
+  },
+  {
+   "id": "day-04",
+   "day": 4,
+   "date": "2026-12-22",
+   "title": "The Broken Compass",
+   "context": "Sea day",
+   "status": "planned",
+   "briefing": "The brass instrument stopped working overnight. Find out what broke, fix it, and get the signals back."
+  },
+  {
+   "id": "day-05",
+   "day": 5,
+   "date": "2026-12-23",
+   "title": "EARTH: Where the Land Ends",
+   "context": "Cabo San Lucas",
+   "status": "planned",
+   "briefing": "Go ashore at the first location and check it with your own eyes. Don't trust the map alone."
+  },
+  {
+   "id": "day-06",
+   "day": 6,
+   "date": "2026-12-24",
+   "title": "TIME: The City That Remembers",
+   "context": "Mazatlán",
+   "status": "planned",
+   "briefing": "In the old town, find the place from the clue and check its history on the spot."
+  },
+  {
+   "id": "day-07",
+   "day": 7,
+   "date": "2026-12-25",
+   "title": "LIFE: The Balance of Nature",
+   "context": "Puerto Vallarta",
+   "status": "planned",
+   "briefing": "Watch the sea life closely. What you see will unlock the last location."
+  },
+  {
+   "id": "day-08",
+   "day": 8,
+   "date": "2026-12-26",
+   "title": "The Conflicting Commands",
+   "context": "Sea day",
+   "status": "planned",
+   "briefing": "You have all three pieces now, and two different requests are waiting. Check the evidence before you decide anything."
+  },
+  {
+   "id": "day-09",
+   "day": 9,
+   "date": "2026-12-27",
+   "title": "The Scientist Returns",
+   "context": "Sea day",
+   "status": "planned",
+   "briefing": "Put everything together and open a channel nobody else can hear. Someone may be waiting on the other side."
+  },
+  {
+   "id": "day-10",
+   "day": 10,
+   "date": "2026-12-28",
+   "title": "The Solar Storm Crisis",
+   "context": "Drive: Los Angeles to San Jose",
+   "status": "planned",
+   "briefing": "The storm warning has started. Check the forecast, find the mistake in the plan, and decide who stays in charge."
+  }
+ ]
 }

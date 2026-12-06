@@ -9,7 +9,8 @@
 import type { HotspotStatus, Line, PlayMode, Puzzle } from './chapter'
 
 /** A puzzle as the UI sees it: everything except the answer. */
-export type PublicPuzzle<T extends Puzzle = Puzzle> = Omit<T, 'solution' | 'hints' | 'reward' | 'next' | 'requires'>
+/** A puzzle as the UI sees it: no answer, hints, rewards, unlock rules or recap (the recap is the answer in words). */
+export type PublicPuzzle<T extends Puzzle = Puzzle> = Omit<T, 'solution' | 'hints' | 'reward' | 'next' | 'requires' | 'recap'>
 
 export interface HotspotView {
   id: string
@@ -65,17 +66,25 @@ export interface PuzzleContext {
    * Widgets show only the controls for the current step.
    */
   stage?: string
+  /**
+   * The last check failed and the draft has not changed since. Widgets can mark the answer as wrong
+   * (1.2: red PIN box); it clears as soon as the player edits the draft.
+   */
+  rejected?: boolean
 }
 
 export interface ViewModel {
   chapterId: string
-  topBar: { title: string; place: string; journalNew: number; mode: PlayMode }
+  /** `progress`: puzzles solved in this chapter, for the mission button and the mission list. */
+  topBar: { title: string; place: string; journalNew: number; mode: PlayMode; progress: { solved: number; total: number } }
   scene: { id: string; art: string; hotspots: HotspotView[] }
   /** While set, show the ringing incoming-call screen with an Answer button that sends `answerCall`. */
   incomingCall: { caller: string; greeting: string } | null
   /** When set, the main area shows this puzzle instead of the scene art. */
   puzzle: PuzzleView | null
   /** When set, the main area shows a close-up card (photo, binder…). */
+  /** Recap of solved puzzles, shown when the player taps a finished object (e.g. the unlocked computer). */
+  review: { title: string; items: { puzzleId: string; title: string; recap: string }[] } | null
   closeup: {
     asset: string
     title: string
@@ -94,8 +103,11 @@ export interface ViewModel {
   bottomBar: { hint: boolean }
   /** Shown once after a solve: reward cards to acknowledge. */
   rewardCards: { title: string; text: string; asset?: string }[]
-  /** Chapter-end milestone card: what was found today and the next mission. Null until the chapter ends. */
-  milestone: { title: string; evidence: { title: string; asset?: string }[]; nextMission: string } | null
+  /**
+   * Chapter-end page: what happened today, what was found, the next mission. Null until the chapter ends and its
+   * last lines have played, and again after the player closes it with `closeMilestone` (back to the room).
+   */
+  milestone: { title: string; summary: string; evidence: { title: string; text: string; asset?: string }[]; nextMission: string } | null
 }
 
 export interface JournalCard { id: string; title: string; text: string; asset?: string }
@@ -117,6 +129,10 @@ export type Action =
   | { type: 'draft'; puzzleId: string; draft: unknown }
   | { type: 'submit'; puzzleId: string }
   | { type: 'acknowledgeRewards' }
+  /** Close the chapter-end page and go back to the room. */
+  | { type: 'closeMilestone' }
+  /** Show the chapter-end page again (from the mission list). */
+  | { type: 'openMilestone' }
   | { type: 'openJournal' }
   | { type: 'setMode'; mode: PlayMode }
   /** Parent panel only: mark a puzzle solved (and anything it needs), giving its rewards. */

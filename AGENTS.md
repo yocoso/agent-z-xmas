@@ -11,6 +11,8 @@ Two AI agents work in this repo with separate areas. Stay inside yours.
 | Story, puzzle data, answers, dialogue, unlocks, saves, engine, tests | Logic side (Claude Code) | `docs/chapters/`, `content/` (except asset paths and hotspot rects), `src/contracts/`, `src/engine/`, `tests/` |
 | Layout, widgets, styling, images, hotspot positions | UI side (Codex) | `src/ui/`, `src/assets/`, `src/style.css`, `docs/ui/`, `docs/art/`, file paths and `rect` values in `content/assets.json` |
 
+- **To build a new chapter, follow `docs/CHAPTER_PLAYBOOK.md`** (script template, puzzle-type patterns, the mistakes the parent already corrected in Chapter 1).
+- **UI rules and parent preferences live in `docs/UI_GUIDELINES.md`.** Both sides read it before building or changing any screen or puzzle, and both add what they learn to it (one shared file, no copies).
 - The contract between the two is `src/contracts/view.ts` (what the UI renders and sends back) and `src/contracts/chapter.ts` (content types). Only the logic side changes contracts. The UI side asks for changes in `docs/handoff.md`.
 - If you are Codex: start with `docs/ui/ch01-ui-spec.md` and `docs/art/ch01-art-brief.md`, and build against `content/ch01/fixtures/views.json`. Keep the existing visual style. Never put answer checking, unlock rules or dialogue text in UI code.
 - Both sides log handoffs, requests and finished work in `docs/handoff.md`, newest first.

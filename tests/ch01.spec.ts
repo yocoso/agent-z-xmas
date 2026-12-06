@@ -25,6 +25,17 @@ async function submit(page: Page) {
   await acknowledgeRewards(page)
 }
 
+/** Drag a 1.5 piece onto the row at `index`, with the pointer (the list reorders live). */
+async function dragTo(page: Page, piece: string, index: number) {
+  const from = await id(page, `piece-${piece}`).boundingBox()
+  const to = await page.locator(`.ch-reorder li[data-index="${index}"]`).boundingBox()
+  await page.mouse.move(from!.x + 30, from!.y + from!.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(from!.x + 30, from!.y + from!.height / 2 + 10, { steps: 3 })
+  await page.mouse.move(to!.x + 60, to!.y + to!.height / 2, { steps: 10 })
+  await page.mouse.up()
+}
+
 async function look(page: Page, hotspot: string) {
   await id(page, `hotspot-${hotspot}`).click()
   if (await id(page, 'closeup-close').isVisible()) await id(page, 'closeup-close').click()
@@ -46,14 +57,13 @@ test('plays Chapter 1 from the opening call to the milestone', async ({ page }) 
   // 1.1 Office search: look around, flip the photo, then sort NOVA's summary
   await id(page, 'hotspot-photo').click()
   await id(page, 'closeup-flip').click()
-  await expect(page.getByText('Year one of our new project')).toBeVisible()
+  await expect(page.getByText('On the back: "Year one of our new project')).toBeVisible()
   await id(page, 'closeup-close').click()
   for (const h of ['calendar', 'plaque', 'coffee', 'bookshelf', 'radio']) await look(page, h)
   await id(page, 'hotspot-summary').click()
   const buckets: Record<string, string> = { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }
   for (const [item, bucket] of Object.entries(buckets)) {
-    await id(page, `sort-item-${item}`).click()
-    await id(page, `sort-bucket-${bucket}`).click()
+    await id(page, `sort-item-${item}`).getByTestId(`sort-bucket-${bucket}`).click()
   }
   await submit(page)
 
@@ -70,7 +80,7 @@ test('plays Chapter 1 from the opening call to the milestone', async ({ page }) 
   await id(page, 'evidence-slot-2').click()
   await id(page, 'evidence-card-ev.calendar').click()
   await id(page, 'verify').click()
-  await page.getByRole('button', { name: 'Select Voyager' }).click()
+  await id(page, 'folder-P-12').click()
   await submit(page)
 
   // The journal works outside puzzles too (needed for the safe)
@@ -82,10 +92,8 @@ test('plays Chapter 1 from the opening call to the milestone', async ({ page }) 
   await id(page, 'hotspot-wallscreen').click()
   for (const n of ['hub', 'workshop', 'hub', 'comms', 'control', 'exit']) await id(page, `route-node-${n}`).click()
   await submit(page)
-  for (const [piece, slot] of [['B', 1], ['D', 2], ['E', 3], ['A', 4], ['C', 5]] as const) {
-    await id(page, `piece-${piece}`).click()
-    await id(page, `slot-${slot}`).click()
-  }
+  // Drag each piece to its place in the list (pieces start as A B C D E)
+  for (const [piece, place] of [['B', 0], ['D', 1], ['E', 2], ['A', 3], ['C', 4]] as const) await dragTo(page, piece, place)
   await submit(page)
 
   // Take the binder
@@ -113,12 +121,21 @@ test('plays Chapter 1 from the opening call to the milestone', async ({ page }) 
   await submit(page)
   await id(page, 'museum-csc').click()
   await submit(page)
+  // The final reveal plays first; the chapter-end page follows when it is done
+  await expect(page.getByText(/Automatic message/)).toBeVisible()
+  await skipDialogue(page)
 
   // Milestone
-  await expect(page.getByRole('heading', { name: 'Mission 1 complete' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Mission 1 complete/ })).toBeVisible()
   await expect(page.getByText(/California Science Center/)).toBeVisible()
 
   // Progress survives a reload
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Mission 1 complete' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Mission 1 complete/ })).toBeVisible()
+
+  // Back to the office: the page closes for good and the finished objects show their recaps
+  await id(page, 'milestone-continue').click()
+  await expect(page.getByRole('heading', { name: /Mission 1 complete/ })).toHaveCount(0)
+  await id(page, 'hotspot-radio').click()
+  await expect(page.getByText('Frequency: 89.7 MHz, the research network.')).toBeVisible()
 })

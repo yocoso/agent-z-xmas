@@ -113,6 +113,16 @@ describe('chapter 1 engine: full playthrough', () => {
     expect(g.save.solved).toHaveLength(9)
     expect(g.view.milestone?.title).toBe('Mission 1 complete')
     expect(g.view.milestone?.nextMission).toMatch(/California Science Center/)
+    expect(g.view.milestone?.evidence.every(e => e.text)).toBe(true)
+    // Back to the office: the page closes for good and NOVA says the office is done
+    g.do({ type: 'closeMilestone' })
+    expect(g.view.milestone).toBeNull()
+    expect(g.view.dialogue.current?.text).toBe("We've solved everything in this office. Great work, Agent Z.")
+    g.do({ type: 'tapHotspot', id: 'radio' })
+    expect(g.view.review?.items.map(i => i.puzzleId)).toEqual(['1.7', '1.8', '1.9'])
+    // From the mission list: the report opens again
+    g.do({ type: 'back' }, { type: 'openMilestone' })
+    expect(g.view.milestone?.title).toBe('Mission 1 complete')
   })
 
   it('keeps the journal available on every screen, with the photo back once flipped', () => {
@@ -162,6 +172,69 @@ describe('chapter 1 engine: dialogue', () => {
     expect(g.view.dialogue.current!.text).toBe('Still half full. He really did leave in a hurry.')
   })
 
+  it('answers a check right away, even in the middle of the puzzle intro', () => {
+    const g = throughOffice().tap('summary')
+    g.draft('1.1', { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }).submit('1.1')
+    g.do({ type: 'tapHotspot', id: 'computer' })
+    expect(g.view.dialogue.current!.text).toMatch(/^The computer wants a four-digit password/)
+    // Wrong PIN while NOVA is still on her first intro line: the failure line plays now
+    g.do({ type: 'draft', puzzleId: '1.2', draft: { code: '1234', marks: {}, positions: {} } }, { type: 'submit', puzzleId: '1.2' })
+    expect(g.view.dialogue.current!.text).toMatch(/^Close\./)
+    expect(g.view.puzzle!.context.rejected).toBe(true)
+    g.do({ type: 'draft', puzzleId: '1.2', draft: { code: '1234', marks: { 0: 'out' }, positions: {} } })
+    expect(g.view.puzzle!.context.rejected).toBe(true)
+    g.do({ type: 'draft', puzzleId: '1.2', draft: { code: '123', marks: {}, positions: {} } })
+    expect(g.view.puzzle!.context.rejected).toBeUndefined()
+    // Right PIN: the rest of the 1.2 intro is dropped and the solved line comes next
+    g.do({ type: 'draft', puzzleId: '1.2', draft: { code: '5281', marks: {}, positions: {} } }, { type: 'submit', puzzleId: '1.2' })
+    expect(g.view.dialogue.current!.text).toMatch(/^We're in!/)
+    const upcoming = g.save.dialogue.lines.slice(g.save.dialogue.index).map(l => l.text)
+    expect(upcoming.some(t => t.startsWith('For each try'))).toBe(false)
+  })
+
+  it('replays a screen\'s lines on every visit and drops the unplayed lines of the screen left behind', () => {
+    const g = throughOffice().tap('summary')
+    g.draft('1.1', { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }).submit('1.1')
+    g.do({ type: 'tapHotspot', id: 'computer' })
+    expect(g.view.dialogue.current!.text).toMatch(/^The computer wants a four-digit password/)
+    // Leave halfway through the intro: back in the room NOVA says what is next, not the rest of the intro
+    g.do({ type: 'back' })
+    expect(g.view.dialogue.current!.text).toBe('Next: the computer wants its password.')
+    expect(g.save.dialogue.lines.some(l => l.text.startsWith('For each try'))).toBe(false)
+    // Come back: the intro plays again from the start, and the draft is kept
+    g.do({ type: 'tapHotspot', id: 'computer' }, { type: 'draft', puzzleId: '1.2', draft: { code: '52', marks: { 0: 'out' }, positions: {} } })
+    g.do({ type: 'back' }, { type: 'tapHotspot', id: 'computer' })
+    expect(g.view.dialogue.current!.text).toMatch(/^The computer wants a four-digit password/)
+    expect((g.view.puzzle!.draft as { code: string }).code).toBe('52')
+    // Close-ups say their line every time too
+    g.do({ type: 'back' }).tap('coffee').do({ type: 'closeCloseup' }).do({ type: 'tapHotspot', id: 'coffee' })
+    expect(g.view.dialogue.current!.text).toBe('Still half full. He really did leave in a hurry.')
+  })
+
+  it('recaps solved puzzles when a finished object is tapped, then says what is next', () => {
+    const g = throughOffice().tap('summary')
+    g.draft('1.1', { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }).submit('1.1')
+    g.tap('computer').draft('1.2', { code: '5281', marks: {}, positions: {} }).submit('1.2')
+    g.do({ type: 'event', name: 'puzzle.idle:1.3:30' }).listen().choose('check')
+    g.draft('1.3', { challenge: 'check', slots: ['ev.photo', 'ev.calendar'], greyed: [], pick: null }).event('p.1.3.verify')
+    g.draft('1.3', { challenge: 'check', slots: ['ev.photo', 'ev.calendar'], greyed: ['P-14'], pick: 'P-12' }).submit('1.3')
+    expect(g.view.review).toBeNull()
+    g.do({ type: 'tapHotspot', id: 'computer' })
+    expect(g.view.puzzle).toBeNull()
+    expect(g.view.review!.items.map(i => i.puzzleId)).toEqual(['1.2', '1.3'])
+    expect(g.view.review!.items[0].recap).toBe('Password: 5281.')
+    expect(g.view.dialogue.current!.text).toBe("We already solved this one. Here's what we found.")
+    g.do({ type: 'dialogueEnded', lineId: g.view.dialogue.current!.id })
+    expect(g.view.dialogue.current!.text).toBe("The wall screen is on. Let's find that deleted message.")
+    g.do({ type: 'back' })
+    expect(g.view.review).toBeNull()
+  })
+
+  it('never shows a recap for a puzzle that is not solved', () => {
+    const g = play().listen().choose('in')
+    for (const pz of ch.puzzles) expect(JSON.stringify(g.view)).not.toContain(pz.recap!)
+  })
+
   it('gives three hints at most, tagged by level', () => {
     const g = throughOffice().tap('summary')
     g.do({ type: 'hint' })
@@ -174,13 +247,6 @@ describe('chapter 1 engine: dialogue', () => {
     expect(g.save).toBe(before)
   })
 
-  it('says the "hint button" line once, on the third wrong try', () => {
-    const g = throughOffice().tap('summary')
-    g.draft('1.1', { s1: 'guess', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' })
-    g.submit('1.1').submit('1.1').submit('1.1')
-    expect(g.save.firedBeats).not.toContain('b.1.5.fail3')
-    expect(g.save.fails['1.1']).toBe(3)
-  })
 })
 
 describe('chapter 1 engine: branches', () => {
@@ -190,6 +256,18 @@ describe('chapter 1 engine: branches', () => {
     g.tap('computer').draft('1.2', { code: '5281', marks: {}, positions: {} }).submit('1.2')
     return g
   }
+
+  it('1.3 NOVA guesses once per visit, from the timer or a folder tap', () => {
+    const g = toFolders()
+    g.do({ type: 'event', name: 'puzzle.idle:1.3:30' })
+    expect(g.view.dialogue.current!.text).toMatch(/^Oh! I sorted them by date/)
+    const lines = g.save.dialogue.lines.length
+    g.do({ type: 'event', name: 'puzzle.idle:1.3:30' })
+    expect(g.save.dialogue.lines.length).toBe(lines)
+    // Leave and come back: the intro plays, and the guess can come again
+    g.do({ type: 'back' }, { type: 'tapHotspot', id: 'computer' }, { type: 'event', name: 'puzzle.idle:1.3:30' })
+    expect(g.view.dialogue.current!.text).toMatch(/^Oh! I sorted them by date/)
+  })
 
   it('1.3 rejects an irrelevant card and asks about the unflipped photo', () => {
     const g = play().listen().choose('in')
@@ -243,16 +321,58 @@ describe('chapter 1 engine: branches', () => {
     expect(g.view.puzzle?.context.items).not.toContain('binder')
   })
 
-  it('1.7 explains the top of the dial and the music station', () => {
+  it('1.7 plays a station as soon as the dial reaches it, and never gives the network away while turning', () => {
     const g = throughOffice().tap('summary')
     g.draft('1.1', { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }).submit('1.1')
-    g.tap('radio').draft('1.7', 101.5).event('p.1.7.listen')
+    g.tap('radio').draft('1.7', 101.5).listen()
     expect(g.spoken()).toContain("That's just the music station.")
-    expect(g.view.puzzle?.context.cue).toEqual({ sound: 'music', count: 1 })
-    g.draft('1.7', 89.7).event('p.1.7.listen')
-    expect(g.view.puzzle?.context.cue).toEqual({ sound: 'network', count: 2 })
-    g.draft('1.7', 108.0).event('p.1.7.listen')
-    expect(g.spoken().at(-1)).toBe('Nothing. This radio stops at 108.0. Remember the clock?')
+    expect(g.view.puzzle?.context.cue?.sound).toBe('music')
+    g.draft('1.7', 92.3)
+    expect(g.view.puzzle?.context.cue?.sound).toBe('weather')
+    expect(g.view.dialogue.current?.text).toBe('…cloudy tonight, with a light wind from the west…')
+    g.listen()
+    // Every other frequency is static, with no line, including the answer
+    const said = g.spoken().length
+    g.draft('1.7', 89.7)
+    expect(g.view.puzzle?.context.cue?.sound).toBe('static')
+    g.draft('1.7', 95.0)
+    expect(g.spoken().length).toBe(said)
+    expect(g.view.dialogue.current).toBeNull()
+    // Back to a station: it plays again
+    g.draft('1.7', 92.3)
+    expect(g.view.dialogue.current?.text).toBe('…cloudy tonight, with a light wind from the west…')
+    g.listen().draft('1.7', 108.0)
+    expect(g.view.dialogue.current?.text).toBe('Nothing. This radio stops at 108.0. Remember the clock?')
+  })
+
+  it('1.7 answers every wrong Tune in, with a special line for the ordinary stations', () => {
+    const g = throughOffice().tap('summary')
+    g.draft('1.1', { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }).submit('1.1')
+    g.tap('radio').draft('1.7', 95.0).listen()
+    for (let i = 0; i < 2; i++) {
+      g.do({ type: 'submit', puzzleId: '1.7' })
+      expect(g.view.dialogue.current?.text).toBe('Static…')
+      g.listen()
+    }
+    g.draft('1.7', 101.5).listen().do({ type: 'submit', puzzleId: '1.7' })
+    expect(g.view.dialogue.current?.text).toBe("That's one of the ordinary stations. The research network won't be there.")
+    expect(g.view.puzzle?.context.rejected).toBe(true)
+  })
+
+  it('1.2 says its failure line on every wrong PIN', () => {
+    const g = throughOffice().tap('summary')
+    g.draft('1.1', { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }).submit('1.1')
+    g.tap('computer')
+    for (const code of ['1234', '5678']) {
+      g.draft('1.2', { code, marks: {}, positions: {} }).do({ type: 'submit', puzzleId: '1.2' })
+      expect(g.view.dialogue.current?.text).toMatch(/^Close\./)
+      g.listen()
+    }
+  })
+
+  it('never sends a recap or answer inside an open puzzle', () => {
+    const g = throughOffice().tap('summary')
+    for (const pz of ch.puzzles) expect(JSON.stringify(g.view)).not.toContain(pz.recap!)
   })
 
   it('back keeps drafts, and reopening resumes the same step', () => {

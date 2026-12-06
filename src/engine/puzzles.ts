@@ -14,7 +14,8 @@ export function emptyDraft(p: Puzzle): unknown {
     case 'pin-deduction': return { code: '', marks: {}, positions: {} } satisfies Drafts['pin-deduction']
     case 'evidence-filter': return { challenge: null, slots: Array(p.slots).fill(null), greyed: [], pick: null } satisfies Drafts['evidence-filter']
     case 'graph-route': return [p.start] satisfies Drafts['graph-route']
-    case 'sequence': return Array(p.pieces.length).fill(null) satisfies Drafts['sequence']
+    // The pieces start in their authored (shuffled) order and are dragged into place
+    case 'sequence': return p.pieces.map(piece => piece.id) satisfies Drafts['sequence']
     case 'dial-lock': return '0'.repeat(p.dials) satisfies Drafts['dial-lock']
     case 'tuner': return p.min satisfies Drafts['tuner']
     case 'lookup-fill': return Array(p.groups.length).fill(null) satisfies Drafts['lookup-fill']
@@ -99,8 +100,12 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
       if (code === q.solution.code) return { ok: true }
       return { ok: false, reason: q.watchedCodes.includes(code) ? `code:${code}` : undefined }
     }
-    case 'tuner':
-      return { ok: same(draft as number, (p as TunerPuzzle).solution.frequency) }
+    case 'tuner': {
+      const q = p as TunerPuzzle
+      if (same(draft as number, q.solution.frequency)) return { ok: true }
+      // Tuning in to an ordinary station gets its own answer
+      return { ok: false, reason: q.stations.some(st => same(st.frequency, draft as number)) ? 'station' : undefined }
+    }
     case 'lookup-fill':
       return { ok: (draft as Drafts['lookup-fill']).join() === (p as LookupFillPuzzle).solution.values.join() }
     case 'grid-cipher': {

@@ -3,7 +3,7 @@ import raw from '../content/ch01/chapter.json'
 import type { Chapter } from '../src/contracts/chapter'
 import type { Action } from '../src/contracts/view'
 import { reduce, start } from '../src/engine/game'
-import { parentView, revealAnswer } from '../src/engine/parent'
+import { completeChapter, parentView, revealAnswer } from '../src/engine/parent'
 import type { Save } from '../src/engine/save'
 import { buildView } from '../src/engine/view'
 
@@ -65,5 +65,19 @@ describe('parent controls', () => {
     expect(revealAnswer(ch, '1.9')).toMatch(/^ENDEAVOUR, then California Science Center/)
     expect(revealAnswer(ch, '1.3')).toMatch(/P-12 Voyager/)
     for (const p of ch.puzzles) expect(revealAnswer(ch, p.id).length).toBeGreaterThan(0)
+  })
+})
+
+describe('debug: complete chapter', () => {
+  it('builds a save as if the chapter had been played to the end', () => {
+    const s = completeChapter(ch)
+    expect(s.solved.sort()).toEqual(ch.puzzles.map(p => p.id).sort())
+    expect(s.items.sort()).toEqual(['binder', 'compass'])
+    expect(s.flags).toContain('photo.flipped')
+    expect(s.evidence.length).toBeGreaterThanOrEqual(10)
+    expect(s.milestone).toBe(true)
+    const v = buildView(ch, s)
+    expect(v.milestone?.title).toBe('Mission 1 complete')
+    expect(v.rewardCards).toEqual([])
   })
 })

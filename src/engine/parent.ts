@@ -4,8 +4,8 @@
  * the puzzle solved; use the parentSkip action for that.
  */
 import type { Chapter, Puzzle } from '../contracts/chapter'
-import type { ParentView } from '../contracts/view'
-import { findPuzzle, holds } from './game'
+import type { Action, ParentView } from '../contracts/view'
+import { findPuzzle, holds, reduce, start } from './game'
 import type { Save } from './save'
 
 export function parentView(ch: Chapter, s: Save, hasBackup = false): ParentView {
@@ -58,4 +58,33 @@ function answerText(ch: Chapter, p: Puzzle): string {
     case 'grid-cipher':
       return `${p.solution.word}, then ${p.followUp.options.find(o => o.id === p.solution.followUp)?.label}`
   }
+}
+
+/**
+ * Debug: a save as if the chapter had been played to the end. Answers the call, opens every object (flipping
+ * and taking what can be flipped or taken, so the journal is full), marks every puzzle solved with its
+ * rewards, then opens the objects again for anything the puzzles unlocked (e.g. the binder).
+ */
+export function completeChapter(ch: Chapter, now = new Date()): Save {
+  let s = start(ch, now)
+  const act = (a: Action) => { s = reduce(ch, s, a, now) }
+  act({ type: 'answerCall' })
+  const choice = ch.beats.find(b => b.event === 'chapter.start')?.choices?.[0]
+  if (choice) act({ type: 'choose', optionId: choice.id })
+  const visitAll = () => {
+    for (const h of ch.scenes.flatMap(sc => sc.hotspots)) {
+      act({ type: 'tapHotspot', id: h.id })
+      if (s.closeup) {
+        act({ type: 'flipCloseup' })
+        act({ type: 'takeFromCloseup' })
+      }
+      act({ type: 'acknowledgeRewards' })
+      act({ type: 'back' })
+    }
+  }
+  visitAll()
+  for (const p of ch.puzzles) act({ type: 'parentSkip', puzzleId: p.id })
+  visitAll()
+  act({ type: 'acknowledgeRewards' })
+  return { ...s, milestone: true, rewardCards: [], dialogue: { ...s.dialogue, ended: true, browsing: false } }
 }

@@ -125,7 +125,9 @@
         "solved": "1.6"
        },
        "status": "done",
-       "closeup": "art.safe.open"
+       "review": [
+        "1.6"
+       ]
       },
       {
        "when": {
@@ -153,7 +155,11 @@
        "when": {
         "solved": "1.3"
        },
-       "status": "done"
+       "status": "done",
+       "review": [
+        "1.2",
+        "1.3"
+       ]
       },
       {
        "when": {
@@ -183,7 +189,11 @@
        "when": {
         "solved": "1.5"
        },
-       "status": "done"
+       "status": "done",
+       "review": [
+        "1.4",
+        "1.5"
+       ]
       },
       {
        "when": {
@@ -213,7 +223,12 @@
        "when": {
         "solved": "1.9"
        },
-       "status": "done"
+       "status": "done",
+       "review": [
+        "1.7",
+        "1.8",
+        "1.9"
+       ]
       },
       {
        "when": {
@@ -354,7 +369,8 @@
      "s5": "guess",
      "s6": "record"
     }
-   }
+   },
+   "recap": "Records: the calendar, the safe, the photo, the radio. Guesses: a holiday, a break-in."
   },
   {
    "id": "1.2",
@@ -407,7 +423,8 @@
    ],
    "solution": {
     "code": "5281"
-   }
+   },
+   "recap": "Password: 5281."
   },
   {
    "id": "1.3",
@@ -510,7 +527,8 @@
      }
     ],
     "folder": "P-12"
-   }
+   },
+   "recap": "Dr. Orion's project: P-12 Voyager. It opened the team list and the deleted-message log."
   },
   {
    "id": "1.4",
@@ -662,7 +680,8 @@
      "control",
      "exit"
     ]
-   }
+   },
+   "recap": "The backup reached the exit through the Workshop, Comms and Control, before the energy ran out."
   },
   {
    "id": "1.5",
@@ -679,9 +698,9 @@
     "solved": "1.4"
    },
    "hints": [
-    "Look closely at the words at the edges of each piece.",
-    "The last two words of one piece are the same as the first two words of the next.",
-    "Dr. Orion's messages start with IF and end with his signature, O. Start there."
+    "Read each piece out loud. Which one sounds like the start of a sentence?",
+    "Dr. Orion's messages start with IF and end with his signature, O.",
+    "Put the first and last pieces in place. Then try the middle pieces one by one until the sentence makes sense."
    ],
    "reward": {
     "evidence": [
@@ -692,23 +711,23 @@
    "pieces": [
     {
      "id": "A",
-     "text": "NUMBERS, LOOK BEHIND THE"
+     "text": "LOOK BEHIND THE"
     },
     {
      "id": "B",
-     "text": "IF THE RADIO EVER"
+     "text": "IF THE RADIO"
     },
     {
      "id": "C",
-     "text": "BEHIND THE BRASS BOOKEND. — O."
+     "text": "BRASS BOOKEND. — O."
     },
     {
      "id": "D",
-     "text": "RADIO EVER SPEAKS IN"
+     "text": "EVER SPEAKS"
     },
     {
      "id": "E",
-     "text": "SPEAKS IN NUMBERS, LOOK"
+     "text": "IN NUMBERS,"
     }
    ],
    "solution": {
@@ -719,7 +738,8 @@
      "A",
      "C"
     ]
-   }
+   },
+   "recap": "IF THE RADIO EVER SPEAKS IN NUMBERS, LOOK BEHIND THE BRASS BOOKEND. — O."
   },
   {
    "id": "1.6",
@@ -756,12 +776,14 @@
    ],
    "solution": {
     "code": "6294"
-   }
+   },
+   "recap": "Safe code: 6294. Inside: the Star Compass and a card."
   },
   {
    "id": "1.7",
    "type": "tuner",
    "title": "Radio Frequency",
+   "goal": "Find the frequency of the research network's next transmission, tune the radio to it, and get ready to receive.",
    "minutes": 10,
    "modes": [
     "listen",
@@ -838,7 +860,8 @@
    ],
    "solution": {
     "frequency": 89.7
-   }
+   },
+   "recap": "Frequency: 89.7 MHz, the research network."
   },
   {
    "id": "1.8",
@@ -949,7 +972,8 @@
      "45",
      "42"
     ]
-   }
+   },
+   "recap": "The beeps: 15, 33, 14, 15, 11, 51, 34, 45, 42."
   },
   {
    "id": "1.9",
@@ -1045,7 +1069,8 @@
    "solution": {
     "word": "ENDEAVOUR",
     "followUp": "csc"
-   }
+   },
+   "recap": "ENDEAVOUR, the space shuttle at the California Science Center. A copy of the original plans is kept with its flight records."
   }
  ],
  "evidence": [
@@ -1126,8 +1151,8 @@
   },
   {
    "id": "ev.endeavour",
-   "title": "Archive beacon",
-   "text": "Original design copy held with Endeavour flight records. The flight number was lost in the static."
+   "title": "Radio message",
+   "text": "A copy of Dr. Orion's original plans is kept with the space shuttle Endeavour's flight records. The flight number was lost in the static."
   }
  ],
  "items": [
@@ -1370,7 +1395,7 @@
     {
      "id": "b.1.1.door.1",
      "speaker": "NOVA",
-     "text": "Locked. That's not part of today's search."
+     "text": "Locked. Dr. Orion's lab. We don't need it for this case."
     }
    ],
    "once": false
@@ -1444,7 +1469,7 @@
     {
      "id": "b.1.2.open.5",
      "speaker": "NOVA",
-     "text": "Tap a digit to cross it out, or mark where you think it goes. I'll remember your marks."
+     "text": "Use the notepad under the log. Tap a digit once to cross it out, and twice if you're sure it's in the password. I'll remember your marks."
     }
    ]
   },
@@ -1482,7 +1507,8 @@
      "speaker": "NOVA",
      "text": "Close. Check your guess against each line of the log, one line at a time."
     }
-   ]
+   ],
+   "once": false
   },
   {
    "id": "b.1.2.done",
@@ -1844,7 +1870,7 @@
     {
      "id": "b.1.5.open.2",
      "speaker": "NOVA",
-     "text": "Tap a piece to hear it. Drag it into a slot."
+     "text": "Tap ▶ to hear a piece. Drag the pieces up and down until the message makes sense."
     }
    ]
   },
@@ -1860,18 +1886,6 @@
     }
    ],
    "once": false
-  },
-  {
-   "id": "b.1.5.fail3",
-   "event": "puzzle.fail3:1.5",
-   "priority": "feedback",
-   "lines": [
-    {
-     "id": "b.1.5.fail3.1",
-     "speaker": "NOVA",
-     "text": "Need a hand? The hint button is there if you want it."
-    }
-   ]
   },
   {
    "id": "b.1.5.done",
@@ -1902,7 +1916,14 @@
     }
    ],
    "when": {
-    "solved": "1.5"
+    "all": [
+     {
+      "solved": "1.5"
+     },
+     {
+      "lacksItem": "binder"
+     }
+    ]
    }
   },
   {
@@ -1944,18 +1965,6 @@
      "id": "b.1.6.photo-order.1",
      "speaker": "NOVA",
      "text": "That's the order they're standing in the photo. Is it the order they joined?"
-    }
-   ]
-  },
-  {
-   "id": "b.1.6.fail3",
-   "event": "puzzle.fail3:1.6",
-   "priority": "feedback",
-   "lines": [
-    {
-     "id": "b.1.6.fail3.1",
-     "speaker": "NOVA",
-     "text": "Need a hand? The hint button is there if you want it."
     }
    ]
   },
@@ -2019,7 +2028,7 @@
     {
      "id": "b.1.7.open.6",
      "speaker": "NOVA",
-     "text": "Here's tonight's log. Which signals are ordinary stations, and which one keeps moving? Then: where will it jump next?"
+     "text": "Here's tonight's log. Which signals are ordinary stations, and which one keeps moving? Let's find the frequency of its next transmission and get ready to receive it."
     }
    ]
   },
@@ -2038,20 +2047,26 @@
      "speaker": "NOVA",
      "text": "That's just the music station."
     }
-   ]
-  },
-  {
-   "id": "b.1.7.static",
-   "event": "p.1.7.tune:static",
-   "priority": "feedback",
-   "lines": [
-    {
-     "id": "b.1.7.static.1",
-     "speaker": "RADIO",
-     "text": "Static…"
-    }
    ],
    "once": false
+  },
+  {
+   "id": "b.1.7.weather",
+   "event": "p.1.7.tune:weather",
+   "once": false,
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.1.7.weather.1",
+     "speaker": "RADIO",
+     "text": "…cloudy tonight, with a light wind from the west…"
+    },
+    {
+     "id": "l.1.7.weather.2",
+     "speaker": "NOVA",
+     "text": "That's just the weather report."
+    }
+   ]
   },
   {
    "id": "b.1.7.over",
@@ -2065,6 +2080,37 @@
     }
    ],
    "once": false
+  },
+  {
+   "id": "b.1.7.fail",
+   "event": "puzzle.fail:1.7",
+   "once": false,
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.1.7.fail.1",
+     "speaker": "RADIO",
+     "text": "Static…"
+    },
+    {
+     "id": "l.1.7.fail.2",
+     "speaker": "NOVA",
+     "text": "Nothing's coming through. The network won't be on that frequency next. Let's look at the log again."
+    }
+   ]
+  },
+  {
+   "id": "b.1.7.station",
+   "event": "p.1.7.station",
+   "once": false,
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.1.7.station.1",
+     "speaker": "NOVA",
+     "text": "That's one of the ordinary stations. The research network won't be there."
+    }
+   ]
   },
   {
    "id": "b.1.7.done",
@@ -2112,18 +2158,6 @@
     }
    ],
    "once": false
-  },
-  {
-   "id": "b.1.8.fail3",
-   "event": "puzzle.fail3:1.8",
-   "priority": "feedback",
-   "lines": [
-    {
-     "id": "b.1.8.fail3.1",
-     "speaker": "NOVA",
-     "text": "Need a hand? The hint button is there if you want it."
-    }
-   ]
   },
   {
    "id": "b.1.8.done",
@@ -2247,18 +2281,6 @@
    "once": false
   },
   {
-   "id": "b.1.9.fail3",
-   "event": "puzzle.fail3:1.9",
-   "priority": "feedback",
-   "lines": [
-    {
-     "id": "b.1.9.fail3.1",
-     "speaker": "NOVA",
-     "text": "Need a hand? The hint button is there if you want it."
-    }
-   ]
-  },
-  {
    "id": "b.1.9.word",
    "event": "p.1.9.word-solved",
    "priority": "trigger",
@@ -2283,17 +2305,35 @@
     {
      "id": "b.1.9.done.1",
      "speaker": "RADIO",
-     "text": "Archive beacon. Original design copy held with Endeavour flight records. Flight record… [static]…"
+     "text": "Automatic message. A copy of the original plans is kept with Endeavour's flight records. Flight number… [static]…"
+    },
+    {
+     "id": "l.1.9.done.explain",
+     "speaker": "NOVA",
+     "text": "It's an automatic message from the research network. A copy of Dr. Orion's original plans is hidden with the space shuttle Endeavour's records. But the signal cut off before it said which flight."
     },
     {
      "id": "b.1.9.done.2",
      "speaker": "HQ",
-     "text": "Endeavour lives right here in Los Angeles. Tomorrow, you visit it."
+     "text": "Endeavour is right here in Los Angeles. Tomorrow, you'll visit it."
     },
     {
      "id": "b.1.9.done.3",
      "speaker": "NOVA",
-     "text": "Tomorrow we can find out which of Endeavour's flights it means. Great work today, Agent Z."
+     "text": "Tomorrow we'll find out which flight it means. Great work today, Agent Z."
+    }
+   ]
+  },
+  {
+   "id": "b.1.revisit",
+   "event": "review.open",
+   "once": false,
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.1.revisit",
+     "speaker": "NOVA",
+     "text": "We already solved this one. Here's what we found."
     }
    ]
   }
@@ -2305,11 +2345,138 @@
  },
  "ending": {
   "milestone": "Mission 1 complete",
+  "summary": "Dr. Orion is missing, but he left clues in his office. You followed them to a radio message: a copy of his original plans is hidden with the space shuttle Endeavour.",
   "keyEvidence": [
    "ev.photo",
    "ev.note",
    "ev.endeavour"
   ],
-  "nextMission": "Visit Endeavour at the California Science Center and find out which flight holds the original design."
- }
+  "nextMission": "Tomorrow: visit the space shuttle Endeavour at the California Science Center and find out which flight has the original plans."
+ },
+ "nextSteps": [
+  {
+   "when": {
+    "solved": "1.9"
+   },
+   "line": {
+    "id": "l.1.next.done",
+    "speaker": "NOVA",
+    "text": "We've solved everything in this office. Great work, Agent Z."
+   }
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "notSolved": "1.1"
+     },
+     {
+      "seenHotspots": 6
+     }
+    ]
+   },
+   "line": {
+    "id": "l.1.next.summary",
+    "speaker": "NOVA",
+    "text": "My summary is ready. Tap NOVA's summary and help me sort it."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "1.1"
+   },
+   "line": {
+    "id": "l.1.next.look",
+    "speaker": "NOVA",
+    "text": "Keep looking around. Tap anything that catches your eye."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "1.2"
+   },
+   "line": {
+    "id": "l.1.next.computer",
+    "speaker": "NOVA",
+    "text": "Next: the computer wants its password."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "1.3"
+   },
+   "line": {
+    "id": "l.1.next.folders",
+    "speaker": "NOVA",
+    "text": "Let's finish on the computer. Which project was Dr. Orion working on?"
+   }
+  },
+  {
+   "when": {
+    "notSolved": "1.4"
+   },
+   "line": {
+    "id": "l.1.next.wallscreen",
+    "speaker": "NOVA",
+    "text": "The wall screen is on. Let's find that deleted message."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "1.5"
+   },
+   "line": {
+    "id": "l.1.next.pieces",
+    "speaker": "NOVA",
+    "text": "The message came back in pieces. Let's put it together on the wall screen."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "1.6"
+   },
+   "line": {
+    "id": "l.1.next.safe",
+    "speaker": "NOVA",
+    "text": "The safe is still locked. The team list might help."
+   }
+  },
+  {
+   "when": {
+    "lacksItem": "binder"
+   },
+   "line": {
+    "id": "l.1.next.bookend",
+    "speaker": "NOVA",
+    "text": "Dr. Orion's note said to look behind the brass bookend. Let's check the bookshelf."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "1.7"
+   },
+   "line": {
+    "id": "l.1.next.tune",
+    "speaker": "NOVA",
+    "text": "The radio has a message. Let's tune it in."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "1.8"
+   },
+   "line": {
+    "id": "l.1.next.beeps",
+    "speaker": "NOVA",
+    "text": "The radio is beeping. Let's work out the numbers."
+   }
+  },
+  {
+   "line": {
+    "id": "l.1.next.decode",
+    "speaker": "NOVA",
+    "text": "We have the numbers and the binder. Let's decode the radio message."
+   }
+  }
+ ]
 }

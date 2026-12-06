@@ -72,6 +72,8 @@ function scenarios(): [string, Play][] {
     ['puzzle-1.3-filter', afterComputer().do({ type: 'event', name: 'puzzle.idle:1.3:30' }).listen().do({ type: 'choose', optionId: 'check' }).listen()
       .do({ type: 'draft', puzzleId: '1.3', draft: { challenge: 'check', slots: ['ev.photo', 'ev.calendar'], greyed: [], pick: null } }, { type: 'event', name: 'p.1.3.verify' })],
     ['office-after-1.3', afterFolders()],
+    ['review-computer', afterFolders().tap('computer')],
+    ['office-back-from-puzzle', afterFolders().tap('wallscreen').listen().do({ type: 'back' })],
     ['puzzle-1.4', afterFolders().tap('wallscreen')],
     ['puzzle-1.5', afterFolders().tap('wallscreen').listen().do({ type: 'draft', puzzleId: '1.4', draft: ['dock', 'hub', 'workshop', 'hub', 'comms', 'control', 'exit'] }, { type: 'submit', puzzleId: '1.4' })],
     ['closeup-binder', afterFolders().tap('wallscreen').listen().solve('1.4', ['dock', 'hub', 'workshop', 'hub', 'comms', 'control', 'exit']).solve('1.5', ['B', 'D', 'E', 'A', 'C']).tap('bookshelf')],
@@ -84,9 +86,12 @@ function scenarios(): [string, Play][] {
     ['puzzle-1.9-followup', afterNote().tap('radio').listen().solve('1.7', 89.7).solve('1.8', NUMBERS)
       .do({ type: 'draft', puzzleId: '1.9', draft: { letters: [...'ENDEAVOUR'], followUp: null } }, { type: 'submit', puzzleId: '1.9' })],
     ['puzzle-1.9-no-binder', office().tap('summary').listen().solve('1.1', SORT).tap('radio').listen().solve('1.7', 89.7).solve('1.8', NUMBERS).tap('radio')],
-    ['chapter-complete', afterNote().tap('safe').listen().solve('1.6', '6294').do({ type: 'acknowledgeRewards' }).tap('radio').listen()
+    ['final-reveal', afterNote().tap('safe').listen().solve('1.6', '6294').do({ type: 'acknowledgeRewards' }).tap('radio').listen()
       .solve('1.7', 89.7).solve('1.8', NUMBERS).solve('1.9', { letters: [...'ENDEAVOUR'], followUp: null })
       .do({ type: 'draft', puzzleId: '1.9', draft: { letters: [...'ENDEAVOUR'], followUp: 'csc' } }, { type: 'submit', puzzleId: '1.9' })],
+    ['chapter-complete', afterNote().tap('safe').listen().solve('1.6', '6294').do({ type: 'acknowledgeRewards' }).tap('radio').listen()
+      .solve('1.7', 89.7).solve('1.8', NUMBERS).solve('1.9', { letters: [...'ENDEAVOUR'], followUp: null })
+      .do({ type: 'draft', puzzleId: '1.9', draft: { letters: [...'ENDEAVOUR'], followUp: 'csc' } }, { type: 'submit', puzzleId: '1.9' }).listen()],
   ]
 }
 

@@ -14,7 +14,7 @@ const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
 }
 
 export function toPublic<T extends Puzzle>(p: T): PublicPuzzle<T> {
-  const { solution: _s, hints: _h, reward: _r, next: _n, requires: _q, ...rest } = p
+  const { solution: _s, hints: _h, reward: _r, next: _n, requires: _q, recap: _c, ...rest } = p
   return rest
 }
 
@@ -27,6 +27,11 @@ function evidenceText(ch: Chapter, s: Save, id: string) {
 function context(ch: Chapter, s: Save, p: Puzzle): PuzzleContext {
   const c: PuzzleContext = { stage: puzzleStage(ch, s, p.id) }
   if (p.type === 'tuner' && s.cues?.[p.id]) c.cue = s.cues[p.id]
+  if (s.rejected && p.id in s.rejected) {
+    // Only the answer part counts: in 1.2 the notepad marks change freely without clearing "wrong"
+    const answer = (d: unknown) => JSON.stringify(p.type === 'pin-deduction' ? (d as { code?: string } | undefined)?.code : d)
+    if (answer(s.rejected[p.id]) === answer(s.drafts[p.id])) c.rejected = true
+  }
   if (p.type === 'evidence-filter') c.evidence = s.evidence.map(id => evidenceText(ch, s, id))
   if (p.type === 'grid-cipher') {
     c.items = [...s.items]
@@ -37,6 +42,19 @@ function context(ch: Chapter, s: Save, p: Puzzle): PuzzleContext {
 }
 
 /** Words and tables shown with a close-up picture, taken from the evidence or item that uses the same picture. */
+/** Recap card for a finished object: only puzzles already solved, so no answer is shown early. */
+function reviewCard(ch: Chapter, s: Save): ViewModel['review'] {
+  if (!s.review) return null
+  const h = ch.scenes.flatMap(x => x.hotspots).find(x => x.id === s.review)
+  if (!h) return null
+  const { state } = hotspotState(h, s)
+  const items = (state.review ?? []).filter(id => s.solved.includes(id)).flatMap(id => {
+    const p = ch.puzzles.find(x => x.id === id)
+    return p?.recap ? [{ puzzleId: id, title: p.title, recap: p.recap }] : []
+  })
+  return items.length ? { title: h.label, items } : null
+}
+
 function closeupCopy(ch: Chapter, s: Save, asset: string, flipped: boolean): { text?: string; grid?: string[][] } {
   const e = ch.evidence.find(x => x.asset === asset)
   if (e && flipped) return { text: (e.upgrades ?? []).filter(u => s.flags.includes(u.flag)).map(u => u.text).join(' ') || undefined }
@@ -79,7 +97,10 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
 
   return {
     chapterId: ch.id,
-    topBar: { title: ch.title, place: scene.title, journalNew: Math.max(0, s.evidence.length + s.items.length - s.journalSeen), mode: s.mode },
+    topBar: {
+      title: ch.title, place: scene.title, journalNew: Math.max(0, s.evidence.length + s.items.length - s.journalSeen), mode: s.mode,
+      progress: { solved: ch.puzzles.filter(p => s.solved.includes(p.id)).length, total: ch.puzzles.length },
+    },
     scene: { id: scene.id, art: scene.art, hotspots },
     incomingCall: ringing(s) ? { ...ch.opening } : null,
     puzzle: p ? {
@@ -89,6 +110,7 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
       context: context(ch, s, p),
       submit: { label: stage === 'followUp' ? 'Choose' : SUBMIT_LABEL[p.type], enabled: canSubmit(p, draft, stage) },
     } : null,
+    review: reviewCard(ch, s),
     closeup,
     dialogue: {
       current: line ? { id: line.id, speaker: line.speaker, text: line.text } : null,
@@ -107,9 +129,11 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
       evidence: s.evidence.map(id => evidenceText(ch, s, id)),
       items: s.items.map(id => ch.items.find(x => x.id === id)!).filter(Boolean).map(({ id, title, text, asset }) => ({ id, title, text, asset })),
     },
-    milestone: s.milestone ? {
+    // The chapter-end page waits until the last lines (the final reveal) have been played
+    milestone: s.milestone && !s.milestoneClosed && !line ? {
       title: ch.ending.milestone,
-      evidence: ch.ending.keyEvidence.map(id => evidenceText(ch, s, id)).map(({ title, asset }) => ({ title, asset })),
+      summary: ch.ending.summary,
+      evidence: ch.ending.keyEvidence.map(id => evidenceText(ch, s, id)).map(({ title, text, asset }) => ({ title, text, asset })),
       nextMission: ch.ending.nextMission,
     } : null,
   }

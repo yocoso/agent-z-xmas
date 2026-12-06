@@ -9,6 +9,8 @@ import { canSubmit, check, emptyDraft, routeCost } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
 
 const FULL_SCREEN_EVENTS = /^(chapter\.start|choice:b\.open:)/
+/** Coming into a screen: these beats play on every visit, like the first time (Beat.once does not apply). */
+const ENTRY_EVENTS = /^(hotspot\.tap|closeup\.open|puzzle\.open|puzzle\.idle):/
 
 // ---------- lookups ----------
 
@@ -66,36 +68,77 @@ function grant(ch: Chapter, s: Save, r: Reward | undefined, cards: boolean): Sav
 
 // ---------- dialogue ----------
 
-/** Put a beat's lines into the dialogue area according to its priority. */
+/**
+ * Put a beat's lines into the dialogue area according to its priority.
+ * Feedback and triggers answer something the player just did, so they play now: they go right after the
+ * current line and become the current line (the interrupted line can still be reached with ◀).
+ * Guide lines go last and wait their turn.
+ */
 function queueLines(s: Save, lines: DialogueLine[], priority: Beat['priority']): Save {
   const d = s.dialogue
   if (!lines.length) return s
   if (d.ended || !d.lines.length) {
     return { ...s, dialogue: { lines, index: 0, browsing: false, ended: false } }
   }
-  // Never cut a line in half: feedback and triggers go right after the line being played; guide lines go last.
-  const at = priority === 'guide' ? d.lines.length : d.index + 1
+  const now = priority !== 'guide'
+  const at = now ? Math.min(d.index + 1, d.lines.length) : d.lines.length
   const merged = [...d.lines.slice(0, at), ...lines, ...d.lines.slice(at)]
-  // A player looking back at old lines is brought to the new ones.
-  const index = d.browsing ? at : d.index
+  // Jump to the new lines when they answer the player, when the player was looking back, or when the queue had run out.
+  const index = now || d.browsing || d.index >= d.lines.length ? at : d.index
   return { ...s, dialogue: { lines: merged, index, browsing: false, ended: false } }
+}
+
+/**
+ * Drop lines not yet played, keeping the line on screen, the ones before it, and any line that still offers a
+ * choice. Used when a puzzle is solved: what was still queued is old news.
+ */
+function dropUnplayed(s: Save): Save {
+  const d = s.dialogue
+  if (d.ended || !d.lines.length) return s
+  const lines = d.lines.filter((l, i) => i <= d.index || l.choices?.length)
+  return lines.length === d.lines.length ? s : { ...s, dialogue: { ...d, lines } }
+}
+
+/**
+ * The player moves to another screen: lines not yet played belong to the screen they left, so drop them.
+ * The line on screen and the ones before it stay for ◀. Whatever the new screen says comes next.
+ */
+function leaveScreen(s: Save): Save {
+  const d = s.dialogue
+  if (d.ended || !d.lines.length) return s
+  return { ...s, dialogue: { lines: d.lines.slice(0, d.index + 1), index: d.index + 1, browsing: false, ended: true } }
+}
+
+/** NOVA's "what next" line for the current progress (Chapter.nextSteps, first match). */
+function nextStep(ch: Chapter, s: Save): Save {
+  const step = ch.nextSteps.find(n => holds(n.when, s))
+  return step ? queueLines(s, [{ ...step.line, beat: 'next-step' }], 'guide') : s
 }
 
 /** Fire a story event: play every matching beat whose condition holds. */
 export function fire(ch: Chapter, s: Save, event: string): Save {
+  // An idle nudge plays once per visit to the puzzle (the UI may send it from a timer and from a tap)
+  if (event.startsWith('puzzle.idle:') && s.firedEvents.includes(event)) return s
   let next = { ...s, firedEvents: add(s.firedEvents, event) }
+  // Solving a puzzle is news: drop the unread backlog and play the solved lines now
+  const solved = event.startsWith('puzzle.solved:')
+  if (solved) next = dropUnplayed(next)
+  // All beats for one event are queued together, in content order, at the most urgent of their priorities
+  const lines: DialogueLine[] = []
+  let priority: Beat['priority'] = solved ? 'trigger' : 'guide'
   for (const b of ch.beats) {
     if (b.event !== event || !holds(b.when, next)) continue
-    if (b.once !== false && next.firedBeats.includes(b.id)) continue
-    const lines: DialogueLine[] = b.lines.map((l, i) => ({
+    if (b.once !== false && !ENTRY_EVENTS.test(event) && next.firedBeats.includes(b.id)) continue
+    lines.push(...b.lines.map((l, i) => ({
       ...l,
       beat: b.id,
       ...(i === b.lines.length - 1 && b.choices ? { choices: b.choices } : {}),
       ...(FULL_SCREEN_EVENTS.test(event) ? { fullScreen: true } : {}),
-    }))
-    next = queueLines({ ...next, firedBeats: add(next.firedBeats, b.id) }, lines, b.priority)
+    })))
+    if (b.priority === 'feedback' || (b.priority === 'trigger' && priority === 'guide')) priority = b.priority
+    next = { ...next, firedBeats: add(next.firedBeats, b.id) }
   }
-  return next
+  return queueLines(next, lines, priority)
 }
 
 /** Fire `unlock:<id>` once for every puzzle whose requirements have just been met. */
@@ -110,11 +153,17 @@ function announceUnlocks(ch: Chapter, s: Save): Save {
 
 // ---------- puzzles ----------
 
+/** Back in the room from a puzzle or close-up: drop that screen's unplayed lines and say what to do next. */
+function backToRoom(ch: Chapter, s: Save): Save {
+  return nextStep(ch, leaveScreen(s))
+}
+
 function openPuzzle(ch: Chapter, s: Save, id: string): Save {
   const p = findPuzzle(ch, id)
   if (!p || !holds(p.requires, s) || s.solved.includes(id)) return s
   const drafts = id in s.drafts ? s.drafts : { ...s.drafts, [id]: emptyDraft(p) }
-  return fire(ch, { ...s, openPuzzle: id, closeup: null, drafts }, `puzzle.open:${id}`)
+  const firedEvents = s.firedEvents.filter(e => !e.startsWith(`puzzle.idle:${id}:`))
+  return fire(ch, { ...s, openPuzzle: id, closeup: null, drafts, firedEvents }, `puzzle.open:${id}`)
 }
 
 function solve(ch: Chapter, s: Save, p: Puzzle): Save {
@@ -129,7 +178,7 @@ function solve(ch: Chapter, s: Save, p: Puzzle): Save {
 
 function fail(ch: Chapter, s: Save, p: Puzzle, reason?: string): Save {
   const count = (s.fails[p.id] ?? 0) + 1
-  let next: Save = { ...s, fails: { ...s.fails, [p.id]: count } }
+  let next: Save = { ...s, fails: { ...s.fails, [p.id]: count }, rejected: { ...s.rejected, [p.id]: s.drafts[p.id] } }
   const specific = reason ? `p.${p.id}.${reason}` : null
   next = fire(ch, next, specific && ch.beats.some(b => b.event === specific) ? specific : `puzzle.fail:${p.id}`)
   if (count === 3) next = fire(ch, next, `puzzle.fail3:${p.id}`)
@@ -156,6 +205,24 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown): Save {
     if (remaining < 5 && walk.at(-1) !== q.finish) next = fire(ch, next, `p.${p.id}.low-energy`)
     if (walk.at(-1) === q.finish && remaining < q.minimumRemaining) next = fire(ch, next, `p.${p.id}.exit-short`)
   }
+  if (p.type === 'tuner') next = tunerHears(ch, next, p, draft as number)
+  return next
+}
+
+/**
+ * The radio plays whatever is on the dial, no Listen button: a station plays at once (with its line), anything
+ * else is static. The research network is not heard while turning; it answers only when the player tunes in
+ * (submit), so sweeping the dial cannot find it. The cue changes only when the sound changes.
+ */
+function tunerHears(ch: Chapter, s: Save, p: Extract<Puzzle, { type: 'tuner' }>, f: number): Save {
+  const station = p.stations.find(st => Math.abs(st.frequency - f) < 0.05)
+  const sound = station ? station.sound : 'static'
+  const cues = s.cues ?? {}
+  const before = cues[p.id]
+  let next = s
+  if (before?.sound !== sound) next = { ...s, cues: { ...cues, [p.id]: { sound, count: (before?.count ?? 0) + 1 } } }
+  if (station && before?.sound !== sound) return fire(ch, next, `p.${p.id}.tune:${station.sound}`)
+  if (f >= p.max - 0.05) return fire(ch, next, `p.${p.id}.tune:max`)
   return next
 }
 
@@ -164,22 +231,13 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   const id = s.openPuzzle
   const p = id ? findPuzzle(ch, id) : undefined
   if (p?.type === 'evidence-filter' && name === `p.${p.id}.verify`) {
+    // Verify only means something on the evidence step (after "Check NOVA against our evidence")
+    if (puzzleStage(ch, s, p.id) !== 'evidence') return s
     const slots = (s.drafts[p.id] as Drafts['evidence-filter']).slots
     const wanted = p.solution.evidence
     if (slots.some(e => !e || !wanted.some(w => w.id === e))) return fire(ch, s, `p.${p.id}.verify:irrelevant`)
     if (wanted.some(w => w.needsFlag && !s.flags.includes(w.needsFlag))) return fire(ch, s, `p.${p.id}.verify:photo-unflipped`)
     return fire(ch, { ...s, flags: add(s.flags, `verified:${p.id}`) }, `p.${p.id}.verify:ok`)
-  }
-  if (p?.type === 'tuner' && name === `p.${p.id}.listen`) {
-    const f = s.drafts[p.id] as number
-    const station = p.stations.find(st => Math.abs(st.frequency - f) < 0.05)
-    const sound = station ? station.sound : Math.abs(f - p.solution.frequency) < 0.05 ? 'network' : 'static'
-    const cues = s.cues ?? {}
-    const next: Save = { ...s, cues: { ...cues, [p.id]: { sound, count: (cues[p.id]?.count ?? 0) + 1 } } }
-    if (station) return fire(ch, next, `p.${p.id}.tune:${station.sound}`)
-    if (sound === 'network') return next
-    // Pushing the dial to the top usually means the player is trying to go past it.
-    return fire(ch, next, f >= p.max - 0.05 ? `p.${p.id}.tune:max` : `p.${p.id}.tune:static`)
   }
   return fire(ch, s, name)
 }
@@ -230,8 +288,10 @@ function parentSkip(ch: Chapter, s: Save, id: string): Save {
     next = grant(ch, { ...next, solved: add(next.solved, pid) }, p.reward, false)
   }
   if (next.openPuzzle && next.solved.includes(next.openPuzzle)) next = { ...next, openPuzzle: null }
-  if (ch.puzzles.every(x => next.solved.includes(x.id))) next = { ...next, milestone: true }
-  return announceUnlocks(ch, next)
+  next = announceUnlocks(ch, next)
+  // A parent who skips to the end goes straight to the chapter-end page
+  if (ch.puzzles.every(x => next.solved.includes(x.id))) next = { ...next, milestone: true, dialogue: { ...next.dialogue, ended: true, browsing: false } }
+  return next
 }
 
 function parentReset(ch: Chapter, s: Save, id: string): Save {
@@ -295,12 +355,14 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       if (!h) return s
       const { state, index } = hotspotState(h, s)
       if (state.status === 'hidden') return s
-      let next: Save = { ...s, seenHotspots: h.id === 'summary' ? s.seenHotspots : add(s.seenHotspots, h.id) }
+      let next: Save = leaveScreen({ ...s, review: null, seenHotspots: h.id === 'summary' ? s.seenHotspots : add(s.seenHotspots, h.id) })
       const key = `${h.id}#${index}`
       if (!next.openedStates.includes(key)) next = grant(ch, { ...next, openedStates: add(next.openedStates, key) }, state.reward, false)
       next = fire(ch, next, `hotspot.tap:${h.id}`)
       if (state.puzzle) next = openPuzzle(ch, next, state.puzzle)
-      else if (state.closeup) {
+      else if (state.review?.some(id => next.solved.includes(id))) {
+        next = nextStep(ch, fire(ch, { ...next, review: h.id, closeup: null }, 'review.open'))
+      } else if (state.closeup) {
         next = { ...next, closeup: { hotspot: h.id, asset: state.closeup, flipped: false } }
         next = fire(ch, next, `closeup.open:${h.id}`)
       }
@@ -317,7 +379,7 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       return next
     }
     case 'closeCloseup':
-      return s.closeup ? { ...s, closeup: null } : s
+      return s.closeup ? backToRoom(ch, { ...s, closeup: null }) : s
     case 'takeFromCloseup': {
       if (!s.closeup) return s
       const h = allHotspots(ch).find(x => x.id === s.closeup!.hotspot)!
@@ -328,8 +390,9 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       return announceUnlocks(ch, fire(ch, next, `closeup.take:${h.id}`))
     }
     case 'back':
-      if (s.closeup) return { ...s, closeup: null }
-      if (s.openPuzzle) return { ...s, openPuzzle: null }
+      if (s.review) return { ...s, review: null }
+      if (s.closeup) return backToRoom(ch, { ...s, closeup: null })
+      if (s.openPuzzle) return backToRoom(ch, { ...s, openPuzzle: null })
       return s
     case 'dialogueBack': {
       const d = s.dialogue
@@ -389,6 +452,12 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       }
       return solve(ch, s, p)
     }
+    case 'openMilestone':
+      return s.milestone && s.milestoneClosed
+        ? { ...s, milestoneClosed: false, review: null, closeup: null, openPuzzle: null, dialogue: { ...s.dialogue, ended: true, browsing: false } }
+        : s
+    case 'closeMilestone':
+      return s.milestone && !s.milestoneClosed ? backToRoom(ch, { ...s, milestoneClosed: true }) : s
     case 'acknowledgeRewards':
       return s.rewardCards.length ? { ...s, rewardCards: [] } : s
     case 'openJournal':

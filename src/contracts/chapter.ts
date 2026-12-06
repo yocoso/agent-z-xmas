@@ -50,6 +50,8 @@ export interface HotspotState {
   take?: { label: string; reward: Reward }
   /** Granted the first time this state is opened. */
   reward?: Reward
+  /** Solved puzzles recapped when the hotspot is tapped in this state (a "done" computer shows its answers). */
+  review?: string[]
 }
 
 export interface Hotspot {
@@ -98,6 +100,10 @@ interface PuzzleBase {
   requires: Condition
   /** Exactly three. The third gives a method, never the answer. */
   hints: [string, string, string]
+  /** The task in one line, shown at the top of the puzzle (e.g. 1.7: find the next frequency and get ready to receive). */
+  goal?: string
+  /** What the player found, shown when they come back to the puzzle after solving it. Never shown before. */
+  recap?: string
   reward: Reward
   /** Where the player goes after solving: the first matching puzzle opens in the same screen, otherwise back to the scene. */
   next: { puzzle: string; when?: Condition }[] | 'scene'
@@ -222,7 +228,10 @@ export interface Beat {
   id: string
   event: string
   when?: Condition
-  /** Play only the first time (default true). */
+  /**
+   * Play only the first time (default true). Exception: beats on entry events (`hotspot.tap`, `closeup.open`,
+   * `puzzle.open`, `puzzle.idle`) play every time the player comes in, like the first visit.
+   */
   once?: boolean
   priority: 'feedback' | 'trigger' | 'guide'
   lines: Line[]
@@ -247,6 +256,11 @@ export interface Chapter {
   lines: Line[]
   /** The chapter opens with an incoming call from this caller; the story starts when the player answers. */
   opening: { caller: string; greeting: string }
+  /**
+   * NOVA's "what next" line, said when the player goes back to the room and after a solved puzzle's recap.
+   * The first entry whose `when` holds is used; the last entry has no `when`.
+   */
+  nextSteps: { when?: Condition; line: Line }[]
   /** Milestone card shown when the chapter ends. */
-  ending: { milestone: string; keyEvidence: string[]; nextMission: string }
+  ending: { milestone: string; summary: string; keyEvidence: string[]; nextMission: string }
 }

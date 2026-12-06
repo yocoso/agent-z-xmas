@@ -7,7 +7,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 0,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 0,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -97,6 +101,7 @@
     "greeting": "Agent Z, do you copy?"
    },
    "puzzle": null,
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": null,
@@ -127,7 +132,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 0,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 0,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -214,6 +223,7 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -253,7 +263,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 0,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 0,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -340,6 +354,7 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -374,7 +389,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 1,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 0,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -461,6 +480,7 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": {
     "asset": "art.photo.front",
     "title": "Team photo",
@@ -470,14 +490,14 @@
    },
    "dialogue": {
     "current": {
-     "id": "b.1.1.tap.photo.1",
+     "id": "b.1.1.photo.back.1",
      "speaker": "NOVA",
-     "text": "Four researchers, all wearing badges with numbers. Dr. Orion's badge says Team Lead."
+     "text": "Wait, there's writing on the back. Can you flip it over?"
     },
-    "index": 1,
+    "index": 2,
     "total": 2,
-    "canBack": false,
-    "canForward": true,
+    "canBack": true,
+    "canForward": false,
     "browsing": false,
     "choices": [],
     "fullScreen": false
@@ -508,7 +528,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 1,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 0,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -595,6 +619,7 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": {
     "asset": "art.photo.back",
     "title": "Team photo",
@@ -642,7 +667,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 6,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 0,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -729,12 +758,17 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": null,
    "dialogue": {
-    "current": null,
-    "index": 0,
-    "total": 2,
-    "canBack": true,
+    "current": {
+     "id": "l.1.next.summary",
+     "speaker": "NOVA",
+     "text": "My summary is ready. Tap NOVA's summary and help me sort it."
+    },
+    "index": 1,
+    "total": 1,
+    "canBack": false,
     "canForward": false,
     "browsing": false,
     "choices": [],
@@ -796,7 +830,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 6,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 0,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -947,6 +985,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -1018,7 +1057,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 6,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 1,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -1153,6 +1196,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -1224,7 +1268,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 6,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 2,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -1442,6 +1490,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -1513,7 +1562,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 6,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 2,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -1731,6 +1784,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -1815,7 +1869,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 6,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 2,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -2033,6 +2091,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -2104,7 +2163,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 6,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 2,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -2322,6 +2385,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -2393,7 +2457,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 8,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 3,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -2480,12 +2548,395 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": null,
     "index": 0,
     "total": 5,
     "canBack": true,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": false
+   },
+   "rewardCards": [
+    {
+     "title": "Voyager team list",
+     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+     "asset": "art.roster"
+    },
+    {
+     "title": "Project log",
+     "text": "Message deleted, 23:52, last night."
+    }
+   ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     }
+    ],
+    "items": []
+   },
+   "milestone": null
+  }
+ },
+ {
+  "name": "review-computer",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 8,
+    "mode": "look",
+    "progress": {
+     "solved": 3,
+     "total": 9
+    }
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": false
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": false
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": false
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": false
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": false
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "available",
+      "asset": "hs.safe",
+      "attention": true
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "available",
+      "asset": "hs.wallscreen",
+      "attention": true
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "incomingCall": null,
+   "puzzle": null,
+   "review": {
+    "title": "Computer",
+    "items": [
+     {
+      "puzzleId": "1.2",
+      "title": "Computer Access",
+      "recap": "Password: 5281."
+     },
+     {
+      "puzzleId": "1.3",
+      "title": "Project Investigation",
+      "recap": "Dr. Orion's project: P-12 Voyager. It opened the team list and the deleted-message log."
+     }
+    ]
+   },
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "l.1.revisit",
+     "speaker": "NOVA",
+     "text": "We already solved this one. Here's what we found."
+    },
+    "index": 1,
+    "total": 2,
+    "canBack": false,
+    "canForward": true,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": false
+   },
+   "rewardCards": [
+    {
+     "title": "Voyager team list",
+     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+     "asset": "art.roster"
+    },
+    {
+     "title": "Project log",
+     "text": "Message deleted, 23:52, last night."
+    }
+   ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     }
+    ],
+    "items": []
+   },
+   "milestone": null
+  }
+ },
+ {
+  "name": "office-back-from-puzzle",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 8,
+    "mode": "look",
+    "progress": {
+     "solved": 3,
+     "total": 9
+    }
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": false
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": false
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": false
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": false
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": false
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "available",
+      "asset": "hs.safe",
+      "attention": true
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "available",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "incomingCall": null,
+   "puzzle": null,
+   "review": null,
+   "closeup": null,
+   "dialogue": {
+    "current": {
+     "id": "l.1.next.wallscreen",
+     "speaker": "NOVA",
+     "text": "The wall screen is on. Let's find that deleted message."
+    },
+    "index": 1,
+    "total": 1,
+    "canBack": false,
     "canForward": false,
     "browsing": false,
     "choices": [],
@@ -2568,7 +3019,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 8,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 3,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -2792,6 +3247,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -2884,7 +3340,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 8,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 4,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -2985,40 +3445,41 @@
      "pieces": [
       {
        "id": "A",
-       "text": "NUMBERS, LOOK BEHIND THE"
+       "text": "LOOK BEHIND THE"
       },
       {
        "id": "B",
-       "text": "IF THE RADIO EVER"
+       "text": "IF THE RADIO"
       },
       {
        "id": "C",
-       "text": "BEHIND THE BRASS BOOKEND. — O."
+       "text": "BRASS BOOKEND. — O."
       },
       {
        "id": "D",
-       "text": "RADIO EVER SPEAKS IN"
+       "text": "EVER SPEAKS"
       },
       {
        "id": "E",
-       "text": "SPEAKS IN NUMBERS, LOOK"
+       "text": "IN NUMBERS,"
       }
      ]
     },
     "draft": [
-     null,
-     null,
-     null,
-     null,
-     null
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
     ],
     "hintsUsed": 0,
     "context": {},
     "submit": {
      "label": "Check",
-     "enabled": false
+     "enabled": true
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -3111,7 +3572,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 9,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 5,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -3198,6 +3663,7 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": {
     "asset": "art.binder",
     "title": "Bookshelf",
@@ -3345,7 +3811,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 10,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 5,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -3457,6 +3927,7 @@
      "enabled": true
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -3551,7 +4022,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 10,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 5,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -3663,6 +4138,7 @@
      "enabled": true
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -3758,7 +4234,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 12,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 6,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -3845,6 +4325,7 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -3962,7 +4443,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 10,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 5,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -4053,6 +4538,7 @@
      "id": "1.7",
      "type": "tuner",
      "title": "Radio Frequency",
+     "goal": "Find the frequency of the research network's next transmission, tune the radio to it, and get ready to receive.",
      "minutes": 10,
      "modes": [
       "listen",
@@ -4122,6 +4608,7 @@
      "enabled": true
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -4216,7 +4703,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 10,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 6,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -4398,6 +4889,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -4492,7 +4984,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 11,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 7,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -4694,6 +5190,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -4798,7 +5295,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 11,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 7,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -5000,6 +5501,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -5104,7 +5606,11 @@
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 7,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 3,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -5304,6 +5810,7 @@
      "enabled": false
     }
    },
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
@@ -5378,14 +5885,18 @@
   }
  },
  {
-  "name": "chapter-complete",
+  "name": "final-reveal",
   "view": {
    "chapterId": "ch01",
    "topBar": {
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
     "journalNew": 14,
-    "mode": "look"
+    "mode": "look",
+    "progress": {
+     "solved": 9,
+     "total": 9
+    }
    },
    "scene": {
     "id": "office",
@@ -5472,15 +5983,16 @@
    },
    "incomingCall": null,
    "puzzle": null,
+   "review": null,
    "closeup": null,
    "dialogue": {
     "current": {
      "id": "b.1.9.done.1",
      "speaker": "RADIO",
-     "text": "Archive beacon. Original design copy held with Endeavour flight records. Flight record… [static]…"
+     "text": "Automatic message. A copy of the original plans is kept with Endeavour's flight records. Flight number… [static]…"
     },
     "index": 1,
-    "total": 3,
+    "total": 4,
     "canBack": false,
     "canForward": true,
     "browsing": false,
@@ -5496,8 +6008,8 @@
      "text": "15 33 14 15 11 51 34 45 42"
     },
     {
-     "title": "Archive beacon",
-     "text": "Original design copy held with Endeavour flight records. The flight number was lost in the static."
+     "title": "Radio message",
+     "text": "A copy of Dr. Orion's original plans is kept with the space shuttle Endeavour's flight records. The flight number was lost in the static."
     }
    ],
    "journal": {
@@ -5567,8 +6079,221 @@
      },
      {
       "id": "ev.endeavour",
-      "title": "Archive beacon",
-      "text": "Original design copy held with Endeavour flight records. The flight number was lost in the static."
+      "title": "Radio message",
+      "text": "A copy of Dr. Orion's original plans is kept with the space shuttle Endeavour's flight records. The flight number was lost in the static."
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     },
+     {
+      "id": "compass",
+      "title": "Brass instrument",
+      "text": "Three empty sockets. The screen says NO RELAY SIGNAL.",
+      "asset": "art.compass"
+     }
+    ]
+   },
+   "milestone": null
+  }
+ },
+ {
+  "name": "chapter-complete",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 14,
+    "mode": "look",
+    "progress": {
+     "solved": 9,
+     "total": 9
+    }
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": false
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": false
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": false
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": false
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "done",
+      "asset": "hs.bookshelf",
+      "attention": false
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "done",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "done",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "done",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "done",
+      "asset": "hs.radio",
+      "attention": false
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "incomingCall": null,
+   "puzzle": null,
+   "review": null,
+   "closeup": null,
+   "dialogue": {
+    "current": null,
+    "index": 0,
+    "total": 4,
+    "canBack": true,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": false
+   },
+   "rewardCards": [
+    {
+     "title": "Radio numbers",
+     "text": "15 33 14 15 11 51 34 45 42"
+    },
+    {
+     "title": "Radio message",
+     "text": "A copy of Dr. Orion's original plans is kept with the space shuttle Endeavour's flight records. The flight number was lost in the static."
+    }
+   ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     },
+     {
+      "id": "ev.card",
+      "title": "Dr. Orion's card",
+      "text": "When all three are home, the third goes before the first. The other two keep their order.",
+      "asset": "art.card"
+     },
+     {
+      "id": "ev.numbers",
+      "title": "Radio numbers",
+      "text": "15 33 14 15 11 51 34 45 42"
+     },
+     {
+      "id": "ev.endeavour",
+      "title": "Radio message",
+      "text": "A copy of Dr. Orion's original plans is kept with the space shuttle Endeavour's flight records. The flight number was lost in the static."
      }
     ],
     "items": [
@@ -5588,19 +6313,23 @@
    },
    "milestone": {
     "title": "Mission 1 complete",
+    "summary": "Dr. Orion is missing, but he left clues in his office. You followed them to a radio message: a copy of his original plans is hidden with the space shuttle Endeavour.",
     "evidence": [
      {
       "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
       "asset": "art.photo.front"
      },
      {
-      "title": "Dr. Orion's note"
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
      },
      {
-      "title": "Archive beacon"
+      "title": "Radio message",
+      "text": "A copy of Dr. Orion's original plans is kept with the space shuttle Endeavour's flight records. The flight number was lost in the static."
      }
     ],
-    "nextMission": "Visit Endeavour at the California Science Center and find out which flight holds the original design."
+    "nextMission": "Tomorrow: visit the space shuttle Endeavour at the California Science Center and find out which flight has the original plans."
    }
   }
  }

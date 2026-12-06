@@ -10,7 +10,7 @@
 import type { Chapter } from '../contracts/chapter'
 import type { Action, ParentView, ViewModel } from '../contracts/view'
 import { reduce, start } from './game'
-import { parentView, revealAnswer } from './parent'
+import { completeChapter, parentView, revealAnswer } from './parent'
 import { SAVE_VERSION, type Save } from './save'
 import { decodeTransfer, encodeTransfer, importSave, summarize } from './transfer'
 import { buildView } from './view'
@@ -22,6 +22,8 @@ export interface Session {
   dispatch(action: Action): ViewModel
   /** Start the chapter over (parent panel). The old save becomes the backup. */
   restart(): ViewModel
+  /** Debug: replace progress with a fully played chapter. The old progress becomes the backup. */
+  debugComplete(): ViewModel
   exportCode(): Promise<string>
   /** Check a scanned code and describe it, without changing anything yet. */
   previewCode(code: string): Promise<ReturnType<typeof summarize>>
@@ -59,6 +61,12 @@ export function createSession(ch: Chapter, store: Store): Session {
     dispatch(action) {
       const next = reduce(ch, save, action)
       if (next !== save) { save = next; write(key, save) }
+      return buildView(ch, save)
+    },
+    debugComplete() {
+      write(backupKey, save)
+      save = completeChapter(ch)
+      write(key, save)
       return buildView(ch, save)
     },
     restart() {

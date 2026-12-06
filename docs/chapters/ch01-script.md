@@ -32,7 +32,45 @@
 随时可做  1.7 调频（无线电） → 1.8 哔声（无线电） → 1.9 解密（无线电，需要密码表）
 ```
 
-每完成一题，NOVA 用一句话提示"现在有新东西可以看了"，不直接说去哪里。
+每完成一题，NOVA 用一句话提示"现在有新东西可以看了"。回到办公室或回看做完的题时，NOVA 会直接说下一步去哪里（见"再次进入与回顾"）。
+
+## 提示
+
+孩子界面没有 Hint 按钮。每题的三级提示保留在数据里（下面各题"提示"一节），目前游戏里不显示。
+
+## 再次进入与回顾
+
+- 每次进入一个物品、题目或回到办公室，NOVA 的对话和第一次一样重新出现：物品的那句话、题目的开场引导都会再说一遍。离开一个界面时，那个界面还没播完的对话会丢掉，不会带到下一个界面。
+- 没做完的题：和第一次进入一样，从开场引导开始，之前填的内容保留。
+- 做完的题：点电脑、墙上屏幕、无线电或保险箱，不再打开题目，而是显示"已解决"卡片，列出每道题的结果。NOVA 先说 We already solved this one. Here's what we found.，再说下一步。（1.1 的"NOVA's summary"做完后消失，所以 1.1 的结果只在下面列出，不会单独显示。）
+- 从题目或物品返回办公室时，NOVA 说一句下一步。
+
+### 已解决卡片上的内容
+
+- 1.1 Office Search：Records: the calendar, the safe, the photo, the radio. Guesses: a holiday, a break-in.
+- 1.2 Computer Access：Password: 5281.
+- 1.3 Project Investigation：Dr. Orion's project: P-12 Voyager. It opened the team list and the deleted-message log.
+- 1.4 The Backup Run：The backup reached the exit through the Workshop, Comms and Control, before the energy ran out.
+- 1.5 Rebuild the Note：IF THE RADIO EVER SPEAKS IN NUMBERS, LOOK BEHIND THE BRASS BOOKEND. — O.
+- 1.6 The Locked Safe：Safe code: 6294. Inside: the Star Compass and a card.
+- 1.7 Radio Frequency：Frequency: 89.7 MHz, the research network.
+- 1.8 Signal Reconstruction：The beeps: 15, 33, 14, 15, 11, 51, 34, 45, 42.
+- 1.9 Radio Decryption：ENDEAVOUR. The space shuttle at the California Science Center.
+
+### 下一步（按顺序取第一条满足条件的）
+
+1. （1.9 已完成）**NOVA**：We've solved everything in this office. Great work, Agent Z.
+2. （1.1 未完成 且 看过 6 个物品）**NOVA**：My summary is ready. Tap NOVA's summary and help me sort it.
+3. （1.1 未完成）**NOVA**：Keep looking around. Tap anything that catches your eye.
+4. （1.2 未完成）**NOVA**：Next: the computer wants its password.
+5. （1.3 未完成）**NOVA**：Let's finish on the computer. Which project was Dr. Orion working on?
+6. （1.4 未完成）**NOVA**：The wall screen is on. Let's find that deleted message.
+7. （1.5 未完成）**NOVA**：The message came back in pieces. Let's put it together on the wall screen.
+8. （1.6 未完成）**NOVA**：The safe is still locked. The team list might help.
+9. （还没拿到 binder）**NOVA**：Dr. Orion's note said to look behind the brass bookend. Let's check the bookshelf.
+10. （1.7 未完成）**NOVA**：The radio has a message. Let's tune it in.
+11. （1.8 未完成）**NOVA**：The radio is beeping. Let's work out the numbers.
+12. （其他情况）**NOVA**：We have the numbers and the binder. Let's decode the radio message.
 
 ## 1.1 Office Search
 
@@ -72,6 +110,7 @@
 - （触发：点墙上屏幕（黑屏））**NOVA**：It's dark. Something else must switch it on.
 - （触发：点无线电）**NOVA**：One message, but it can't read it. Hmm.
 - （触发：点咖啡杯）**NOVA**：Still half full. He really did leave in a hurry.
+- （触发：点实验室的门，每次都说）**NOVA**：Locked. Dr. Orion's lab. We don't need it for this case.（这扇门整个游戏都不会打开，只是场景的一部分。）
 - （触发：点合影）**NOVA**：Four researchers, all wearing badges with numbers. Dr. Orion's badge says Team Lead.
 - （触发：紧接上一句，合影特写出现 Flip 按钮）**NOVA**：Wait, there's writing on the back. Can you flip it over?
 - （触发：孩子点 Flip）**NOVA**："Year one of our new project. 2018." So the team started something new in 2018.
@@ -125,7 +164,7 @@
 
 ### 互动
 
-- 电脑屏幕显示四次失败尝试的日志。孩子可以划掉数字、标记候选位置，用键盘或数字键盘输入。
+- 电脑屏幕显示四次失败尝试的日志。孩子可以在"笔记"里划掉数字或标记确定的数字，用键盘或数字键盘输入。
 - 提交后才判定；错误反馈只指出哪一行对不上。
 
 ### 界面
@@ -134,8 +173,8 @@
 - 解锁：1.1 完成
 - 方式：看
 - 全屏终端界面，沿用现有 PIN 组件。
-- 上方：4 行尝试记录，每行右侧用实心点表示"位置对"、空心点表示"数字对但位置错"。
-- 中间：0–9 十个数字小格，点一下在"未知 / 排除 / 确定"三态间切换；四个位置格可以放候选标记。
+- 上方：4 行尝试记录，每行右侧用数字写出"位置对"（Exact）和"数字对但位置错"（Misplaced）的个数。记录里的数字跟着笔记变：划掉的变暗加删除线，确定的变绿。
+- 中间：笔记（Notepad），有一行说明"点一次划掉，点两次标为确定，点三次清除"；0–9 十个数字格在"未知 / 排除 / 确定"三态间切换，排除显示 ✕ 并变暗，确定显示 ✓ 并变绿。
 - 下方：数字键盘和 Unlock 按钮。
 
 ### NOVA 引导与对白
@@ -149,7 +188,7 @@
 - **NOVA**：For each try, the computer shows two numbers.
 - **NOVA**：The first number counts digits that are right and in the right spot. The second counts digits that are in the password, but in the wrong spot.
 - **NOVA**：Every digit in the password is different. And if a digit isn't counted at all, it isn't in the password.
-- **NOVA**：Tap a digit to cross it out, or mark where you think it goes. I'll remember your marks.
+- **NOVA**：Use the notepad under the log. Tap a digit once to cross it out, and twice if you're sure it's in the password. I'll remember your marks.
 
 **过程中**
 
@@ -196,11 +235,11 @@
 ### 互动
 
 - 目标：从电脑里 6 个项目文件夹中，选出博士最近在做的那个。每个文件夹显示编号、名称、负责人、开始年份、最后更新年份。
-- 第 1 步，先自己看：打开桌面后有 30 秒让孩子自己浏览 6 个文件夹，NOVA 不说话。30 秒后 NOVA 抢答 Tidewater，理由是它只按"最近更新"排了序。如果孩子在 30 秒内已经点开某个文件夹或开始操作，NOVA 等这一步结束再说。
+- 第 1 步，先自己看：打开桌面后有 30 秒让孩子自己浏览 6 个文件夹，NOVA 不说话。30 秒后 NOVA 抢答 Tidewater，理由是它只按"最近更新"排了序。孩子在 30 秒内点了某个文件夹，NOVA 马上抢答，不用等满 30 秒。每次进入只抢答一次。
 - 第 2 步，孩子决定怎么处理 NOVA 的答案：三个按钮，Accept NOVA's answer / Check NOVA against our evidence / Pick the newest folder（沿用原"向总部汇报"的选择题机制）。选错不扣分：选"接受"或"选最新"时，总部追问 "What evidence did you check?"，按钮回到可选状态。
 - 第 3 步，装入证据：选"核对"后，界面出现两个证据槽和一个 Verify 按钮。孩子打开日志，从自己收集的证据卡里挑两张装进去，可以随意替换。装的时候没有任何对错提示。
 - 第 4 步，Verify：孩子按 Verify 后，NOVA 逐张说看法。有无关的卡，NOVA 指出这张和项目无关，验证不通过，孩子换卡再按 Verify。合影卡没翻过背面，NOVA 只读出 Team Lead，然后问"这张照片上还有别的吗？"，孩子要回办公室把照片翻过来。两张都对，NOVA 读出 Team Lead、背面的 2018 和日历上的会议，并因此承认 Tidewater 不对。
-- 第 5 步，自己筛选：Verify 通过后，孩子点掉不符合的文件夹（变灰，可撤销），最后点选剩下的那个。选错时，NOVA 只问一句（例如"这是博士的项目吗？"），不说答案。
+- 第 5 步，自己判断：Verify 通过后，孩子用证据排除不符合的文件夹，直接点选认为对的那个（再点取消），然后按 Open folder。选错时，NOVA 只问一句（例如"这是博士的项目吗？"），不说答案。
 - 第 6 步，打开 Voyager：大部分文件加密，只有两样能打开。一是团队名单（四个名字和三句入职先后的说明），自动存进日志，1.6 保险箱要用；二是一条日志记录：博士昨晚写的一条消息在 23:52 被删除，由此引出 1.4。
 
 ### 界面
@@ -210,9 +249,9 @@
 - 方式：听 + 看
 - 桌面：6 张文件夹卡片排成网格，每张显示编号、名称、负责人、开始年份、更新年份。
 - 打开桌面后 30 秒内 NOVA 不说话，让孩子自己浏览；30 秒后 NOVA 抢答 Tidewater，对话区下沿出现三个选择按钮。
-- 选"核对"后：文件夹网格上方出现两个空的证据槽和一个 Verify 按钮（两个槽都装上才能按）。点槽打开日志抽屉，列出孩子收集过的所有证据卡；点一张卡装进槽里，再点槽里的卡可以换掉。装的时候不提示对错。
+- 选"核对"后：文件夹网格上方出现两个空的证据槽、孩子收集过的所有证据卡（每张一张卡片，带 Read card 按钮）和一个 Verify 按钮（两个槽都装上才能按）。把卡拖进槽里，或者点一下卡放进下一个空槽；先点一个槽再点卡，可以换掉槽里的卡。往下翻卡片时证据槽固定在顶部。装的时候不提示对错。
 - 装进去的证据卡在槽里显示缩略图，可以点开看大图；合影卡如果已经翻过，大图能看到正反两面。
-- 筛选：Verify 通过后才能点文件夹。点卡片变灰（再点恢复），选中一张后点 Open folder。选错时卡片轻微变色，NOVA 在对话区问一句。
+- 选择：Verify 通过后才能选文件夹。整张文件夹卡片就是按钮，点一下选中（琥珀色边框和 ✓ Selected），再点取消；选中后按 Open folder。选错时 NOVA 在对话区问一句。没有单独的 Select 按钮，也不再有变灰。
 - 左上角有 Back to office。回去重看物件（例如去翻照片）时，1.3 的状态全部保留：选择、已装的证据、变灰的文件夹。
 - 听模式：NOVA 一次念一个文件夹，孩子按 Keep 或 Drop；证据卡也可以由 NOVA 念出内容。
 
@@ -295,7 +334,7 @@ NOVA 的错误由原始文件揭示，没有预告"AI 会骗人"。设计检查�
 - 解锁：1.3 完成（屏幕亮起，并显示"1 deleted file: backup at base"）
 - 方式：看
 - 路线地图，沿用现有路线组件：节点可点，已走路径加粗，可以重复经过。
-- 顶部：电量条（18 格，实时扣减，低于 2 格变红）和三个必经点的勾选状态（Workshop、Comms、Control）。
+- 顶部：电量条（18 格，实时扣减，低于 2 格变红；条上 2 格处有一条红线）、旁边写着 Keep at least 2 left at the Exit，以及按顺序编号的必经点：① Workshop → ② Comms → ③ Control → ④ Exit，到过的点编号变成 ✓。
 - 底部：Undo、Reset、Send scout。
 - 电量不够时，反馈指出最贵的那一段。
 
@@ -360,16 +399,16 @@ Dock → Junction → Workshop → Junction → Comms → Control → Exit，花
 ### 互动
 
 - 屏幕上 5 块碎片，每块是几个词。NOVA 也可以一块一块念出来，适合在车上听。
-- NOVA 不讲规则，让孩子自己试。隐藏的规律是：相邻两块，前一块的最后两个词和后一块的开头两个词相同；博士的消息以 IF 开头，以签名"— O."结尾。这些只放在三级提示里。
-- 孩子把碎片拖进 5 个槽里（或说给家长听，由家长摆），放满后按 Check。5 块都属于博士的消息，没有干扰项。
+- NOVA 不讲规则，让孩子自己试。碎片之间没有重复的词，靠读通句子来排：博士的消息以 IF 开头，以签名"— O."结尾，中间三块只有一种排法读得通。
+- 5 块碎片排成一列（开始是打乱的），孩子上下拖动重新排序（或说给家长听，由家长摆），排好后按 Check。5 块都属于博士的消息，没有干扰项。
 
 ### 界面
 
 - 入口：墙上基地屏幕（1.4 完成后自动弹出）
 - 解锁：1.4 完成
 - 方式：听
-- 上方：5 个空槽排成一行（手机上竖排）。下方：5 张碎片卡，打乱顺序。
-- 拖卡入槽，或先点卡再点槽，可以随意换位置。摆的过程中没有对错提示（不变色、不连线）。5 个槽放满后出现 Check 按钮。
+- 一列 5 张碎片卡，左边是位置编号 1–5，开始是打乱的顺序。
+- 按住一张卡上下拖动，其他卡自动让位，松手就放下。摆的过程中没有对错提示（不变色、不连线）。随时可以按 Check。
 - 每张卡有一个小喇叭，点了就念这块。
 - Check 正确后，5 块连成一整条，整句朗读一遍，书架热点开始发光。Check 不对时，只由 NOVA 说一句，不标出哪块错了。
 
@@ -378,12 +417,11 @@ Dock → Junction → Workshop → Junction → Comms → Control → Exit，花
 **开场引导**
 
 - **NOVA**：The backup broke into five pieces. Can you put Dr. Orion's message back together?
-- **NOVA**：Tap a piece to hear it. Drag it into a slot.
+- **NOVA**：Tap ▶ to hear a piece. Drag the pieces up and down until the message makes sense.
 
 **过程中**
 
 - （触发：5 块都放好、按 Check 但顺序不对）**NOVA**：Hmm, that doesn't read quite right yet. Try moving some pieces around.
-- （触发：连续 3 次 Check 不对（只说一次））**NOVA**：Need a hand? The hint button is there if you want it.
 
 **完成**
 
@@ -401,11 +439,11 @@ Dock → Junction → Workshop → Junction → Comms → Control → Exit，花
 
 ### 谜题数据
 
-- A：NUMBERS, LOOK BEHIND THE
-- B：IF THE RADIO EVER
-- C：BEHIND THE BRASS BOOKEND. — O.
-- D：RADIO EVER SPEAKS IN
-- E：SPEAKS IN NUMBERS, LOOK
+- A：LOOK BEHIND THE
+- B：IF THE RADIO
+- C：BRASS BOOKEND. — O.
+- D：EVER SPEAKS
+- E：IN NUMBERS,
 
 ### 答案
 
@@ -417,13 +455,13 @@ B → D → E → A → C：If the radio ever speaks in numbers, look behind the
 
 ### 提示（由浅到深，第三级不直接给答案）
 
-1. Look closely at the words at the edges of each piece.
-2. The last two words of one piece are the same as the first two words of the next.
-3. Dr. Orion's messages start with IF and end with his signature, O. Start there.
+1. Read each piece out loud. Which one sounds like the start of a sentence?
+2. Dr. Orion's messages start with IF and end with his signature, O.
+3. Put the first and last pieces in place. Then try the middle pieces one by one until the sentence makes sense.
 
 ### 备注
 
-按家长意见去掉了干扰碎片，NOVA 也不讲拼接规则，让孩子自己发现；规则只在提示里。顺序唯一：每块只能和一块接上。
+按家长意见去掉了干扰碎片，碎片之间也不再有重复的词（原来相邻两块重叠两个词）。第一块（IF 开头）和最后一块（签名结尾）是固定的；中间三块的 6 种排法里只有 EVER SPEAKS / IN NUMBERS, / LOOK BEHIND THE 读得通。游戏不显示提示（见"提示"）。
 
 ## 1.6 The Locked Safe
 
@@ -455,7 +493,6 @@ B → D → E → A → C：If the radio ever speaks in numbers, look behind the
 
 - （触发：密码错误）**NOVA**：The dials won't budge.
 - （触发：孩子直接按照片站位输入 4692）**NOVA**：That's the order they're standing in the photo. Is it the order they joined?
-- （触发：连续 3 次密码错误（只说一次））**NOVA**：Need a hand? The hint button is there if you want it.
 
 **完成**
 
@@ -512,9 +549,10 @@ B → D → E → A → C：If the radio ever speaks in numbers, look behind the
 - 入口：无线电
 - 解锁：一直可以做（1.1 后就能点）
 - 方式：听 + 看
-- 无线电面板：左边接收日志列表（时间 · 频率），右边说明书卡（可展开）。
-- 调频：一个横向滑条，88.0–108.0，加上 −0.1 / +0.1 两个按钮精调；当前频率大字显示。
-- Listen 按钮（无线电面板上的）试听当前频率：错的频率播放静电声。
+- 无线电面板：接收日志是一张两列的表（Time | Frequency），旁边是一直展开的说明书卡。
+- 调频：数字大屏显示当前频率，下面一个横向滑条（88.0–108.0），以及 −1.0 / −0.1 / +0.1 / +1.0 四个按钮。
+- 没有 Listen 按钮：转到哪个频率就直接播哪个。转到 101.5 屏幕显示 Playing: ♪ Music 并播音乐，转到 92.3 显示 Playing: ☁ Weather report 并播天气，同时有一句旁白；其他频率显示 Static，不说话（拖动滑条时不会一直出声）。研究网络在转动时听不到，只有按 Tune in 提交时才判定，所以扫一遍滑条找不到答案。
+- 题目顶部一行任务：Find the frequency of the research network's next transmission, tune the radio to it, and get ready to receive.
 - Tune in 按钮提交。
 
 ### NOVA 引导与对白
@@ -529,13 +567,17 @@ B → D → E → A → C：If the radio ever speaks in numbers, look behind the
 - **NOVA**：Ordinary stations stay on the same number all the time. But the research network moves. It jumps to a new frequency every 40 minutes, so nobody can listen for long.
 - **NOVA**：This radio only goes from 88.0 up to 108.0. It works a bit like a clock: after 12 comes 1 again.
 - **NOVA**：So if a number goes past 108.0, you start again from 88.0. For example, 1 past 108.0 lands on 89.0.
-- **NOVA**：Here's tonight's log. Which signals are ordinary stations, and which one keeps moving? Then: where will it jump next?
+- **NOVA**：Here's tonight's log. Which signals are ordinary stations, and which one keeps moving? Let's find the frequency of its next transmission and get ready to receive it.
 
 **过程中**
 
-- （触发：调到 101.5）**RADIO**：Music…
+- （触发：转到 101.5）**RADIO**：Music…
 - （触发：紧接上一句）**NOVA**：That's just the music station.
-- （触发：按 Listen，当前频率不是电台也不是答案）**RADIO**：Static…
+- （触发：转到 92.3）**RADIO**：…cloudy tonight, with a light wind from the west…
+- （触发：紧接上一句）**NOVA**：That's just the weather report.
+- （触发：在普通电台的频率上按 Tune in）**NOVA**：That's one of the ordinary stations. The research network won't be there.
+- （触发：在其他错误频率上按 Tune in，每次都说）**RADIO**：Static…
+- （触发：紧接上一句）**NOVA**：Nothing's coming through. The network won't be on that frequency next. Let's look at the log again.
 - （触发：按 Listen，旋钮推到了最高 108.0，想往上超过；旋钮本身到不了 109.7）**NOVA**：Nothing. This radio stops at 108.0. Remember the clock?
 
 **完成**
@@ -591,9 +633,9 @@ B → D → E → A → C：If the radio ever speaks in numbers, look behind the
 - 入口：无线电（1.7 完成后自动切到接收界面）
 - 解锁：1.7 完成
 - 方式：听
-- 上方：9 个格子排成一行（手机上排成 3×3），每格有一个播放按钮，点了就重播这一组哔声；当前格高亮。
-- 下方：哔声对照表，13 行，每行是一个两位数和它的符号（▬ ▪），也可以点一下播放这一行的哔声来对比。
-- 点对照表里的一行，把数字填进当前格，自动跳到下一格；可以改。9 格填满后出现 Check。
+- 上方：9 个信号格排成一行（手机上排成 3×3），每格有一个圆形播放按钮，点了就重播这一组哔声；当前格高亮。格子里只有播放按钮，不显示哔声符号（显示了就等于给出答案），这一题必须用听的。
+- 下方：哔声对照表，13 张小卡，每张是一个两位数和它的符号（▬ ▪），旁边 ▶ 播放这张卡的哔声来对比。
+- 把卡拖到某个信号格上放下，或者点一下卡填进当前格（自动跳到下一个空格）；填好的格子右上角有 ✕ 可以清掉。9 格填满后才能 Check。
 - Check 正确后，按顺序播放整串数字。答错只由 NOVA 说一句，不标出是哪一格。
 
 ### NOVA 引导与对白
@@ -606,7 +648,6 @@ B → D → E → A → C：If the radio ever speaks in numbers, look behind the
 **过程中**
 
 - （触发：9 格填满、按 Check 但有错（不说是哪一格））**NOVA**：Hmm, some of those numbers don't match their beeps. Listen again.
-- （触发：连续 3 次 Check 不对（只说一次））**NOVA**：Need a hand? The hint button is there if you want it.
 
 **完成**
 
@@ -674,21 +715,22 @@ B → D → E → A → C：If the radio ever speaks in numbers, look behind the
 **过程中**
 
 - （触发：9 个字母填满、按 Check 但不对（不说是哪一格））**NOVA**：Hmm, that doesn't spell anything yet. Look at the table again.
-- （触发：连续 3 次 Check 不对（只说一次））**NOVA**：Need a hand? The hint button is there if you want it.
 - （触发：解出 ENDEAVOUR 后）**NOVA**：Endeavour is the name of a real space shuttle. It flew to space 25 times, and now it lives in a museum.
 - （触发：紧接上一句）**NOVA**：Here are three museums that each keep a space shuttle. Which one has Endeavour?
 
 **完成**
 
-- **RADIO**：Archive beacon. Original design copy held with Endeavour flight records. Flight record… [static]…
-- **HQ**：Endeavour lives right here in Los Angeles. Tomorrow, you visit it.
-- **NOVA**：Tomorrow we can find out which of Endeavour's flights it means. Great work today, Agent Z.
+- **RADIO**：Automatic message. A copy of the original plans is kept with Endeavour's flight records. Flight number… [static]…
+- **NOVA**：It's an automatic message from the research network. A copy of Dr. Orion's original plans is hidden with the space shuttle Endeavour's records. But the signal cut off before it said which flight.
+- **HQ**：Endeavour is right here in Los Angeles. Tomorrow, you'll visit it.
+- **NOVA**：Tomorrow we'll find out which flight it means. Great work today, Agent Z.
 
 ### 完成、退出与衔接
 
 - 完成第一层：解出 ENDEAVOUR 后，同一界面进入第二层，出现三张博物馆卡片。
 - 完成第二层：选对博物馆后，播放完整信标和总部的结束语。
-- 章节结束：显示里程碑卡 Mission 1 complete。卡上有今天找到的 3–4 张关键证据，和下一个任务：Visit Endeavour at the California Science Center and find out which flight holds the original design. 底部是 Back to mission list 按钮。
+- 章节结束：显示 Mission 1 complete 页面，从上到下：一句话总结（Dr. Orion is missing, but he left clues in his office. You followed them to a radio message: a copy of his original plans is hidden with the space shuttle Endeavour.）；What you found，3 条关键证据，每条一行标题加一句说明，不放大图；Next mission 卡（Tomorrow: visit the space shuttle Endeavour at the California Science Center and find out which flight has the original plans.）；底部 Back to the office 按钮。
+- 回到办公室后可以继续点各个物件回看结果，NOVA 说 We've solved everything in this office. Great work, Agent Z.。这一页关掉后不会再自动弹出。
 - 之后：回到任务列表，第二章显示为锁定，到 12 月 20 日或家长解锁后才能开始。
 - 中途离开：Back 回到办公室，已填的字母保留。
 
@@ -713,4 +755,4 @@ ENDEAVOUR → California Science Center
 
 ## 章节出口
 
-无线电信标解出 ENDEAVOUR：原始设计的副本和奋进号的飞行记录存放在一起，但具体是哪一次飞行，信号受损听不清。总部定下明天去 California Science Center。孩子还不知道 NAVIGATOR、晶石和太阳风暴。
+无线电自动消息解出 ENDEAVOUR：博士原始计划的副本和奋进号的飞行记录存放在一起，但具体是哪一次飞行，信号受损听不清。总部定下明天去 California Science Center。孩子还不知道 NAVIGATOR、晶石和太阳风暴。

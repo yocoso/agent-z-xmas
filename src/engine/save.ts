@@ -31,17 +31,23 @@ export interface Save {
   firedEvents: string[]
   openPuzzle: string | null
   closeup: { hotspot: string; asset: string; flipped: boolean } | null
+  /** Hotspot whose solved-puzzle recap is open. */
+  review?: string | null
   drafts: Record<string, unknown>
   hintsUsed: Record<string, number>
   fails: Record<string, number>
   /** Choice made in a dialogue, by context (puzzle id or beat id). */
   choices: Record<string, string>
   /** Last Listen result per tuner puzzle. */
+  /** Draft that failed its last check, by puzzle id (cleared on solve). */
+  rejected?: Record<string, unknown>
   cues?: Record<string, { sound: 'music' | 'weather' | 'static' | 'network'; count: number }>
   dialogue: { lines: DialogueLine[]; index: number; browsing: boolean; ended: boolean }
   rewardCards: { title: string; text: string; asset?: string }[]
   journalSeen: number
   milestone: boolean
+  /** The player closed the chapter-end page. */
+  milestoneClosed?: boolean
 }
 
 export function emptySave(chapterId: string): Save {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import raw from '../content/ch01/chapter.json'
+import campaign from '../content/campaign.json'
 import type {
   Chapter, Condition, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle,
   PinPuzzle, Puzzle, RoutePuzzle, SequencePuzzle, SortPuzzle, TunerPuzzle,
@@ -29,7 +30,7 @@ describe('chapter 1 content: references', () => {
   const hotspotIds = new Set(ids(hotspots))
 
   it('has unique ids', () => {
-    for (const list of [ch.puzzles, ch.evidence, ch.items, ch.beats, hotspots, ch.beats.flatMap(b => b.lines)]) {
+    for (const list of [ch.puzzles, ch.evidence, ch.items, ch.beats, hotspots, [...ch.beats.flatMap(b => b.lines), ...ch.nextSteps.map(n => n.line)]]) {
       expect(new Set(ids(list)).size).toBe(list.length)
     }
   })
@@ -58,7 +59,8 @@ describe('chapter 1 content: references', () => {
       conditionRefs(p.requires, refs)
       if (p.next !== 'scene') p.next.forEach(n => { refs.puzzles.push(n.puzzle); conditionRefs(n.when, refs) })
     }
-    for (const h of hotspots) h.states.forEach(s => { conditionRefs(s.when, refs); if (s.puzzle) refs.puzzles.push(s.puzzle) })
+    for (const h of hotspots) h.states.forEach(s => { conditionRefs(s.when, refs); if (s.puzzle) refs.puzzles.push(s.puzzle); refs.puzzles.push(...(s.review ?? [])) })
+    for (const n of ch.nextSteps) conditionRefs(n.when, refs)
     for (const b of ch.beats) conditionRefs(b.when, refs)
     refs.evidence.push(...puzzle<EvidenceFilterPuzzle>('1.3').solution.evidence.map(e => e.id))
     refs.items.push(puzzle<GridCipherPuzzle>('1.9').needsItem)
@@ -70,6 +72,13 @@ describe('chapter 1 content: references', () => {
 
   it('keeps the last state of every hotspot unconditional', () => {
     for (const h of hotspots) expect(h.states.at(-1)?.when).toBeUndefined()
+  })
+
+  it('has a recap for every puzzle, a recap line, and a "what next" line for every moment', () => {
+    for (const p of ch.puzzles) expect(p.recap, p.id).toBeTruthy()
+    expect(ch.beats.some(b => b.event === 'review.open')).toBe(true)
+    expect(ch.nextSteps.at(-1)?.when).toBeUndefined()
+    expect(ch.nextSteps.slice(0, -1).every(n => n.when)).toBe(true)
   })
 })
 
@@ -136,18 +145,19 @@ describe('chapter 1 content: answers', () => {
     expect(found).toEqual([p.solution.example])
   })
 
-  it('1.5 has one chain where each piece ends with the next piece\'s first two words', () => {
+  it('1.5 reads as the note in one order, with no repeated words between pieces', () => {
     const p = puzzle<SequencePuzzle>('1.5')
-    const text = new Map(p.pieces.map(x => [x.id, x.text.split(' ')]))
-    const links = (a: string, b: string) => text.get(a)!.slice(-2).join(' ') === text.get(b)!.slice(0, 2).join(' ')
-    const chains: string[][] = []
-    const go = (chain: string[]) => {
-      if (chain.length === p.pieces.length) { chains.push(chain); return }
-      for (const x of p.pieces) if (!chain.includes(x.id) && links(chain.at(-1)!, x.id)) go([...chain, x.id])
-    }
-    p.pieces.filter(x => x.text.startsWith('IF ')).forEach(x => go([x.id]))
-    expect(chains).toEqual([p.solution.order])
-    expect(text.get(p.solution.order.at(-1)!)!.join(' ').endsWith('— O.')).toBe(true)
+    const text = (id: string) => p.pieces.find(x => x.id === id)!.text
+    expect(p.solution.order.map(text).join(' ')).toBe('IF THE RADIO EVER SPEAKS IN NUMBERS, LOOK BEHIND THE BRASS BOOKEND. — O.')
+    // First and last pieces are fixed by the opening IF and the signature
+    expect(p.pieces.filter(x => x.text.startsWith('IF ')).map(x => x.id)).toEqual([p.solution.order[0]])
+    expect(p.pieces.filter(x => x.text.endsWith('— O.')).map(x => x.id)).toEqual([p.solution.order.at(-1)])
+    // No word appears in two pieces, so nothing can be matched by overlap
+    const words = p.pieces.flatMap(x => x.text.replace(/[.,—]/g, ' ').split(/\s+/).filter(Boolean))
+    const seen = p.pieces.map(x => new Set(x.text.replace(/[.,—]/g, ' ').split(/\s+/).filter(Boolean)))
+    for (const w of new Set(words)) expect(seen.filter(set => set.has(w)).length, w).toBeLessThanOrEqual(w === 'THE' ? 2 : 1)
+    // The pieces start shuffled
+    expect(p.pieces.map(x => x.id)).not.toEqual(p.solution.order)
   })
 
   it('1.6 code follows the only joining order, and the watched code is the photo order', () => {
@@ -198,7 +208,7 @@ describe('chapter 1 content: answers', () => {
 
 describe('chapter 1 UI fixtures', async () => {
   const { default: views } = await import('../content/ch01/fixtures/views.json')
-  const keys = ['chapterId', 'topBar', 'scene', 'puzzle', 'closeup', 'dialogue', 'bottomBar', 'rewardCards', 'milestone', 'journal', 'incomingCall']
+  const keys = ['chapterId', 'topBar', 'scene', 'puzzle', 'closeup', 'dialogue', 'bottomBar', 'rewardCards', 'milestone', 'journal', 'incomingCall', 'review']
 
   it('match the ViewModel shape and never contain answers', () => {
     expect(views.length).toBeGreaterThan(10)
@@ -228,5 +238,14 @@ describe('chapter 1 assets', async () => {
     }
     walk(ch)
     expect([...used].filter(a => !known.has(a))).toEqual([])
+  })
+})
+
+describe('campaign', () => {
+  it('gives every chapter a briefing for its "Not open yet" page', () => {
+    for (const c of campaign.chapters) {
+      expect(c.title, c.id).toBeTruthy()
+      expect((c as { briefing?: string }).briefing, c.id).toBeTruthy()
+    }
   })
 })
