@@ -1,0 +1,76 @@
+[
+  {
+    "id": "assistant-statement",
+    "objectId": "answering-machine",
+    "title": "Assistant statement",
+    "text": "Research assistant, recorded message: “Dr. Orion departed at 9:00. He didn’t say where he was going. I expected him back before lunch.”"
+  },
+  {
+    "id": "driver-statement",
+    "objectId": "answering-machine",
+    "title": "Driver statement",
+    "text": "Driver, recorded message: “Hi, it’s the driver. Pickup was at 8:30, like Orion asked. He never came back for the ride home. Is everything okay?”"
+  },
+  {
+    "id": "core-warning",
+    "requires": "radio-cipher",
+    "title": "Orion's warning",
+    "text": "Move the third core before the first, preserving the relative order of the other two."
+  },
+  {
+    "id": "security-log",
+    "title": "Terminal security log",
+    "text": "Four attempts this morning by an unknown user. Each shows: digits in the right place / correct digits in the wrong place.",
+    "objectId": "computer",
+    "journalOnly": true
+  },
+  {
+    "id": "photo-2018",
+    "title": "Photo on the desk",
+    "text": "Orion is holding an instrument with three empty sockets. On the frame he wrote, “Finished at last. 2018.”",
+    "objectId": "photo"
+  },
+  {
+    "id": "three-pins",
+    "title": "Coastline map",
+    "text": "A dotted voyage line labelled VOYAGER, with three pins in order: a mountain, an hourglass, a leaf.",
+    "objectId": "coast-map"
+  },
+  {
+    "id": "compass-sketch",
+    "title": "Star Compass sketch",
+    "text": "Orion labelled the instrument “Star Compass.” His sketch shows three round sockets and a note: “The cores only work in the right order.”",
+    "objectId": "workbench"
+  },
+  {
+    "id": "core-case",
+    "title": "Empty velvet case",
+    "text": "Three empty hollows shaped like a mountain, an hourglass and a leaf: the same symbols as the map pins.",
+    "objectId": "velvet-case"
+  },
+  {
+    "id": "supply-log",
+    "title": "Base supply log",
+    "text": "Battery packs: Battery bay +5, Dock +4. Each can be used once. The scout's battery holds 8 units at most.",
+    "objectId": "supply-crates"
+  },
+  {
+    "id": "remote-unlock",
+    "title": "The lab door opened by itself",
+    "text": "Right after your report, the lab door unlocked remotely. HQ says it wasn't them. Who did it, and why?",
+    "requires": "hq-report"
+  },
+  {
+    "id": "signal-file",
+    "title": "Signal file",
+    "text": "EARTH: mission day 2, green. TIME: mission day 6, blue. LIFE: mission day 9, red. Three signals and three empty hollows.",
+    "requires": "signal-grid"
+  },
+  {
+    "id": "voyager-lead",
+    "title": "Orion’s antenna recording",
+    "text": "“I locked the archive. The three cores are travelling down the coast with Voyager. Follow the ship. And trust only records you can check twice.”",
+    "objectId": "antenna",
+    "requires": "supply-run"
+  }
+]

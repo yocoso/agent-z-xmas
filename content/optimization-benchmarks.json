@@ -1,0 +1,33 @@
+[
+  {
+    "id": "compass-backup",
+    "limits": [18],
+    "required": ["navigation"],
+    "oneOf": [],
+    "dependencies": [],
+    "exclusions": [["communications", "scanner"]],
+    "items": [
+      {"id":"communications","costs":[7],"value":10},
+      {"id":"navigation","costs":[6],"value":9},
+      {"id":"archive","costs":[4],"value":7},
+      {"id":"scanner","costs":[5],"value":8},
+      {"id":"lighting","costs":[2],"value":2}
+    ]
+  },
+  {
+    "id": "endeavour-cargo",
+    "limits": [100,12],
+    "required": [],
+    "oneOf": [["satellite", "telescope"]],
+    "dependencies": [["robot", "battery"]],
+    "exclusions": [],
+    "items": [
+      {"id":"satellite","costs":[45,5],"value":9},
+      {"id":"robot","costs":[35,4],"value":8},
+      {"id":"telescope","costs":[30,5],"value":10},
+      {"id":"battery","costs":[20,2],"value":4},
+      {"id":"samples","costs":[15,2],"value":6},
+      {"id":"tools","costs":[10,1],"value":3}
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "chapters": [
+    { "id": "day-01", "day": 1, "date": "2026-12-19", "title": "The Intercepted Message", "context": "Drive: San Jose to Los Angeles", "status": "playable" },
+    { "id": "day-02", "day": 2, "date": "2026-12-20", "context": "California Science Center", "status": "planned" },
+    { "id": "day-03", "day": 3, "date": "2026-12-21", "context": "Embarkation day", "status": "planned" },
+    { "id": "day-04", "day": 4, "date": "2026-12-22", "context": "Sea day", "status": "planned" },
+    { "id": "day-05", "day": 5, "date": "2026-12-23", "context": "Cabo San Lucas", "status": "planned" },
+    { "id": "day-06", "day": 6, "date": "2026-12-24", "context": "Mazatlán", "status": "planned" },
+    { "id": "day-07", "day": 7, "date": "2026-12-25", "context": "Puerto Vallarta", "status": "planned" },
+    { "id": "day-08", "day": 8, "date": "2026-12-26", "context": "Sea day", "status": "planned" },
+    { "id": "day-09", "day": 9, "date": "2026-12-27", "context": "Sea day", "status": "planned" },
+    { "id": "day-10", "day": 10, "date": "2026-12-28", "context": "Drive: Los Angeles to San Jose", "status": "planned" }
+  ]
+}

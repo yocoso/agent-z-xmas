@@ -1,0 +1,26 @@
+{
+  "name": "agent-z-voyager",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/precache.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/engine.test.ts tests/optimization.test.ts",
+    "test:e2e": "playwright test",
+    "test:offline": "node --test tests/offline-build.test.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "@types/react": "https://registry.npmjs.org/@types/react/-/react-18.3.31.tgz",
+    "@types/react-dom": "https://registry.npmjs.org/@types/react-dom/-/react-dom-18.3.7.tgz",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

@@ -1,0 +1,894 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "day-01-prototype",
+  "title": "The Intercepted Message",
+  "language": "en-US",
+  "briefing": "Dr. Orion, one of our scientists, has gone off the grid. No calls. No messages. His office was left exactly as it was this morning.\n\nWe have rebuilt the office from our records so you can search it from where you are. Tap anything that looks interesting. Everything you find goes into your journal, so you never have to remember it.\n\nYour mission: recover Dr. Orion’s message, and tell us where the investigation should go next. Take your time. Headquarters out.",
+  "objects": [
+    {
+      "id": "computer",
+      "label": "Computer",
+      "description": "The terminal is linked to the research-base display. Unlock it to get access to the scout.",
+      "puzzleId": "office-pin"
+    },
+    {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "description": "Rows of flight manuals. A brass bookend holds a row of journals in place. The thin binder behind it has Orion’s handwriting on its spine."
+    },
+    {
+      "id": "recorder",
+      "label": "Radio recorder",
+      "description": "A red light pulses on the digital recorder. There’s one clip in its memory. It sounds like Orion, but he’s reading numbers.",
+      "puzzleId": "radio-cipher"
+    },
+    {
+      "id": "map",
+      "label": "Research base map",
+      "description": "The display is linked to Orion’s terminal. It shows a map of his research base. A tiny scout is docked at the entrance.",
+      "puzzleId": "scout-route"
+    },
+    {
+      "id": "answering-machine",
+      "label": "Answering machine",
+      "description": "Two recorded messages are waiting.",
+      "room": "office"
+    },
+    {
+      "id": "photo",
+      "label": "Photo frame",
+      "room": "office"
+    },
+    {
+      "id": "coast-map",
+      "label": "Coastline chart",
+      "room": "office"
+    },
+    {
+      "id": "communicator",
+      "label": "HQ communicator",
+      "description": "The communicator connects directly to Headquarters.",
+      "room": "office",
+      "puzzleId": "hq-report"
+    },
+    {
+      "id": "lab-door",
+      "label": "Laboratory door",
+      "description": "A glass door reveals the laboratory. The keypad beside it controls an electronic lock.",
+      "room": "office",
+      "destination": "lab",
+      "requires": "hq-report"
+    },
+    {
+      "id": "power-panel",
+      "label": "Power panel",
+      "description": "A strip of backup lighting reveals a board of disconnected wires. Orion labelled three outputs.",
+      "room": "lab",
+      "puzzleId": "lab-power"
+    },
+    {
+      "id": "workbench",
+      "label": "Workbench",
+      "room": "lab",
+      "followUp": {
+        "text": "Sketch saved to your journal. Use it to identify the instrument when you assemble the final report at the Case board.",
+        "target": "corkboard",
+        "label": "View Case board"
+      }
+    },
+    {
+      "id": "velvet-case",
+      "label": "Velvet case",
+      "room": "lab",
+      "followUp": {
+        "text": "Clue saved to your journal. Compare the three shapes with Orion’s signal notes on the Whiteboard.",
+        "target": "whiteboard",
+        "label": "Go to Whiteboard"
+      }
+    },
+    {
+      "id": "whiteboard",
+      "label": "Whiteboard",
+      "description": "A corner of Orion’s flight record peeks out beneath a grid of signals.",
+      "room": "lab",
+      "puzzleId": "signal-grid"
+    },
+    {
+      "id": "lab-computer",
+      "label": "Scout camera",
+      "description": "The computer opens a live view of the virtual scout at the base’s maintenance hatch.",
+      "room": "lab",
+      "destination": "base",
+      "requires": "lab-power"
+    },
+    {
+      "id": "corkboard",
+      "label": "Case board",
+      "room": "lab",
+      "puzzleId": "case-board"
+    },
+    {
+      "id": "supply-crates",
+      "label": "Supply crates",
+      "room": "base",
+      "followUp": {
+        "text": "Supply log saved to your journal. You can now plan a repair run at the scout console.",
+        "target": "console",
+        "label": "Go to Scout route console"
+      }
+    },
+    {
+      "id": "console",
+      "label": "Scout route console",
+      "description": "A broken antenna has cut off Orion’s second recording. Use the console to plan a repair run.",
+      "room": "base",
+      "puzzleId": "supply-run"
+    },
+    {
+      "id": "antenna",
+      "label": "Antenna",
+      "room": "base",
+      "requires": "supply-run",
+      "followUp": {
+        "text": "Recording saved to your journal. Pin it at the Case board when the rest of your evidence is ready.",
+        "target": "corkboard",
+        "label": "View Case board"
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "office-pin",
+      "type": "pin-deduction",
+      "requires": [],
+      "prompt": "The PIN has four different digits. Each attempt lists the number of digits in the right position and the number of correct digits in the wrong position. Digits not counted in either category are absent from the PIN.",
+      "attempts": [
+        {
+          "guess": "1234",
+          "exact": 1,
+          "misplaced": 1
+        },
+        {
+          "guess": "5678",
+          "exact": 1,
+          "misplaced": 1
+        },
+        {
+          "guess": "2590",
+          "exact": 0,
+          "misplaced": 2
+        },
+        {
+          "guess": "8051",
+          "exact": 1,
+          "misplaced": 2
+        }
+      ],
+      "answer": "5281",
+      "hints": [
+        "Exactly two digits come from 1234 and two from 5678.",
+        "Therefore neither 0 nor 9 can be present. Look again at 2590.",
+        "Both 2 and 5 must be present. Use their positions and the remaining two attempts to narrow down the PIN."
+      ],
+      "unlocks": [
+        "scout-route"
+      ],
+      "reward": {
+        "id": "scout-access",
+        "text": "The terminal clicks. Across the office, the wall screen lights up. HQ: That was the scout’s control terminal. Orion left a maintenance file at the research base. Send his scout to recover it. You can plan the trip on the wall screen.",
+        "title": "Wall screen online"
+      }
+    },
+    {
+      "id": "scout-route",
+      "type": "graph-route",
+      "requires": [
+        "office-pin"
+      ],
+      "prompt": "Pick up a relay battery in the Workshop. Use it to open Orion’s maintenance file in Comms, then upload the file from Control. Finish at the Exit with at least 2 units left. The scout starts with 18 units. Every tunnel works both ways.",
+      "nodes": [
+        {
+          "id": "dock",
+          "label": "Dock",
+          "x": 56,
+          "y": 190
+        },
+        {
+          "id": "workshop",
+          "label": "Workshop",
+          "x": 155,
+          "y": 65
+        },
+        {
+          "id": "hub",
+          "label": "Junction",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "id": "comms",
+          "label": "Comms",
+          "x": 330,
+          "y": 86
+        },
+        {
+          "id": "control",
+          "label": "Control",
+          "x": 348,
+          "y": 233
+        },
+        {
+          "id": "exit",
+          "label": "Exit",
+          "x": 469,
+          "y": 157
+        },
+        {
+          "id": "bypass",
+          "label": "Service Bay",
+          "x": 152,
+          "y": 305
+        }
+      ],
+      "edges": [
+        [
+          "dock",
+          "workshop",
+          6
+        ],
+        [
+          "dock",
+          "hub",
+          2
+        ],
+        [
+          "dock",
+          "bypass",
+          3
+        ],
+        [
+          "workshop",
+          "hub",
+          2
+        ],
+        [
+          "workshop",
+          "comms",
+          7
+        ],
+        [
+          "hub",
+          "comms",
+          3
+        ],
+        [
+          "hub",
+          "control",
+          4
+        ],
+        [
+          "hub",
+          "bypass",
+          2
+        ],
+        [
+          "bypass",
+          "control",
+          5
+        ],
+        [
+          "comms",
+          "control",
+          3
+        ],
+        [
+          "comms",
+          "exit",
+          6
+        ],
+        [
+          "control",
+          "exit",
+          3
+        ]
+      ],
+      "start": "dock",
+      "finish": "exit",
+      "requiredOrder": [
+        "workshop",
+        "comms",
+        "control"
+      ],
+      "energy": 18,
+      "minimumRemaining": 2,
+      "exampleSolution": [
+        "dock",
+        "hub",
+        "workshop",
+        "hub",
+        "comms",
+        "control",
+        "exit"
+      ],
+      "hints": [
+        "Some tunnels cost less if you go through a junction. You can visit a room more than once.",
+        "Keep two units in reserve. Compare approaches to the Workshop, then compare ways from the Workshop to Comms.",
+        "Dock → Junction → Workshop costs four. Compare going straight to Comms with doubling back through the Junction."
+      ],
+      "unlocks": [
+        "radio-cipher"
+      ],
+      "reward": {
+        "id": "bookshelf-lead",
+        "title": "Orion’s note recovered",
+        "text": "The scout clears the exit just as the upload completes. Orion’s note comes through: “If the recording sounds like numbers, look behind the brass bookend. The thin binder is mine.” HQ: So that’s why he sent us to the base. Check the bookshelf back in the office."
+      }
+    },
+    {
+      "id": "radio-cipher",
+      "type": "polybius",
+      "requires": [
+        "scout-route"
+      ],
+      "prompt": "Orion left a transmission on the recorder. What was he trying to tell Headquarters?",
+      "grid": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        [
+          "F",
+          "G",
+          "H",
+          "I/J",
+          "K"
+        ],
+        [
+          "L",
+          "M",
+          "N",
+          "O",
+          "P"
+        ],
+        [
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+        ],
+        [
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ]
+      ],
+      "message": [
+        15,
+        33,
+        14,
+        15,
+        11,
+        51,
+        34,
+        45,
+        42
+      ],
+      "answer": "ENDEAVOUR",
+      "hints": [
+        "Something on the bookshelf might help you interpret the numbers. Open the journal if you already picked it up.",
+        "Try the first pair, 15. Look for the cell where row 1 and column 5 meet.",
+        "The message begins E, N, D. Use the same method on the six remaining pairs."
+      ],
+      "unlocks": [
+        "hq-report"
+      ],
+      "reward": {
+        "id": "endeavour-lead",
+        "text": "The last number clicks into place. Orion: “If you’re hearing this, follow Endeavour. When you find the three cores, move the third before the first. Keep the other two in order. And trust only records you can check twice.” HQ: We got that, Agent. Bring the recording to the HQ communicator.",
+        "title": "Orion’s voice recovered"
+      }
+    },
+    {
+      "id": "hq-report",
+      "type": "choice",
+      "title": "Report to Headquarters",
+      "requires": [
+        "radio-cipher"
+      ],
+      "options": [
+        {
+          "id": "trust-assistant",
+          "text": "Believe the assistant. It works in the lab.",
+          "feedback": "Working in the lab doesn't make a statement true. Is there anything we could check?"
+        },
+        {
+          "id": "trust-driver",
+          "text": "Believe the driver. He was the one who picked Dr. Orion up.",
+          "feedback": "Maybe. But right now it's one person's word against another's. What would prove it?"
+        },
+        {
+          "id": "keep-both",
+          "text": "Keep both, and look for records we can check independently.",
+          "feedback": "Exactly. A good detective doesn't pick a favorite. We keep both statements and look for proof."
+        }
+      ],
+      "correct": [
+        "keep-both"
+      ],
+      "hints": [
+        "Dr. Orion's message said something about records.",
+        "\"Trust only records you can check twice.\" Do we have a record yet, or only what people say?",
+        "We can't prove either statement yet. Choose the option that keeps both and looks for proof."
+      ],
+      "prompt": "Endeavour! That was the name of a space shuttle. Excellent work. One more thing before we move on. The driver says Dr. Orion was picked up at eight-thirty. The assistant says he left at nine. What should we do with those two statements?",
+      "reward": {
+        "id": "hq-report-reward",
+        "title": "Unidentified remote unlock",
+        "text": "HQ keeps both statements on file. Behind you, the laboratory lock clicks open. “That wasn’t us,” HQ says. “Someone else just gave you access. Take a look inside, Agent Z.”"
+      },
+      "requiresEvidence": [
+        "assistant-statement",
+        "driver-statement"
+      ],
+      "unlocks": [
+        "lab-power",
+        "signal-grid"
+      ]
+    },
+    {
+      "id": "lab-power",
+      "type": "circuit",
+      "title": "The power panel",
+      "requires": [
+        "hq-report"
+      ],
+      "width": 4,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 1,
+          "mask": 10,
+          "start": 1
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "mask": 13,
+          "start": 2
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "mask": 6,
+          "start": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "mask": 10,
+          "start": 1
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "mask": 10,
+          "start": 1
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "mask": 3,
+          "start": 2
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "mask": 11,
+          "start": 3
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "mask": 6,
+          "start": 2
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "mask": 10,
+          "start": 1
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "mask": 10,
+          "start": 1
+        }
+      ],
+      "ports": [
+        {
+          "x": 0,
+          "y": 1,
+          "side": 8,
+          "label": "Power in",
+          "source": true
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "side": 2,
+          "label": "Lights"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "side": 2,
+          "label": "Archive scanner"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "side": 2,
+          "label": "Computer"
+        }
+      ],
+      "hints": [
+        "Start from the power input and follow the wire. Lit tiles are connected.",
+        "The tile with three wire ends is a splitter. It has to send power both up and down.",
+        "Turn the first tile so it runs left to right. Then turn the splitter so its three ends point left, up and down."
+      ],
+      "prompt": "Tap a tile to turn it. Power enters on the left. Light up all three outputs on the right: the bench lights, the archive scanner and the scout computer. When you're done, every wire end must touch another wire or an output. No sparks.",
+      "reward": {
+        "id": "lab-power-reward",
+        "title": "Lab power restored",
+        "text": "The bench lights come on and the scout computer wakes up. HQ: “You can connect to the scout now.”"
+      },
+      "unlocks": [
+        "supply-run"
+      ],
+      "solution": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "signal-grid",
+      "type": "logic-grid",
+      "title": "The three signals",
+      "requires": [
+        "hq-report"
+      ],
+      "entities": [
+        "EARTH",
+        "TIME",
+        "LIFE"
+      ],
+      "entityCategory": "signal",
+      "categories": [
+        {
+          "id": "day",
+          "label": "Day",
+          "values": [
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "id": "colour",
+          "label": "Colour",
+          "values": [
+            "red",
+            "blue",
+            "green"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "text": "The red signal was recorded last.",
+          "check": {
+            "type": "same",
+            "a": "colour:red",
+            "b": "day:9"
+          }
+        },
+        {
+          "text": "TIME was recorded later than EARTH.",
+          "check": {
+            "type": "compare",
+            "a": "signal:TIME",
+            "b": "signal:EARTH",
+            "category": "day",
+            "op": "gt"
+          }
+        },
+        {
+          "text": "LIFE is not green.",
+          "check": {
+            "type": "different",
+            "a": "signal:LIFE",
+            "b": "colour:green"
+          }
+        },
+        {
+          "text": "The blue signal was recorded exactly four days after the green one.",
+          "check": {
+            "type": "compare",
+            "a": "colour:blue",
+            "b": "colour:green",
+            "category": "day",
+            "op": "diff",
+            "diff": 4
+          }
+        },
+        {
+          "text": "TIME is not red.",
+          "check": {
+            "type": "different",
+            "a": "signal:TIME",
+            "b": "colour:red"
+          }
+        }
+      ],
+      "answer": {
+        "EARTH": {
+          "day": 2,
+          "colour": "green"
+        },
+        "TIME": {
+          "day": 6,
+          "colour": "blue"
+        },
+        "LIFE": {
+          "day": 9,
+          "colour": "red"
+        }
+      },
+      "hints": [
+        "Clues 1 and 4 only talk about colours and days. Start there.",
+        "Red is day 9. Which two days are exactly four apart? That tells you green and blue.",
+        "Green is day 2 and blue is day 6. Now use clues 2, 3 and 5 to decide which signal gets which colour."
+      ],
+      "prompt": "Orion recorded three signals: EARTH, TIME and LIFE. Each was recorded on a different mission day, 2, 6 or 9, and he gave each a different colour: red, blue or green. Use the five clues to work out the day and the colour for each signal.",
+      "reward": {
+        "id": "signal-grid-reward",
+        "title": "Signal file reconstructed",
+        "text": "The signal file is saved. HQ: “Three signals, three empty slots. Keep that connection in mind when you prepare your report.”"
+      },
+      "requiresEvidence": [
+        "core-case"
+      ],
+      "unlocks": [
+        "case-board"
+      ]
+    },
+    {
+      "id": "supply-run",
+      "type": "graph-route",
+      "title": "The supply run",
+      "requires": [
+        "lab-power"
+      ],
+      "nodes": [
+        {
+          "id": "H",
+          "label": "Lab hatch",
+          "x": 66,
+          "y": 175
+        },
+        {
+          "id": "B",
+          "label": "Battery bay",
+          "x": 153,
+          "y": 58
+        },
+        {
+          "id": "C",
+          "label": "Crossing",
+          "x": 154,
+          "y": 288
+        },
+        {
+          "id": "T",
+          "label": "Tool store",
+          "x": 328,
+          "y": 58
+        },
+        {
+          "id": "D",
+          "label": "Dock",
+          "x": 326,
+          "y": 288
+        },
+        {
+          "id": "A",
+          "label": "Antenna",
+          "x": 462,
+          "y": 175
+        }
+      ],
+      "edges": [
+        [
+          "H",
+          "T",
+          5
+        ],
+        [
+          "H",
+          "B",
+          3
+        ],
+        [
+          "H",
+          "C",
+          2
+        ],
+        [
+          "C",
+          "B",
+          2
+        ],
+        [
+          "C",
+          "D",
+          3
+        ],
+        [
+          "B",
+          "T",
+          4
+        ],
+        [
+          "T",
+          "D",
+          2
+        ],
+        [
+          "T",
+          "A",
+          6
+        ],
+        [
+          "D",
+          "A",
+          5
+        ]
+      ],
+      "start": "H",
+      "finish": "A",
+      "requiredOrder": [
+        "T"
+      ],
+      "energy": 6,
+      "minimumRemaining": 0,
+      "capacity": 8,
+      "pickups": {
+        "B": 5,
+        "D": 4
+      },
+      "exampleSolution": [
+        "H",
+        "B",
+        "T",
+        "D",
+        "A"
+      ],
+      "hints": [
+        "The direct shortcut needs eleven energy. Your scout starts with six. Which batteries can it reach first?",
+        "Try planning backwards from the Antenna. From the Tool store, which way to the Antenna passes a battery?",
+        "Pick up the Battery bay pack before the Tool store, then go through the Dock on the way to the Antenna."
+      ],
+      "prompt": "Collect the toolkit at the Tool store, then reach the Antenna to make the repair. Check the supply log in your journal before choosing a route.",
+      "reward": {
+        "id": "supply-run-reward",
+        "title": "Antenna repaired",
+        "text": "The scout fits the toolkit to the broken mount. The antenna is receiving again. A stored recording has appeared on the antenna console. Open it to hear Orion’s message."
+      },
+      "requiresEvidence": [
+        "supply-log"
+      ],
+      "unlocks": [
+        "case-board"
+      ]
+    },
+    {
+      "id": "case-board",
+      "type": "evidence-match",
+      "title": "The case board",
+      "requires": [
+        "signal-grid",
+        "supply-run"
+      ],
+      "questions": [
+        {
+          "id": "tomorrow",
+          "text": "Which discovery gives HQ a place to look tomorrow?",
+          "accept": [
+            "endeavour-lead"
+          ],
+          "options": [
+            "three-pins",
+            "endeavour-lead",
+            "security-log"
+          ],
+          "feedback": "Look for the message that names a spacecraft."
+        },
+        {
+          "id": "protecting",
+          "text": "Which discovery tells HQ what the three-socket instrument is called?",
+          "accept": [
+            "compass-sketch"
+          ],
+          "options": [
+            "core-case",
+            "signal-file",
+            "compass-sketch"
+          ],
+          "feedback": "Look for a label on Orion’s own drawing."
+        },
+        {
+          "id": "cores",
+          "text": "Which discovery puts the missing cores aboard a ship?",
+          "accept": [
+            "voyager-lead"
+          ],
+          "options": [
+            "voyager-lead",
+            "three-pins",
+            "core-case"
+          ],
+          "feedback": "A route shows where a ship goes. Which source actually puts the cores on board?"
+        },
+        {
+          "id": "intruder",
+          "text": "Which discovery proves someone tried to unlock the terminal?",
+          "accept": [
+            "security-log"
+          ],
+          "options": [
+            "remote-unlock",
+            "security-log",
+            "compass-sketch"
+          ],
+          "feedback": "Look for a record of attempts that the terminal itself kept."
+        }
+      ],
+      "hints": [
+        "Each question needs a card that actually answers it, not just one that sounds related.",
+        "Leads point where to go next. Clues about the brass instrument show what Orion protects.",
+        "Look for Endeavour, the labelled sketch, Orion’s antenna recording, and the security log."
+      ],
+      "prompt": "HQ needs your case file before we decide where to look tomorrow. For each question, choose the discovery you could show someone to back up your answer. Read the cards before you pin one.",
+      "reward": {
+        "id": "case-board-reward",
+        "title": "Case file ready",
+        "text": "“Every finding has a source,” HQ says. “One thing still doesn’t add up. Someone tried that terminal before you arrived. Later, someone opened the lab. We don’t know if it was the same person. Keep both events in the file.”"
+      },
+      "requiresEvidence": [
+        "security-log",
+        "voyager-lead",
+        "three-pins",
+        "compass-sketch"
+      ],
+      "unlocks": []
+    }
+  ],
+  "ending": "Tomorrow we follow the name Endeavour to the real space shuttle in Los Angeles. And the route on Orion’s chart? It’s the route your family is taking aboard Voyager. Same ship. Same three stops. Someone opened the lab for you, and we still don’t know why. Keep that question in your case file, Agent Z. Headquarters out.",
+  "officeIntro": "The office is quiet. The terminal glows on the desk. Two displays show a research base and a coastal route. Across the room, a recorder blinks. Orion left in a hurry. Where will you look first?"
+}
