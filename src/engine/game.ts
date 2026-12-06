@@ -236,7 +236,11 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
     const slots = (s.drafts[p.id] as Drafts['evidence-filter']).slots
     const wanted = p.solution.evidence
     if (slots.some(e => !e || !wanted.some(w => w.id === e))) return fire(ch, s, `p.${p.id}.verify:irrelevant`)
-    if (wanted.some(w => w.needsFlag && !s.flags.includes(w.needsFlag))) return fire(ch, s, `p.${p.id}.verify:photo-unflipped`)
+    if (wanted.some(w => w.needsFlag && !s.flags.includes(w.needsFlag))) {
+      // First time a gentle question; from the second time on, a clearer nudge to go and flip the photo
+      const ev = `p.${p.id}.verify:photo-unflipped`
+      return fire(ch, s, s.firedEvents.includes(ev) ? `${ev}-again` : ev)
+    }
     return fire(ch, { ...s, flags: add(s.flags, `verified:${p.id}`) }, `p.${p.id}.verify:ok`)
   }
   return fire(ch, s, name)

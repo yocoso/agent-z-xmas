@@ -270,6 +270,7 @@
 - （触发：选 Check NOVA against our evidence）**NOVA**：Good idea. Load two pieces of evidence that tell us about his project. When you're ready, press Verify.
 - （触发：按 Verify，其中有一张无关的证据卡（每张无关卡说一次））**NOVA**：Let's see. This one doesn't tell us anything about a project. Try a different card.
 - （触发：按 Verify，装了合影卡但孩子在办公室还没翻到背面）**NOVA**：The badge says Team Lead, so it's one of Dr. Orion's projects. Was there anything else on this photo?
+- （触发：第二次及以后按 Verify，合影卡还是没翻过）**NOVA**：Photos sometimes have writing on the back. Let's go back to the office and flip it over.
 - （触发：按 Verify，两张都对：先说合影）**NOVA**：The badge says Team Lead, so it's one of Dr. Orion's projects. And the back says year one was 2018.
 - （触发：紧接上一句：再说日历）**NOVA**：And a team meeting this week. So the project was still running this year.
 - （触发：紧接上一句）**NOVA**：Wait. Tidewater started in 2020. So it can't be Tidewater. I stopped too early.
@@ -325,7 +326,7 @@ NOVA 的错误由原始文件揭示，没有预告"AI 会骗人"。设计检查�
 ### 互动
 
 - Voyager 文件夹里，博士昨晚写的一条消息在 23:52 被删除了。研究网络的基地服务器上还有备份。
-- 孩子在基地地图上规划侦察小车的路线：先取电池，再打开备份，再上传，最后离开（沿用原侦察路线谜题）。
+- 孩子在基地地图上规划侦察小车的路线：先取中继零件，再打开备份，再上传，最后离开（沿用原侦察路线谜题）。
 - 可以撤销、重来；电量不够时反馈指出是哪一段太贵，不给路线。
 
 ### 界面
@@ -349,7 +350,7 @@ NOVA 的错误由原始文件揭示，没有预告"AI 会骗人"。设计检查�
 
 - **NOVA**：A backup is a spare copy, kept somewhere safe in case the first one gets lost.
 - **NOVA**：Dr. Orion has a little robot scout at the base. Every tunnel uses some of its power. The number on a tunnel is how much.
-- **NOVA**：Here's the plan. Pick up a relay battery in the Workshop. Open the backup in Comms. Send it home from Control. Then leave by the Exit.
+- **NOVA**：Here's the plan. Pick up a relay part in the Workshop. Open the backup in Comms. Send it home from Control. Then leave by the Exit.
 - **NOVA**：The scout starts with 18 units, and it should keep at least 2 for emergencies.
 - **NOVA**：You can go through a room more than once. Tap the rooms in order. If you change your mind, press Undo.
 
@@ -357,7 +358,7 @@ NOVA 的错误由原始文件揭示，没有预告"AI 会骗人"。设计检查�
 
 - （触发：剩余电量低于 5 且还没到 Exit）**NOVA**：We're getting low. Is there a cheaper way?
 - （触发：到达 Exit 但剩余不足 2）**NOVA**：We made it, but there's nothing left for emergencies. Can we save a bit more?
-- （触发：还没去 Workshop 就进了 Comms）**NOVA**：The backup is in Comms, but we need the battery from the Workshop first.
+- （触发：还没去 Workshop 就进了 Comms）**NOVA**：The backup is in Comms, but we need the relay part from the Workshop first.
 
 **完成**
 
@@ -371,7 +372,7 @@ NOVA 的错误由原始文件揭示，没有预告"AI 会骗人"。设计检查�
 
 ### 谜题数据
 
-- 路线：先到 Workshop 取电池，再到 Comms 打开备份，从 Control 上传，最后到 Exit，至少剩 2 格电。起始 18 格电，隧道双向。
+- 路线：先到 Workshop 取中继零件，再到 Comms 打开备份，从 Control 上传，最后到 Exit，至少剩 2 格电。起始 18 格电，隧道双向。
 - 边：Dock–Workshop 6，Dock–Junction 2，Dock–Service Bay 3，Workshop–Junction 2，Workshop–Comms 7，Junction–Comms 3，Junction–Control 4，Junction–Service Bay 2，Service Bay–Control 5，Comms–Control 3，Comms–Exit 6，Control–Exit 3
 
 ### 答案

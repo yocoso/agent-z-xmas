@@ -2,6 +2,11 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic · Two content fixes (parent decisions)
+
+- 1.3: on the second Verify with the photo still unflipped, NOVA says "Photos sometimes have writing on the back. Let's go back to the office and flip it over." (new event `p.1.3.verify:photo-unflipped-again`). The first try keeps the gentle question.
+- 1.4: "relay battery" is now "relay part", so nobody expects it to add energy.
+
 ## 2026-12-06 · Logic → UI · Guidelines cleaned up, chapter playbook
 
 - `docs/UI_GUIDELINES.md` §6 is rewritten to describe only the current design: end page, briefing and timeline. Earlier timeline wording that later decisions replaced is removed. In §9.1 I corrected one sentence: on the last line, › now finishes the conversation instead of being disabled.

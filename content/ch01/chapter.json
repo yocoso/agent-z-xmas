@@ -1668,6 +1668,19 @@
    "once": false
   },
   {
+   "id": "b.1.3.unflipped.again",
+   "event": "p.1.3.verify:photo-unflipped-again",
+   "once": false,
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.1.3.unflipped.again",
+     "speaker": "NOVA",
+     "text": "Photos sometimes have writing on the back. Let's go back to the office and flip it over."
+    }
+   ]
+  },
+  {
    "id": "b.1.3.verified",
    "event": "p.1.3.verify:ok",
    "priority": "trigger",
@@ -1793,7 +1806,7 @@
     {
      "id": "b.1.4.open.5",
      "speaker": "NOVA",
-     "text": "Here's the plan. Pick up a relay battery in the Workshop. Open the backup in Comms. Send it home from Control. Then leave by the Exit."
+     "text": "Here's the plan. Pick up a relay part in the Workshop. Open the backup in Comms. Send it home from Control. Then leave by the Exit."
     },
     {
      "id": "b.1.4.open.6",
@@ -1840,7 +1853,7 @@
     {
      "id": "b.1.4.order.1",
      "speaker": "NOVA",
-     "text": "The backup is in Comms, but we need the battery from the Workshop first."
+     "text": "The backup is in Comms, but we need the relay part from the Workshop first."
     }
    ],
    "once": false

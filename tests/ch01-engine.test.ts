@@ -283,6 +283,20 @@ describe('chapter 1 engine: branches', () => {
     expect(g.view.puzzle?.context.stage).toBe('evidence')
   })
 
+  it('1.3 asks about the photo first, then says to flip it on the next try', () => {
+    const g = throughOffice().tap('summary')
+    g.draft('1.1', { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }).submit('1.1')
+    g.tap('computer').draft('1.2', { code: '5281', marks: {}, positions: {} }).submit('1.2')
+    // throughOffice flipped the photo; undo that for this test
+    g.do({ type: 'event', name: 'puzzle.idle:1.3:30' }).listen().choose('check')
+    const save = { ...g.save, flags: g.save.flags.filter(f => f !== 'photo.flipped') }
+    let s = reduce(ch, save, { type: 'draft', puzzleId: '1.3', draft: { challenge: 'check', slots: ['ev.photo', 'ev.calendar'], greyed: [], pick: null } })
+    s = reduce(ch, s, { type: 'event', name: 'p.1.3.verify' })
+    expect(buildView(ch, s).dialogue.current!.text).toMatch(/Was there anything else on this photo\?$/)
+    s = reduce(ch, s, { type: 'event', name: 'p.1.3.verify' })
+    expect(buildView(ch, s).dialogue.current!.text).toBe("Photos sometimes have writing on the back. Let's go back to the office and flip it over.")
+  })
+
   it('1.3 accept sends HQ\'s question and keeps the choice open', () => {
     const g = toFolders()
     g.event('puzzle.idle:1.3:30').choose('accept')
