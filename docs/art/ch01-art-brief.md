@@ -44,7 +44,7 @@ After the art is final, fill each `hs.*` rect in `content/assets.json` as percen
 | `art.binder` | Open binder page. | The 5×5 letter table (from puzzle 1.9 data). |
 | `art.safe` | Safe front, four dials, closed. | Sticky note: "Our badges, in the order we joined." |
 | `art.safe.open` | Same safe, open, empty shelf. | — |
-| `art.compass` | Brass handheld instrument with three empty sockets and a small screen. | Screen text "NO RELAY SIGNAL". |
+| `art.compass` | Brass handheld instrument with three empty sockets and a small screen. Use the [campaign-wide Star Compass reference](star-compass.md). | Screen text "NO RELAY SIGNAL". |
 | `art.card` | Small handwritten card. | "When all three are home, the third goes before the first. The other two keep their order." |
 | `art.radio` | Radio receiver front with dial and red light. | Frequencies (1.7 widget draws its own readout). |
 | `art.roster` | Printed team list page. | Roster text from evidence `ev.roster`. |

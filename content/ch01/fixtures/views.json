@@ -117,6 +117,10 @@
     "hint": false
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -233,6 +237,10 @@
     "hint": false
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -334,7 +342,8 @@
     "asset": "art.photo.front",
     "title": "Team photo",
     "canFlip": true,
-    "flipped": false
+    "flipped": false,
+    "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead."
    },
    "dialogue": {
     "current": {
@@ -354,6 +363,17 @@
     "hint": false
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead.",
+      "asset": "art.photo.front"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -455,7 +475,8 @@
     "asset": "art.photo.back",
     "title": "Team photo",
     "canFlip": true,
-    "flipped": true
+    "flipped": true,
+    "text": "On the back: \"Year one of our new project. 2018.\""
    },
    "dialogue": {
     "current": {
@@ -475,6 +496,17 @@
     "hint": false
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -587,6 +619,47 @@
     "hint": false
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -767,6 +840,47 @@
     "hint": true
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -931,6 +1045,47 @@
     "hint": true
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -1178,6 +1333,47 @@
     "hint": true
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -1438,6 +1634,47 @@
     "hint": true
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -1685,6 +1922,47 @@
     "hint": true
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -1932,6 +2210,47 @@
     "hint": true
    },
    "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -2054,6 +2373,58 @@
      "text": "Message deleted, 23:52, last night."
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -2317,6 +2688,58 @@
      "text": "Message deleted, 23:52, last night."
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -2491,6 +2914,58 @@
      "text": "Message deleted, 23:52, last night."
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -2501,7 +2976,7 @@
    "topBar": {
     "title": "The Missing Scientist",
     "place": "Dr. Orion's office",
-    "journalNew": 10,
+    "journalNew": 9,
     "mode": "look"
    },
    "scene": {
@@ -2539,7 +3014,7 @@
      {
       "id": "bookshelf",
       "label": "Bookshelf",
-      "status": "done",
+      "status": "available",
       "asset": "hs.bookshelf",
       "attention": false
      },
@@ -2592,7 +3067,48 @@
     "asset": "art.binder",
     "title": "Bookshelf",
     "canFlip": false,
-    "flipped": false
+    "flipped": false,
+    "text": "A five by five table of letters.",
+    "grid": [
+     [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     [
+      "F",
+      "G",
+      "H",
+      "I/J",
+      "K"
+     ],
+     [
+      "L",
+      "M",
+      "N",
+      "O",
+      "P"
+     ],
+     [
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U"
+     ],
+     [
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+     ]
+    ],
+    "take": {
+     "label": "Take the binder"
+    }
    },
    "dialogue": {
     "current": {
@@ -2626,6 +3142,63 @@
      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -2766,21 +3339,71 @@
    "bottomBar": {
     "hint": true
    },
-   "rewardCards": [
-    {
-     "title": "Voyager team list",
-     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
-     "asset": "art.roster"
-    },
-    {
-     "title": "Project log",
-     "text": "Message deleted, 23:52, last night."
-    },
-    {
-     "title": "Dr. Orion's note",
-     "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
-    }
-   ],
+   "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     }
+    ]
+   },
    "milestone": null
   }
  },
@@ -2922,21 +3545,71 @@
    "bottomBar": {
     "hint": true
    },
-   "rewardCards": [
-    {
-     "title": "Voyager team list",
-     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
-     "asset": "art.roster"
-    },
-    {
-     "title": "Project log",
-     "text": "Message deleted, 23:52, last night."
-    },
-    {
-     "title": "Dr. Orion's note",
-     "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
-    }
-   ],
+   "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     }
+    ]
+   },
    "milestone": null
   }
  },
@@ -3054,19 +3727,6 @@
    },
    "rewardCards": [
     {
-     "title": "Voyager team list",
-     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
-     "asset": "art.roster"
-    },
-    {
-     "title": "Project log",
-     "text": "Message deleted, 23:52, last night."
-    },
-    {
-     "title": "Dr. Orion's note",
-     "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
-    },
-    {
      "title": "Brass instrument",
      "text": "Three empty sockets. The screen says NO RELAY SIGNAL.",
      "asset": "art.compass"
@@ -3077,6 +3737,82 @@
      "asset": "art.card"
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     },
+     {
+      "id": "ev.card",
+      "title": "Dr. Orion's card",
+      "text": "When all three are home, the third goes before the first. The other two keep their order.",
+      "asset": "art.card"
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     },
+     {
+      "id": "compass",
+      "title": "Brass instrument",
+      "text": "Three empty sockets. The screen says NO RELAY SIGNAL.",
+      "asset": "art.compass"
+     }
+    ]
+   },
    "milestone": null
   }
  },
@@ -3265,21 +4001,71 @@
    "bottomBar": {
     "hint": true
    },
-   "rewardCards": [
-    {
-     "title": "Voyager team list",
-     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
-     "asset": "art.roster"
-    },
-    {
-     "title": "Project log",
-     "text": "Message deleted, 23:52, last night."
-    },
-    {
-     "title": "Dr. Orion's note",
-     "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
-    }
-   ],
+   "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     }
+    ]
+   },
    "milestone": null
   }
  },
@@ -3490,21 +4276,71 @@
    "bottomBar": {
     "hint": true
    },
-   "rewardCards": [
-    {
-     "title": "Voyager team list",
-     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
-     "asset": "art.roster"
-    },
-    {
-     "title": "Project log",
-     "text": "Message deleted, 23:52, last night."
-    },
-    {
-     "title": "Dr. Orion's note",
-     "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
-    }
-   ],
+   "rewardCards": [],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     }
+    ]
+   },
    "milestone": null
   }
  },
@@ -3737,23 +4573,79 @@
    },
    "rewardCards": [
     {
-     "title": "Voyager team list",
-     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
-     "asset": "art.roster"
-    },
-    {
-     "title": "Project log",
-     "text": "Message deleted, 23:52, last night."
-    },
-    {
-     "title": "Dr. Orion's note",
-     "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
-    },
-    {
      "title": "Radio numbers",
      "text": "15 33 14 15 11 51 34 45 42"
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     },
+     {
+      "id": "ev.numbers",
+      "title": "Radio numbers",
+      "text": "15 33 14 15 11 51 34 45 42"
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     }
+    ]
+   },
    "milestone": null
   }
  },
@@ -3986,23 +4878,79 @@
    },
    "rewardCards": [
     {
-     "title": "Voyager team list",
-     "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
-     "asset": "art.roster"
-    },
-    {
-     "title": "Project log",
-     "text": "Message deleted, 23:52, last night."
-    },
-    {
-     "title": "Dr. Orion's note",
-     "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
-    },
-    {
      "title": "Radio numbers",
      "text": "15 33 14 15 11 51 34 45 42"
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     },
+     {
+      "id": "ev.numbers",
+      "title": "Radio numbers",
+      "text": "15 33 14 15 11 51 34 45 42"
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     }
+    ]
+   },
    "milestone": null
   }
  },
@@ -4237,6 +5185,52 @@
      "text": "15 33 14 15 11 51 34 45 42"
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.numbers",
+      "title": "Radio numbers",
+      "text": "15 33 14 15 11 51 34 45 42"
+     }
+    ],
+    "items": []
+   },
    "milestone": null
   }
  },
@@ -4362,6 +5356,92 @@
      "text": "Original design copy held with Endeavour flight records. The flight number was lost in the static."
     }
    ],
+   "journal": {
+    "evidence": [
+     {
+      "id": "ev.photo",
+      "title": "Team photo",
+      "text": "Four researchers wearing numbered badges. Left to right: Kim 4, Orion 6, Diaz 9, Ruiz 2. Dr. Orion's badge says Team Lead. On the back: \"Year one of our new project. 2018.\"",
+      "asset": "art.photo.front"
+     },
+     {
+      "id": "ev.calendar",
+      "title": "Wall calendar",
+      "text": "December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\".",
+      "asset": "art.calendar"
+     },
+     {
+      "id": "ev.plaque",
+      "title": "Desk plaque",
+      "text": "\"Trust only records you can check twice.\"",
+      "asset": "art.plaque"
+     },
+     {
+      "id": "ev.coffee",
+      "title": "Coffee cup",
+      "text": "Still half full.",
+      "asset": "art.coffee"
+     },
+     {
+      "id": "ev.bookshelf",
+      "title": "Bookshelf",
+      "text": "Rows of binders held up by a brass bookend.",
+      "asset": "art.bookshelf"
+     },
+     {
+      "id": "ev.radio",
+      "title": "Radio",
+      "text": "One message it cannot read.",
+      "asset": "art.radio"
+     },
+     {
+      "id": "ev.roster",
+      "title": "Voyager team list",
+      "text": "Orion, Kim, Diaz, Ruiz. Orion founded the team. Kim joined right after Diaz. Ruiz joined before Diaz.",
+      "asset": "art.roster"
+     },
+     {
+      "id": "ev.deleted",
+      "title": "Project log",
+      "text": "Message deleted, 23:52, last night."
+     },
+     {
+      "id": "ev.note",
+      "title": "Dr. Orion's note",
+      "text": "If the radio ever speaks in numbers, look behind the brass bookend. — O."
+     },
+     {
+      "id": "ev.card",
+      "title": "Dr. Orion's card",
+      "text": "When all three are home, the third goes before the first. The other two keep their order.",
+      "asset": "art.card"
+     },
+     {
+      "id": "ev.numbers",
+      "title": "Radio numbers",
+      "text": "15 33 14 15 11 51 34 45 42"
+     },
+     {
+      "id": "ev.endeavour",
+      "title": "Archive beacon",
+      "text": "Original design copy held with Endeavour flight records. The flight number was lost in the static."
+     }
+    ],
+    "items": [
+     {
+      "id": "binder",
+      "title": "Binder from the bookshelf",
+      "text": "A five by five table of letters.",
+      "asset": "art.binder"
+     },
+     {
+      "id": "compass",
+      "title": "Brass instrument",
+      "text": "Three empty sockets. The screen says NO RELAY SIGNAL.",
+      "asset": "art.compass"
+     }
+    ]
+   },
    "milestone": {
     "title": "Mission 1 complete",
     "evidence": [

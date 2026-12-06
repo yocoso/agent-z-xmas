@@ -95,10 +95,13 @@
        },
        "status": "available",
        "closeup": "art.binder",
-       "reward": {
-        "items": [
-         "binder"
-        ]
+       "take": {
+        "label": "Take the binder",
+        "reward": {
+         "items": [
+          "binder"
+         ]
+        }
        }
       },
       {

@@ -58,6 +58,8 @@ export interface PuzzleContext {
   items?: string[]
   /** Values handed on from the previous puzzle (1.9 receives 1.8's numbers). */
   carried?: unknown
+  /** Result of the last Listen in a tuner puzzle; `count` changes on every press so the UI can replay it. */
+  cue?: { sound: 'music' | 'weather' | 'static' | 'network'; count: number }
   /**
    * Step inside a multi-step puzzle. 1.3: 'challenge' | 'evidence' | 'filter'. 1.9: 'word' | 'followUp'.
    * Widgets show only the controls for the current step.
@@ -72,7 +74,20 @@ export interface ViewModel {
   /** When set, the main area shows this puzzle instead of the scene art. */
   puzzle: PuzzleView | null
   /** When set, the main area shows a close-up card (photo, binder…). */
-  closeup: { asset: string; title: string; canFlip: boolean; flipped: boolean } | null
+  closeup: {
+    asset: string
+    title: string
+    canFlip: boolean
+    flipped: boolean
+    /** Text the UI draws over or under the picture (names, dates, notes). */
+    text?: string
+    /** Letter table to draw as HTML (the binder). */
+    grid?: string[][]
+    /** Button such as "Take the binder"; send `takeFromCloseup`. */
+    take?: { label: string }
+  } | null
+  /** Everything the player has collected, for the Journal and Items panels. Newest last. */
+  journal: { evidence: JournalCard[]; items: JournalCard[] }
   dialogue: DialogueView
   bottomBar: { hint: boolean }
   /** Shown once after a solve: reward cards to acknowledge. */
@@ -81,12 +96,15 @@ export interface ViewModel {
   milestone: { title: string; evidence: { title: string; asset?: string }[]; nextMission: string } | null
 }
 
+export interface JournalCard { id: string; title: string; text: string; asset?: string }
+
 /** Everything the UI can tell the engine. */
 export type Action =
   | { type: 'tapHotspot'; id: string }
   | { type: 'back' }
   | { type: 'flipCloseup' }
   | { type: 'closeCloseup' }
+  | { type: 'takeFromCloseup' }
   | { type: 'dialogueBack' }
   | { type: 'dialogueForward' }
   | { type: 'dialogueReplay' }

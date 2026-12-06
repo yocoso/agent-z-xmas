@@ -85,7 +85,14 @@ describe('chapter 1 engine: full playthrough', () => {
     g.draft('1.5', ['B', 'D', 'E', 'A', 'C']).submit('1.5')
     expect(g.view.puzzle).toBeNull()
     g.tap('bookshelf')
+    expect(g.save.items).not.toContain('binder')
+    expect(g.view.closeup?.take?.label).toBe('Take the binder')
+    expect(g.view.closeup?.grid?.[0]).toEqual(['A', 'B', 'C', 'D', 'E'])
+    g.do({ type: 'takeFromCloseup' })
     expect(g.save.items).toContain('binder')
+    expect(g.view.closeup?.take).toBeUndefined()
+    expect(g.view.journal.items.map(i => i.id)).toContain('binder')
+    g.do({ type: 'acknowledgeRewards' }, { type: 'closeCloseup' })
 
     // 1.6
     g.tap('safe').draft('1.6', '6294').submit('1.6')
@@ -106,6 +113,14 @@ describe('chapter 1 engine: full playthrough', () => {
     expect(g.save.solved).toHaveLength(9)
     expect(g.view.milestone?.title).toBe('Mission 1 complete')
     expect(g.view.milestone?.nextMission).toMatch(/California Science Center/)
+  })
+
+  it('keeps the journal available on every screen, with the photo back once flipped', () => {
+    const g = throughOffice()
+    const photo = g.view.journal.evidence.find(e => e.id === 'ev.photo')!
+    expect(photo.text).toMatch(/Year one of our new project/)
+    g.tap('summary')
+    expect(g.view.journal.evidence.map(e => e.id)).toEqual(expect.arrayContaining(['ev.photo', 'ev.calendar', 'ev.coffee']))
   })
 
   it('never puts answers into any view', () => {
@@ -223,6 +238,9 @@ describe('chapter 1 engine: branches', () => {
     g.draft('1.1', { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' }).submit('1.1')
     g.tap('radio').draft('1.7', 101.5).event('p.1.7.listen')
     expect(g.spoken()).toContain("That's just the music station.")
+    expect(g.view.puzzle?.context.cue).toEqual({ sound: 'music', count: 1 })
+    g.draft('1.7', 89.7).event('p.1.7.listen')
+    expect(g.view.puzzle?.context.cue).toEqual({ sound: 'network', count: 2 })
     g.draft('1.7', 108.0).event('p.1.7.listen')
     expect(g.spoken().at(-1)).toBe('Nothing. This radio stops at 108.0. Remember the clock?')
   })

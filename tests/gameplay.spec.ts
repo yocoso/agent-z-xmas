@@ -11,7 +11,7 @@ async function openParent(page: Page) {
 }
 
 async function enter(page: Page) {
-  await page.goto('/')
+  await page.goto('/#prototype')
   await expect(page.getByRole('heading', { name: /Agent Z,\s*do you copy/ })).toBeVisible()
   await expect(page.getByRole('button')).toHaveCount(1)
   await button(page, 'Agent Z, receiving').click()
@@ -242,7 +242,7 @@ test('answers the opening call with an on-device voice reply', async ({ page }) 
     }
     Object.defineProperty(window, 'SpeechRecognition', { value: LocalSpeechRecognition, configurable: true })
   })
-  await page.goto('/')
+  await page.goto('/#prototype')
   await expect(page.getByRole('button')).toHaveCount(1)
   await button(page, 'Answer HQ').click()
   await expect(page.getByRole('heading', { name: 'The Intercepted Message' })).toBeVisible()

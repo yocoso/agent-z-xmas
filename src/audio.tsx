@@ -17,7 +17,7 @@ export function stopAudio() {
   window.speechSynthesis?.cancel()
 }
 
-export function playNarration(id: string, text: string, onUnavailable?: (message: string) => void) {
+export function playNarration(id: string, text: string, onUnavailable?: (message: string) => void, onEnded?: () => void) {
   stopAudio()
   const request = generation
   function speak() {
@@ -32,6 +32,7 @@ export function playNarration(id: string, text: string, onUnavailable?: (message
     const utterance = new SpeechSynthesisUtterance(text)
     utterance.voice = voice
     utterance.rate = 0.9 * pace
+    utterance.onend = () => { if (request === generation) onEnded?.() }
     utterance.onerror = () => {
       if (request === generation) onUnavailable?.('Narration unavailable. Read the text on this screen.')
     }
@@ -41,6 +42,7 @@ export function playNarration(id: string, text: string, onUnavailable?: (message
   if (recording) {
     player = new Audio(recording)
     player.playbackRate = pace
+    player.onended = () => { if (request === generation) onEnded?.() }
     player.play().catch(speak)
   } else {
     speak()

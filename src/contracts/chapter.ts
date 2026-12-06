@@ -46,6 +46,8 @@ export interface HotspotState {
   closeup?: string
   /** The close-up can be flipped to `asset`; the first flip sets `flag`. */
   flip?: { asset: string; flag: string }
+  /** A button on the close-up that gives `reward` when pressed (e.g. "Take the binder"). */
+  take?: { label: string; reward: Reward }
   /** Granted the first time this state is opened. */
   reward?: Reward
 }

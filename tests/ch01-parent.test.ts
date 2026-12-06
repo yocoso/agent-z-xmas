@@ -37,7 +37,7 @@ describe('parent controls', () => {
 
   it('resetting a puzzle undoes it and everything after it, including rewards and drafts', () => {
     let s = run(fresh(), { type: 'parentSkip', puzzleId: '1.5' })
-    s = run(s, { type: 'tapHotspot', id: 'bookshelf' })
+    s = run(s, { type: 'tapHotspot', id: 'bookshelf' }, { type: 'takeFromCloseup' })
     expect(s.items).toContain('binder')
     s = run(s, { type: 'parentReset', puzzleId: '1.4' })
     expect(s.solved).toEqual(['1.1', '1.2', '1.3'])

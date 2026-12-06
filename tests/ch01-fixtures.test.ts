@@ -52,7 +52,7 @@ const afterFolders = () => {
 }
 const afterNote = () => afterFolders().tap('wallscreen').listen()
   .solve('1.4', ['dock', 'hub', 'workshop', 'hub', 'comms', 'control', 'exit'])
-  .solve('1.5', ['B', 'D', 'E', 'A', 'C']).tap('bookshelf').listen().do({ type: 'closeCloseup' })
+  .solve('1.5', ['B', 'D', 'E', 'A', 'C']).tap('bookshelf').listen().do({ type: 'takeFromCloseup' }).listen().do({ type: 'acknowledgeRewards' }, { type: 'closeCloseup' })
 const NUMBERS = ['15', '33', '14', '15', '11', '51', '34', '45', '42']
 
 /** Named moments. The dialogue shows the line the player would see right after the last action. */

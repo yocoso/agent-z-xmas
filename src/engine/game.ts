@@ -173,10 +173,13 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   if (p?.type === 'tuner' && name === `p.${p.id}.listen`) {
     const f = s.drafts[p.id] as number
     const station = p.stations.find(st => Math.abs(st.frequency - f) < 0.05)
-    if (station) return fire(ch, s, `p.${p.id}.tune:${station.sound}`)
-    if (Math.abs(f - p.solution.frequency) < 0.05) return s
+    const sound = station ? station.sound : Math.abs(f - p.solution.frequency) < 0.05 ? 'network' : 'static'
+    const cues = s.cues ?? {}
+    const next: Save = { ...s, cues: { ...cues, [p.id]: { sound, count: (cues[p.id]?.count ?? 0) + 1 } } }
+    if (station) return fire(ch, next, `p.${p.id}.tune:${station.sound}`)
+    if (sound === 'network') return next
     // Pushing the dial to the top usually means the player is trying to go past it.
-    return fire(ch, s, f >= p.max - 0.05 ? `p.${p.id}.tune:max` : `p.${p.id}.tune:static`)
+    return fire(ch, next, f >= p.max - 0.05 ? `p.${p.id}.tune:max` : `p.${p.id}.tune:static`)
   }
   return fire(ch, s, name)
 }
@@ -259,9 +262,9 @@ function parentReset(ch: Chapter, s: Save, id: string): Save {
       if (!next.openedStates.includes(key) || holds(st.when, next)) return
       next = {
         ...next,
-        openedStates: next.openedStates.filter(k => k !== key),
-        evidence: next.evidence.filter(e => !(st.reward?.evidence ?? []).includes(e)),
-        items: next.items.filter(e => !(st.reward?.items ?? []).includes(e)),
+        openedStates: next.openedStates.filter(k => k !== key && k !== `${key}#take`),
+        evidence: next.evidence.filter(e => ![...(st.reward?.evidence ?? []), ...(st.take?.reward.evidence ?? [])].includes(e)),
+        items: next.items.filter(e => ![...(st.reward?.items ?? []), ...(st.take?.reward.items ?? [])].includes(e)),
       }
     })
   }
@@ -309,6 +312,15 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
     }
     case 'closeCloseup':
       return s.closeup ? { ...s, closeup: null } : s
+    case 'takeFromCloseup': {
+      if (!s.closeup) return s
+      const h = allHotspots(ch).find(x => x.id === s.closeup!.hotspot)!
+      const { state, index } = hotspotState(h, s)
+      const key = `${h.id}#${index}#take`
+      if (!state.take || s.openedStates.includes(key)) return s
+      const next = grant(ch, { ...s, openedStates: add(s.openedStates, key) }, state.take.reward, true)
+      return announceUnlocks(ch, fire(ch, next, `closeup.take:${h.id}`))
+    }
     case 'back':
       if (s.closeup) return { ...s, closeup: null }
       if (s.openPuzzle) return { ...s, openPuzzle: null }

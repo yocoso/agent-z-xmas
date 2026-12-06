@@ -36,6 +36,8 @@ export interface Save {
   fails: Record<string, number>
   /** Choice made in a dialogue, by context (puzzle id or beat id). */
   choices: Record<string, string>
+  /** Last Listen result per tuner puzzle. */
+  cues?: Record<string, { sound: 'music' | 'weather' | 'static' | 'network'; count: number }>
   dialogue: { lines: DialogueLine[]; index: number; browsing: boolean; ended: boolean }
   rewardCards: { title: string; text: string; asset?: string }[]
   journalSeen: number

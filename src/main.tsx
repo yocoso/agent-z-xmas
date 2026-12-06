@@ -1,3 +1,4 @@
+import ChapterApp from './ui/ChapterApp'
 import { RevealAnswer } from './RevealAnswer'
 import { CallAnswer } from './CallAnswer'
 import { HoldButton } from './HoldButton'
@@ -388,4 +389,14 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+const root = createRoot(document.getElementById('root')!)
+async function renderRoute() {
+  if (import.meta.env.DEV && window.location.hash === '#fixtures') {
+    const { default: FixtureGallery } = await import('./ui/FixtureGallery')
+    if (window.location.hash === '#fixtures') root.render(<FixtureGallery />)
+    return
+  }
+  root.render(window.location.hash === '#prototype' ? <App /> : <ChapterApp />)
+}
+window.addEventListener('hashchange', () => void renderRoute())
+void renderRoute()

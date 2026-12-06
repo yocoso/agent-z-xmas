@@ -26,6 +26,7 @@ function evidenceText(ch: Chapter, s: Save, id: string) {
 
 function context(ch: Chapter, s: Save, p: Puzzle): PuzzleContext {
   const c: PuzzleContext = { stage: puzzleStage(ch, s, p.id) }
+  if (p.type === 'tuner' && s.cues?.[p.id]) c.cue = s.cues[p.id]
   if (p.type === 'evidence-filter') c.evidence = s.evidence.map(id => evidenceText(ch, s, id))
   if (p.type === 'grid-cipher') {
     c.items = [...s.items]
@@ -33,6 +34,20 @@ function context(ch: Chapter, s: Save, p: Puzzle): PuzzleContext {
     if (from && s.solved.includes(from.id) && from.type === 'lookup-fill') c.carried = from.solution.values
   }
   return c
+}
+
+/** Words and tables shown with a close-up picture, taken from the evidence or item that uses the same picture. */
+function closeupCopy(ch: Chapter, s: Save, asset: string, flipped: boolean): { text?: string; grid?: string[][] } {
+  const e = ch.evidence.find(x => x.asset === asset)
+  if (e && flipped) return { text: (e.upgrades ?? []).filter(u => s.flags.includes(u.flag)).map(u => u.text).join(' ') || undefined }
+  if (e) return { text: e.text }
+  const item = ch.items.find(x => x.asset === asset)
+  const cipher = ch.puzzles.find(p => p.type === 'grid-cipher')
+  if (item && cipher?.type === 'grid-cipher' && cipher.needsItem === item.id) return { text: item.text, grid: cipher.grid }
+  if (item) return { text: item.text }
+  const lock = ch.puzzles.find(p => p.type === 'dial-lock')
+  if (lock?.type === 'dial-lock' && asset.startsWith('art.safe')) return { text: lock.note }
+  return {}
 }
 
 export function buildView(ch: Chapter, s: Save): ViewModel {
@@ -52,12 +67,11 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
   let closeup: ViewModel['closeup'] = null
   if (s.closeup) {
     const h = scene.hotspots.find(x => x.id === s.closeup!.hotspot)!
-    const { state } = hotspotState(h, s)
-    const title = h.label
-    closeup = {
-      asset: s.closeup.flipped && state.flip ? state.flip.asset : s.closeup.asset,
-      title, canFlip: Boolean(state.flip), flipped: s.closeup.flipped,
-    }
+    const { state, index } = hotspotState(h, s)
+    const flipped = s.closeup.flipped && Boolean(state.flip)
+    const asset = flipped ? state.flip!.asset : s.closeup.asset
+    closeup = { asset, title: h.label, canFlip: Boolean(state.flip), flipped, ...closeupCopy(ch, s, s.closeup.asset, flipped) }
+    if (state.take && !s.openedStates.includes(`${h.id}#${index}#take`)) closeup.take = { label: state.take.label }
   }
 
   const d = s.dialogue
@@ -88,6 +102,10 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
     },
     bottomBar: { hint: Boolean(p) && (s.hintsUsed[p!.id] ?? 0) < 3 },
     rewardCards: s.rewardCards,
+    journal: {
+      evidence: s.evidence.map(id => evidenceText(ch, s, id)),
+      items: s.items.map(id => ch.items.find(x => x.id === id)!).filter(Boolean).map(({ id, title, text, asset }) => ({ id, title, text, asset })),
+    },
     milestone: s.milestone ? {
       title: ch.ending.milestone,
       evidence: ch.ending.keyEvidence.map(id => evidenceText(ch, s, id)).map(({ title, asset }) => ({ title, asset })),
