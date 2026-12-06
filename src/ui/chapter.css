@@ -89,3 +89,11 @@
   background: #fff8e9; color: #212b30; border-radius: .25rem;
 }
 .ch-opening .call-signal::before { animation: none; }
+
+/* Opening call: large, readable HQ text, one line at a time. */
+.ch-opening .call-copy .ch-call-line { font-size: clamp(1.45rem, 5.2vw, 2.1rem); line-height: 1.35; max-width: 30ch; color: var(--ink); }
+.ch-opening .call-source { font-size: clamp(.95rem, 3.4vw, 1.15rem); }
+.ch-ringing h1 { font-size: clamp(2.1rem, 9vw, 3.6rem); }
+/* Dialogue area: bigger line text everywhere. */
+.ch-line p { font-size: clamp(1.12rem, 4vw, 1.35rem); line-height: 1.45; }
+.ch-line b { font-size: 1rem; }

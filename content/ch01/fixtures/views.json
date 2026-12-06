@@ -1,5 +1,125 @@
 [
  {
+  "name": "incoming-call",
+  "view": {
+   "chapterId": "ch01",
+   "topBar": {
+    "title": "The Missing Scientist",
+    "place": "Dr. Orion's office",
+    "journalNew": 0,
+    "mode": "look"
+   },
+   "scene": {
+    "id": "office",
+    "art": "art.office",
+    "hotspots": [
+     {
+      "id": "photo",
+      "label": "Team photo",
+      "status": "available",
+      "asset": "hs.photo",
+      "attention": true
+     },
+     {
+      "id": "calendar",
+      "label": "Calendar",
+      "status": "available",
+      "asset": "hs.calendar",
+      "attention": true
+     },
+     {
+      "id": "plaque",
+      "label": "Desk plaque",
+      "status": "available",
+      "asset": "hs.plaque",
+      "attention": true
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee cup",
+      "status": "available",
+      "asset": "hs.coffee",
+      "attention": true
+     },
+     {
+      "id": "bookshelf",
+      "label": "Bookshelf",
+      "status": "available",
+      "asset": "hs.bookshelf",
+      "attention": true
+     },
+     {
+      "id": "safe",
+      "label": "Safe",
+      "status": "locked",
+      "asset": "hs.safe",
+      "attention": false
+     },
+     {
+      "id": "computer",
+      "label": "Computer",
+      "status": "locked",
+      "asset": "hs.computer",
+      "attention": false
+     },
+     {
+      "id": "wallscreen",
+      "label": "Wall screen",
+      "status": "locked",
+      "asset": "hs.wallscreen",
+      "attention": false
+     },
+     {
+      "id": "radio",
+      "label": "Radio",
+      "status": "available",
+      "asset": "hs.radio",
+      "attention": true
+     },
+     {
+      "id": "door",
+      "label": "Lab door",
+      "status": "locked",
+      "asset": "hs.door",
+      "attention": false
+     },
+     {
+      "id": "summary",
+      "label": "NOVA's summary",
+      "status": "hidden",
+      "asset": "hs.summary",
+      "attention": false
+     }
+    ]
+   },
+   "incomingCall": {
+    "caller": "Headquarters",
+    "greeting": "Agent Z, do you copy?"
+   },
+   "puzzle": null,
+   "closeup": null,
+   "dialogue": {
+    "current": null,
+    "index": 0,
+    "total": 0,
+    "canBack": false,
+    "canForward": false,
+    "browsing": false,
+    "choices": [],
+    "fullScreen": false
+   },
+   "bottomBar": {
+    "hint": false
+   },
+   "rewardCards": [],
+   "journal": {
+    "evidence": [],
+    "items": []
+   },
+   "milestone": null
+  }
+ },
+ {
   "name": "opening-call",
   "view": {
    "chapterId": "ch01",
@@ -92,6 +212,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": null,
    "dialogue": {
@@ -217,6 +338,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": null,
    "dialogue": {
@@ -337,6 +459,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": {
     "asset": "art.photo.front",
@@ -470,6 +593,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": {
     "asset": "art.photo.back",
@@ -603,6 +727,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": null,
    "dialogue": {
@@ -756,6 +881,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.1",
@@ -977,6 +1103,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.2",
@@ -1182,6 +1309,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.3",
@@ -1470,6 +1598,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.3",
@@ -1771,6 +1900,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.3",
@@ -2059,6 +2189,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.3",
@@ -2347,6 +2478,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": null,
    "dialogue": {
@@ -2521,6 +2653,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.4",
@@ -2836,6 +2969,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.5",
@@ -3062,6 +3196,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": {
     "asset": "art.binder",
@@ -3295,6 +3430,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.6",
@@ -3500,6 +3636,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.6",
@@ -3706,6 +3843,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": null,
    "dialogue": {
@@ -3909,6 +4047,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.7",
@@ -4162,6 +4301,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.8",
@@ -4437,6 +4577,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.9",
@@ -4742,6 +4883,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.9",
@@ -5047,6 +5189,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": {
     "puzzle": {
      "id": "1.9",
@@ -5327,6 +5470,7 @@
      }
     ]
    },
+   "incomingCall": null,
    "puzzle": null,
    "closeup": null,
    "dialogue": {

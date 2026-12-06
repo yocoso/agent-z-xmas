@@ -198,7 +198,7 @@ describe('chapter 1 content: answers', () => {
 
 describe('chapter 1 UI fixtures', async () => {
   const { default: views } = await import('../content/ch01/fixtures/views.json')
-  const keys = ['chapterId', 'topBar', 'scene', 'puzzle', 'closeup', 'dialogue', 'bottomBar', 'rewardCards', 'milestone', 'journal']
+  const keys = ['chapterId', 'topBar', 'scene', 'puzzle', 'closeup', 'dialogue', 'bottomBar', 'rewardCards', 'milestone', 'journal', 'incomingCall']
 
   it('match the ViewModel shape and never contain answers', () => {
     expect(views.length).toBeGreaterThan(10)

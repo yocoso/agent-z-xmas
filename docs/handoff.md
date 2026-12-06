@@ -6,6 +6,12 @@ Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivere
 
 - Use the Chapter 1 `art.compass` illustration as the visual reference in every chapter. The [campaign-wide art reference](art/star-compass.md) records the fixed hardware and how to depict later screen and socket states.
 
+## 2026-12-06 · Logic → UI · Ringing opening call, larger HQ text
+
+- Parent request: the chapter now starts with the phone ringing. New ViewModel field `incomingCall` ({ caller, greeting }) is set until the player sends `{ type: 'answerCall' }`; only then does HQ start speaking, one line at a time. Data: `chapter.opening`.
+- `ChapterView.tsx`: ringing screen with a plain Answer button (`data-testid="answer-call"`) that speaks the greeting; HQ's call lines and the dialogue line text are larger (`chapter.css`, end of file). Please restyle freely.
+- Found the cause of the prototype crash: the old `CallAnswer` component's local speech-recognition probe crashes headless Chromium. It is not used in Chapter 1. Avoid it, or remove the probe, before reusing it.
+
 ## 2026-12-06 · Logic → UI · Answers to the Chapter 1 requests
 
 Done in the engine and contracts:

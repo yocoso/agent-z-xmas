@@ -10,6 +10,7 @@ const ch = raw as unknown as Chapter
 function midGame() {
   let s = start(ch)
   const actions: Action[] = [
+    { type: 'answerCall' },
     { type: 'choose', optionId: 'in' },
     ...['photo', 'calendar', 'plaque', 'coffee', 'bookshelf', 'radio', 'summary'].map(id => ({ type: 'tapHotspot', id }) as Action),
     { type: 'draft', puzzleId: '1.1', draft: { s1: 'record', s2: 'guess', s3: 'record', s4: 'record', s5: 'guess', s6: 'record' } },
@@ -66,6 +67,7 @@ describe('session storage', () => {
     const { createSession } = await import('../src/engine/session')
     const store = memory()
     const a = createSession(ch, store)
+    a.dispatch({ type: 'answerCall' })
     a.dispatch({ type: 'choose', optionId: 'in' })
     a.dispatch({ type: 'tapHotspot', id: 'coffee' })
     const b = createSession(ch, store)
@@ -76,6 +78,7 @@ describe('session storage', () => {
     const { createSession } = await import('../src/engine/session')
     const phone = createSession(ch, memory())
     const tablet = createSession(ch, memory())
+    phone.dispatch({ type: 'answerCall' })
     phone.dispatch({ type: 'choose', optionId: 'in' })
     for (const id of ['photo', 'calendar', 'plaque', 'coffee', 'bookshelf', 'radio']) phone.dispatch({ type: 'tapHotspot', id })
     const code = await phone.exportCode()

@@ -19,7 +19,7 @@ const CLOCK = new Date('2026-12-19T14:20:00Z')
 const dir = new URL('../content/ch01/fixtures/', import.meta.url)
 
 class Play {
-  s: Save = start(ch, CLOCK)
+  s: Save = reduce(ch, start(ch, CLOCK), { type: 'answerCall' }, CLOCK)
   do(...actions: Action[]) { for (const a of actions) this.s = reduce(ch, this.s, a, CLOCK); return this }
   /** Let the dialogue run to the end of what is queued, as the UI would. */
   listen() {
@@ -58,6 +58,7 @@ const NUMBERS = ['15', '33', '14', '15', '11', '51', '34', '45', '42']
 /** Named moments. The dialogue shows the line the player would see right after the last action. */
 function scenarios(): [string, Play][] {
   return [
+    ['incoming-call', Object.assign(new Play(), { s: start(ch, CLOCK) })],
     ['opening-call', new Play().listen()],
     ['office-start', new Play().listen().do({ type: 'choose', optionId: 'in' })],
     ['closeup-photo-front', new Play().listen().do({ type: 'choose', optionId: 'in' }).listen().tap('photo')],
@@ -113,6 +114,9 @@ describe('chapter 1 fixtures', () => {
   })
   it('each scenario reached the screen its name promises', () => {
     const v = Object.fromEntries(views().map(x => [x.name, x.view]))
+    expect(v['incoming-call'].incomingCall?.caller).toBe('Headquarters')
+    expect(v['incoming-call'].dialogue.current).toBeNull()
+    expect(v['opening-call'].incomingCall).toBeNull()
     expect(v['opening-call'].dialogue.fullScreen).toBe(true)
     expect(v['closeup-photo-back'].closeup?.flipped).toBe(true)
     for (const id of ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8', '1.9']) expect(v[`puzzle-${id}`].puzzle?.puzzle.id).toBe(id)

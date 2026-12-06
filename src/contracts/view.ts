@@ -71,6 +71,8 @@ export interface ViewModel {
   chapterId: string
   topBar: { title: string; place: string; journalNew: number; mode: PlayMode }
   scene: { id: string; art: string; hotspots: HotspotView[] }
+  /** While set, show the ringing incoming-call screen with an Answer button that sends `answerCall`. */
+  incomingCall: { caller: string; greeting: string } | null
   /** When set, the main area shows this puzzle instead of the scene art. */
   puzzle: PuzzleView | null
   /** When set, the main area shows a close-up card (photo, binder…). */
@@ -105,6 +107,7 @@ export type Action =
   | { type: 'flipCloseup' }
   | { type: 'closeCloseup' }
   | { type: 'takeFromCloseup' }
+  | { type: 'answerCall' }
   | { type: 'dialogueBack' }
   | { type: 'dialogueForward' }
   | { type: 'dialogueReplay' }

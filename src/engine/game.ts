@@ -273,8 +273,14 @@ function parentReset(ch: Chapter, s: Save, id: string): Save {
 
 // ---------- public API ----------
 
+/** A new chapter starts with the phone ringing; nothing is said until the player answers. */
 export function start(ch: Chapter, now = new Date()): Save {
-  return fire(ch, { ...emptySave(ch.id), updatedAt: now.toISOString() }, 'chapter.start')
+  return { ...emptySave(ch.id), updatedAt: now.toISOString() }
+}
+
+/** True until the player answers the opening call. */
+export function ringing(s: Save): boolean {
+  return !s.firedEvents.includes('chapter.start')
 }
 
 export function reduce(ch: Chapter, s: Save, a: Action, now = new Date()): Save {
@@ -391,6 +397,8 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       return s.mode === a.mode ? s : { ...s, mode: a.mode }
     case 'event':
       return widgetEvent(ch, s, a.name)
+    case 'answerCall':
+      return ringing(s) ? fire(ch, s, 'chapter.start') : s
     case 'parentSkip':
       return parentSkip(ch, s, a.puzzleId)
     case 'parentReset':

@@ -10,7 +10,7 @@ const ch = raw as unknown as Chapter
 
 /** Small driver: applies actions, keeps every view, and lets tests read the latest one. */
 function play() {
-  let save: Save = start(ch)
+  let save: Save = reduce(ch, start(ch), { type: 'answerCall' })
   const views: ViewModel[] = [buildView(ch, save)]
   const api = {
     get save() { return save },
@@ -131,6 +131,16 @@ describe('chapter 1 engine: full playthrough', () => {
 })
 
 describe('chapter 1 engine: dialogue', () => {
+  it('rings first and says nothing until the call is answered', () => {
+    const ringing = buildView(ch, start(ch))
+    expect(ringing.incomingCall).toEqual({ caller: 'Headquarters', greeting: 'Agent Z, do you copy?' })
+    expect(ringing.dialogue.current).toBeNull()
+    const answered = buildView(ch, reduce(ch, start(ch), { type: 'answerCall' }))
+    expect(answered.incomingCall).toBeNull()
+    expect(answered.dialogue.current?.text).toBe('Agent Z, this is Headquarters. We have a case for you.')
+    expect(answered.dialogue.index).toBe(1)
+  })
+
   it('opens full screen with the I\'m in choice, then hands over to NOVA in the office', () => {
     const g = play().listen()
     expect(g.view.dialogue.fullScreen).toBe(true)

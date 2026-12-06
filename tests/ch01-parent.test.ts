@@ -9,7 +9,7 @@ import { buildView } from '../src/engine/view'
 
 const ch = raw as unknown as Chapter
 const run = (s: Save, ...actions: Action[]) => actions.reduce((acc, a) => reduce(ch, acc, a), s)
-const fresh = () => run(start(ch), { type: 'choose', optionId: 'in' })
+const fresh = () => run(start(ch), { type: 'answerCall' }, { type: 'choose', optionId: 'in' })
 
 describe('parent controls', () => {
   it('skipping a later puzzle also solves what it needs, quietly, with rewards', () => {

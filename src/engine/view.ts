@@ -4,7 +4,7 @@
  */
 import type { Chapter, Puzzle } from '../contracts/chapter'
 import type { HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
-import { findPuzzle, hotspotState, puzzleStage } from './game'
+import { findPuzzle, hotspotState, puzzleStage, ringing } from './game'
 import { canSubmit, emptyDraft } from './puzzles'
 import type { Save } from './save'
 
@@ -81,6 +81,7 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
     chapterId: ch.id,
     topBar: { title: ch.title, place: scene.title, journalNew: Math.max(0, s.evidence.length + s.items.length - s.journalSeen), mode: s.mode },
     scene: { id: scene.id, art: scene.art, hotspots },
+    incomingCall: ringing(s) ? { ...ch.opening } : null,
     puzzle: p ? {
       puzzle: toPublic(p),
       draft,

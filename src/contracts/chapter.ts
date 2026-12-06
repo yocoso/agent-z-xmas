@@ -245,6 +245,8 @@ export interface Chapter {
   beats: Beat[]
   /** Lines referenced by hotspot states (`line`). */
   lines: Line[]
+  /** The chapter opens with an incoming call from this caller; the story starts when the player answers. */
+  opening: { caller: string; greeting: string }
   /** Milestone card shown when the chapter ends. */
   ending: { milestone: string; keyEvidence: string[]; nextMission: string }
 }

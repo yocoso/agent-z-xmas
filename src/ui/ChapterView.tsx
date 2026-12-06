@@ -94,6 +94,13 @@ export function ChapterView({ view, dispatch, preview = false, onParent }: {
     }
   }, [line?.id, blocked, dialogue.browsing, topBar.mode])
 
+  const greeting = view.incomingCall?.greeting
+  useEffect(() => {
+    if (!greeting || preview) return
+    playNarration('incoming-call', `${greeting}`)
+    return () => stopAudio()
+  }, [greeting, preview])
+
   const hasMarks = puzzle?.puzzle.type === 'pin-deduction' && (() => {
     const draft = puzzle.draft as { marks: Record<string, string>; positions: Record<string, string[]> }
     return Object.values(draft.marks).some(mark => mark !== 'unknown') || Object.values(draft.positions).some(digits => digits.length)
@@ -125,10 +132,26 @@ export function ChapterView({ view, dispatch, preview = false, onParent }: {
     <button data-testid="dialogue-replay" disabled={!line || sound} onClick={() => { dispatch({ type: 'dialogueReplay' }); read() }}>Replay</button>
   </div>
 
+  if (view.incomingCall && !preview) return <main className="incoming-call ch-opening ch-ringing" aria-labelledby="ch-call-title">
+    <div className="call-signal"><div className="call-seal">Z</div></div>
+    <div className="call-copy"><p className="call-source"><span aria-hidden="true" />Incoming call · {view.incomingCall.caller}</p>
+      <h1 id="ch-call-title">{view.incomingCall.greeting}</h1>
+      <button type="button" className="call-answer" data-testid="answer-call"
+        onClick={() => { stopAudio(); dispatch({ type: 'answerCall' }) }}>
+        <span className="call-microphone" aria-hidden="true" />Answer
+      </button>
+    </div>
+  </main>
+
+  if (view.incomingCall && preview) return <main className="incoming-call ch-opening ch-ringing">
+    <div className="call-copy"><p className="call-source">Incoming call · {view.incomingCall.caller}</p>
+      <h1>{view.incomingCall.greeting}</h1><button className="call-answer" disabled>Agent Z, receiving</button></div>
+  </main>
+
   if (dialogue.fullScreen && line && !panel) return <main className="incoming-call ch-opening">
     <div className="call-signal"><div className="call-seal">Z</div></div>
-    <div className="call-copy"><div className="call-source">{line.speaker}</div>
-      <h1>Incoming call</h1><p>{line.text}</p>
+    <div className="call-copy"><div className="call-source">{line.speaker} · on the line</div>
+      <p className="ch-call-line">{line.text}</p>
       {dialogueControls}{status && <p role="status">{status}</p>}{choices}
     </div>
   </main>

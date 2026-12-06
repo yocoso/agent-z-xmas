@@ -2299,6 +2299,10 @@
   }
  ],
  "lines": [],
+ "opening": {
+  "caller": "Headquarters",
+  "greeting": "Agent Z, do you copy?"
+ },
  "ending": {
   "milestone": "Mission 1 complete",
   "keyEvidence": [

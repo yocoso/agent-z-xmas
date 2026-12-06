@@ -34,8 +34,11 @@ test('plays Chapter 1 from the opening call to the milestone', async ({ page }) 
   await page.clock.install()
   await page.goto('/')
 
-  // Opening call
-  await expect(page.getByRole('heading', { name: 'Incoming call' })).toBeVisible()
+  // Opening call: it rings first, and HQ speaks only after Agent Z answers
+  await expect(page.getByRole('heading', { name: 'Agent Z, do you copy?' })).toBeVisible()
+  await expect(page.getByText('We have a case for you')).toHaveCount(0)
+  await id(page, 'answer-call').click()
+  await expect(page.getByText('Agent Z, this is Headquarters. We have a case for you.')).toBeVisible()
   await skipDialogue(page)
   await id(page, 'choice-in').click()
   await skipDialogue(page)
