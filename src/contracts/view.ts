@@ -58,6 +58,11 @@ export interface PuzzleContext {
   items?: string[]
   /** Values handed on from the previous puzzle (1.9 receives 1.8's numbers). */
   carried?: unknown
+  /**
+   * Step inside a multi-step puzzle. 1.3: 'challenge' | 'evidence' | 'filter'. 1.9: 'word' | 'followUp'.
+   * Widgets show only the controls for the current step.
+   */
+  stage?: string
 }
 
 export interface ViewModel {
@@ -91,6 +96,8 @@ export type Action =
   | { type: 'draft'; puzzleId: string; draft: unknown }
   | { type: 'submit'; puzzleId: string }
   | { type: 'acknowledgeRewards' }
+  | { type: 'openJournal' }
+  | { type: 'setMode'; mode: PlayMode }
   /** Widget-level events the story reacts to, e.g. 'p.1.7.listen' (see the Events list in the UI spec). */
   | { type: 'event'; name: string }
 

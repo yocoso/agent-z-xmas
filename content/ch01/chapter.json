@@ -21,6 +21,10 @@
         "evidence": [
          "ev.photo"
         ]
+       },
+       "flip": {
+        "asset": "art.photo.back",
+        "flag": "photo.flipped"
        }
       }
      ]
@@ -1801,7 +1805,7 @@
   },
   {
    "id": "b.1.4.order",
-   "event": "p.1.4.comms-before-workshop",
+   "event": "p.1.4.order:comms",
    "priority": "feedback",
    "lines": [
     {
@@ -1885,7 +1889,7 @@
   },
   {
    "id": "b.1.5.binder",
-   "event": "closeup.open:binder",
+   "event": "closeup.open:bookshelf",
    "priority": "trigger",
    "lines": [
     {
@@ -1893,7 +1897,10 @@
      "speaker": "NOVA",
      "text": "There's a thin binder hidden behind it. It's a table of letters and numbers. Let's keep it. I have a feeling we'll need it."
     }
-   ]
+   ],
+   "when": {
+    "solved": "1.5"
+   }
   },
   {
    "id": "b.1.6.open",
@@ -2045,7 +2052,7 @@
   },
   {
    "id": "b.1.7.over",
-   "event": "p.1.7.tune:109.7",
+   "event": "p.1.7.tune:max",
    "priority": "feedback",
    "lines": [
     {
@@ -2135,7 +2142,7 @@
   {
    "id": "b.1.8.need-binder",
    "event": "puzzle.solved:1.8",
-   "priority": "trigger",
+   "priority": "guide",
    "lines": [
     {
      "id": "b.1.8.need-binder.1",
@@ -2157,7 +2164,7 @@
   {
    "id": "b.1.8.need-note",
    "event": "puzzle.solved:1.8",
-   "priority": "trigger",
+   "priority": "guide",
    "lines": [
     {
      "id": "b.1.8.need-note.1",

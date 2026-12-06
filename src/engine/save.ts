@@ -1,0 +1,58 @@
+/**
+ * Saved game state for the chapter engine. Plain JSON, safe to store in localStorage or to move between
+ * devices. Everything the UI needs is derived from this by view.ts.
+ */
+import type { Line, PlayMode } from '../contracts/chapter'
+
+export const SAVE_VERSION = 1
+
+/** One line in the dialogue area, with the extras the view needs. */
+export interface DialogueLine extends Line {
+  beat: string
+  choices?: { id: string; label: string }[]
+  hintLevel?: 1 | 2 | 3
+  fullScreen?: boolean
+}
+
+export interface Save {
+  version: typeof SAVE_VERSION
+  chapterId: string
+  updatedAt: string
+  mode: PlayMode
+  solved: string[]
+  evidence: string[]
+  items: string[]
+  flags: string[]
+  /** Hotspots the player has tapped at least once. */
+  seenHotspots: string[]
+  /** Hotspot states already opened, as "<hotspot>#<state index>", so rewards are given once. */
+  openedStates: string[]
+  firedBeats: string[]
+  firedEvents: string[]
+  openPuzzle: string | null
+  closeup: { hotspot: string; asset: string; flipped: boolean } | null
+  drafts: Record<string, unknown>
+  hintsUsed: Record<string, number>
+  fails: Record<string, number>
+  /** Choice made in a dialogue, by context (puzzle id or beat id). */
+  choices: Record<string, string>
+  dialogue: { lines: DialogueLine[]; index: number; browsing: boolean; ended: boolean }
+  rewardCards: { title: string; text: string; asset?: string }[]
+  journalSeen: number
+  milestone: boolean
+}
+
+export function emptySave(chapterId: string): Save {
+  return {
+    version: SAVE_VERSION,
+    chapterId,
+    updatedAt: new Date(0).toISOString(),
+    mode: 'look',
+    solved: [], evidence: [], items: [], flags: [],
+    seenHotspots: [], openedStates: [], firedBeats: [], firedEvents: [],
+    openPuzzle: null, closeup: null,
+    drafts: {}, hintsUsed: {}, fails: {}, choices: {},
+    dialogue: { lines: [], index: 0, browsing: false, ended: true },
+    rewardCards: [], journalSeen: 0, milestone: false,
+  }
+}

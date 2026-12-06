@@ -44,6 +44,8 @@ export interface HotspotState {
   puzzle?: string
   /** Close-up shown by tapping in this state (asset id). */
   closeup?: string
+  /** The close-up can be flipped to `asset`; the first flip sets `flag`. */
+  flip?: { asset: string; flag: string }
   /** Granted the first time this state is opened. */
   reward?: Reward
 }

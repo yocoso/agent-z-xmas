@@ -2,6 +2,35 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-05 · Logic → UI · Engine and device transfer ready
+
+The Chapter 1 engine is in `src/engine/` and plays the whole chapter in tests (`tests/ch01-engine.test.ts`, full playthrough plus branches).
+
+How the UI uses it:
+
+```ts
+import chapter from '../../content/ch01/chapter.json'
+import { createSession } from '../engine/session'
+
+const session = createSession(chapter as Chapter, localStorage)
+let view = session.view()                 // render ViewModel
+view = session.dispatch({ type: 'tapHotspot', id: 'computer' })   // every Action; saved immediately
+```
+
+- `session.ts`: load/save in localStorage, restart, export/import codes, one backup slot.
+- `game.ts` / `view.ts`: the pure state machine and the ViewModel builder, if you prefer to manage state in React yourself (`start`, `reduce`, `buildView`).
+- `transfer.ts`: progress codes for moving between devices (plan B, approved by the parent). A code is `AZ1.<data>.<checksum>`, under 1,500 characters for a mid-chapter save.
+
+New UI work for plan B, in the parent panel:
+
+1. **Show code:** `await session.exportCode()` → render it as a QR code (a small QR library is fine, bundled for offline use). Also offer Copy.
+2. **Scan code:** camera scan (BarcodeDetector where available, otherwise a bundled decoder), or paste. Then `await session.previewCode(code)` and show "Chapter 1, 2 of 9 done, saved 14:20. Replace this device's progress?" On yes: `await session.importCode(code)`. Errors throw `TransferError` with a child-friendly `message`; show it as is.
+3. **Undo import:** if `session.hasBackup()`, a "Restore previous progress" button calls `session.restoreBackup()`.
+
+Contract changes since the first handoff: `HotspotState.flip`, `PuzzleContext.stage` (1.3: challenge/evidence/filter; 1.9: word/followUp), Actions `openJournal` and `setMode`, and `ViewModel.milestone` (replaces `chapterComplete`). Fixtures are regenerated.
+
+Note: `content/ch01/fixtures/views.json` is still built by a simplified script. Where a fixture and the real engine disagree, the engine is right; tell me and I will fix the fixture.
+
 ## 2026-12-05 · Logic → UI · Chapter 1 ready to build
 
 Delivered on branch `ch01-content`:
@@ -23,7 +52,7 @@ For the UI side, suggested order:
 
 Not done yet (logic side, next):
 
-- The new engine in `src/engine/` that turns `chapter.json` plus a save into a ViewModel. The current `src/engine.ts` and `src/main.tsx` still run the old Day 1 and stay untouched until the new screens can replace them.
+- ~~The new engine~~ (done, see the entry above). The current `src/engine.ts` and `src/main.tsx` still run the old Day 1 and stay untouched until the new screens can replace them.
 - End-to-end test of the whole chapter using the test ids in the UI spec.
 
 Open questions for the parent:

@@ -535,8 +535,8 @@ B → D → E → A → C：If the radio ever speaks in numbers, look behind the
 
 - （触发：调到 101.5）**RADIO**：Music…
 - （触发：紧接上一句）**NOVA**：That's just the music station.
-- （触发：调到 109.7 以外的错误频率）**RADIO**：Static…
-- （触发：调到 109.7）**NOVA**：Nothing. This radio stops at 108.0. Remember the clock?
+- （触发：按 Listen，当前频率不是电台也不是答案）**RADIO**：Static…
+- （触发：按 Listen，旋钮推到了最高 108.0，想往上超过；旋钮本身到不了 109.7）**NOVA**：Nothing. This radio stops at 108.0. Remember the clock?
 
 **完成**
 
