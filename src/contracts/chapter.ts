@@ -389,7 +389,6 @@ export interface SignalMatchPuzzle extends PuzzleBase {
  */
 export interface FieldCheckPuzzle extends PuzzleBase {
   type: 'field-check'
-  screen: string
   visit: { question: string; options: { id: string; label: string; proceeds: boolean }[] }
   /** Facts shown next to the map. */
   facts: string[]

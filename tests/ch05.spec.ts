@@ -38,7 +38,7 @@ test('plays Chapter 5 from the call to the chapter-end page', async ({ page }) =
 
   await id(page, 'items').click()
   await id(page, 'open-compass').click()
-  await expect(page.getByText('LOCAL OBSERVATION REQUIRED', { exact: true })).toBeVisible()
+  await expect(page.getByText(/^EARTH SIGNAL FOUND: THE ARCH AT LAND'S END/)).toBeVisible()
   await skipDialogue(page)
   await expect(id(page, 'submit')).toHaveCount(0)
   // Morning: not been yet, so NOVA says what to look for and the question stays

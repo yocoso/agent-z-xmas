@@ -89,7 +89,6 @@
     "Read HQ's facts: which sea is calm, and which one has big waves? Which seas are far away?",
     "Use the compass to find west and east, then match each side's water to a sea in HQ's facts."
    ],
-   "screen": "NODE EARTH · LAND'S END · LOCAL OBSERVATION REQUIRED",
    "visit": {
     "question": "Have you been to the arch yet?",
     "options": [
@@ -436,7 +435,7 @@
     {
      "id": "l.5.1.open.8",
      "speaker": "COMPASS",
-     "text": "NODE EARTH. LAND'S END. LOCAL OBSERVATION REQUIRED."
+     "text": "EARTH SIGNAL FOUND: THE ARCH AT LAND'S END. GO AND SEE IT WITH YOUR OWN EYES."
     },
     {
      "id": "l.5.1.open.9",

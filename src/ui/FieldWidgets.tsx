@@ -28,12 +28,7 @@ export function FieldCheck({ view, onDraft }: Base) {
   }
   const drop = useDrop<string>(place)
 
-  const screen = <p className="ch-repair-screen" role="status">
-    {puzzle.screen.split(' · ').map(part => <span key={part}>{part}</span>)}
-  </p>
-
   if (stage === 'visit') return <div className="ch-stack ch-fc">
-    {screen}
     <article className="ch-fc-visit" aria-label="Question">
       <h3><Avatar speaker="NOVA" /> {puzzle.visit.question}</h3>
       <div className="ch-fc-visit-options" role="group">

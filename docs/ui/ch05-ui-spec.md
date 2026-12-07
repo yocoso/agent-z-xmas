@@ -10,7 +10,7 @@
 
 | 题目 | 组件 | 阶段（`context.stage`）和控件 |
 |---|---|---|
-| 5.1 | `FieldCheck` | `visit`：星盘屏幕一行字，下面一张问题卡 "Have you been to the arch yet?" 和三个大按钮（`visit-yes`、`visit-later`、`visit-picture`）。这一阶段隐藏底部提交按钮。选 Not yet 时 NOVA 说到了拱门看什么，题目停在这一步（草稿里的选择被清空，下次还能再选）；另外两个按钮进入下一步。`label`：总部事实卡（三条）、拱门图（`src/assets/ch05/panorama.webp`，带指南针，图下写 The arch from the boat）、探测地图（SVG，中间是陆地尖端，两侧是西海和东海两个空槽 `area-westsea`、`area-eastsea`，右下角指南针），托盘里五张海名卡（`label-<id>`，两个正确、三个干扰），拖进槽里或先点卡片再点槽，点满的槽可以清空；按 Check。 |
+| 5.1 | `FieldCheck` | `visit`：一张问题卡 "Have you been to the arch yet?" 和三个大按钮（`visit-yes`、`visit-later`、`visit-picture`）。这一阶段隐藏底部提交按钮。选 Not yet 时 NOVA 说到了拱门看什么，题目停在这一步（草稿里的选择被清空，下次还能再选）；另外两个按钮进入下一步。`label`：总部事实卡（三条）、拱门图（`src/assets/ch05/panorama.webp`，带指南针，图下写 The arch from the boat）、探测地图（SVG，中间是陆地尖端，两侧是西海和东海两个空槽 `area-westsea`、`area-eastsea`，右下角指南针），托盘里五张海名卡（`label-<id>`，两个正确、三个干扰），拖进槽里或先点卡片再点槽，点满的槽可以清空；按 Check。 |
 | 5.2 | `ProbeRoute` | 带充电站的路线题（`graph-route` 且有 `chargers` 时使用，否则仍用原来的 `Route`）。上方是电量条（格数 = `context.route.capacity`，亮的格 = `remaining`，低于 3 变黄，用完变红并显示 "Out of power!"）和必经顺序（Sensor cache → EARTH node）。地图竖着画（Launch 在上，EARTH node 在下），每条线上的圆圈是耗电量；与当前位置相邻的线为虚线，电量不够的线标红。站点是 46 px 圆形按钮（`route-node-<id>`），名字写在下方；充电站右上角有 "+5 ⚡" 徽标，用过后变成 "used"。电量用完后只能 Undo 或 Start again。提交按钮文字为 Send probe。 |
 
 样式在 `src/ui/chapter.css` 的 "Chapter 5" 段。选择器带上 `.ch-fc` / `.ch-probe` 前缀和 `button.` 元素名，用来压过全局的 `button[aria-pressed]` 样式。

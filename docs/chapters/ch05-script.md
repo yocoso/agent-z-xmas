@@ -60,7 +60,7 @@ Cabo 港口  Items → 星盘：5.1 去过拱门吗（没去过：NOVA 说看什
 ### 互动
 
 - 任务目标：See the arch, then put the right sea name on each side of the probe map.
-- 入口：Items 里的星盘（Open）。星盘屏幕：NODE EARTH · LAND'S END · LOCAL OBSERVATION REQUIRED。
+- 入口：Items 里的星盘（Open）。星盘先说一句：EARTH 信号来自陆地尽头的拱门，要孩子亲眼去看。
 - 第 1 步，先问：Have you been to the arch yet? 三个按钮：Yes, I saw it! / Not yet / We can't go。本章计划白天上岸、晚上回船再解题，早上打开时多半选 Not yet：NOVA 告诉孩子到了拱门看什么（哪边水平静、哪边浪大），题目停在这一步，晚上再从星盘进来。选 We can't go（天气不好、没坐游船等）时用游戏里的拱门图代替。
 - 第 2 步，标地图：上方是总部的三条事实，中间是拱门图（从海上看，带指南针，左西右东），下方是探测地图：中间是陆地尖端和拱门，两边各一片空着的海（West sea / East sea）。托盘里有五个海名（两个正确、三个干扰），拖到海上或先点名字再点海，按 Check。
 - 标对后地图转到正确方向，直接进入 5.2。
@@ -70,7 +70,6 @@ Cabo 港口  Items → 星盘：5.1 去过拱门吗（没去过：NOVA 说看什
 - 入口：顶栏 Items → 星盘（Open）
 - 解锁：章节开始
 - 方式：看
-- 顶部：星盘屏幕一行 NODE EARTH · LAND'S END · LOCAL OBSERVATION REQUIRED。
 - 第 1 步：一个问题和三个大按钮（Yes, I saw it! / Not yet / We can't go）；这一步不显示 Check。
 - 第 2 步：总部事实卡；拱门图（带指南针）；探测地图（West sea、East sea 两个虚线空槽）；下方托盘五个海名标签，可拖动或点选，点满的槽可以清空；按 Check。
 
@@ -78,7 +77,7 @@ Cabo 港口  Items → 星盘：5.1 去过拱门吗（没去过：NOVA 说看什
 
 **开场引导**
 
-- **COMPASS**：NODE EARTH. LAND'S END. LOCAL OBSERVATION REQUIRED.
+- **COMPASS**：EARTH SIGNAL FOUND: THE ARCH AT LAND'S END. GO AND SEE IT WITH YOUR OWN EYES.
 - **NOVA**：The Compass wants to know what the arch really looks like. Have you been to the arch yet?
 
 **开场引导**
