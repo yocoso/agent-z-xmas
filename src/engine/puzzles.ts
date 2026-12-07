@@ -3,7 +3,7 @@
  * Pure functions; no story text here.
  */
 import type {
-  ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, HistoryCheckPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
+  ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, RecordAuthPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
   RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle,
 } from '../contracts/chapter'
@@ -73,6 +73,16 @@ export function traceLine(p: SignalMapPuzzle, from: [number, number], signal: Ma
   }
 }
 
+/** How many digits a backup record (6.1) is missing, and the year once they are filled in, in order. */
+export const missing = (pattern: string) => [...pattern].filter(c => c === '?').length
+export function fillPattern(pattern: string, digits = ''): string {
+  let k = 0
+  return [...pattern].map(c => (c === '?' ? digits[k++] ?? '?' : c)).join('')
+}
+
+/** The matrix cell for a two-digit pair (6.1): the first digit is the row, the second the column. */
+export const decodePair = (matrix: string[][], pair: string) => matrix[Number(pair[0])]?.[Number(pair[1])] ?? ''
+
 export const sameCell = (a: [number, number] | undefined, b: [number, number]) => Boolean(a) && a![0] === b[0] && a![1] === b[1]
 
 export function emptyDraft(p: Puzzle): unknown {
@@ -80,7 +90,10 @@ export function emptyDraft(p: Puzzle): unknown {
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
     case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
-    case 'history-check': return { visit: null, marks: Object.fromEntries(p.notes.map(n => [n.id, null])) } satisfies Drafts['history-check']
+    case 'record-auth': return {
+      year: '', visit: null, backup: false, report: Object.fromEntries(p.report.fields.map(f => [f.id, ''])), unique: null,
+      digits: Object.fromEntries(p.records.map(r => [r.id, ''])), cells: [], key: '',
+    } satisfies Drafts['record-auth']
     case 'signal-match': return {
       ran: [], port: Object.fromEntries(p.signals.map(s => [s, null])), color: Object.fromEntries(p.signals.map(s => [s, null])),
     } satisfies Drafts['signal-match']
@@ -148,9 +161,12 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
       const d = draft as Drafts['field-check']
       return stage === 'label' && Object.values(d.labels).every(Boolean)
     }
-    case 'history-check': {
-      const d = draft as Drafts['history-check']
-      return stage === 'check' && p.notes.every(n => d.marks[n.id])
+    case 'record-auth': {
+      const d = draft as Drafts['record-auth']
+      if (stage === 'claim') return d.year.length === 4
+      if (stage === 'report') return p.report.fields.every(f => d.report[f.id]?.length === 4) && Boolean(d.unique)
+      if (stage === 'restore') return p.records.every(r => d.digits[r.id]?.length === missing(r.pattern))
+      return stage === 'decode' && d.key.length === p.solution.key.length
     }
     case 'compass-repair': {
       const d = draft as Drafts['compass-repair']
@@ -210,14 +226,26 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
       const ok = Object.entries(q.solution.labels).every(([area, label]) => d.labels[area] === label)
       return ok ? { ok: true } : { ok: false, reason: 'label' }
     }
-    case 'history-check': {
-      const q = p as HistoryCheckPuzzle
-      const d = draft as Drafts['history-check']
-      // A right note marked wrong is named first; then a wrong note left as right
-      const strict = q.notes.findIndex(n => !q.solution.wrong.includes(n.id) && d.marks[n.id] === 'wrong')
-      if (strict >= 0) return { ok: false, reason: 'strict', vars: { n: String(strict + 1) } }
-      if (q.solution.wrong.some(id => d.marks[id] !== 'wrong')) return { ok: false, reason: 'missed' }
-      return { ok: true }
+    case 'record-auth': {
+      const q = p as RecordAuthPuzzle
+      const d = draft as Drafts['record-auth']
+      // The claim step never passes: a known year matches a real event but cannot say which one the record means
+      if (stage === 'claim') return { ok: false, reason: q.known.includes(d.year) ? 'matched' : 'nomatch', vars: { year: d.year } }
+      if (stage === 'report') {
+        const want = q.solution.report
+        const typed = q.report.fields.map(f => d.report[f.id])
+        if (!q.report.fields.every(f => d.report[f.id] === want[f.id])) {
+          // Both years found, but in each other's box
+          const swapped = typed.length === 2 && typed[0] === want[q.report.fields[1].id] && typed[1] === want[q.report.fields[0].id]
+          return { ok: false, reason: swapped ? 'swapped' : 'years' }
+        }
+        return d.unique === q.solution.unique ? { ok: true } : { ok: false, reason: 'unique' }
+      }
+      if (stage === 'restore') {
+        const bad = q.records.find(r => fillPattern(r.pattern, d.digits[r.id]) !== q.solution.records[r.id])
+        return bad ? { ok: false, reason: 'restore', vars: { n: bad.label } } : { ok: true }
+      }
+      return d.key.toUpperCase() === q.solution.key.toUpperCase() ? { ok: true } : { ok: false, reason: 'auth' }
     }
     case 'compass-repair': {
       const q = p as CompassRepairPuzzle

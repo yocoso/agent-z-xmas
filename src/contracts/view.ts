@@ -53,6 +53,8 @@ export interface PuzzleView<T extends Puzzle = Puzzle> {
 }
 
 export interface PuzzleContext {
+  /** 6.1 decode step: each backup record's year as the player restored it (record id → year). */
+  years?: Record<string, string>
   /** Evidence cards the player has, for evidence slots (1.3). */
   evidence?: { id: string; title: string; text: string; asset?: string }[]
   /** Items the player holds (1.9 needs the binder). */
@@ -209,8 +211,15 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
 export interface Drafts {
   /** noted: features tapped. claim: the sentence picked as wrong. fix: the chosen fix. labels: sea area id → label id. */
   'field-check': { visit: string | null; labels: Record<string, string | null> }
-  /** visit: the answer to the visit question (cleared again when it does not proceed). marks: note id → right or wrong. */
-  'history-check': { visit: string | null; marks: Record<string, 'right' | 'wrong' | null> }
+  /**
+   * year: the year typed on the 'claim' step. visit: as in field-check. backup: the backup file is open. report: field
+   * id → year typed; unique: the yes/no answer. digits: record id → the missing digits typed, in order. cells: matrix
+   * cells the player has marked ("row,col"). key: the access key typed.
+   */
+  'record-auth': {
+    year: string; visit: string | null; backup: boolean; report: Record<string, string>; unique: string | null
+    digits: Record<string, string>; cells: string[]; key: string
+  }
   /** plan: the chosen plan. tested: parts tested so far. pick: the part picked as first to fail. flagged: memory blocks marked (0-based). */
   'compass-repair': { plan: string | null; tested: string[]; pick: string | null; flagged: number[] }
   /** ran: tests run so far. port / color: per signal, the chosen port and colour ids. */

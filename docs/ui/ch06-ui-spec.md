@@ -10,7 +10,7 @@
 
 | 题目 | 组件 | 阶段（`context.stage`）和控件 |
 |---|---|---|
-| 6.1 | `HistoryCheck`（新，`src/ui/HistoryWidgets.tsx`） | `visit`：和 5.1 相同的问题卡和三个按钮（`visit-<id>`），这一阶段不显示提交按钮。`check`：剧院门口的说明牌（石牌样式的 HTML 卡片，标题加三行字）；下方 NOVA 的四条笔记，带编号，每条两个按钮 `note-<id>-right` / `note-<id>-wrong`（`aria-pressed` 表示选中，再点一次取消）；四条都选好后 Check 可按。 |
+| 6.1 | `RecordAuth`（新，`src/ui/RecordWidgets.tsx`，类型 `record-auth`） | 五个阶段。`claim`：星盘屏幕样式的记录卡（等宽字体）、四位年份框 `year-input`、五个按钮 `ask-<id>`（发事件 `p.6.1.ask:<id>`，`unsure` 和 `go` 进入下一步）；底部按钮 Try this year。`visit`：和 5.1 相同的问题卡（`visit-<id>`），不显示底部按钮。`report`：备份文件按钮 `backup`（展开说明牌文字；选 We can't see it 时默认展开）、两个年份框 `report-<field>`、Yes / No 按钮 `unique-<id>`；底部 Send report。`restore`：两张记录卡，缺的数字在一个输入框 `digits-<record>` 里输入，卡上实时显示补全后的年份；底部 Restore records。`decode`：解码步骤和示例、10 × 10 解码表（行列号 0–9，格子 `cell-<r>-<c>` 可点选做记号，程序不自动高亮）、最终认证卡（`context.years` 显示两条记录的年份）和密钥框 `key-input`；底部 Unlock TIME crystal。每一步有自己的三级提示。 |
 | 6.2 | 第一章的 `Sequence` 拖动列表（`piece-<id>`） | 六页项目日志，整页上下拖动，旁边 ▶ 朗读。排错时 NOVA 说出第一个放错的位置编号，所以左边的编号 1–6 必须一直看得见。 |
 
 样式在 `src/ui/chapter.css` 的 "Chapter 6" 段，选择器带 `.ch-hc` 前缀和 `button.` 元素名，用来压过全局的 `button[aria-pressed]` 样式。

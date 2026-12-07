@@ -40,7 +40,7 @@ function AssetCard({ id, title, text, asset }: Card) {
 }
 
 function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: Action) => void }) {
-  const labelledScene = ['art.hall', 'art.port', 'art.cabin', 'art.harbour'].includes(scene.art)
+  const labelledScene = ['art.hall', 'art.port', 'art.cabin', 'art.harbour', 'art.oldtown'].includes(scene.art)
   const hotspots = scene.hotspots.filter(h => h.status !== 'hidden' && h.id !== 'summary')
   function control(h: typeof hotspots[number]) {
     const rect = assets.get(h.asset)?.rect as { x: number; y: number; w: number; h: number } | null
@@ -92,7 +92,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const liveLine = review.liveOnScreen || dialogue.choices.length ? line : null
   const displayedLine = review.line ?? liveLine ?? review.lastLine ?? review.fallbackLine
   const chapterId = view.chapterId
-  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02' || chapterId === 'ch03' || chapterId === 'ch04' || chapterId === 'ch05'
+  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02' || chapterId === 'ch03' || chapterId === 'ch04' || chapterId === 'ch05' || chapterId === 'ch06'
   const incomingLineId = hasChapterNarration ? `${chapterId}-incoming-call` : 'incoming-call'
   const blocked = !!panel || !!milestone || sound || preview || !!review.line || !liveLine
   const advance = !dialogue.browsing && !dialogue.choices.length
@@ -387,7 +387,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
         {!(puzzle.puzzle.type === 'rule-table' && puzzle.context.stage !== 'rule') &&
           !(puzzle.puzzle.type === 'signal-map' && !['verify', 'settings'].includes(puzzle.context.stage ?? '')) &&
           !(puzzle.puzzle.type === 'signal-match' && puzzle.context.stage === 'selftest') &&
-          !((puzzle.puzzle.type === 'field-check' || puzzle.puzzle.type === 'history-check') && puzzle.context.stage === 'visit') &&
+          !((puzzle.puzzle.type === 'field-check' || puzzle.puzzle.type === 'record-auth') && puzzle.context.stage === 'visit') &&
           <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
             onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>}
       </footer>}

@@ -122,6 +122,8 @@ interface PuzzleBase {
   requires: Condition
   /** Exactly three. The third gives a method, never the answer. */
   hints: [string, string, string]
+  /** Hints for a step of a multi-step puzzle, used instead of `hints` while the puzzle is on that step (6.1). */
+  stageHints?: Record<string, [string, string, string]>
   /** The task in one line, shown at the top of the puzzle (e.g. 1.7: find the next frequency and get ready to receive). */
   goal?: string
   /** What the player found, shown when they come back to the puzzle after solving it. Never shown before. */
@@ -399,21 +401,41 @@ export interface FieldCheckPuzzle extends PuzzleBase {
 }
 
 /**
- * Check notes against a sign at a real place (6.1). Steps: 'visit' (as in field-check: an option that does not
- * proceed keeps the puzzle on the question), then 'check' (mark each note right or wrong against the sign).
+ * Authenticate a historical record whose description is broken (6.1). Steps: 'claim' (the record, two AI guesses;
+ * the player may try a year, ask either AI, see the sources, say there is not enough information or go and check;
+ * no year passes), 'visit' (as in field-check), 'report' (the two years from the sign, and whether the record can
+ * be matched to one year), 'restore' (fill the missing digits of two backup records), 'decode' (read a 10 × 10
+ * matrix with each year's digit pairs and type the four-letter key).
  */
-export interface HistoryCheckPuzzle extends PuzzleBase {
-  type: 'history-check'
+export interface RecordAuthPuzzle extends PuzzleBase {
+  type: 'record-auth'
+  /** The broken record on the Compass screen: a title and its lines ("Year: ????"). */
+  record: { title: string; lines: string[] }
+  /** Years that match a real event but cannot authenticate the record (fail reason `matched`, else `nomatch`). */
+  known: string[]
+  /** Buttons on the 'claim' step. Each fires `p.<id>.ask:<option>`; one that `proceeds` moves on to 'visit'. */
+  asks: { id: string; label: string; proceeds: boolean }[]
   visit: { question: string; options: { id: string; label: string; proceeds: boolean }[] }
-  /** The sign at the place: a title and its lines, drawn as text. */
+  /** The backup file: the theatre sign as text, for when the real one cannot be seen. */
   sign: { title: string; lines: string[] }
-  /** NOVA's notes, numbered in this order. */
-  notes: { id: string; text: string }[]
-  solution: { wrong: string[] }
+  /** The field report: one year box per field, then a yes/no question. */
+  report: { fields: { id: string; label: string }[]; question: string; options: { id: string; label: string }[] }
+  /** Backup records: `pattern` is the year with `?` for each missing digit. */
+  records: { id: string; label: string; event: string; pattern: string }[]
+  /** Decoding matrix: rows and columns numbered 0–9. */
+  matrix: string[][]
+  decoder: { steps: string[]; example: string }
+  solution: {
+    /** Report field id → year. Record id → year. */
+    report: Record<string, string>
+    unique: string
+    records: Record<string, string>
+    key: string
+  }
 }
 
 export type Puzzle =
-  | HistoryCheckPuzzle
+  | RecordAuthPuzzle
   | FieldCheckPuzzle
   | CompassRepairPuzzle
   | SignalMatchPuzzle

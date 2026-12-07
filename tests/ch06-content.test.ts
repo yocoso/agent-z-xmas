@@ -6,8 +6,9 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import raw from '../content/ch06/chapter.json'
 import registry from '../content/assets.json'
-import type { Chapter, Condition, HistoryCheckPuzzle, Puzzle, SequencePuzzle } from '../src/contracts/chapter'
-import { check } from '../src/engine/puzzles'
+import type { Chapter, Condition, Puzzle, RecordAuthPuzzle, SequencePuzzle } from '../src/contracts/chapter'
+import type { Drafts } from '../src/contracts/view'
+import { check, decodePair, emptyDraft, fillPattern } from '../src/engine/puzzles'
 
 const ch = raw as unknown as Chapter
 const puzzle = <T extends Puzzle>(id: string) => ch.puzzles.find(p => p.id === id) as T
@@ -88,33 +89,87 @@ describe('chapter 6 content: references', () => {
 })
 
 describe('chapter 6 content: answers', () => {
-  it('6.1 asks first, and exactly one way of marking the notes passes', () => {
-    const p = puzzle<HistoryCheckPuzzle>('6.1')
-    expect(p.visit.options.filter(o => !o.proceeds).map(o => o.id)).toEqual(['later'])
-    expect(p.visit.options.filter(o => o.proceeds)).toHaveLength(2)
-    const passing: string[] = []
-    for (let k = 0; k < 2 ** p.notes.length; k++) {
-      const marks = Object.fromEntries(p.notes.map((n, i) => [n.id, (k >> i) & 1 ? 'wrong' : 'right'])) as Record<string, 'right' | 'wrong'>
-      if (check(p, { visit: 'yes', marks }, 'check').ok) passing.push(p.notes.filter(n => marks[n.id] === 'wrong').map(n => n.id).join())
+  const p61 = () => puzzle<RecordAuthPuzzle>('6.1')
+  const draft = (over: Partial<Drafts['record-auth']>) => ({ ...(emptyDraft(p61()) as Drafts['record-auth']), ...over })
+
+  it('6.1 no year passes the claim step, and the two AI years only match', () => {
+    const p = p61()
+    expect(p.known.sort()).toEqual(['1874', '1992'])
+    for (let y = 1000; y <= 2026; y++) {
+      const year = String(y)
+      const r = check(p, draft({ year }), 'claim')
+      expect(r.ok).toBe(false)
+      expect(r).toMatchObject({ reason: p.known.includes(year) ? 'matched' : 'nomatch' })
     }
-    expect(passing).toEqual(['opening'])
+    // NOVA says 1874 and NAVIGATOR 1992, both in the opening beat
+    const open = ch.beats.find(b => b.id === 'b.6.1.open')!.lines
+    expect(open.find(l => l.speaker === 'NOVA' && /1874/.test(l.text))).toBeTruthy()
+    expect(open.find(l => l.speaker === 'NAVIGATOR' && /1992/.test(l.text))).toBeTruthy()
+    // Two ways on: "not enough information" and "check the real theatre"
+    expect(p.asks.filter(a => a.proceeds).map(a => a.id)).toEqual(['unsure', 'go'])
+    expect(p.visit.options.filter(o => !o.proceeds).map(o => o.id)).toEqual(['later'])
   })
 
-  it('6.1 the sign backs every right note and contradicts the wrong one', () => {
-    const p = puzzle<HistoryCheckPuzzle>('6.1')
+  it('6.1 the backup sign gives both years, and only one report passes', () => {
+    const p = p61()
     const sign = p.sign.lines.join(' ')
-    const note = (id: string) => p.notes.find(n => n.id === id)!.text
-    // finished in 1874, first called Teatro Rubio
-    expect(note('finished')).toMatch(/1874/); expect(sign).toMatch(/to 1874/)
-    expect(note('rubio')).toMatch(/Teatro Rubio/); expect(sign).toMatch(/first name was Teatro Rubio/)
-    // she came in 1883 and died before her show, so she never sang on the 1874 opening night
-    expect(note('opening')).toMatch(/opening night/); expect(sign).toMatch(/In 1883 .* died before her show/)
-    // her name in 1943: 60 years after 1883
-    const came = Number(sign.match(/In (\d{4}) the famous/)![1]); const named = Number(sign.match(/In (\d{4}) the theatre was given/)![1])
-    expect(note('sixty')).toMatch(new RegExp(`${named - came} years`))
-    // A wrong mark on a right note names that note
-    const r = check(p, { visit: 'yes', marks: { finished: 'right', rubio: 'wrong', opening: 'wrong', sixty: 'right' } }, 'check')
-    expect(r).toEqual({ ok: false, reason: 'strict', vars: { n: '2' } })
+    expect(sign).toMatch(/first opened in 1874/)
+    expect(sign).toMatch(/opened again in 1992/)
+    expect(p.solution.report).toEqual({ opened: '1874', reopened: '1992' })
+    // Every year on the sign, in both boxes, with both answers: exactly one passes
+    const years = [...new Set(sign.match(/\d{4}/g)!)]
+    const passing: string[] = []
+    for (const opened of years) for (const reopened of years) for (const unique of ['yes', 'no']) {
+      if (check(p, draft({ report: { opened, reopened }, unique }), 'report').ok) passing.push(`${opened} ${reopened} ${unique}`)
+    }
+    expect(passing).toEqual(['1874 1992 no'])
+    expect(check(p, draft({ report: { opened: '1992', reopened: '1874' }, unique: 'no' }), 'report')).toMatchObject({ reason: 'swapped' })
+    expect(check(p, draft({ report: { opened: '1874', reopened: '1943' }, unique: 'no' }), 'report')).toMatchObject({ reason: 'years' })
+    expect(check(p, draft({ report: { opened: '1874', reopened: '1992' }, unique: 'yes' }), 'report')).toMatchObject({ reason: 'unique' })
+  })
+
+  it('6.1 each backup record has one way to restore it, matching the report', () => {
+    const p = p61()
+    for (const r of p.records) {
+      const ok: string[] = []
+      for (let k = 0; k < 100; k++) {
+        const digits = String(k).padStart(2, '0')
+        const d = draft({ digits: { ...Object.fromEntries(p.records.map(x => [x.id, x.id === r.id ? digits : ''])) } })
+        if (fillPattern(r.pattern, d.digits[r.id]) === p.solution.records[r.id]) ok.push(digits)
+      }
+      expect(ok, r.id).toHaveLength(1)
+    }
+    expect(p.solution.records).toEqual({ a: p.solution.report.opened, b: p.solution.report.reopened })
+    expect(check(p, draft({ digits: { a: '84', b: '92' } }), 'restore')).toEqual({ ok: true })
+    expect(check(p, draft({ digits: { a: '84', b: '29' } }), 'restore')).toEqual({ ok: false, reason: 'restore', vars: { n: 'B' } })
+  })
+
+  it('6.1 the matrix turns 1874 and 1992 into the key, in time order, and the example is unrelated', () => {
+    const p = p61()
+    expect(p.matrix).toHaveLength(10)
+    p.matrix.forEach(row => expect(row).toHaveLength(10))
+    const pairs = [p.solution.records.a, p.solution.records.b].flatMap(y => [y.slice(0, 2), y.slice(2)])
+    expect(pairs).toEqual(['18', '74', '19', '92'])
+    expect(pairs.map(pair => decodePair(p.matrix, pair)).join('')).toBe(p.solution.key)
+    expect(p.solution.key).toBe('DTPY')
+    // The worked example: its pair is none of the key's, and the matrix agrees with it
+    const [, first, second, row, col, letter] = p.decoder.example.match(/(\d)(\d) → row (\d), column (\d) → (\w)/)!
+    expect([first, second]).toEqual([row, col])
+    expect(pairs).not.toContain(`${row}${col}`)
+    expect(p.matrix[Number(row)][Number(col)]).toBe(letter)
+    // Case does not matter; any other key fails with the same Compass line
+    expect(check(p, draft({ key: 'dtpy' }), 'decode')).toEqual({ ok: true })
+    for (const key of ['PYDT', 'DTYP', 'TDPY']) expect(check(p, draft({ key }), 'decode')).toEqual({ ok: false, reason: 'auth' })
+    // The key is never shown to the child before it is solved
+    const shown = JSON.stringify({ ...p, solution: undefined, recap: undefined, hints: undefined, stageHints: undefined })
+    expect(shown).not.toMatch(/DTPY/i)
+    expect(JSON.stringify(ch.beats.filter(b => b.event !== 'puzzle.solved:6.1'))).not.toMatch(/DTPY/i)
+  })
+
+  it('6.1 the crystal comes with 6.1, and 6.2 still gives the log', () => {
+    expect(p61().reward.evidence).toEqual(['ev.time'])
+    expect(puzzle<SequencePuzzle>('6.2').reward.evidence).toEqual(['ev.projectlog', 'ev.doorlog'])
+    for (const stage of ['restore', 'decode']) expect(p61().stageHints?.[stage], stage).toHaveLength(3)
   })
 
   it('6.2 the dates on the pages put them in exactly one order', () => {

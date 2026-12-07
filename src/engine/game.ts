@@ -61,7 +61,13 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'grid-cipher') return s.flags.includes(`word:${id}`) ? 'followUp' : 'word'
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
   if (p?.type === 'field-check') return s.flags.includes(`visited:${id}`) ? 'label' : 'visit'
-  if (p?.type === 'history-check') return s.flags.includes(`visited:${id}`) ? 'check' : 'visit'
+  if (p?.type === 'record-auth') {
+    if (s.flags.includes(`restored:${id}`)) return 'decode'
+    if (s.flags.includes(`reported:${id}`)) return 'restore'
+    if (s.flags.includes(`visited:${id}`)) return 'report'
+    if (s.flags.includes(`claimed:${id}`)) return 'visit'
+    return 'claim'
+  }
   if (p?.type === 'compass-repair') {
     if (s.flags.includes(`found:${id}`)) return 'ready'
     if (s.flags.includes(`diagnosed:${id}`)) return 'restore'
@@ -84,6 +90,16 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
     return 'rule'
   }
   return undefined
+}
+
+/**
+ * The hints for the step the puzzle is on, and the key their count is kept under: the puzzle id, or `<id>@<stage>`
+ * when the step has its own hints (6.1), so each step starts again at hint 1.
+ */
+export function hintSet(ch: Chapter, s: Save, p: Puzzle): { key: string; hints: [string, string, string] } {
+  const stage = puzzleStage(ch, s, p.id)
+  const own = stage ? p.stageHints?.[stage] : undefined
+  return own ? { key: `${p.id}@${stage}`, hints: own } : { key: p.id, hints: p.hints }
 }
 
 // ---------- small immutable helpers ----------
@@ -248,7 +264,7 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     const marks = (draft as Drafts['pin-deduction']).marks
     if (marks['0'] === 'out' && marks['9'] === 'out') next = fire(ch, next, `p.${p.id}.excluded-0-9`)
   }
-  const asks = p.type === 'field-check' || p.type === 'history-check'
+  const asks = p.type === 'field-check' || p.type === 'record-auth'
   const visit = asks && puzzleStage(ch, s, p.id) === 'visit' ? (draft as { visit: string | null }).visit : null
   if (asks && visit) {
     const option = p.visit.options.find(o => o.id === visit)
@@ -348,6 +364,13 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
     if (name === `p.${p.id}.lock` && stage === 'tune') return solve(ch, s, p)
     if (name === `p.${p.id}.fill` || name === `p.${p.id}.lock`) return s
   }
+  if (p?.type === 'record-auth' && name.startsWith(`p.${p.id}.ask:`)) {
+    // 6.1: the buttons on the claim step; "not enough information" and "check the real theatre" move on to the visit
+    if (puzzleStage(ch, s, p.id) !== 'claim') return s
+    const ask = p.asks.find(a => name === `p.${p.id}.ask:${a.id}`)
+    if (!ask) return s
+    return ask.proceeds ? fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `claimed:${p.id}`) }), name) : fire(ch, s, name)
+  }
   if (p?.type === 'signal-map' && name === `p.${p.id}.insert`) {
     // The relay card goes into the screen: only on the connect step, and only with the card in hand
     if (puzzleStage(ch, s, p.id) !== 'connect') return s
@@ -435,7 +458,7 @@ function parentReset(ch: Chapter, s: Save, id: string): Save {
     event.startsWith(`puzzle.idle:${pid}:`))
   const rewards = ids.map(pid => findPuzzle(ch, pid)!.reward)
   const drop = (xs: string[], key: 'evidence' | 'items' | 'flags') => xs.filter(x => !rewards.some(r => (r[key] ?? []).includes(x)))
-  const omit = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([k]) => !ids.includes(k)))
+  const omit = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([k]) => !ids.includes(k) && !ids.some(pid => k.startsWith(`${pid}@`))))
   let next: Save = {
     ...s,
     solved: s.solved.filter(x => !ids.includes(x)),
@@ -576,11 +599,12 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       const id = s.openPuzzle
       const p = id ? findPuzzle(ch, id) : undefined
       if (!p) return s
-      const used = s.hintsUsed[p.id] ?? 0
+      const { key, hints } = hintSet(ch, s, p)
+      const used = s.hintsUsed[key] ?? 0
       if (used >= 3) return s
       const level = (used + 1) as 1 | 2 | 3
-      const line: DialogueLine = { id: `hint.${p.id}.${level}`, beat: `hint.${p.id}`, speaker: 'NOVA', text: p.hints[used], hintLevel: level }
-      return queueLines({ ...s, hintsUsed: { ...s.hintsUsed, [p.id]: level } }, [line], 'feedback')
+      const line: DialogueLine = { id: `hint.${key}.${level}`, beat: `hint.${p.id}`, speaker: 'NOVA', text: hints[used], hintLevel: level }
+      return queueLines({ ...s, hintsUsed: { ...s.hintsUsed, [key]: level } }, [line], 'feedback')
     }
     case 'draft': {
       const p = findPuzzle(ch, a.puzzleId)
@@ -606,6 +630,7 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         'rule-table:rule': ['rule', 'rule-ok'], 'rule-table:check': ['signed', 'signed'],
         'compass-repair:diagnose': ['diagnosed', 'diagnosed'], 'compass-repair:restore': ['found', 'found'],
         'clue-lock:code': ['code', 'code-ok'], 'clue-lock:deck': ['deck', 'deck-ok'], 'signal-map:verify': ['verified', 'verified'],
+        'record-auth:report': ['reported', 'reported'], 'record-auth:restore': ['restored', 'restored'],
       }
       const next = step[`${p.type}:${stage}`]
       // A new step: what the last step still had queued is old news (like a solve)

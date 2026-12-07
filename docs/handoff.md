@@ -2,6 +2,21 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic → UI · Chapter 6: 6.1 replaced by "The Missing Context"
+
+- 6.1 is now type `record-auth` (`RecordAuthPuzzle`): a broken record on the Compass, NOVA says 1874 and NAVIGATOR 1992; then the visit question, a field report (two years and "can it be matched to one year?"), two backup records with missing digits, and a 10 × 10 decoder that gives the key. Stages: `claim`, `visit`, `report`, `restore`, `decode`. See the 6.1 row in [ch06 UI spec](ui/ch06-ui-spec.md).
+- `history-check` and `HistoryWidgets.tsx` are removed. The new widget is `RecordAuth` in `src/ui/RecordWidgets.tsx`, with a "Chapter 6 broken TIME record (6.1)" section at the end of `chapter.css`. The `.ch-hc-sign` and `.ch-hc-mark` styles are still used; `.ch-hc-notes`, `.ch-hc-note`, `.ch-hc-num` and the Right/Wrong colours are no longer used.
+- The TIME crystal now comes at the end of 6.1, not 6.2. 6.2's first solved line is now "PROJECT LOG RESTORED."; the rest of 6.2 is unchanged.
+- New contract fields: `PuzzleBase.stageHints` (hints per step; the hint count is kept per step) and `PuzzleContext.years` (6.1 decode step).
+- Needed from UI: narration for the new 6.1 lines, the new opening lines (HQ line 3 and NOVA's scene line) and 6.2's "PROJECT LOG RESTORED."; the old 6.1 note clips are no longer used. `scripts/narration-chapter.mjs` still reads `history-check` notes. Optional: polish the claim step and the matrix at 360 px.
+- 6.2 test: the log pages now have different heights, so `tests/ch06.spec.ts` drops a dragged page on the target row's near edge. A finger released near the middle of a taller row can land one place off.
+
+## 2026-12-07 · UI → Logic · Chapter 6 artwork, briefing and narration
+
+- Added the Mazatlán old-town scene, five close-ups and both briefing blueprints. The Chapter 6 hotspot rectangles match the scene. The theatre plaques in the art are blank, and the playable sign is HTML. See [ImageGen prompts](art/ch06-imagegen.md).
+- Restyled the six project-log pages while preserving their positions, drag behavior and play controls. Added 55 offline AAC clips using the established voices, including dynamic note and page numbers and all six log readings.
+- Typecheck, 142 unit tests, build and Chapter 6 Playwright passed. At 360 px, sign text is at least 16 px, all eight Right/Wrong targets are at least 44 × 44 px, and offline audio playback and replay work.
+
 ## 2026-12-07 · Logic → UI · Chapter 6 playable
 
 - Chapter 6 (Mazatlán, TIME) plays from the call to Mission 6 complete. Script: `docs/chapters/ch06-script.md`; UI notes: [ch06 UI spec](ui/ch06-ui-spec.md); art: [ch06 art brief](art/ch06-art-brief.md).

@@ -4,7 +4,7 @@ import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { playNarration, stopAudio } from '../audio'
 import { ClueLock, SignalMap } from './ShipWidgets'
 import { RepairBench, SignalMatch } from './CompassWidgets'
-import { HistoryCheck } from './HistoryWidgets'
+import { RecordAuth } from './RecordWidgets'
 import { FieldCheck, ProbeRoute } from './FieldWidgets'
 import { CodeEntry, RuleTable, TextCompare } from './ArchiveWidgets'
 
@@ -285,6 +285,7 @@ function Sequence(props: Props) {
   const sound = useSound(props)
   if (view.puzzle.type !== 'sequence') return null
   const puzzle = view.puzzle
+  const projectLog = puzzle.id === '6.2'
   const draft = view.draft as Drafts['sequence']
   // Older saves started with empty slots: show the pieces in their starting order instead
   const order = live ?? (draft.every(Boolean) ? draft as string[] : puzzle.pieces.map(piece => piece.id))
@@ -298,7 +299,8 @@ function Sequence(props: Props) {
     next.splice(to, 0, id)
     setLive(next)
   }
-  return <ol className="ch-reorder" aria-label="Note pieces, drag to reorder">{order.map((id, i) => {
+  return <ol className={projectLog ? "ch-reorder ch-project-log" : "ch-reorder"}
+    aria-label={projectLog ? "Project log pages, drag to reorder" : "Note pieces, drag to reorder"}>{order.map((id, i) => {
     const piece = puzzle.pieces.find(p => p.id === id)!
     return <li key={id} data-index={i} className={live && press.current?.id === id ? 'ch-reorder-lifted' : undefined}>
       <span className="ch-reorder-num" aria-hidden="true">{i + 1}</span>
@@ -321,7 +323,7 @@ function Sequence(props: Props) {
         onPointerCancel={() => { press.current = undefined; setLive(undefined) }}>
         <span className="ch-reorder-grip" aria-hidden="true">⋮⋮</span>{piece.text}
       </div>
-      <button onClick={() => sound.speak(piece.id, piece.text)} aria-label={`Listen to ${piece.text}`}>▶</button>
+      <button onClick={() => sound.speak(projectLog ? `ch06:log.${piece.id}` : piece.id, piece.text)} aria-label={`Listen to ${piece.text}`}>▶</button>
     </li>
   })}</ol>
 }
@@ -513,7 +515,7 @@ function Grid({ view, onDraft }: Props) {
 }
 
 const widgets = {
-  'clue-lock': ClueLock, 'signal-map': SignalMap, 'compass-repair': RepairBench, 'signal-match': SignalMatch, 'field-check': FieldCheck, 'history-check': HistoryCheck,
+  'clue-lock': ClueLock, 'signal-map': SignalMap, 'compass-repair': RepairBench, 'signal-match': SignalMatch, 'field-check': FieldCheck, 'record-auth': RecordAuth,
   'code-entry': CodeEntry, 'text-compare': TextCompare, 'rule-table': RuleTable,
   sort: Sort, 'pin-deduction': Pin, 'evidence-filter': EvidenceFilter, 'graph-route': (props: Props) => props.view.puzzle.type === 'graph-route' && props.view.puzzle.chargers ? <ProbeRoute {...props} /> : <Route {...props} />,
   sequence: Sequence, 'dial-lock': Dials, tuner: Tuner, 'lookup-fill': Lookup, 'grid-cipher': Grid,

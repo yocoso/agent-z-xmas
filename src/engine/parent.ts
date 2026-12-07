@@ -17,7 +17,7 @@ export function parentView(ch: Chapter, s: Save, hasBackup = false): ParentView 
       id: p.id,
       title: p.title,
       status: s.solved.includes(p.id) ? 'solved' : holds(p.requires, s) ? 'available' : 'locked',
-      hintsUsed: s.hintsUsed[p.id] ?? 0,
+      hintsUsed: Object.entries(s.hintsUsed).filter(([k]) => k === p.id || k.startsWith(`${p.id}@`)).reduce((n, [, v]) => n + v, 0),
       fails: s.fails[p.id] ?? 0,
     })),
     hasBackup,
@@ -37,9 +37,11 @@ function answerText(ch: Chapter, p: Puzzle): string {
       const labels = p.map.areas.map(a => `${a.side}: ${p.labels.find(l => l.id === p.solution.labels[a.id])?.text}`).join(', ')
       return `Answer the visit question with any option that goes on. Map: ${labels}.`
     }
-    case 'history-check': {
-      const marks = p.notes.map((n, i) => `${i + 1} ${p.solution.wrong.includes(n.id) ? 'wrong' : 'right'}`).join(', ')
-      return `Answer the visit question with any option that goes on. Notes: ${marks}.`
+    case 'record-auth': {
+      const report = p.report.fields.map(f => `${f.label} ${p.solution.report[f.id]}`).join(', ')
+      const unique = p.report.options.find(o => o.id === p.solution.unique)?.label ?? p.solution.unique
+      const records = p.records.map(r => `${r.label} ${p.solution.records[r.id]}`).join(', ')
+      return `Any year fails; then "${p.asks.filter(a => a.proceeds).map(a => a.label).join('" or "')}", and any visit answer that goes on. Report: ${report}, "${unique}". Records: ${records}. Key: ${p.solution.key}.`
     }
     case 'compass-repair': {
       const broken = p.blocks.map((b, i) => (b[0] + b[1] + b[2] === b[3] ? 0 : i + 1)).filter(Boolean).join(', ')

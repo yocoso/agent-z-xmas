@@ -4,8 +4,8 @@
  */
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
-import { currentScene, findPuzzle, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, clueFits, emptyDraft, matchFits, routeWalk, sameCell, traceLine } from './puzzles'
+import { currentScene, findPuzzle, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
+import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, routeWalk, sameCell, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
@@ -13,7 +13,7 @@ const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
   'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check', 'field-check': 'Check',
-  'history-check': 'Check',
+  'record-auth': 'Check',
 }
 
 function submitLabel(p: Puzzle, stage: string | undefined): string {
@@ -24,6 +24,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'signal-map') return stage === 'settings' ? 'Save' : 'Check'
   if (p.type === 'compass-repair') return stage === 'plan' ? 'Choose' : stage === 'diagnose' ? 'This one' : stage === 'ready' ? 'Restore from backup' : 'Check'
   if (p.type === 'graph-route' && p.chargers) return 'Send probe'
+  if (p.type === 'record-auth') return { claim: 'Try this year', report: 'Send report', restore: 'Restore records', decode: 'Unlock TIME crystal' }[stage ?? ''] ?? 'Check'
   return SUBMIT_LABEL[p.type]
 }
 
@@ -43,6 +44,10 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   if (p.type === 'clue-lock' && c.stage === 'board' && p.board.notBefore && now < new Date(p.board.notBefore)) c.waitUntil = p.board.notBefore
   if (p.type === 'tuner' && s.cues?.[p.id]) c.cue = s.cues[p.id]
   if (p.type === 'text-compare' && c.stage !== 'find') c.changed = [...p.solution.changed]
+  if (p.type === 'record-auth' && c.stage === 'decode') {
+    const d = s.drafts[p.id] as Drafts['record-auth'] | undefined
+    c.years = Object.fromEntries(p.records.map(r => [r.id, fillPattern(r.pattern, d?.digits[r.id])]))
+  }
   if (p.type === 'rule-table') {
     const d = (s.drafts[p.id] ?? { trials: [], rule: null, checks: {} }) as Drafts['rule-table']
     const filled = s.flags.includes(`filled:${p.id}`)
@@ -217,7 +222,7 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
     puzzle: p ? {
       puzzle: toPublic(p),
       draft,
-      hintsUsed: s.hintsUsed[p.id] ?? 0,
+      hintsUsed: s.hintsUsed[hintSet(ch, s, p).key] ?? 0,
       context: puzzleContext!,
       submit: waiting
         ? { label: submitLabel(p, stage), enabled: false }
@@ -236,7 +241,7 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
       ...(line?.hintLevel ? { hintLevel: line.hintLevel } : {}),
       fullScreen: Boolean(line?.fullScreen),
     },
-    bottomBar: { hint: Boolean(p) && (s.hintsUsed[p!.id] ?? 0) < 3 },
+    bottomBar: { hint: Boolean(p) && (s.hintsUsed[hintSet(ch, s, p!).key] ?? 0) < 3 },
     rewardCards: s.rewardCards,
     journal: {
       evidence: s.evidence.map(id => evidenceText(ch, s, id)),

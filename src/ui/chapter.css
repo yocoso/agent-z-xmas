@@ -1584,3 +1584,60 @@
 .ch-shell .ch-hc button.ch-hc-mark:focus-visible { outline: 3px solid #2f6fa8; }
 .ch-shell .ch-hc button.ch-hc-right[aria-pressed="true"] { background: #2e7d4f; border-color: #2e7d4f; color: #fff; }
 .ch-shell .ch-hc button.ch-hc-wrong[aria-pressed="true"] { background: #b3412f; border-color: #b3412f; color: #fff; }
+
+/* Chapter 6 project log pages (6.2) */
+.ch-project-log li {
+  grid-template-columns: 1.7rem minmax(0, 1fr) 44px;
+  gap: .35rem;
+}
+.ch-project-log .ch-reorder-num {
+  width: 1.55rem;
+  border-radius: .18rem;
+  font: 750 .84rem ui-monospace, monospace;
+}
+.ch-project-log .ch-reorder-piece {
+  padding: .5rem .65rem;
+  border-radius: .15rem;
+  border-inline-start: 3px solid #b39764;
+  background: repeating-linear-gradient(#faf3df 0 22px, #eadfc3 23px, #faf3df 24px);
+  color: #30291d;
+  font: 500 .95rem/1.4 system-ui, sans-serif;
+}
+.ch-shell .ch-main .ch-project-log button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--mint);
+}
+
+/* Chapter 6 broken TIME record (6.1) */
+.ch-ra-screen { padding: .85rem 1rem; border-radius: .6rem; background: #0f2228; color: #bff3e4; border: 1px solid #2c5c5a;
+  font: 500 .98rem/1.45 ui-monospace, monospace; }
+.ch-ra-screen h3 { margin: 0 0 .45rem; font: 750 1rem ui-monospace, monospace; letter-spacing: .06em; color: var(--mint); }
+.ch-ra-screen p { margin: .2rem 0 0; }
+.ch-ra-asks { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.ch-shell .ch-ra button.ch-ra-ask, .ch-shell .ch-ra button.ch-ra-toggle { all: unset; box-sizing: border-box; min-height: 48px; padding: .6rem .8rem;
+  display: grid; place-items: center; text-align: center; border-radius: .55rem; border: 2px solid #c8b48a; background: #fffaf0;
+  color: #2a2118; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.ch-shell .ch-ra button.ch-ra-ask-go { border-color: #2f6fa8; background: #eef5fb; }
+.ch-shell .ch-ra button:is(.ch-ra-ask, .ch-ra-toggle):focus-visible { outline: 3px solid #2f6fa8; }
+.ch-ra-backup { display: grid; gap: .55rem; }
+.ch-ra-form { padding: .85rem 1rem; border-radius: .7rem; background: #f6edd6; color: #2a2118; border: 1px solid #c8b48a; display: grid; gap: .6rem; }
+.ch-ra-form h3 { margin: 0; font: 750 1rem ui-monospace, monospace; letter-spacing: .04em; color: #2a2118; }
+.ch-ra-question { margin: .2rem 0 0; font-weight: 700; }
+.ch-ra-year input { font: 700 1.4rem ui-monospace, monospace; letter-spacing: .35em; text-align: center; max-width: 9rem; }
+.ch-ra-form .ch-ra-year { color: #2a2118; }
+.ch-shell .ch-ra button.ch-hc-mark { padding: .45rem .6rem; text-align: center; }
+.ch-shell .ch-ra button.ch-hc-mark[aria-pressed="true"] { background: #2f6fa8; border-color: #2f6fa8; color: #fff; }
+.ch-ra-digits { display: flex; gap: .35rem; align-items: center; font-size: 1.3rem; }
+.ch-ra-digits span { display: inline-grid; place-items: center; width: 1.6rem; height: 2rem; border-radius: .25rem; background: #1b3a40; }
+.ch-ra-digits span.ch-ra-gap { background: transparent; border: 2px dashed var(--mint); }
+.ch-ra-steps { margin: .3rem 0 0; padding-inline-start: 1.3rem; }
+.ch-ra-example { color: #ffe08a; }
+.ch-ra-matrix { border-collapse: separate; border-spacing: 2px; width: 100%; max-width: 30rem; table-layout: fixed; text-align: center; }
+.ch-ra-matrix th { font: 800 .95rem ui-monospace, monospace; color: #ffb454; padding: .15rem 0; }
+.ch-ra-matrix td { padding: 0; }
+.ch-shell .ch-ra .ch-ra-matrix button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 100%; aspect-ratio: 1; min-height: 28px;
+  border-radius: .25rem; background: #fffaf0; color: #2a2118; border: 1px solid #c8b48a; font: 700 1rem ui-monospace, monospace; cursor: pointer; }
+.ch-shell .ch-ra .ch-ra-matrix button[aria-pressed="true"] { background: #ffd45c; border-color: #a67c00; }
+.ch-shell .ch-ra .ch-ra-matrix button:focus-visible { outline: 3px solid #2f6fa8; }
