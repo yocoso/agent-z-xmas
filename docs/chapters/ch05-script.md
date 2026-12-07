@@ -194,7 +194,7 @@ West sea = Pacific Ocean；East sea = Sea of Cortez。
 ### 完成、退出与衔接
 
 - 入口：5.1 完成后同一界面接着做；中途离开后从 Items → 星盘进入。
-- 完成：按 Send probe 到达后弹出奖励卡 EARTH crystal 和证据卡 DEEP STAR archive；NOVA 请孩子在日志里找出矛盾的线索（三个选项：NAVIGATOR's facility list / Three signals / Route decoded，选错可以再选）；选对后 NAVIGATOR 解释，NOVA 说两条都留着；播完后显示 Mission 5 complete（按钮 Back to the harbour）。
+- 完成：按 Send probe 到达后弹出奖励卡 EARTH crystal 和证据卡 DEEP STAR archive；NOVA 请孩子在日志里找出矛盾的线索（三个选项直接写出线索内容，孩子不用翻日志：NAVIGATOR: 3 stations on the coast, none underwater / Signals: EARTH in Cabo, TIME in Mazatlán, LIFE in Puerto Vallarta / Route: Cabo, then Mazatlán, then Puerto Vallarta，选错可以再选）；选对后 NAVIGATOR 解释，NOVA 说两条都留着；播完后显示 Mission 5 complete（按钮 Back to the harbour）。
 - 中途离开：走到一半的路线保留（可以 Undo）。
 
 ### 谜题数据

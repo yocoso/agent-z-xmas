@@ -610,15 +610,15 @@
    "choices": [
     {
      "id": "facilities",
-     "label": "NAVIGATOR's facility list"
+     "label": "NAVIGATOR: 3 stations on the coast, none underwater"
     },
     {
      "id": "signals",
-     "label": "Three signals"
+     "label": "Signals: EARTH in Cabo, TIME in Mazatlán, LIFE in Puerto Vallarta"
     },
     {
      "id": "route",
-     "label": "Route decoded"
+     "label": "Route: Cabo, then Mazatlán, then Puerto Vallarta"
     }
    ]
   },
@@ -667,15 +667,15 @@
    "choices": [
     {
      "id": "facilities",
-     "label": "NAVIGATOR's facility list"
+     "label": "NAVIGATOR: 3 stations on the coast, none underwater"
     },
     {
      "id": "signals",
-     "label": "Three signals"
+     "label": "Signals: EARTH in Cabo, TIME in Mazatlán, LIFE in Puerto Vallarta"
     },
     {
      "id": "route",
-     "label": "Route decoded"
+     "label": "Route: Cabo, then Mazatlán, then Puerto Vallarta"
     }
    ]
   },

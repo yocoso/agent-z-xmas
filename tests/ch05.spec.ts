@@ -95,6 +95,8 @@ test('plays Chapter 5 from the call to the chapter-end page', async ({ page }) =
   await skipDialogue(page)
 
   // Which journal line disagrees with DEEP STAR: a wrong pick, then the right one
+  await expect(id(page, 'choice-facilities')).toContainText('none underwater')
+  await shot(page, 'which-clue')
   await id(page, 'choice-signals').click()
   await expect(page.getByText(/doesn't talk about underwater stations/)).toBeVisible()
   await skipDialogue(page)
