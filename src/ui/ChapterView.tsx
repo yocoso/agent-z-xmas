@@ -15,7 +15,7 @@ import { useDialogueReview } from './dialogueReview'
 import './chapter.css'
 
 const assets = new Map(registry.assets.map(asset => [asset.id, asset]))
-const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../office-modern.webp'], {
+const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../office-modern.webp'], {
   eager: true, query: '?url', import: 'default',
 })
 
@@ -40,7 +40,7 @@ function AssetCard({ id, title, text, asset }: Card) {
 }
 
 function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: Action) => void }) {
-  const hall = scene.art === 'art.hall'
+  const labelledScene = ['art.hall', 'art.port', 'art.cabin'].includes(scene.art)
   const hotspots = scene.hotspots.filter(h => h.status !== 'hidden' && h.id !== 'summary')
   function control(h: typeof hotspots[number]) {
     const rect = assets.get(h.asset)?.rect as { x: number; y: number; w: number; h: number } | null
@@ -52,13 +52,13 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
     return <button key={h.id} className={`hotspot hotspot-${h.status} ${h.attention ? 'hotspot-new-lead' : ''} ch-${h.id}`}
       style={style} data-testid={`hotspot-${h.id}`} aria-label={h.label} title={h.label}
       onClick={() => dispatch({ type: 'tapHotspot', id: h.id })}>
-      {hall ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && <span aria-label="New">•</span>}
+      {labelledScene ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && <span aria-label="New">•</span>}
     </button>
   }
   return <>
     <p className="ch-office-pan">Swipe to look around</p>
     <div className="ch-office-scroll" role="region" aria-label="Scene illustration" tabIndex={0}>
-      <div className={hall ? 'illustrated-room ch-office ch-hall' : 'illustrated-room ch-office'} style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
+      <div className={`illustrated-room ch-office${labelledScene ? ' ch-hall' : ''}`} style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
         {hotspots.map(control)}
       </div>
     </div>
@@ -213,7 +213,9 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const activeIndex = Math.max(0, campaign.chapters.findIndex(c => c.id === activeDay))
   const activeChapter = campaign.chapters[activeIndex]
   const projectLines = closeup?.asset === 'art.project' ? closeup.lines : undefined
-  const exhibitArt = closeup && (projectLines || closeup.asset === 'art.badges' || closeup.asset === 'art.timeline')
+  const labelArt = closeup?.lines?.length && ['art.tag', 'art.drawer'].includes(closeup.asset)
+    ? picture(closeup.asset) : undefined
+  const exhibitArt = closeup && (projectLines || closeup.asset === 'art.badges' || closeup.asset === 'art.timeline' || closeup.asset === 'art.archive')
     ? picture(closeup.asset) : undefined
   const exhibitStyle = exhibitArt ? { '--exhibit-art': `url("${exhibitArt}")` } as CSSProperties : undefined
   const nextChapter = campaign.chapters[activeIndex + 1]
@@ -310,15 +312,19 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           </article>)}
           <button data-testid="review-close" onClick={() => dispatch({ type: 'back' })}>Close</button>
         </section> : closeup ? <section>
-          {projectLines ? null : exhibitArt ? <header className="ch-archive-closeup">
+          {projectLines ? null : exhibitArt || labelArt ? <header className="ch-archive-closeup">
             <h2>{closeup.title}</h2>{closeup.text && <p>{closeup.text}</p>}
           </header> : <AssetCard title={closeup.title} asset={closeup.asset} text={closeup.text ?? getCloseup(closeup.asset)?.text} />}
           {(closeup.grid ?? (closeup.asset === 'art.binder' ? binderGrid : undefined)) && <CipherTable grid={(closeup.grid ?? binderGrid)!} />}
+          {labelArt && closeup.lines && <figure className={`ch-prop-label ch-prop-${closeup.asset.slice(4)}`}>
+            <div><img src={labelArt} alt="" /><p>{closeup.lines[0]}</p></div>
+            {closeup.lines.length > 1 && <figcaption>{closeup.lines.slice(1).join(' ')}</figcaption>}
+          </figure>}
           {projectLines ? <article className="ch-project-file" style={exhibitStyle}>
             <h2>{projectLines[0]}</h2>
             {projectLines.slice(1, -1).map(line => <p key={line}>{line}</p>)}
             <p className="ch-project-principle"><strong>{projectLines.at(-1)}</strong></p>
-          </article> : closeup.lines && !closeup.files && <ol className="ch-closeup-lines" style={exhibitStyle}>
+          </article> : closeup.lines && !closeup.files && !labelArt && <ol className="ch-closeup-lines" style={exhibitStyle}>
             {closeup.lines.map(line => <li key={line}>{line}</li>)}
           </ol>}
           {closeup.cards && <div className="ch-flip-cards" style={exhibitStyle} role="group" aria-label={closeup.title}>
@@ -332,7 +338,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           {closeup.cards?.some(c => c.note) && <ul className="ch-flip-notes" style={exhibitStyle}>
             {closeup.cards.filter(c => c.note).map(c => <li key={c.front}><strong>{c.front} · {c.back}</strong> {c.note}</li>)}
           </ul>}
-          {closeup.files && <section className="ch-archive" aria-label="Archive">
+          {closeup.files && <section className="ch-archive" style={exhibitStyle} aria-label="Archive">
             <header className="ch-archive-head">
               <span className="ch-archive-light" aria-hidden="true" />
               <h3>Project Voyager archive</h3>

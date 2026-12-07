@@ -180,7 +180,7 @@
    "id": "art.hall",
    "kind": "scene",
    "file": "src/assets/ch02/hall.webp",
-   "status": "needs-art",
+   "status": "done",
    "note": "Chapter 2 Endeavour hall. See docs/art/ch02-art-brief.md."
   },
   {
@@ -270,9 +270,121 @@
   {
    "id": "art.archive",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch02/archive.webp",
+   "status": "done",
    "note": "The archive terminal once it is open: a glowing screen with room for one heading line and a list of three file buttons, all drawn by the UI."
+  },
+  {
+   "id": "art.port",
+   "kind": "scene",
+   "file": "src/assets/ch03/port.webp",
+   "status": "done",
+   "note": "Chapter 3 morning: the cruise port with Voyager of the Seas at the dock. See docs/art/ch03-art-brief.md."
+  },
+  {
+   "id": "hs.ship",
+   "kind": "hotspot",
+   "scene": "art.port",
+   "rect": { "x": 36, "y": 6, "w": 60, "h": 37 },
+   "note": "The ship at the dock. Placeholder rect."
+  },
+  {
+   "id": "hs.deckplan",
+   "kind": "hotspot",
+   "scene": "art.port",
+   "rect": { "x": 8, "y": 33, "w": 28, "h": 36 },
+   "note": "A deck plan board in the terminal. Placeholder rect."
+  },
+  {
+   "id": "hs.tag",
+   "kind": "hotspot",
+   "scene": "art.port",
+   "rect": { "x": 77, "y": 54, "w": 16, "h": 37 },
+   "note": "The family luggage with a tag. Placeholder rect."
+  },
+  {
+   "id": "art.cabin",
+   "kind": "scene",
+   "file": "src/assets/ch03/cabin.webp",
+   "status": "done",
+   "note": "Chapter 3 afternoon: cabin 6656 with a desk, a TV, a window and a towel animal on the bed. See docs/art/ch03-art-brief.md."
+  },
+  {
+   "id": "hs.drawer",
+   "kind": "hotspot",
+   "scene": "art.cabin",
+   "rect": { "x": 22, "y": 59, "w": 26, "h": 19 },
+   "note": "Desk drawer. Placeholder rect."
+  },
+  {
+   "id": "hs.tv",
+   "kind": "hotspot",
+   "scene": "art.cabin",
+   "rect": { "x": 55, "y": 4, "w": 31, "h": 33 },
+   "note": "TV on the wall: the relay station. Placeholder rect."
+  },
+  {
+   "id": "hs.window",
+   "kind": "hotspot",
+   "scene": "art.cabin",
+   "rect": { "x": 3, "y": 3, "w": 33, "h": 45 },
+   "note": "Window or balcony door with the sea. Placeholder rect."
+  },
+  {
+   "id": "hs.towel",
+   "kind": "hotspot",
+   "scene": "art.cabin",
+   "rect": { "x": 68, "y": 55, "w": 23, "h": 32 },
+   "note": "Towel animal on the bed. Placeholder rect."
+  },
+  {
+   "id": "art.ship",
+   "kind": "closeup",
+   "file": "src/assets/ch03/ship.webp",
+   "status": "done",
+   "note": "Close-up of the ship from the dock. Two lines drawn by the UI."
+  },
+  {
+   "id": "art.deckplan",
+   "kind": "closeup",
+   "file": "src/assets/ch03/deckplan.webp",
+   "status": "done",
+   "note": "Deck plan board background; the decks and their numbers are drawn by the UI."
+  },
+  {
+   "id": "art.tag",
+   "kind": "closeup",
+   "file": "src/assets/ch03/tag.webp",
+   "status": "done",
+   "note": "A blank luggage tag; the cabin text is drawn by the UI."
+  },
+  {
+   "id": "art.drawer",
+   "kind": "closeup",
+   "file": "src/assets/ch03/drawer.webp",
+   "status": "done",
+   "note": "Open desk drawer with an envelope; For Agent Z is drawn by the UI."
+  },
+  {
+   "id": "art.window",
+   "kind": "closeup",
+   "file": "src/assets/ch03/window.webp",
+   "status": "done",
+   "note": "The sea from the cabin window, with the coast behind."
+  },
+  {
+   "id": "art.towel",
+   "kind": "closeup",
+   "file": "src/assets/ch03/towel.webp",
+   "status": "done",
+   "note": "A towel folded into an elephant on the bed."
+  },
+  {
+   "id": "art.relaycard",
+   "kind": "closeup",
+   "file": "src/assets/ch03/relaycard.webp",
+   "status": "done",
+   "note": "Dr. Orion's relay card: a plain key card with a small Star Compass symbol, no text."
   }
  ]
 }

@@ -2,6 +2,13 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-06 · UI → Logic · Chapter 3 art and relay display
+
+- Added the port, cabin, seven close-ups and spoiler-free briefing blueprint. Registered the illustrations and aligned the seven hotspots to the new scenes. The luggage tag and envelope use authored HTML labels, and the relay card uses the same art in Items and the insert step.
+- Finished the Chapter 2 archive screen behind the existing folders. Confirmed the current hall already has an open foreground without the Compass or its display counter. See [image prompts](art/ch03-imagegen.md).
+- In 3.2, dashed guesses and solid traces follow the engine coordinates beneath the coast labels. The ship and lighthouse fit together in a shared cell, and the three settings have native, keyboard-accessible switches.
+- Verified typecheck, 98 unit tests, the production build and offline precaching. All four requested Playwright specs passed at 360 px in local Chromium.
+
 ## 2026-12-06 · UI → Logic · Chapter 2 narration
 
 - Chapter 2 now plays bundled HQ, NOVA and COMPASS recordings for the call, dialogue, next-step lines and hints. It shares Chapter 1’s autoplay and inline replay. After changing dialogue, regenerate the corresponding chapter with the [voice workflow](ui/ch01-voices.md).

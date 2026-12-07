@@ -1,8 +1,15 @@
 import endeavourBlueprint from '../assets/ch02/briefing.webp'
+import cruiseShipBlueprint from '../assets/ch03/briefing.webp'
+
+const blueprints: Record<string, { src: string; alt: string }> = {
+  'day-02': { src: endeavourBlueprint, alt: 'Blueprint of a space shuttle' },
+  'day-03': { src: cruiseShipBlueprint, alt: 'Blueprint of a cruise ship' },
+}
 
 export function BriefingArt({ chapterId }: { chapterId: string }) {
-  if (chapterId !== 'day-02') return <RadarArt chapterId={chapterId} />
-  return <img className="ch-briefing-art" src={endeavourBlueprint} alt="Blueprint of a space shuttle"
+  const blueprint = blueprints[chapterId]
+  if (!blueprint) return <RadarArt chapterId={chapterId} />
+  return <img className="ch-briefing-art" {...blueprint}
     width={1536} height={1024} />
 }
 

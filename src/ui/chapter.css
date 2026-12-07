@@ -994,8 +994,11 @@
 :is(.ch-shell .ch-dialogue, .ch-opening) button.ch-dialogue-play:hover:not(:disabled) { background: #96daca1e; }
 
 /* Archive terminal (2.1 onward): a screen holding three paper files. The files live inside the terminal, not in the hall. */
-.ch-archive { max-width: 52rem; margin: 0 auto .8rem; padding: .9rem; border: 2px solid #3f6b66; border-radius: .8rem;
-  background: radial-gradient(120% 90% at 50% 0%, #17343a, #0b1a1f); box-shadow: inset 0 0 0 4px #0b1a1f, 0 6px 18px #0008; }
+.ch-archive {
+  max-width: 52rem; margin: 0 auto .8rem; padding: 2.75rem min(10%, 5rem) 4rem; border-radius: .55rem;
+  background: linear-gradient(#06151946, #06151970), var(--exhibit-art, none) center 33% / 100% 115% no-repeat, #0b1a1f;
+  box-shadow: 0 6px 18px #0008;
+}
 .ch-archive-head { display: flex; align-items: center; gap: .55rem; padding-bottom: .5rem; border-bottom: 1px dashed #4f7c76; }
 .ch-archive-head h3 { margin: 0; color: #a9e4d6; font: 700 .95rem/1.2 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
 .ch-archive-light { width: .6rem; height: .6rem; border-radius: 50%; background: #6fe0b5; box-shadow: 0 0 8px #6fe0b5; }
@@ -1041,3 +1044,154 @@
 
 /* 2.2: who wrote each version; the current one hides the name */
 .ch-doc .ch-doc-byline { margin: -.2rem 0 .6rem; font: 600 .85rem/1.3 ui-monospace, monospace; opacity: .8; }
+
+/* ---------- Chapter 3 ---------- */
+.ch-prop-label { max-width: 26rem; margin: 0 auto .75rem; }
+.ch-prop-label > div { position: relative; }
+.ch-prop-label img { display: block; width: 100%; aspect-ratio: 1; border-radius: .3rem; }
+.ch-prop-label p {
+  position: absolute; top: var(--label-y); left: var(--label-x); margin: 0; width: var(--label-width);
+  transform: translate(-50%, -50%) rotate(var(--label-angle)); color: #35261b;
+  text-align: center; font: 750 clamp(.83rem, 3.8vw, 1rem)/1.15 system-ui, sans-serif;
+}
+.ch-prop-label figcaption { margin-top: .5rem; }
+.ch-prop-tag { --label-x: 55%; --label-y: 60%; --label-width: 30%; --label-angle: -21deg; }
+.ch-prop-drawer { --label-x: 50%; --label-y: 59%; --label-width: 35%; --label-angle: 14deg; }
+
+/* Items button: a dot when an item can be opened (3.1: the Compass has a message) */
+.ch-shell .masthead-icon { position: relative; }
+.items-alert { position: absolute; top: .35rem; right: .35rem; width: .65rem; height: .65rem; border-radius: 50%;
+  background: #ff7161; box-shadow: 0 0 0 2px #0f1d22, 0 0 8px #ff7161; }
+.ch-item-open { display: grid; gap: .5rem; padding: .5rem; border: 2px solid var(--amber); border-radius: .6rem; }
+.ch-item-open > button { justify-self: start; min-height: 48px; padding-inline: 1.4rem; }
+
+/* 3.1 the Compass screen, clue cards and four dials */
+.ch-compass-screen { margin: 0; padding: .8rem 1rem; border-radius: .6rem; background: #07181a; border: 1px solid #3f7d73;
+  color: #8ff0d0; font: 700 .95rem/1.35 ui-monospace, monospace; letter-spacing: .05em; text-align: center; }
+.ch-clues { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+.ch-clues li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; padding: .7rem .8rem;
+  border: 1px solid #4b6a68; border-radius: .5rem; background: #13262b; color: var(--ink); font-size: 1.05rem; line-height: 1.35; }
+.ch-clue-n { padding: .15rem .45rem; border-radius: .3rem; background: #23443f; color: #cfeee6; font: 700 .78rem ui-monospace, monospace; }
+.ch-clues li.ch-clue-ok { border-color: var(--mint); background: #12302c; }
+.ch-clues li.ch-clue-no { border-color: #ff7161; background: #321b1e; }
+.ch-clue-mark { font-size: 1.3rem; }
+.ch-clue-ok .ch-clue-mark { color: var(--mint); }
+.ch-clue-no .ch-clue-mark { color: #ff8f84; }
+.ch-clue-dials { display: flex; justify-content: center; gap: .6rem; padding: .7rem; border: 2px solid transparent; border-radius: .7rem; background: #0b1a1f; }
+.ch-clue-dials-wrong { border-color: #ff7161; background: #2a1517; }
+.ch-clue-dial { display: grid; justify-items: center; gap: .25rem; }
+.ch-clue-dial strong { display: grid; place-items: center; width: 3.2rem; height: 3.6rem; border-radius: .45rem; background: #f2e7cf; color: #1f3231;
+  font: 800 2rem/1 ui-monospace, monospace; }
+.ch-shell .ch-clue-dial button { width: 3.2rem; min-height: 44px; padding: 0; }
+
+/* 3.1 deck step: the ship seen from the side, one button per deck */
+.ch-cabin-number { margin: 0; text-align: center; font-size: 1.1rem; color: var(--dim); }
+.ch-cabin-number strong { display: block; color: var(--ink); font: 800 2.4rem/1.1 ui-monospace, monospace; letter-spacing: .12em; }
+.ch-ship-side { position: relative; display: grid; gap: 3px; width: min(100%, 22rem); margin: 0 auto; padding: .6rem .6rem 2.2rem;
+  border-radius: 1.2rem 1.2rem .4rem .4rem; background: linear-gradient(#f4f1ea, #dfe6e8); box-shadow: 0 6px 16px #0008; }
+.ch-shell .ch-deck { min-height: 34px; padding: 0 .8rem; border: 1px solid #b9c6c9; border-radius: .25rem; background: #ffffff;
+  color: #1f3231; font: 700 .9rem ui-monospace, monospace; text-align: left; }
+.ch-shell .ch-deck:hover:not(:disabled) { background: #fff6dc; border-color: var(--amber); }
+.ch-shell .ch-ship-side .ch-deck.ch-deck-on, .ch-shell .ch-ship-side .ch-deck[aria-pressed="true"] { background: var(--amber); border-color: #b4650a; color: #1f1608; box-shadow: 0 0 0 2px #b4650a; }
+.ch-shell .ch-ship-side .ch-deck.ch-deck-wrong { background: #ffb4a8; border-color: #ff7161; box-shadow: 0 0 0 2px #ff7161; }
+.ch-ship-hull { position: absolute; left: -.4rem; right: -.4rem; bottom: 0; height: 2rem; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: #1d3f5a; }
+
+/* 3.1 boarding step: the mission card and a note for grown-ups */
+.ch-task-card { padding: 1rem 1.1rem; border-radius: .6rem; background: #f2e7cf; color: #1f3231; box-shadow: 0 4px 12px #0007; }
+.ch-task-card h3 { margin: 0 0 .4rem; font: 700 .8rem ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8a6a2a; }
+.ch-task-card .ch-task { margin: 0 0 .6rem; font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+.ch-task-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.ch-grownup-note { margin: 0; padding: .55rem .8rem; border-left: 4px solid var(--amber); background: #2a2614; color: #f3dfb0; font-size: .95rem; }
+
+/* 3.2 plugging in the relay card */
+.ch-relay-screen { position: relative; display: grid; justify-items: center; gap: .3rem; padding: 1.6rem 1rem 2.4rem; border-radius: .8rem;
+  background: radial-gradient(#123338, #071517); border: 2px solid #3f7d73; color: #8ff0d0; font-family: ui-monospace, monospace; }
+.ch-relay-screen p { margin: 0; letter-spacing: .14em; font-size: .85rem; }
+.ch-relay-screen strong { font-size: 1.5rem; letter-spacing: .1em; }
+.ch-relay-slot { position: absolute; bottom: .8rem; width: 8rem; height: .7rem; border-radius: .4rem; background: #021; box-shadow: inset 0 0 0 2px #3f7d73; }
+.ch-relay-slot-on { box-shadow: inset 0 0 0 2px var(--amber), 0 0 10px var(--amber); }
+.ch-shell .ch-relay-card {
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; column-gap: .75rem;
+  justify-self: center; width: min(100%, 20rem); padding: .5rem .75rem;
+  background: #f2e7cf; color: #2e2410; text-align: left; touch-action: none;
+}
+.ch-relay-card img { grid-row: span 2; width: 100%; border-radius: .2rem; pointer-events: none; }
+.ch-relay-card strong { align-self: end; font-size: 1.1rem; }
+.ch-relay-card small { align-self: start; color: #5b4a24; font-size: .85rem; }
+
+/* 3.2 signals, the map, the log and program cards, and NOVA's settings */
+.ch-signal-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.ch-shell .ch-signal-chip { display: grid; justify-items: center; gap: .05rem; min-height: 4rem; padding: .4rem; border: 2px solid var(--sig);
+  border-radius: .6rem; background: #13262b; color: var(--ink); }
+.ch-signal-chip strong { font: 700 1rem ui-monospace, monospace; }
+.ch-signal-chip span { color: var(--sig); font-size: 1.6rem; line-height: 1; }
+.ch-signal-chip em { font-style: normal; font-weight: 800; color: var(--sig); }
+.ch-shell .ch-signal-chip:disabled { opacity: 1; }
+.ch-shell .ch-signal-chip[aria-pressed="true"] { background: #1d3438; }
+.ch-shell .ch-signal-now { box-shadow: 0 0 0 3px var(--sig); }
+.ch-signal-prompt { margin: 0; color: var(--ink); font-weight: 600; }
+.ch-map {
+  --map-axis: 1.1rem;
+  width: min(100%, 30rem); margin: 0 auto; padding: .25rem;
+  border-radius: .5rem; background: #0c2a3b;
+}
+.ch-map-plot { position: relative; }
+.ch-map-row { display: grid; grid-template-columns: var(--map-axis) repeat(var(--n), minmax(0, 1fr)); }
+.ch-map-axis, .ch-map-xaxis span { display: grid; place-items: center; color: #bdcfce; font: 600 .72rem ui-monospace, monospace; }
+.ch-map-xaxis { padding-top: .2rem; }
+.ch-shell .ch-map .ch-map-cell {
+  all: unset; box-sizing: border-box; position: relative; display: grid; place-items: center; aspect-ratio: 1;
+  background: #143e55; color: var(--ink); box-shadow: inset 0 0 0 1px #74a6b536; cursor: pointer;
+}
+.ch-shell .ch-map .ch-map-cell:hover { background: #24526a; }
+.ch-shell .ch-map .ch-map-cell:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+.ch-map-traces {
+  position: absolute; top: 0; left: var(--map-axis); width: calc(100% - var(--map-axis)); height: 100%;
+  z-index: 1; pointer-events: none; fill: none; stroke-width: 2.5px; stroke-linecap: round;
+}
+.ch-map-point strong {
+  z-index: 2; display: grid; place-items: center; width: 78%; aspect-ratio: 1;
+  border: 1px solid #f6ddac; border-radius: 50%; background: #eccb8a; color: #2a1a04;
+  font: 800 .9rem/1 ui-monospace, monospace;
+}
+.ch-map-hit strong { outline: 2px solid var(--sig); outline-offset: 1px; }
+.ch-map-miss {
+  position: absolute; z-index: 2; padding: 0 .15em; background: #0c2a3b;
+  color: #ff998d; font: 700 .9rem/1 system-ui, sans-serif;
+}
+.ch-map-ship, .ch-map-lighthouse { position: relative; z-index: 2; width: 78%; filter: drop-shadow(0 1px 2px #071721); }
+.ch-map-ship { color: #ffffff; }
+.ch-map-lighthouse { color: #ffdf9c; }
+.ch-map-shared .ch-map-lighthouse, .ch-map-shared .ch-map-ship { position: absolute; width: 61%; }
+.ch-map-shared .ch-map-lighthouse { top: 0; right: 0; }
+.ch-map-shared .ch-map-ship { bottom: 0; left: 0; }
+.ch-shell .ch-map .ch-map-light-on { background: #3a453a; }
+.ch-map-legend { display: flex; justify-content: center; gap: 1.2rem; width: min(100%, 30rem); margin: 0 auto; color: var(--dim); font-size: .8rem; }
+.ch-signal-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; }
+.ch-signal-card { padding: .7rem .9rem; border-radius: .5rem; }
+.ch-signal-card h3 { margin: 0 0 .35rem; font: 700 .8rem ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+.ch-signal-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .2rem; }
+.ch-signal-log { background: #2a2140; border: 1px solid #9b7fd6; color: #eadcff; }
+.ch-signal-log h3 { color: #c9b1ff; }
+.ch-signal-program { background: #f2e7cf; color: #1f3231; }
+.ch-signal-program h3 { color: #8a6a2a; }
+.ch-settings { display: grid; gap: .55rem; }
+.ch-setting { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; padding: .75rem .9rem; border: 1px solid #4b6a68;
+  border-radius: .6rem; background: #13262b; cursor: pointer; }
+.ch-setting input {
+  appearance: none; margin: 0; display: grid; align-items: center; width: 2.75rem; height: 1.55rem; min-height: 0;
+  padding: .15rem; border: 1px solid #78918f; border-radius: 999px; background: #223c42; cursor: pointer;
+}
+.ch-setting input::before {
+  content: ''; width: 1.03rem; aspect-ratio: 1; border-radius: 50%; background: #d0dfdc;
+}
+.ch-setting input:checked { background: #88dfbd; border-color: #88dfbd; }
+.ch-setting input:checked::before { justify-self: end; background: #12352c; }
+.ch-setting input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.ch-setting-text { display: grid; gap: .15rem; }
+.ch-setting-text strong { color: var(--ink); }
+.ch-setting-text small { color: var(--dim); font-size: .9rem; }
+.ch-setting-on { border-color: var(--mint); }
+.ch-map-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.ch-map-legend svg { width: 1.1rem; color: #f4f1ea; }
+.ch-legend-point { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; background: #e9a84b; border: 2px solid #ffd28a; }
