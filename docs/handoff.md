@@ -2,6 +2,11 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-06 · UI → Logic · Chapter 3 narration
+
+- Added offline AAC narration for the opening call, Chapter 3 dialogue, next-step lines and hints. HQ, NOVA and the Compass keep their voices from earlier chapters. NAVIGATOR uses Fred.
+- Digit totals, deck numbers and signal times have prerecorded variants selected by the displayed line. Autoplay and inline replay use the same recording. See [voice assignments and regeneration](ui/ch01-voices.md).
+
 ## 2026-12-06 · UI → Logic · Chapter 3 art and relay display
 
 - Added the port, cabin, seven close-ups and spoiler-free briefing blueprint. Registered the illustrations and aligned the seven hotspots to the new scenes. The luggage tag and envelope use authored HTML labels, and the relay card uses the same art in Items and the insert step.
