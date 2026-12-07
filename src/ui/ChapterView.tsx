@@ -215,6 +215,9 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const projectLines = closeup?.asset === 'art.project' ? closeup.lines : undefined
   const labelArt = closeup?.lines?.length && ['art.tag', 'art.drawer'].includes(closeup.asset)
     ? picture(closeup.asset) : undefined
+  const cabinExhibit = closeup?.asset === 'art.program' ? 'program'
+    : closeup?.asset === 'art.relayscreen' ? 'relay' : undefined
+  const cabinExhibitArt = cabinExhibit && closeup && picture(closeup.asset)
   const exhibitArt = closeup && (projectLines || closeup.asset === 'art.badges' || closeup.asset === 'art.timeline' || closeup.asset === 'art.archive')
     ? picture(closeup.asset) : undefined
   const exhibitStyle = exhibitArt ? { '--exhibit-art': `url("${exhibitArt}")` } as CSSProperties : undefined
@@ -315,7 +318,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           </article>)}
           <button data-testid="review-close" onClick={() => dispatch({ type: 'back' })}>Close</button>
         </section> : closeup ? <section>
-          {projectLines ? null : exhibitArt || labelArt ? <header className="ch-archive-closeup">
+          {projectLines ? null : exhibitArt || labelArt || cabinExhibitArt ? <header className="ch-archive-closeup">
             <h2>{closeup.title}</h2>{closeup.text && <p>{closeup.text}</p>}
           </header> : <AssetCard title={closeup.title} asset={closeup.asset} text={closeup.text ?? getCloseup(closeup.asset)?.text} />}
           {(closeup.grid ?? (closeup.asset === 'art.binder' ? binderGrid : undefined)) && <CipherTable grid={(closeup.grid ?? binderGrid)!} />}
@@ -323,11 +326,18 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
             <div><img src={labelArt} alt="" /><p>{closeup.lines[0]}</p></div>
             {closeup.lines.length > 1 && <figcaption>{closeup.lines.slice(1).join(' ')}</figcaption>}
           </figure>}
+          {cabinExhibitArt && closeup.lines && <figure className={`ch-cabin-exhibit ch-cabin-exhibit-${cabinExhibit}`}>
+            <img src={cabinExhibitArt} alt="" />
+            <figcaption>
+              <strong>{closeup.lines[0]}</strong>
+              <ul>{closeup.lines.slice(1).map(line => <li key={line}>{line}</li>)}</ul>
+            </figcaption>
+          </figure>}
           {projectLines ? <article className="ch-project-file" style={exhibitStyle}>
             <h2>{projectLines[0]}</h2>
             {projectLines.slice(1, -1).map(line => <p key={line}>{line}</p>)}
             <p className="ch-project-principle"><strong>{projectLines.at(-1)}</strong></p>
-          </article> : closeup.lines && !closeup.files && !labelArt && <ol className="ch-closeup-lines" style={exhibitStyle}>
+          </article> : closeup.lines && !closeup.files && !labelArt && !cabinExhibitArt && <ol className="ch-closeup-lines" style={exhibitStyle}>
             {closeup.lines.map(line => <li key={line}>{line}</li>)}
           </ol>}
           {closeup.cards && <div className="ch-flip-cards" style={exhibitStyle} role="group" aria-label={closeup.title}>

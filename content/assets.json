@@ -389,29 +389,29 @@
   {
    "id": "art.program",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch04/program.webp",
+   "status": "done",
    "note": "Chapter 4: the sea-day daily program on the desk. The schedule text is drawn by the UI."
   },
   {
    "id": "art.relayscreen",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch04/relayscreen.webp",
+   "status": "done",
    "note": "Chapter 4: the cabin TV showing the relay screen (text drawn by the UI)."
   },
   {
    "id": "art.seaday",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch04/seaday.webp",
+   "status": "done",
    "note": "Chapter 4: open sea in every direction from the cabin window, no land."
   },
   {
    "id": "art.towel.monkey",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch04/towel-monkey.webp",
+   "status": "done",
    "note": "Chapter 4: a towel folded into a monkey hanging in the cabin."
   }
  ]

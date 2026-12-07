@@ -41,11 +41,13 @@ export function RepairBench({ view, onDraft }: Base) {
         const r = repair.results[part.id]
         const picked = draft.pick === part.id
         return <li key={part.id} className={`ch-part${r ? (r.ok ? ' ch-part-ok' : ' ch-part-fail') : ''}${picked ? ' ch-part-picked' : ''}${rejected && picked ? ' ch-part-wrong' : ''}`}>
-          {i > 0 && <span className="ch-chain-arrow" aria-hidden="true">→</span>}
+          <span className="ch-chain-node" aria-hidden="true">{i + 1}</span>
           <button type="button" className="ch-part-pick" data-testid={`part-${part.id}`} aria-pressed={picked}
             onClick={() => onDraft({ ...draft, pick: part.id })}>
             <strong>{part.label}</strong>
-            <span className="ch-part-result">{r ? `${r.ok ? 'OK' : 'FAIL'} · ${r.detail}` : 'Not tested'}</span>
+            <span className="ch-part-result">{r
+              ? <><b>{r.ok ? 'OK' : 'FAIL'}</b>{' '}{r.detail}</>
+              : 'Not tested'}</span>
           </button>
           <button type="button" className="ch-part-test" data-testid={`test-${part.id}`} disabled={Boolean(r)}
             onClick={() => onDraft({ ...draft, tested: [...draft.tested, part.id] })}>{r ? 'Tested' : 'Test'}</button>
@@ -65,9 +67,9 @@ export function RepairBench({ view, onDraft }: Base) {
       {puzzle.blocks.map((b, i) => {
         const on = draft.flagged.includes(i)
         return <li key={i}><button type="button" data-testid={`block-${i + 1}`} aria-pressed={on} disabled={ready}
-          className={`ch-block${on ? ' ch-block-on' : ''}${ready && on ? ' ch-block-broken' : ''}${rejected && on ? ' ch-block-wrong' : ''}`}
+          className={`ch-block${ready && on ? ' ch-block-broken' : ''}${rejected && on ? ' ch-block-wrong' : ''}`}
           onClick={() => toggle(i)}>
-          <span className="ch-block-n">Block {i + 1}</span>
+          <span className="ch-block-n">Block {i + 1}{ready && on && <b>Broken</b>}</span>
           <span className="ch-block-sum">{b[0]} + {b[1]} + {b[2]}</span>
           <span className="ch-block-check">check <strong>{b[3]}</strong></span>
         </button></li>

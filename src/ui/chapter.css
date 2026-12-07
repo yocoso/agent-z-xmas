@@ -1285,77 +1285,152 @@
 .ch-shell .ch-settings .ch-setting-answers button[aria-pressed="true"] strong { color: var(--amber); }
 
 /* ---------- Chapter 4 ---------- */
-/* 4.1 the Compass's blank screen with its one line of update record */
-.ch-repair-screen { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .7rem; margin: 0; padding: .75rem .9rem; border-radius: .6rem;
-  background: #07181a; border: 1px solid #3f7d73; color: #8ff0d0; font: 700 .9rem/1.4 ui-monospace, monospace; letter-spacing: .04em; }
-.ch-repair-bad { color: #ff8f84; }
-/* plan cards, with who suggests each */
-.ch-plans { display: grid; gap: .6rem; }
-@media (min-width: 630px) { .ch-plans { grid-template-columns: 1fr 1fr; } }
-.ch-shell .ch-plan { display: grid; gap: .4rem; align-content: start; padding: .85rem .95rem; text-align: left; border: 2px solid #4b6a68; border-radius: .7rem;
-  background: #13262b; color: var(--ink); font-size: 1rem; line-height: 1.4; }
+.ch-cabin-exhibit {
+  position: relative; width: min(100%, 27rem); margin: 0 auto .75rem; isolation: isolate;
+}
+.ch-cabin-exhibit img { display: block; width: 100%; aspect-ratio: 1; border-radius: .3rem; }
+.ch-cabin-exhibit figcaption {
+  position: absolute; left: var(--exhibit-left); top: var(--exhibit-top); width: var(--exhibit-width);
+  margin: 0; color: inherit; font-size: clamp(.88rem, 3.85vw, 1.05rem); line-height: 1.35;
+}
+.ch-cabin-exhibit strong { display: block; margin-bottom: .6em; font-size: 1.35em; }
+.ch-cabin-exhibit ul { display: grid; gap: .55em; padding: 0; margin: 0; list-style: none; }
+.ch-cabin-exhibit-program {
+  --exhibit-left: 20%; --exhibit-top: 23%; --exhibit-width: 53%; color: #372a1b;
+}
+.ch-cabin-exhibit-program ul li { border-bottom: 1px solid #735c3d50; padding-bottom: .35em; }
+.ch-cabin-exhibit-relay {
+  --exhibit-left: 15%; --exhibit-top: 33%; --exhibit-width: 70%;
+  color: #b1f0d9; text-align: center; font-family: ui-monospace, monospace;
+}
+
+.ch-repair-screen {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .65rem;
+  margin: 0; padding: .8rem .85rem; border-inline-start: 3px solid #5d9d8d;
+  background: linear-gradient(110deg, #112d2e, #08171b); color: #b6e1d3;
+  font: 650 .79rem/1.4 ui-monospace, monospace;
+}
+.ch-repair-bad { color: #ffac9f; }
+.ch-plans { display: grid; gap: .65rem; }
+@media (min-width: 630px) { .ch-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ch-shell .ch-main .ch-repair button.ch-plan {
+  display: grid; gap: .5rem; align-content: start; padding: .8rem 1rem; text-align: left;
+  min-width: 44px; min-height: 44px; border: 0; border-radius: .2rem;
+  background: #182f35; box-shadow: inset 3px 0 #55757a; color: var(--ink); font: 400 1rem/1.45 system-ui, sans-serif;
+}
 .ch-plan-head { display: flex; align-items: center; gap: .55rem; }
-.ch-plan-head strong { font-size: 1.1rem; }
-.ch-shell .ch-plan-navigator { border-color: #7b5cc0; }
-.ch-shell .ch-plan-navigator .ch-plan-head strong { color: #d1b7ff; }
-.ch-shell .ch-plan-nova .ch-plan-head strong { color: var(--mint); }
-.ch-shell .ch-plans .ch-plan[aria-pressed="true"] { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber); background: #2a2614; }
-/* the chain of parts: one card per part, an arrow between, a Test button on each */
-.ch-chain { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
-.ch-part { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: .45rem; position: relative; }
-.ch-chain-arrow { position: absolute; top: -.75rem; left: 1.2rem; color: #6c8f8a; transform: rotate(90deg); font-size: .9rem; }
-.ch-shell .ch-part-pick { display: grid; gap: .1rem; padding: .6rem .8rem; text-align: left; border: 2px solid #4b6a68; border-radius: .55rem; background: #13262b; color: var(--ink); }
-.ch-part-pick strong { font-size: 1.05rem; }
-.ch-part-result { color: var(--dim); font-size: .9rem; }
-.ch-shell .ch-part-ok .ch-part-pick { border-color: #3e8f6f; }
-.ch-part-ok .ch-part-result { color: var(--mint); }
-.ch-shell .ch-part-fail .ch-part-pick { border-color: #c4564a; }
-.ch-part-fail .ch-part-result { color: #ff8f84; }
-.ch-shell .ch-chain .ch-part-picked .ch-part-pick { box-shadow: 0 0 0 3px var(--amber); }
-.ch-shell .ch-chain .ch-part-wrong .ch-part-pick { box-shadow: 0 0 0 3px #ff7161; }
-.ch-shell .ch-part-test { min-width: 5.2rem; padding: 0 .9rem; }
-/* the eight memory blocks */
-.ch-blocks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-.ch-shell .ch-block { display: grid; gap: .15rem; width: 100%; padding: .6rem .7rem; text-align: left; border: 2px solid #4b6a68; border-radius: .55rem;
-  background: #0f1d22; color: var(--ink); font-family: ui-monospace, monospace; }
-.ch-block-n { color: var(--dim); font: 600 .8rem system-ui, sans-serif; }
-.ch-block-sum { font-size: 1.15rem; font-weight: 700; }
-.ch-block-check { color: #a9c6c2; }
-.ch-block-check strong { color: #ffd98a; font-size: 1.15rem; }
-.ch-shell .ch-blocks .ch-block-on { border-color: var(--amber); background: #2a2614; }
-.ch-shell .ch-blocks .ch-block-wrong { border-color: #ff7161; }
-.ch-shell .ch-blocks .ch-block-broken { border-color: #ff7161; background: #321b1e; opacity: 1; }
-/* 4.2 self-tests */
+.ch-plan-head strong { font-size: 1.05rem; }
+.ch-plan-navigator .ch-plan-head { color: #ddcaff; }
+.ch-plan-nova .ch-plan-head { color: #b4dcd5; }
+.ch-shell .ch-main .ch-repair button.ch-plan[aria-pressed="true"] {
+  background: #352d1b; box-shadow: inset 3px 0 var(--amber), inset 0 0 0 1px var(--amber);
+}
+.ch-repair button.ch-plan[aria-pressed="true"] .ch-plan-head::after {
+  content: '✓'; margin-inline-start: auto; color: var(--amber); font-weight: 800;
+}
+
+.ch-chain {
+  position: relative; margin: 0; padding: 0; list-style: none; display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.2rem, 1vw, .65rem);
+}
+.ch-chain::before {
+  content: ''; position: absolute; inset: .85rem 10% auto; border-block-start: 1px dashed #659495;
+}
+.ch-part { display: grid; grid-template-rows: auto 1fr auto; gap: .4rem; position: relative; }
+.ch-chain-node {
+  display: grid; place-items: center; justify-self: center; width: 1.75rem; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid #659495; background: #0e262e; color: #d2e5e2; font: 700 .78rem ui-monospace, monospace;
+}
+.ch-shell .ch-main .ch-repair button.ch-part-pick {
+  display: grid; align-content: start; gap: .3rem; min-width: 44px; min-height: 4.4rem;
+  padding: .42rem .2rem .55rem; text-align: center; border: 0; border-radius: .2rem; background: #172f35;
+  box-shadow: inset 0 -3px var(--part-state, #55757a); color: var(--ink); line-height: 1.25;
+}
+.ch-part-pick strong { font-size: clamp(.68rem, 3.05vw, 1rem); }
+.ch-part-result {
+  display: grid; gap: .2rem; color: var(--part-state, var(--dim));
+  font-size: clamp(.72rem, 3.3vw, .9rem); overflow-wrap: anywhere;
+}
+.ch-part-result b { font: 800 .75rem ui-monospace, monospace; }
+.ch-part-ok { --part-state: var(--mint); }
+.ch-part-fail { --part-state: #ffac9f; }
+.ch-shell .ch-main .ch-repair button.ch-part-pick[aria-pressed="true"] {
+  background: #352d1b; outline: 2px solid var(--amber); outline-offset: -2px;
+}
+.ch-shell .ch-main .ch-repair .ch-part-wrong button.ch-part-pick[aria-pressed="true"] {
+  background: #361f23; outline-color: #ff8579;
+}
+.ch-shell .ch-main .ch-repair button.ch-part-test { min-width: 44px; min-height: 44px; padding: 0 .25rem; font-size: clamp(.69rem, 3.2vw, .86rem); }
+
+.ch-blocks {
+  margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem;
+}
+@media (min-width: 690px) { .ch-blocks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ch-shell .ch-main .ch-repair button.ch-block {
+  display: grid; gap: .25rem; width: 100%; min-height: 72px; padding: .5rem .65rem;
+  text-align: left; border: 0; border-radius: .2rem; background: #182f35;
+  box-shadow: inset 0 0 0 1px #48696f; color: var(--ink); font-family: ui-monospace, monospace;
+}
+.ch-block-n { display: flex; justify-content: space-between; gap: .3rem; color: var(--dim); font: 650 .8rem system-ui, sans-serif; }
+.ch-block-n b { color: #ffb7aa; }
+.ch-block-sum { font-size: 1.02rem; font-weight: 750; }
+.ch-block-check { color: #b4ccca; font-size: .88rem; }
+.ch-block-check strong { color: #f2dfb0; font-size: 1.02rem; }
+.ch-shell .ch-main .ch-repair button.ch-block[aria-pressed="true"] {
+  background: #352d1b; box-shadow: inset 0 0 0 2px var(--amber);
+}
+.ch-shell .ch-main .ch-repair button.ch-block:is(.ch-block-wrong, .ch-block-broken) {
+  background: #361f23; box-shadow: inset 0 0 0 2px #ff8579; opacity: 1;
+}
+
 .ch-tests { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
-.ch-tests li { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 3.2rem; padding: .5rem .8rem;
-  border: 1px solid #4b6a68; border-radius: .55rem; background: #13262b; color: var(--ink); }
-.ch-tests li.ch-test-pass { border-color: #3e8f6f; }
+.ch-tests li {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  min-height: 3.2rem; padding: .5rem .75rem; border-inline-start: 3px solid #507377;
+  background: #172f35; color: var(--ink);
+}
+.ch-tests li.ch-test-pass { border-color: var(--mint); }
 .ch-test-result { color: var(--mint); font-weight: 700; }
-.ch-shell .ch-tests button { min-width: 5rem; }
-/* 4.2 route card, clue list (shared with 3.1) and the three signal cards */
-.ch-route-card { padding: .75rem .9rem; border-radius: .6rem; background: #f2e7cf; color: #1f3231; }
-.ch-route-card h3 { margin: 0 0 .4rem; color: #8a6a2a; font: 700 .8rem ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
-.ch-route-card ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
-.ch-route-card li { display: grid; grid-template-columns: 4.2rem 1fr auto; align-items: baseline; gap: .5rem; }
-.ch-route-n { color: #8a6a2a; font: 700 .85rem ui-monospace, monospace; }
-.ch-route-card strong { font-size: 1.1rem; }
-.ch-route-card small { color: #5b4a24; }
-.ch-match-cards { display: grid; gap: .6rem; }
-.ch-match-card { display: grid; gap: .45rem; padding: .7rem .8rem; border: 2px solid #4b6a68; border-left-width: 10px; border-radius: .6rem; background: #13262b; }
-.ch-match-card h3 { margin: 0; color: var(--ink); font: 800 1.1rem ui-monospace, monospace; letter-spacing: .1em; }
-.ch-match-green { border-color: #49b36b; } .ch-match-blue { border-color: #4f9fe0; } .ch-match-red { border-color: #e0584f; }
-.ch-match-row { display: flex; flex-wrap: wrap; gap: .4rem; }
-.ch-shell .ch-match-row button { min-height: 44px; padding: 0 .8rem; border: 2px solid #4b6a68; border-radius: .5rem; background: #0f1d22; color: var(--ink); }
-.ch-shell .ch-match-row button[aria-pressed="true"] { border-color: var(--amber); background: #2a2614; color: #ffe2a8; }
-.ch-shell .ch-match-row .ch-swatch-green { border-left: 8px solid #49b36b; }
-.ch-shell .ch-match-row .ch-swatch-blue { border-left: 8px solid #4f9fe0; }
-.ch-shell .ch-match-row .ch-swatch-red { border-left: 8px solid #e0584f; }
-/* 4.1 states that must win over the global button styles */
-.ch-shell .ch-repair .ch-chain .ch-part-ok button.ch-part-pick { border: 2px solid #3e8f6f; }
-.ch-shell .ch-repair .ch-chain .ch-part-fail button.ch-part-pick { border: 2px solid #c4564a; }
-.ch-shell .ch-repair .ch-chain .ch-part button.ch-part-pick[aria-pressed="true"] { background: #2a2614; box-shadow: 0 0 0 3px var(--amber); color: var(--ink); }
-.ch-shell .ch-repair .ch-chain .ch-part-wrong button.ch-part-pick[aria-pressed="true"] { box-shadow: 0 0 0 3px #ff7161; }
-.ch-shell .ch-repair .ch-blocks button.ch-block[aria-pressed="true"] { border: 2px solid var(--amber); background: #2a2614; color: var(--ink); }
-.ch-shell .ch-repair .ch-blocks button.ch-block.ch-block-wrong[aria-pressed="true"] { border-color: #ff7161; }
-.ch-shell .ch-repair .ch-blocks button.ch-block.ch-block-broken { border-color: #ff7161; background: #321b1e; }
-.ch-shell .ch-plans .ch-plan[aria-pressed="true"] { color: var(--ink); }
+.ch-shell .ch-main .ch-tests button { min-width: 4rem; min-height: 44px; }
+
+.ch-route-card {
+  padding: .75rem .9rem; border-radius: .2rem; background: #f2e7cf; color: #213334;
+}
+.ch-route-card h3 {
+  margin: 0 0 .4rem; color: #695022; font: 750 .83rem ui-monospace, monospace;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.ch-route-card ol { margin: 0; padding: 0; list-style: none; }
+.ch-route-card li {
+  display: grid; grid-template-columns: 3.65rem minmax(0, 1fr) auto; align-items: baseline;
+  gap: .35rem; padding: .4rem 0; border-top: 1px solid #b5a681;
+}
+.ch-route-n { color: #695022; font: 700 .79rem ui-monospace, monospace; }
+.ch-route-card strong { font-size: 1rem; }
+.ch-route-card small { color: #5b4a24; white-space: nowrap; }
+.ch-match .ch-clues li {
+  grid-template-columns: 3.3rem minmax(0, 1fr) auto; padding: .55rem .65rem; gap: .45rem;
+  border-radius: .2rem; font-size: .98rem;
+}
+.ch-match .ch-clue-n { padding-inline: .15rem; }
+.ch-match-cards { display: grid; gap: .65rem; }
+.ch-match-card {
+  display: grid; gap: .45rem; padding: .65rem .55rem;
+  border-inline-start: 5px solid var(--signal-color, #55757a); border-radius: .2rem; background: #172f35;
+}
+.ch-match-card h3 { margin: 0; color: var(--ink); font: 800 1.05rem ui-monospace, monospace; letter-spacing: .1em; }
+:is(.ch-match-green, .ch-swatch-green) { --signal-color: #73ce91; }
+:is(.ch-match-blue, .ch-swatch-blue) { --signal-color: #77bfff; }
+:is(.ch-match-red, .ch-swatch-red) { --signal-color: #ff8c83; }
+.ch-match-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+.ch-shell .ch-main .ch-match-row button {
+  min-width: 44px; min-height: 44px; padding: .2rem .25rem; border: 0; border-radius: .2rem;
+  background: #0e232b; color: var(--ink); font: 650 .88rem/1.15 system-ui, sans-serif;
+}
+.ch-shell .ch-main .ch-match-row button.ch-swatch { border-block-end: 3px solid var(--signal-color); }
+.ch-shell .ch-main .ch-match-row button[aria-pressed="true"] {
+  background: #352d1b; box-shadow: inset 0 0 0 2px var(--amber); color: #ffe6b9;
+}
+.ch-shell .ch-main :is(.ch-repair, .ch-match) button:focus-visible {
+  outline: 2px solid #f8f4df; outline-offset: 2px;
+}

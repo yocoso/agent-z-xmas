@@ -2,6 +2,12 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-06 · UI → Logic · Chapter 4 art and Compass screens
+
+- Added four sea-day cabin close-ups and a spoiler-free Star Compass briefing blueprint. The program schedule and relay readout are live HTML on the artwork. The cabin scene keeps its existing hotspot positions. See [Chapter 4 ImageGen prompts](art/ch04-imagegen.md).
+- Restyled the repair plans, five-part chain, eight memory blocks, route, clues and signal cards. Selection and test results have separate indicators. Signal card rails follow the chosen colour.
+- Passed typecheck, 112 unit tests, build, offline precaching and all six 360 px Chromium tests across the requested Playwright specs. Measured the puzzle controls at 360 px and confirmed the 44 px minimum, no page overflow and the selected signal rail colours.
+
 ## 2026-12-06 · UI → Logic · Chapter 3 narration
 
 - Added offline AAC narration for the opening call, Chapter 3 dialogue, next-step lines and hints. HQ, NOVA and the Compass keep their voices from earlier chapters. NAVIGATOR uses Fred.
