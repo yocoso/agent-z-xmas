@@ -24,6 +24,15 @@ Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivere
 - The project overview renders all four authored lines as HTML. The last line is emphasized. The badge notes stay under the wall at body size. Day, Morning · Noon · Night and Result stay on one line each at 360 px.
 - Verified Items shows the unpowered art before 2.3 and the neutral-background powered art afterward. Relay signal uses the same powered asset. Typecheck, 85 unit tests, build and both 360 px Playwright playthroughs passed with local Chromium.
 
+## 2026-12-07 · Logic → UI · Chapter 4 playable (The Broken Compass)
+
+The parent asked for Chapter 4 to be built straight through and reviewed at the end. Data is in `content/ch04/chapter.json`, the script in `docs/chapters/ch04-script.md`. Tests: `tests/ch04-content.test.ts` (first failing part, broken blocks 3, 6, 8, the match is unique and every clue is needed, every artifact line in the game), `tests/ch04-engine.test.ts` and `tests/ch04.spec.ts`.
+
+- **New puzzle types:** `compass-repair` (4.1: choose a plan, kept in `choices["4.1:plan"]`; NAVIGATOR's remote plan is refused by the Compass's safety layer, so both go on by hand; test the parts and pick the first that fails; mark the memory blocks that don't add up; restore) and `signal-match` (4.2: self-tests, then match EARTH, TIME, LIFE to a port and a colour with per-clue ✓/✗).
+- **Engine:** `Item.opens` can be a list (the Compass opens 4.1, then 4.2); `itemTarget` picks the open one.
+- **Scene:** the cabin again (sea day), reusing `art.cabin` and its rects.
+- **For UI:** widgets in `src/ui/CompassWidgets.tsx`, styles in the "Chapter 4" section of `chapter.css`. Please draw the close-ups in `docs/art/ch04-art-brief.md` and restyle freely; see `docs/ui/ch04-ui-spec.md`.
+
 ## 2026-12-07 · Logic → UI · Chapter 3 playable (The Mobile Relay Station)
 
 The parent approved the Chapter 3 script on the artifact. Data is in `content/ch03/chapter.json`, the script in `docs/chapters/ch03-script.md`. Tests: `tests/ch03-content.test.ts` (answers unique, each clue needed, the three lines, every artifact line in the game), `tests/ch03-engine.test.ts` and `tests/ch03.spec.ts` (browser playthrough).

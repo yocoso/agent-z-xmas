@@ -80,8 +80,12 @@ export interface PuzzleContext {
   }
   /** 3.1 boarding step before boarding time: the button unlocks at this local time; refresh the view then. */
   waitUntil?: string
-  /** 3.1 after a wrong code: for each clue, whether the rejected code fits it. Cleared when the dials change. */
+  /** 3.1 after a wrong code, 4.2 after a wrong match: for each clue, whether the rejected answer fits it. Cleared on any change. */
   clueMarks?: boolean[]
+  /** 4.1: test results for the parts tested so far; the chosen plan; whether the broken blocks have been found (then restore). */
+  repair?: { results: Record<string, { ok: boolean; detail: string }>; plan: string | null; found: boolean }
+  /** 4.2: results of the tests run so far. */
+  ran?: Record<string, string>
   /**
    * 3.2: what to draw on the map. `ship`: where the player has put the ship for the current signal.
    * `traces`: lines worked out by the engine, from a cell along a signal's arrow until a coast point or the edge;
@@ -198,6 +202,10 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  * and checks it on submit.
  */
 export interface Drafts {
+  /** plan: the chosen plan. tested: parts tested so far. pick: the part picked as first to fail. flagged: memory blocks marked (0-based). */
+  'compass-repair': { plan: string | null; tested: string[]; pick: string | null; flagged: number[] }
+  /** ran: tests run so far. port / color: per signal, the chosen port and colour ids. */
+  'signal-match': { ran: string[]; port: Record<string, string | null>; color: Record<string, string | null> }
   'clue-lock': { code: string; deck: number | null }
   /**
    * lighthouse: the lighthouse has been tapped. verify: the chosen answer. placed / picked: per signal id, the cell

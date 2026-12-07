@@ -33,8 +33,8 @@
    "date": "2026-12-22",
    "title": "The Broken Compass",
    "context": "Sea day",
-   "status": "planned",
-   "briefing": "The brass instrument stopped working overnight. Find out what broke, fix it, and get the signals back."
+   "status": "playable",
+   "briefing": "Your Star Compass stopped working overnight. Find out what broke, fix it, and get the signals back."
   },
   {
    "id": "day-05",

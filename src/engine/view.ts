@@ -4,15 +4,15 @@
  */
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
-import { currentScene, findPuzzle, holds, hotspotState, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, clueFits, emptyDraft, sameCell, traceLine } from './puzzles'
+import { currentScene, findPuzzle, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
+import { applyRule, canSubmit, clueFits, emptyDraft, matchFits, sameCell, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   'code-entry': 'Open', 'text-compare': 'Check', 'rule-table': 'Use this rule',
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
-  'clue-lock': 'Check', 'signal-map': 'Check',
+  'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check',
 }
 
 function submitLabel(p: Puzzle, stage: string | undefined): string {
@@ -21,6 +21,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'rule-table') return stage === 'check' ? 'Sign' : 'Use this rule'
   if (p.type === 'clue-lock') return stage === 'deck' ? 'This deck' : stage === 'board' ? p.board.button : 'Check'
   if (p.type === 'signal-map') return stage === 'settings' ? 'Save' : 'Check'
+  if (p.type === 'compass-repair') return stage === 'plan' ? 'Choose' : stage === 'diagnose' ? 'This one' : stage === 'ready' ? 'Restore from backup' : 'Check'
   return SUBMIT_LABEL[p.type]
 }
 
@@ -72,6 +73,16 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
     const code = (s.drafts[p.id] as Drafts['clue-lock']).code
     c.clueMarks = p.clues.map(cl => clueFits(cl.test, code))
   }
+  if (p.type === 'compass-repair') {
+    const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['compass-repair']
+    const results = Object.fromEntries(p.parts.filter(x => d.tested.includes(x.id)).map(x => [x.id, { ok: x.ok, detail: x.detail }]))
+    c.repair = { results, plan: s.choices[`${p.id}:plan`] ?? null, found: s.flags.includes(`found:${p.id}`) }
+  }
+  if (p.type === 'signal-match') {
+    const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['signal-match']
+    c.ran = Object.fromEntries(p.tests.filter(t => d.ran.includes(t.id)).map(t => [t.id, t.result]))
+    if (c.rejected) c.clueMarks = p.clues.map(cl => matchFits(p, cl.test, d.port, d.color))
+  }
   if (p.type === 'signal-map') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['signal-map']
     const later = c.stage === 'verify' || c.stage === 'trace' || c.stage === 'settings'
@@ -111,7 +122,7 @@ function reviewCard(ch: Chapter, s: Save): ViewModel['review'] {
 }
 
 /** The item's Open button is shown: it opens a puzzle that is not solved yet, and its condition holds. */
-const canOpen = (item: Item, s: Save) => Boolean(item.opens) && s.items.includes(item.id) && holds(item.opens!.when, s) && !s.solved.includes(item.opens!.puzzle)
+const canOpen = (item: Item, s: Save) => s.items.includes(item.id) && itemTarget(item, s) !== null
 
 /** An item's picture and text as they stand now (the Compass changes once it wakes up). */
 function itemNow(item: Item, s: Save): { asset?: string; text: string } {

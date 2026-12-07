@@ -94,6 +94,8 @@ export interface Evidence {
   asset?: string
 }
 
+export interface ItemOpens { puzzle: string; when?: Condition }
+
 export interface Item {
   id: string
   title: string
@@ -101,8 +103,11 @@ export interface Item {
   asset?: string
   /** The first state whose `when` holds replaces the picture and text (2.3: the Compass wakes up). */
   states?: { when: Condition; asset?: string; text: string }[]
-  /** An Open button on the item's card opens this puzzle while `when` holds (3.1: the Compass shows its message). */
-  opens?: { puzzle: string; when?: Condition }
+  /**
+   * An Open button on the item's card opens a puzzle while `when` holds and the puzzle is not solved (3.1: the Compass
+   * shows its message). A list is tried in order (4: the Compass opens 4.1, then 4.2).
+   */
+  opens?: ItemOpens | ItemOpens[]
 }
 
 // ---------- puzzles ----------
@@ -330,7 +335,49 @@ export interface SignalMapPuzzle extends PuzzleBase {
   solution: { verify: string; sources: Record<string, string> }
 }
 
+/**
+ * Repair the Star Compass (4.1). Steps: 'plan' (choose one of two plans; any answer, kept in choices; the plan in
+ * `refusedPlan` is turned down by the Compass and the repair goes on by hand), 'diagnose' (test the parts in the
+ * chain and pick the first that fails), 'restore' (mark the memory blocks whose three numbers do not add up to their
+ * check number), 'ready' (restore them from the backup).
+ */
+export interface CompassRepairPuzzle extends PuzzleBase {
+  type: 'compass-repair'
+  screen: string
+  plans: { id: string; by: Speaker; title: string; text: string }[]
+  refusedPlan: string
+  /** The parts in chain order; a part's test result is shown once the player has tested it. */
+  parts: { id: string; label: string; ok: boolean; detail: string }[]
+  /** Memory blocks: three numbers and a check number. */
+  blocks: [number, number, number, number][]
+  solution: { part: string }
+}
+
+/** A clue the engine can test against a signal-to-port-and-colour match (4.2). Ports are numbered by route order. */
+export type MatchTest =
+  | { colorAtPort: { color: string; port: number } }
+  | { portLater: { signal: string; than: string } }
+  | { colorRightAfter: { color: string; after: string } }
+  | { notColor: { signal: string; color: string } }
+
+/**
+ * Test the Compass, then match signals to ports and colours (4.2). Steps: 'selftest' (run each test), 'match'
+ * (pick a port and a colour for every signal, each used once; a wrong match marks each clue ✓/✗).
+ */
+export interface SignalMatchPuzzle extends PuzzleBase {
+  type: 'signal-match'
+  tests: { id: string; label: string; result: string }[]
+  /** Ports in route order (port 1, 2, 3), with their dates for the route card. */
+  ports: { id: string; label: string; date: string }[]
+  colors: { id: string; label: string }[]
+  signals: string[]
+  clues: { text: string; test: MatchTest }[]
+  solution: { port: Record<string, string>; color: Record<string, string> }
+}
+
 export type Puzzle =
+  | CompassRepairPuzzle
+  | SignalMatchPuzzle
   | ClueLockPuzzle
   | SignalMapPuzzle
   | CodeEntryPuzzle

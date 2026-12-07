@@ -15,7 +15,7 @@ import { useDialogueReview } from './dialogueReview'
 import './chapter.css'
 
 const assets = new Map(registry.assets.map(asset => [asset.id, asset]))
-const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../office-modern.webp'], {
+const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../assets/ch04/*.webp', '../office-modern.webp'], {
   eager: true, query: '?url', import: 'default',
 })
 
@@ -376,6 +376,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
         </details>}
         {!(puzzle.puzzle.type === 'rule-table' && puzzle.context.stage !== 'rule') &&
           !(puzzle.puzzle.type === 'signal-map' && !['verify', 'settings'].includes(puzzle.context.stage ?? '')) &&
+          !(puzzle.puzzle.type === 'signal-match' && puzzle.context.stage === 'selftest') &&
           <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
             onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>}
       </footer>}

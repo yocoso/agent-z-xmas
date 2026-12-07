@@ -33,6 +33,14 @@ export function revealAnswer(ch: Chapter, id: string): string {
 
 function answerText(ch: Chapter, p: Puzzle): string {
   switch (p.type) {
+    case 'compass-repair': {
+      const broken = p.blocks.map((b, i) => (b[0] + b[1] + b[2] === b[3] ? 0 : i + 1)).filter(Boolean).join(', ')
+      return `Any plan. Test each part; the first to fail is ${p.parts.find(x => x.id === p.solution.part)?.label}. Broken blocks: ${broken}. Then Restore.`
+    }
+    case 'signal-match': {
+      const label = (list: { id: string; label: string }[], id: string) => list.find(x => x.id === id)?.label ?? id
+      return `Run all tests. ` + p.signals.map(sig => `${sig}: ${label(p.ports, p.solution.port[sig])}, ${label(p.colors, p.solution.color[sig])}`).join('; ')
+    }
     case 'clue-lock':
       return `${p.solution.code}, then deck ${p.solution.deck}, then a grown-up confirms you reached the cabin.`
     case 'signal-map': {

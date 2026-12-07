@@ -3,7 +3,7 @@
  * Pure functions; no story text here.
  */
 import type {
-  ClueLockPuzzle, ClueTest, MapSignal, SignalMapPuzzle,
+  ClueLockPuzzle, ClueTest, CompassRepairPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
   RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle,
 } from '../contracts/chapter'
@@ -29,6 +29,27 @@ export function clueFits(test: ClueTest, code: string): boolean {
   if ('sum' in test) return d.reduce((a, b) => a + b, 0) === test.sum
   const odd = d.map((x, i) => (x % 2 ? i : -1)).filter(i => i >= 0)
   return odd.length === 1 && odd[0] === test.onlyOddAt
+}
+
+/** Memory blocks (4.1) whose three numbers do not add up to their check number (0-based). */
+export function brokenBlocks(p: CompassRepairPuzzle): number[] {
+  return p.blocks.map((b, i) => (b[0] + b[1] + b[2] === b[3] ? -1 : i)).filter(i => i >= 0)
+}
+
+/** Does a match (4.2) fit one clue? `port` and `color` map each signal to a port id and a colour id. */
+export function matchFits(p: SignalMatchPuzzle, test: MatchTest, port: Record<string, string | null>, color: Record<string, string | null>): boolean {
+  const n = (sig: string) => p.ports.findIndex(x => x.id === port[sig]) + 1
+  const byColor = (c: string) => p.signals.find(sig => color[sig] === c)
+  if ('colorAtPort' in test) { const sig = p.signals.find(x => n(x) === test.colorAtPort.port); return Boolean(sig) && color[sig!] === test.colorAtPort.color }
+  if ('portLater' in test) return n(test.portLater.signal) > n(test.portLater.than)
+  if ('colorRightAfter' in test) { const a = byColor(test.colorRightAfter.color), b = byColor(test.colorRightAfter.after); return Boolean(a && b) && n(a!) === n(b!) + 1 }
+  return color[test.notColor.signal] !== test.notColor.color
+}
+
+/** Every signal has a port and a colour, each used once. */
+export function matchComplete(p: SignalMatchPuzzle, d: { port: Record<string, string | null>; color: Record<string, string | null> }): boolean {
+  const ports = p.signals.map(s => d.port[s]), colors = p.signals.map(s => d.color[s])
+  return ports.every(Boolean) && colors.every(Boolean) && new Set(ports).size === p.signals.length && new Set(colors).size === p.signals.length
 }
 
 /** Index of the first clue a code does not fit, or -1. */
@@ -57,6 +78,10 @@ export const sameCell = (a: [number, number] | undefined, b: [number, number]) =
 export function emptyDraft(p: Puzzle): unknown {
   switch (p.type) {
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
+    case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
+    case 'signal-match': return {
+      ran: [], port: Object.fromEntries(p.signals.map(s => [s, null])), color: Object.fromEntries(p.signals.map(s => [s, null])),
+    } satisfies Drafts['signal-match']
     case 'signal-map': return {
       lighthouse: false, verify: null, placed: {}, picked: {},
       settings: Object.fromEntries(p.settings.map(x => [x.id, true])),
@@ -100,6 +125,14 @@ const letter = (cell: string) => cell.split('/')
 /** Can the submit button be pressed? */
 export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
   switch (p.type) {
+    case 'compass-repair': {
+      const d = draft as Drafts['compass-repair']
+      if (stage === 'plan') return Boolean(d.plan)
+      if (stage === 'diagnose') return Boolean(d.pick)
+      if (stage === 'restore') return d.flagged.length > 0
+      return stage === 'ready'
+    }
+    case 'signal-match': return stage === 'match'
     case 'clue-lock': {
       const d = draft as Drafts['clue-lock']
       if (stage === 'deck') return d.deck !== null
@@ -144,6 +177,29 @@ export type Check = { ok: true } | { ok: false; reason?: string; vars?: Record<s
 
 export function check(p: Puzzle, draft: unknown, stage?: string): Check {
   switch (p.type) {
+    case 'compass-repair': {
+      const q = p as CompassRepairPuzzle
+      const d = draft as Drafts['compass-repair']
+      if (stage === 'plan' || stage === 'ready') return { ok: true }
+      if (stage === 'diagnose') {
+        // A part only counts once its test has been run
+        if (!d.tested.includes(d.pick ?? '')) return { ok: false, reason: 'untested' }
+        if (d.pick === q.solution.part) return { ok: true }
+        const part = q.parts.find(x => x.id === d.pick)
+        return { ok: false, reason: part?.ok ? 'passed' : 'downstream' }
+      }
+      const broken = brokenBlocks(q)
+      const good = d.flagged.find(i => !broken.includes(i))
+      if (good !== undefined) return { ok: false, reason: 'good-block', vars: { block: String(good + 1) } }
+      return broken.every(i => d.flagged.includes(i)) ? { ok: true } : { ok: false, reason: 'missing' }
+    }
+    case 'signal-match': {
+      const q = p as SignalMatchPuzzle
+      const d = draft as Drafts['signal-match']
+      if (!matchComplete(q, d)) return { ok: false, reason: 'incomplete' }
+      const miss = q.clues.findIndex(c => !matchFits(q, c.test, d.port, d.color))
+      return miss < 0 ? { ok: true } : { ok: false, reason: 'clue', vars: { clue: String(miss + 1) } }
+    }
     case 'clue-lock': {
       const q = p as ClueLockPuzzle
       const d = draft as Drafts['clue-lock']

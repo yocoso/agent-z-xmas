@@ -1,0 +1,861 @@
+{
+ "id": "ch04",
+ "title": "The Broken Compass",
+ "date": "2026-12-22",
+ "startScene": "cabin",
+ "start": {
+  "items": [
+   "compass"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "cabin",
+   "title": "Cabin 6656 · Sea day",
+   "art": "art.cabin",
+   "hotspots": [
+    {
+     "id": "program",
+     "label": "Daily program",
+     "asset": "hs.drawer",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.program",
+       "lines": [
+        "Sea day!",
+        "10:00 · Science talk: How ships find their way",
+        "14:00 · Pool games",
+        "19:00 · Captain's dinner"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tv",
+     "label": "Relay station",
+     "asset": "hs.tv",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.relayscreen",
+       "lines": [
+        "RELAY ONLINE",
+        "LAST SENT: 03:12 · UPDATE → STAR COMPASS"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "label": "Window",
+     "asset": "hs.window",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.seaday"
+      }
+     ]
+    },
+    {
+     "id": "towel",
+     "label": "Towel animal",
+     "asset": "hs.towel",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.towel.monkey"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "4.1",
+   "type": "compass-repair",
+   "title": "Repair the Controller",
+   "minutes": 14,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "item": "compass"
+   },
+   "requires": {
+    "all": []
+   },
+   "goal": "Choose how to repair the Compass, find what broke, and fix it.",
+   "recap": "Memory was broken: blocks 3, 6 and 8 didn't add up. We restored them from the backup.",
+   "reward": {
+    "evidence": [
+     "ev.update"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "4.2"
+    }
+   ],
+   "hints": [
+    "Each part passes its signal to the next one. If one part breaks, every part after it fails too.",
+    "Run the test on each part, from left to right. Stop at the first FAIL.",
+    "For each memory block, add the three numbers. If the total is not the check number, that block is broken."
+   ],
+   "screen": "UPDATE INSTALLED 03:12 · SOURCE: RELAY · SIGNATURE: NONE · SIGNALS: 0",
+   "plans": [
+    {
+     "id": "remote",
+     "by": "NAVIGATOR",
+     "title": "NAVIGATOR's plan",
+     "text": "Repair it remotely. Fast. Needs full access. Old signal memory may be erased."
+    },
+    {
+     "id": "local",
+     "by": "NOVA",
+     "title": "NOVA's plan",
+     "text": "Back up first, then fix it here one part at a time. Slower. Nothing gets erased."
+    }
+   ],
+   "refusedPlan": "remote",
+   "parts": [
+    {
+     "id": "power",
+     "label": "Power",
+     "ok": true,
+     "detail": "Battery 96%"
+    },
+    {
+     "id": "clock",
+     "label": "Clock",
+     "ok": true,
+     "detail": "Time 07:41"
+    },
+    {
+     "id": "receiver",
+     "label": "Receiver",
+     "ok": true,
+     "detail": "Test tone heard"
+    },
+    {
+     "id": "memory",
+     "label": "Memory",
+     "ok": false,
+     "detail": "The numbers don't add up"
+    },
+    {
+     "id": "display",
+     "label": "Display",
+     "ok": false,
+     "detail": "Blank. No data coming in"
+    }
+   ],
+   "blocks": [
+    [
+     12,
+     7,
+     9,
+     28
+    ],
+    [
+     5,
+     14,
+     6,
+     25
+    ],
+    [
+     8,
+     8,
+     11,
+     25
+    ],
+    [
+     16,
+     3,
+     10,
+     29
+    ],
+    [
+     7,
+     13,
+     4,
+     24
+    ],
+    [
+     9,
+     6,
+     15,
+     31
+    ],
+    [
+     11,
+     11,
+     2,
+     24
+    ],
+    [
+     4,
+     17,
+     8,
+     30
+    ]
+   ],
+   "solution": {
+    "part": "memory"
+   }
+  },
+  {
+   "id": "4.2",
+   "type": "signal-match",
+   "title": "Test & Decode",
+   "minutes": 12,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "after": "4.1"
+   },
+   "requires": {
+    "solved": "4.1"
+   },
+   "goal": "Test the repaired Compass, then match each signal to its port and colour.",
+   "recap": "EARTH is Cabo (green), TIME is Mazatlán (blue), LIFE is Puerto Vallarta (red).",
+   "reward": {
+    "evidence": [
+     "ev.route",
+     "ev.signals"
+    ]
+   },
+   "next": "scene",
+   "hints": [
+    "Clues 1 and 3 only talk about colours and ports. Start there.",
+    "If red is the last port, green and blue share the first two. Which order does clue 3 allow?",
+    "Now place TIME and EARTH with clue 2, and check clue 4."
+   ],
+   "tests": [
+    {
+     "id": "tone",
+     "label": "Test tone",
+     "result": "PASS"
+    },
+    {
+     "id": "memory",
+     "label": "Memory vs backup",
+     "result": "PASS · all blocks match"
+    },
+    {
+     "id": "screen",
+     "label": "Screen",
+     "result": "PASS"
+    }
+   ],
+   "ports": [
+    {
+     "id": "cabo",
+     "label": "Cabo",
+     "date": "Dec 23"
+    },
+    {
+     "id": "mazatlan",
+     "label": "Mazatlán",
+     "date": "Dec 24"
+    },
+    {
+     "id": "vallarta",
+     "label": "Puerto Vallarta",
+     "date": "Dec 25"
+    }
+   ],
+   "colors": [
+    {
+     "id": "green",
+     "label": "Green"
+    },
+    {
+     "id": "blue",
+     "label": "Blue"
+    },
+    {
+     "id": "red",
+     "label": "Red"
+    }
+   ],
+   "signals": [
+    "EARTH",
+    "TIME",
+    "LIFE"
+   ],
+   "clues": [
+    {
+     "text": "The red signal comes from the last port.",
+     "test": {
+      "colorAtPort": {
+       "color": "red",
+       "port": 3
+      }
+     }
+    },
+    {
+     "text": "TIME's port comes later than EARTH's.",
+     "test": {
+      "portLater": {
+       "signal": "TIME",
+       "than": "EARTH"
+      }
+     }
+    },
+    {
+     "text": "The blue signal's port comes right after the green one's.",
+     "test": {
+      "colorRightAfter": {
+       "color": "blue",
+       "after": "green"
+      }
+     }
+    },
+    {
+     "text": "TIME is not red.",
+     "test": {
+      "notColor": {
+       "signal": "TIME",
+       "color": "red"
+      }
+     }
+    }
+   ],
+   "solution": {
+    "port": {
+     "EARTH": "cabo",
+     "TIME": "mazatlan",
+     "LIFE": "vallarta"
+    },
+    "color": {
+     "EARTH": "green",
+     "TIME": "blue",
+     "LIFE": "red"
+    }
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ev.update",
+   "title": "Unsigned update",
+   "text": "At 3:12 this morning the relay sent an update to the Star Compass. It had no signature from Dr. Orion, and it broke the Compass's memory."
+  },
+  {
+   "id": "ev.route",
+   "title": "Route decoded",
+   "text": "Stop 1: Cabo (Dec 23). Stop 2: Mazatlán (Dec 24). Stop 3: Puerto Vallarta (Dec 25)."
+  },
+  {
+   "id": "ev.signals",
+   "title": "Three signals",
+   "text": "EARTH: Cabo, green. TIME: Mazatlán, blue. LIFE: Puerto Vallarta, red. Each one needs a check at its port."
+  }
+ ],
+ "items": [
+  {
+   "id": "compass",
+   "title": "Star Compass",
+   "asset": "art.compass",
+   "text": "The screen is blank. It stopped working last night.",
+   "opens": [
+    {
+     "puzzle": "4.1"
+    },
+    {
+     "puzzle": "4.2",
+     "when": {
+      "solved": "4.1"
+     }
+    }
+   ],
+   "states": [
+    {
+     "when": {
+      "solved": "4.2"
+     },
+     "asset": "art.compass.on",
+     "text": "Working again. Signals: EARTH (green), TIME (blue), LIFE (red)."
+    },
+    {
+     "when": {
+      "solved": "4.1"
+     },
+     "asset": "art.compass.on",
+     "text": "Repaired, but not tested yet."
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "b.open",
+   "event": "chapter.start",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.4.open.1",
+     "speaker": "HQ",
+     "text": "Good morning, Agent Z. Our link to your Star Compass went dark at 3:12 this morning."
+    },
+    {
+     "id": "l.4.open.2",
+     "speaker": "HQ",
+     "text": "Something happened to it overnight. Please take a look."
+    }
+   ],
+   "choices": [
+    {
+     "id": "in",
+     "label": "I'll check it!"
+    }
+   ]
+  },
+  {
+   "id": "b.4.cabin",
+   "event": "scene.enter:cabin",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.4.cabin.3",
+     "speaker": "NOVA",
+     "text": "Good morning! It's a sea day, no ports today. Let's open the Star Compass from your Items."
+    }
+   ]
+  },
+  {
+   "id": "b.4.tap.program",
+   "event": "hotspot.tap:program",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.4.tap.program.4",
+     "speaker": "NOVA",
+     "text": "A sea day. No ports, just ocean. A good day to fix things."
+    }
+   ]
+  },
+  {
+   "id": "b.4.tap.tv",
+   "event": "hotspot.tap:tv",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.4.tap.tv.5",
+     "speaker": "NOVA",
+     "text": "The relay sent the update to the Compass at 3:12. But who gave the relay that update?"
+    }
+   ]
+  },
+  {
+   "id": "b.4.tap.window",
+   "event": "hotspot.tap:window",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.4.tap.window.6",
+     "speaker": "NOVA",
+     "text": "Nothing but sea in every direction."
+    }
+   ]
+  },
+  {
+   "id": "b.4.tap.towel",
+   "event": "hotspot.tap:towel",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.4.tap.towel.7",
+     "speaker": "NOVA",
+     "text": "A towel monkey tonight! Still not a clue."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.open",
+   "event": "puzzle.open:4.1",
+   "priority": "guide",
+   "when": {
+    "notFlag": "planned:4.1"
+   },
+   "lines": [
+    {
+     "id": "l.4.1.open.8",
+     "speaker": "COMPASS",
+     "text": "UPDATE INSTALLED 03:12. SOURCE: RELAY. SIGNATURE: NONE. SIGNALS: 0."
+    },
+    {
+     "id": "l.4.1.open.9",
+     "speaker": "NOVA",
+     "text": "The update came through the relay last night. And it isn't signed by Dr. Orion. That's strange. Every real update from him is signed."
+    },
+    {
+     "id": "l.4.1.open.10",
+     "speaker": "NAVIGATOR",
+     "text": "I can repair it remotely. I will need full access, and the old signal memory may be erased."
+    },
+    {
+     "id": "l.4.1.open.11",
+     "speaker": "NOVA",
+     "text": "Or we back up first and fix it here, one part at a time. Slower, but nothing gets erased. You choose, Agent Z."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.open.diagnose",
+   "event": "puzzle.open:4.1",
+   "priority": "guide",
+   "when": {
+    "all": [
+     {
+      "flag": "planned:4.1"
+     },
+     {
+      "notFlag": "diagnosed:4.1"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "l.4.1.open.diagnose.12",
+     "speaker": "NOVA",
+     "text": "Test each part, from left to right. Find the first one that fails."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.open.restore",
+   "event": "puzzle.open:4.1",
+   "priority": "guide",
+   "when": {
+    "all": [
+     {
+      "flag": "diagnosed:4.1"
+     },
+     {
+      "notFlag": "found:4.1"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "l.4.1.open.restore.13",
+     "speaker": "NOVA",
+     "text": "In a good block, the three numbers add up to the check number. Find the ones that don't."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.open.ready",
+   "event": "puzzle.open:4.1",
+   "priority": "guide",
+   "when": {
+    "flag": "found:4.1"
+   },
+   "lines": [
+    {
+     "id": "l.4.1.open.ready.14",
+     "speaker": "NOVA",
+     "text": "Press Restore and I'll copy the broken blocks back from the backup."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.refused",
+   "event": "p.4.1.plan:refused",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.4.1.refused.15",
+     "speaker": "COMPASS",
+     "text": "REMOTE ACCESS DENIED. HUMAN HANDS ONLY."
+    },
+    {
+     "id": "l.4.1.refused.16",
+     "speaker": "NAVIGATOR",
+     "text": "The Compass will not accept me. You will have to repair it by hand."
+    },
+    {
+     "id": "l.4.1.refused.17",
+     "speaker": "NOVA",
+     "text": "Then let's do it my way. I'm backing up the memory first… Done. Now test each part, from left to right."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.accepted",
+   "event": "p.4.1.plan:accepted",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.4.1.accepted.18",
+     "speaker": "NOVA",
+     "text": "Then let's do it my way. I'm backing up the memory first… Done. Now test each part, from left to right."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.downstream",
+   "event": "p.4.1.downstream",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.4.1.downstream.19",
+     "speaker": "NOVA",
+     "text": "Display fails because nothing reaches it. Look further up the chain."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.passed",
+   "event": "p.4.1.passed",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.4.1.passed.20",
+     "speaker": "NOVA",
+     "text": "That part passed its test. Look for the first one that failed."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.untested",
+   "event": "p.4.1.untested",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.4.1.untested.21",
+     "speaker": "NOVA",
+     "text": "Test the parts first, from left to right."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.diagnosed",
+   "event": "p.4.1.diagnosed",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.4.1.diagnosed.22",
+     "speaker": "NOVA",
+     "text": "Memory! The update scrambled some of its blocks. In a good block, the three numbers add up to the check number."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.goodblock",
+   "event": "p.4.1.good-block",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.4.1.goodblock.23",
+     "speaker": "NOVA",
+     "text": "Block {block} adds up. That one is fine."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.missing",
+   "event": "p.4.1.missing",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.4.1.missing.24",
+     "speaker": "NOVA",
+     "text": "There's still a broken block in there. Add up each block and compare it with its check number."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.found",
+   "event": "p.4.1.found",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.4.1.found.25",
+     "speaker": "NOVA",
+     "text": "Found all three! Press Restore and I'll copy them back from the backup."
+    }
+   ]
+  },
+  {
+   "id": "b.4.1.done",
+   "event": "puzzle.solved:4.1",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.4.1.done.26",
+     "speaker": "COMPASS",
+     "text": "MEMORY RESTORED. RESTARTING…"
+    },
+    {
+     "id": "l.4.1.done.27",
+     "speaker": "NOVA",
+     "text": "It's waking up! I saved last night's update record in your journal. Someone sent it without Dr. Orion's signature."
+    }
+   ]
+  },
+  {
+   "id": "b.4.2.open",
+   "event": "puzzle.open:4.2",
+   "priority": "guide",
+   "when": {
+    "notFlag": "tested:4.2"
+   },
+   "lines": [
+    {
+     "id": "l.4.2.open.28",
+     "speaker": "NOVA",
+     "text": "Before we trust it again, let's test it. Run each test."
+    }
+   ]
+  },
+  {
+   "id": "b.4.2.open.match",
+   "event": "puzzle.open:4.2",
+   "priority": "guide",
+   "when": {
+    "flag": "tested:4.2"
+   },
+   "lines": [
+    {
+     "id": "l.4.2.open.match.29",
+     "speaker": "NOVA",
+     "text": "The three stops from Endeavour's signal! Each signal belongs to one port and has one colour. Use the clues to match them."
+    }
+   ]
+  },
+  {
+   "id": "b.4.2.tested",
+   "event": "p.4.2.tested",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.4.2.tested.30",
+     "speaker": "COMPASS",
+     "text": "ALL TESTS PASSED. ROUTE DECODED: CABO, MAZATLÁN, PUERTO VALLARTA. SIGNALS: EARTH, TIME, LIFE."
+    },
+    {
+     "id": "l.4.2.tested.31",
+     "speaker": "NOVA",
+     "text": "The three stops from Endeavour's signal! Each signal belongs to one port and has one colour. Use the clues to match them."
+    }
+   ]
+  },
+  {
+   "id": "b.4.2.clue",
+   "event": "p.4.2.clue",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.4.2.clue.32",
+     "speaker": "NOVA",
+     "text": "Clue {clue} doesn't fit. Look at it again."
+    }
+   ]
+  },
+  {
+   "id": "b.4.2.incomplete",
+   "event": "p.4.2.incomplete",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.4.2.incomplete.33",
+     "speaker": "NOVA",
+     "text": "Each port and each colour is used once. Fill in all three signals first."
+    }
+   ]
+  },
+  {
+   "id": "b.4.2.done",
+   "event": "puzzle.solved:4.2",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.4.2.done.34",
+     "speaker": "COMPASS",
+     "text": "EARTH · CABO · GREEN. TIME · MAZATLÁN · BLUE. LIFE · PUERTO VALLARTA · RED. LOCAL CHECK REQUIRED AT EACH PORT."
+    },
+    {
+     "id": "l.4.2.done.35",
+     "speaker": "NOVA",
+     "text": "Three signals, three ports. Tomorrow we reach Cabo. EARTH is waiting for us there."
+    }
+   ]
+  },
+  {
+   "id": "b.4.revisit",
+   "event": "review.open",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.4.revisit.36",
+     "speaker": "NOVA",
+     "text": "We already solved this one. Here's what we found."
+    }
+   ]
+  }
+ ],
+ "lines": [],
+ "opening": {
+  "caller": "HQ",
+  "greeting": "Good morning, Agent Z."
+ },
+ "ending": {
+  "milestone": "Mission 4 complete",
+  "summary": "An update with no signature broke your Star Compass overnight. You found the broken part, fixed its memory from the backup and tested it. Now the Compass knows the three stops and their signals: EARTH, TIME and LIFE.",
+  "keyEvidence": [
+   "ev.update",
+   "ev.route",
+   "ev.signals"
+  ],
+  "nextMission": "Tomorrow at Cabo: find the place where the land ends.",
+  "returnLabel": "Back to the cabin"
+ },
+ "nextSteps": [
+  {
+   "when": {
+    "all": [
+     {
+      "solved": "4.1"
+     },
+     {
+      "solved": "4.2"
+     }
+    ]
+   },
+   "line": {
+    "id": "l.4.next.done",
+    "speaker": "NOVA",
+    "text": "Tomorrow we reach Cabo. Let's get some rest."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "4.1"
+   },
+   "line": {
+    "id": "l.4.next.repair",
+    "speaker": "NOVA",
+    "text": "The Compass is still broken. Open it from your Items."
+   }
+  },
+  {
+   "line": {
+    "id": "l.4.next.test",
+    "speaker": "NOVA",
+    "text": "The Compass is fixed, but we still need to test it. Open it from your Items."
+   }
+  }
+ ]
+}

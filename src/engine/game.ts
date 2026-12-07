@@ -3,7 +3,7 @@
  * new save. Story reactions (dialogue beats) are found by event name in the chapter data; the engine never
  * contains story text.
  */
-import type { Beat, Chapter, Condition, Hotspot, HotspotState, Puzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
+import type { Beat, Chapter, Condition, Hotspot, HotspotState, Item, Puzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
 import { applyRule, canSubmit, check, emptyDraft, routeCost, sameCell } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
@@ -33,6 +33,12 @@ export function holds(c: Condition | undefined, s: Save): boolean {
   return false
 }
 
+/** The puzzle an item's Open button opens now: the first in its list whose condition holds and that is not solved. */
+export function itemTarget(item: Item, s: Save): string | null {
+  const list = item.opens ? (Array.isArray(item.opens) ? item.opens : [item.opens]) : []
+  return list.find(o => holds(o.when, s) && !s.solved.includes(o.puzzle))?.puzzle ?? null
+}
+
 /** The scene on screen: the last scene whose `when` holds (3: the port, then the cabin once 3.1 is solved). */
 export function currentScene(ch: Chapter, s: Save): Scene {
   const open = ch.scenes.filter(sc => holds(sc.when, s))
@@ -54,6 +60,13 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   }
   if (p?.type === 'grid-cipher') return s.flags.includes(`word:${id}`) ? 'followUp' : 'word'
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
+  if (p?.type === 'compass-repair') {
+    if (s.flags.includes(`found:${id}`)) return 'ready'
+    if (s.flags.includes(`diagnosed:${id}`)) return 'restore'
+    if (s.flags.includes(`planned:${id}`)) return 'diagnose'
+    return 'plan'
+  }
+  if (p?.type === 'signal-match') return s.flags.includes(`tested:${id}`) ? 'match' : 'selftest'
   if (p?.type === 'clue-lock') return s.flags.includes(`deck:${id}`) ? 'board' : s.flags.includes(`code:${id}`) ? 'deck' : 'code'
   if (p?.type === 'signal-map') {
     if (s.flags.includes(`traced:${id}`)) return 'settings'
@@ -247,6 +260,10 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     if (walk.at(-1) === q.finish && remaining < q.minimumRemaining) next = fire(ch, next, `p.${p.id}.exit-short`)
   }
   if (p.type === 'tuner') next = tunerHears(ch, next, p, draft as number)
+  if (p.type === 'signal-match' && puzzleStage(ch, s, p.id) === 'selftest' && p.tests.every(t => (draft as Drafts['signal-match']).ran.includes(t.id))) {
+    // Every test has run: the Compass reads the route and the signals' names
+    next = fire(ch, dropUnplayed({ ...next, flags: add(next.flags, `tested:${p.id}`) }), `p.${p.id}.tested`)
+  }
   if (p.type === 'signal-map') next = mapEvents(ch, next, p, draft as Drafts['signal-map'], previous as Drafts['signal-map'] | undefined)
   if (p.type === 'rule-table' && puzzleStage(ch, s, p.id) === 'check') {
     const before = previous as Drafts['rule-table'] | undefined
@@ -572,11 +589,18 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       const step: Record<string, [string, string]> = {
         'text-compare:find': ['found', 'found'], 'text-compare:decide': ['decided', 'decided'],
         'rule-table:rule': ['rule', 'rule-ok'], 'rule-table:check': ['signed', 'signed'],
+        'compass-repair:diagnose': ['diagnosed', 'diagnosed'], 'compass-repair:restore': ['found', 'found'],
         'clue-lock:code': ['code', 'code-ok'], 'clue-lock:deck': ['deck', 'deck-ok'], 'signal-map:verify': ['verified', 'verified'],
       }
       const next = step[`${p.type}:${stage}`]
       // A new step: what the last step still had queued is old news (like a solve)
       if (next) return fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `${next[0]}:${p.id}`) }), `p.${p.id}.${next[1]}`)
+      if (p.type === 'compass-repair' && stage === 'plan') {
+        // The plan is kept (Chapters 8–9 look back at it); the Compass refuses remote access, so both go on by hand
+        const plan = (draft as Drafts['compass-repair']).plan!
+        const kept = { ...s, flags: add(s.flags, `planned:${p.id}`), choices: { ...s.choices, [`${p.id}:plan`]: plan } }
+        return fire(ch, dropUnplayed(kept), `p.${p.id}.plan:${plan === p.refusedPlan ? 'refused' : 'accepted'}`)
+      }
       if (p.type === 'signal-map') {
         // NOVA's switches are kept (Chapter 8 looks back at them); any setting is fine
         return solve(ch, { ...s, choices: { ...s.choices, [`${p.id}:settings`]: JSON.stringify((draft as Drafts['signal-map']).settings) } }, p)
@@ -607,9 +631,10 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
     case 'useItem': {
       // The Open button on an item card opens its puzzle (3.1: the Compass shows its message)
       const item = ch.items.find(x => x.id === a.id)
-      if (!item?.opens || !s.items.includes(item.id) || !holds(item.opens.when, s) || s.solved.includes(item.opens.puzzle)) return s
+      const target = item && s.items.includes(item.id) ? itemTarget(item, s) : null
+      if (!target) return s
       const next = leaveScreen({ ...s, review: null, closeup: null, within: null })
-      return openPuzzle(ch, fire(ch, next, `item.use:${item.id}`), item.opens.puzzle)
+      return openPuzzle(ch, fire(ch, next, `item.use:${item!.id}`), target)
     }
     case 'parentSkip':
       return parentSkip(ch, s, a.puzzleId)

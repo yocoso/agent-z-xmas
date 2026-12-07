@@ -1283,3 +1283,79 @@
 .ch-setting-answers small { font-size: .85rem; line-height: 1.3; }
 .ch-shell .ch-settings .ch-setting-answers button[aria-pressed="true"] { border: 2px solid var(--amber); background: #2a2614; color: #f3dfb0; box-shadow: 0 0 0 1px var(--amber); }
 .ch-shell .ch-settings .ch-setting-answers button[aria-pressed="true"] strong { color: var(--amber); }
+
+/* ---------- Chapter 4 ---------- */
+/* 4.1 the Compass's blank screen with its one line of update record */
+.ch-repair-screen { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .7rem; margin: 0; padding: .75rem .9rem; border-radius: .6rem;
+  background: #07181a; border: 1px solid #3f7d73; color: #8ff0d0; font: 700 .9rem/1.4 ui-monospace, monospace; letter-spacing: .04em; }
+.ch-repair-bad { color: #ff8f84; }
+/* plan cards, with who suggests each */
+.ch-plans { display: grid; gap: .6rem; }
+@media (min-width: 630px) { .ch-plans { grid-template-columns: 1fr 1fr; } }
+.ch-shell .ch-plan { display: grid; gap: .4rem; align-content: start; padding: .85rem .95rem; text-align: left; border: 2px solid #4b6a68; border-radius: .7rem;
+  background: #13262b; color: var(--ink); font-size: 1rem; line-height: 1.4; }
+.ch-plan-head { display: flex; align-items: center; gap: .55rem; }
+.ch-plan-head strong { font-size: 1.1rem; }
+.ch-shell .ch-plan-navigator { border-color: #7b5cc0; }
+.ch-shell .ch-plan-navigator .ch-plan-head strong { color: #d1b7ff; }
+.ch-shell .ch-plan-nova .ch-plan-head strong { color: var(--mint); }
+.ch-shell .ch-plans .ch-plan[aria-pressed="true"] { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber); background: #2a2614; }
+/* the chain of parts: one card per part, an arrow between, a Test button on each */
+.ch-chain { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.ch-part { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: .45rem; position: relative; }
+.ch-chain-arrow { position: absolute; top: -.75rem; left: 1.2rem; color: #6c8f8a; transform: rotate(90deg); font-size: .9rem; }
+.ch-shell .ch-part-pick { display: grid; gap: .1rem; padding: .6rem .8rem; text-align: left; border: 2px solid #4b6a68; border-radius: .55rem; background: #13262b; color: var(--ink); }
+.ch-part-pick strong { font-size: 1.05rem; }
+.ch-part-result { color: var(--dim); font-size: .9rem; }
+.ch-shell .ch-part-ok .ch-part-pick { border-color: #3e8f6f; }
+.ch-part-ok .ch-part-result { color: var(--mint); }
+.ch-shell .ch-part-fail .ch-part-pick { border-color: #c4564a; }
+.ch-part-fail .ch-part-result { color: #ff8f84; }
+.ch-shell .ch-chain .ch-part-picked .ch-part-pick { box-shadow: 0 0 0 3px var(--amber); }
+.ch-shell .ch-chain .ch-part-wrong .ch-part-pick { box-shadow: 0 0 0 3px #ff7161; }
+.ch-shell .ch-part-test { min-width: 5.2rem; padding: 0 .9rem; }
+/* the eight memory blocks */
+.ch-blocks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.ch-shell .ch-block { display: grid; gap: .15rem; width: 100%; padding: .6rem .7rem; text-align: left; border: 2px solid #4b6a68; border-radius: .55rem;
+  background: #0f1d22; color: var(--ink); font-family: ui-monospace, monospace; }
+.ch-block-n { color: var(--dim); font: 600 .8rem system-ui, sans-serif; }
+.ch-block-sum { font-size: 1.15rem; font-weight: 700; }
+.ch-block-check { color: #a9c6c2; }
+.ch-block-check strong { color: #ffd98a; font-size: 1.15rem; }
+.ch-shell .ch-blocks .ch-block-on { border-color: var(--amber); background: #2a2614; }
+.ch-shell .ch-blocks .ch-block-wrong { border-color: #ff7161; }
+.ch-shell .ch-blocks .ch-block-broken { border-color: #ff7161; background: #321b1e; opacity: 1; }
+/* 4.2 self-tests */
+.ch-tests { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+.ch-tests li { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 3.2rem; padding: .5rem .8rem;
+  border: 1px solid #4b6a68; border-radius: .55rem; background: #13262b; color: var(--ink); }
+.ch-tests li.ch-test-pass { border-color: #3e8f6f; }
+.ch-test-result { color: var(--mint); font-weight: 700; }
+.ch-shell .ch-tests button { min-width: 5rem; }
+/* 4.2 route card, clue list (shared with 3.1) and the three signal cards */
+.ch-route-card { padding: .75rem .9rem; border-radius: .6rem; background: #f2e7cf; color: #1f3231; }
+.ch-route-card h3 { margin: 0 0 .4rem; color: #8a6a2a; font: 700 .8rem ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.ch-route-card ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
+.ch-route-card li { display: grid; grid-template-columns: 4.2rem 1fr auto; align-items: baseline; gap: .5rem; }
+.ch-route-n { color: #8a6a2a; font: 700 .85rem ui-monospace, monospace; }
+.ch-route-card strong { font-size: 1.1rem; }
+.ch-route-card small { color: #5b4a24; }
+.ch-match-cards { display: grid; gap: .6rem; }
+.ch-match-card { display: grid; gap: .45rem; padding: .7rem .8rem; border: 2px solid #4b6a68; border-left-width: 10px; border-radius: .6rem; background: #13262b; }
+.ch-match-card h3 { margin: 0; color: var(--ink); font: 800 1.1rem ui-monospace, monospace; letter-spacing: .1em; }
+.ch-match-green { border-color: #49b36b; } .ch-match-blue { border-color: #4f9fe0; } .ch-match-red { border-color: #e0584f; }
+.ch-match-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ch-shell .ch-match-row button { min-height: 44px; padding: 0 .8rem; border: 2px solid #4b6a68; border-radius: .5rem; background: #0f1d22; color: var(--ink); }
+.ch-shell .ch-match-row button[aria-pressed="true"] { border-color: var(--amber); background: #2a2614; color: #ffe2a8; }
+.ch-shell .ch-match-row .ch-swatch-green { border-left: 8px solid #49b36b; }
+.ch-shell .ch-match-row .ch-swatch-blue { border-left: 8px solid #4f9fe0; }
+.ch-shell .ch-match-row .ch-swatch-red { border-left: 8px solid #e0584f; }
+/* 4.1 states that must win over the global button styles */
+.ch-shell .ch-repair .ch-chain .ch-part-ok button.ch-part-pick { border: 2px solid #3e8f6f; }
+.ch-shell .ch-repair .ch-chain .ch-part-fail button.ch-part-pick { border: 2px solid #c4564a; }
+.ch-shell .ch-repair .ch-chain .ch-part button.ch-part-pick[aria-pressed="true"] { background: #2a2614; box-shadow: 0 0 0 3px var(--amber); color: var(--ink); }
+.ch-shell .ch-repair .ch-chain .ch-part-wrong button.ch-part-pick[aria-pressed="true"] { box-shadow: 0 0 0 3px #ff7161; }
+.ch-shell .ch-repair .ch-blocks button.ch-block[aria-pressed="true"] { border: 2px solid var(--amber); background: #2a2614; color: var(--ink); }
+.ch-shell .ch-repair .ch-blocks button.ch-block.ch-block-wrong[aria-pressed="true"] { border-color: #ff7161; }
+.ch-shell .ch-repair .ch-blocks button.ch-block.ch-block-broken { border-color: #ff7161; background: #321b1e; }
+.ch-shell .ch-plans .ch-plan[aria-pressed="true"] { color: var(--ink); }
