@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ViewModel } from '../contracts/view'
-import { createSession, type Session } from '../engine/session'
+import { createSession, SKIP_TIME_LOCKS_KEY, type Session } from '../engine/session'
 import { prepareOffline } from '../offline'
 import { ChapterView } from './ChapterView'
 import { ParentPanel } from './ParentPanel'
@@ -35,6 +35,14 @@ export default function ChapterApp() {
   const [parent, setParent] = useState(false)
   const [offline, setOffline] = useState('')
   useEffect(() => { void prepareOffline(setOffline) }, [])
+  // A button locked until a time (3.1: the cabin opens at 1:30): rebuild the view when the time comes
+  const waitUntil = view.puzzle?.context.waitUntil
+  useEffect(() => {
+    if (!waitUntil) return
+    const ms = Math.max(1000, Math.min(new Date(waitUntil).getTime() - Date.now() + 500, 60_000))
+    const t = window.setTimeout(() => setView(session(active).view()), ms)
+    return () => window.clearTimeout(t)
+  }, [waitUntil, view, active])
 
   function switchTo(day: string, then?: (s: Session) => ViewModel) {
     store.setItem(ACTIVE_KEY, day)
@@ -65,7 +73,7 @@ export default function ChapterApp() {
         <button onClick={() => void prepareOffline(setOffline)}>Check offline files</button>
       </footer>
       {debug && <div className="ch-debug-spacer" aria-hidden="true" />}
-      {debug && <DebugMenu missions={info}
+      {debug && <DebugMenu missions={info} onRefresh={() => setView(session(active).view())}
         onJump={(day, end) => {
           // A jump also finishes every earlier chapter, so the campaign looks as if it had been played in order
           for (const m of info) {
@@ -81,7 +89,13 @@ export default function ChapterApp() {
  * Debug menu (dev server or ?debug only): a small button in the corner. Fresh game clears every saved chapter
  * and backup, then reloads; each built chapter can be jumped to at its start or as complete.
  */
-function DebugMenu({ missions, onJump }: { missions: MissionInfo[]; onJump: (day: string, end: 'start' | 'complete') => void }) {
+function DebugMenu({ missions, onJump, onRefresh }: { missions: MissionInfo[]; onJump: (day: string, end: 'start' | 'complete') => void; onRefresh: () => void }) {
+  const [skipTime, setSkipTime] = useState(() => { try { return localStorage.getItem(SKIP_TIME_LOCKS_KEY) === '1' } catch { return false } })
+  const toggleSkipTime = (on: boolean) => {
+    try { if (on) localStorage.setItem(SKIP_TIME_LOCKS_KEY, '1'); else localStorage.removeItem(SKIP_TIME_LOCKS_KEY) } catch { /* storage blocked */ }
+    setSkipTime(on)
+    onRefresh()
+  }
   const [open, setOpen] = useState(false)
   const [done, setDone] = useState('')
   const run = (label: string, action: () => void) => { action(); setDone(label); setOpen(false); window.setTimeout(() => setDone(''), 2500) }
@@ -93,6 +107,8 @@ function DebugMenu({ missions, onJump }: { missions: MissionInfo[]; onJump: (day
     {open && <div className="ch-debug-menu" role="menu" aria-label="Jump to">
       <p className="ch-debug-title">Jump to…</p>
       <button role="menuitem" data-testid="debug-wipe" onClick={wipe}>Fresh game (clear everything)</button>
+      <label className="ch-debug-check"><input type="checkbox" data-testid="debug-skip-time" checked={skipTime}
+        onChange={e => toggleSkipTime(e.target.checked)} /> Skip time locks (3.1 cabin button)</label>
       {missions.map(({ chapter, built }) => built
         ? <div key={chapter.id} className="ch-debug-chapter"><span>Chapter {chapter.day}</span>
             <button role="menuitem" data-testid={chapter.day === 1 ? 'debug-restart' : `debug-start-${chapter.day}`}

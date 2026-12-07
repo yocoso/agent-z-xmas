@@ -33,6 +33,13 @@ export function revealAnswer(ch: Chapter, id: string): string {
 
 function answerText(ch: Chapter, p: Puzzle): string {
   switch (p.type) {
+    case 'clue-lock':
+      return `${p.solution.code}, then deck ${p.solution.deck}, then a grown-up confirms you reached the cabin.`
+    case 'signal-map': {
+      const verify = p.verify.options.find(o => o.id === p.solution.verify)?.label ?? p.solution.verify
+      const sources = p.signals.map(sig => `${sig.time} → ${p.solution.sources[sig.id]}`).join(', ')
+      return `Use the relay card; tap all three signals for NOVA's guess; tap the lighthouse and answer "${verify}"; then ${sources} (place the ship where the log says first). Any settings.`
+    }
     case 'code-entry':
       return `${p.prefix}${p.solution.code}`
     case 'text-compare': {

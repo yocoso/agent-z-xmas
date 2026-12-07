@@ -1062,8 +1062,10 @@
 .ch-shell .masthead-icon { position: relative; }
 .items-alert { position: absolute; top: .35rem; right: .35rem; width: .65rem; height: .65rem; border-radius: 50%;
   background: #ff7161; box-shadow: 0 0 0 2px #0f1d22, 0 0 8px #ff7161; }
-.ch-item-open { display: grid; gap: .5rem; padding: .5rem; border: 2px solid var(--amber); border-radius: .6rem; }
-.ch-item-open > button { justify-self: start; min-height: 48px; padding-inline: 1.4rem; }
+/* An item that can be opened: the Open button sits on the card, on the right, vertically centred */
+.ch-item-open { position: relative; border-radius: .6rem; box-shadow: 0 0 0 2px var(--amber); }
+.ch-item-open .ch-card figcaption { padding-right: 6.5rem; }
+.ch-shell .ch-item-open > button { position: absolute; top: 50%; right: .75rem; transform: translateY(-50%); z-index: 1; min-height: 48px; padding-inline: 1.3rem; }
 
 /* 3.1 the Compass screen, clue cards and four dials */
 .ch-compass-screen { margin: 0; padding: .8rem 1rem; border-radius: .6rem; background: #07181a; border: 1px solid #3f7d73;
@@ -1084,24 +1086,38 @@
   font: 800 2rem/1 ui-monospace, monospace; }
 .ch-shell .ch-clue-dial button { width: 3.2rem; min-height: 44px; padding: 0; }
 
-/* 3.1 deck step: the ship seen from the side, one button per deck */
+/* 3.1 deck step: the ship seen from the side; each deck is a floor, narrower at the top, hull and water at the bottom */
 .ch-cabin-number { margin: 0; text-align: center; font-size: 1.1rem; color: var(--dim); }
 .ch-cabin-number strong { display: block; color: var(--ink); font: 800 2.4rem/1.1 ui-monospace, monospace; letter-spacing: .12em; }
-.ch-ship-side { position: relative; display: grid; gap: 3px; width: min(100%, 22rem); margin: 0 auto; padding: .6rem .6rem 2.2rem;
-  border-radius: 1.2rem 1.2rem .4rem .4rem; background: linear-gradient(#f4f1ea, #dfe6e8); box-shadow: 0 6px 16px #0008; }
-.ch-shell .ch-deck { min-height: 34px; padding: 0 .8rem; border: 1px solid #b9c6c9; border-radius: .25rem; background: #ffffff;
-  color: #1f3231; font: 700 .9rem ui-monospace, monospace; text-align: left; }
-.ch-shell .ch-deck:hover:not(:disabled) { background: #fff6dc; border-color: var(--amber); }
-.ch-shell .ch-ship-side .ch-deck.ch-deck-on, .ch-shell .ch-ship-side .ch-deck[aria-pressed="true"] { background: var(--amber); border-color: #b4650a; color: #1f1608; box-shadow: 0 0 0 2px #b4650a; }
-.ch-shell .ch-ship-side .ch-deck.ch-deck-wrong { background: #ffb4a8; border-color: #ff7161; box-shadow: 0 0 0 2px #ff7161; }
-.ch-ship-hull { position: absolute; left: -.4rem; right: -.4rem; bottom: 0; height: 2rem; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: #1d3f5a; }
+.ch-ship { position: relative; display: grid; justify-items: end; gap: 2px; width: min(100%, 24rem); margin: 0 auto; padding: 1.6rem 0 1.4rem;
+  border-radius: .8rem; background: linear-gradient(#bfe3f2, #e9f5f8 70%); overflow: hidden; }
+.ch-ship-funnel { position: absolute; top: .3rem; right: 22%; width: 2.2rem; height: 1.6rem; border-radius: .3rem .3rem 0 0;
+  background: linear-gradient(#d6573f 0 40%, #f4f1ea 40%); }
+.ch-shell .ch-ship .ch-deck { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: .6rem;
+  height: 30px; padding: 0 .7rem; border-radius: .9rem 0 0 .9rem; background: #ffffff; color: #1f3231; cursor: pointer;
+  box-shadow: inset 0 -2px 0 #c9d6da; font: 700 .9rem ui-monospace, monospace; }
+.ch-shell .ch-ship .ch-deck:hover { background: #fff3cf; }
+.ch-shell .ch-ship .ch-deck:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+.ch-shell .ch-ship .ch-deck-hull { background: #1d3f5a; color: #e9f5f8; box-shadow: inset 0 -2px 0 #14304a; }
+.ch-shell .ch-ship .ch-deck-hull:hover { background: #2a5677; }
+.ch-deck-n { display: grid; place-items: center; min-width: 1.9rem; height: 1.4rem; border-radius: .7rem; background: #e4ecee; color: #1f3231; font-size: .85rem; }
+.ch-deck-hull .ch-deck-n { background: #2e5878; color: #ffffff; }
+.ch-deck-windows { flex: 1; height: .5rem; background: radial-gradient(circle, #6aa6c4 0 .18rem, transparent .2rem) 0 50% / .9rem .5rem repeat-x; }
+.ch-deck-hull .ch-deck-windows { background-image: radial-gradient(circle, #9fd0e6 0 .16rem, transparent .18rem); }
+.ch-shell .ch-ship .ch-deck.ch-deck-on { background: var(--amber); color: #1f1608; box-shadow: 0 0 0 2px #b4650a, 0 0 12px #e8b45a; z-index: 1; }
+.ch-shell .ch-ship .ch-deck.ch-deck-on .ch-deck-n { background: #1f1608; color: var(--amber); }
+.ch-shell .ch-ship .ch-deck.ch-deck-wrong { background: #ffb4a8; box-shadow: 0 0 0 2px #ff7161; }
+.ch-deck-pin { position: absolute; right: .4rem; color: #1f1608; font-size: .9rem; }
+.ch-ship-water { position: absolute; left: 0; right: 0; bottom: 0; height: 1.4rem;
+  background: repeating-linear-gradient(90deg, #2d7ca6 0 1.2rem, #3a8fbb 1.2rem 2.4rem); opacity: .9; }
 
 /* 3.1 boarding step: the mission card and a note for grown-ups */
 .ch-task-card { padding: 1rem 1.1rem; border-radius: .6rem; background: #f2e7cf; color: #1f3231; box-shadow: 0 4px 12px #0007; }
 .ch-task-card h3 { margin: 0 0 .4rem; font: 700 .8rem ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8a6a2a; }
 .ch-task-card .ch-task { margin: 0 0 .6rem; font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
 .ch-task-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
-.ch-grownup-note { margin: 0; padding: .55rem .8rem; border-left: 4px solid var(--amber); background: #2a2614; color: #f3dfb0; font-size: .95rem; }
+.ch-board-reminder { margin: 0; padding: .7rem .9rem; border: 2px solid var(--amber); border-radius: .5rem; background: #2a2614; color: #f8e6bd; font-size: 1.05rem; line-height: 1.4; }
+.ch-board-reminder strong { color: var(--amber); }
 
 /* 3.2 plugging in the relay card */
 .ch-relay-screen { position: relative; display: grid; justify-items: center; gap: .3rem; padding: 1.6rem 1rem 2.4rem; border-radius: .8rem;
@@ -1110,14 +1126,17 @@
 .ch-relay-screen strong { font-size: 1.5rem; letter-spacing: .1em; }
 .ch-relay-slot { position: absolute; bottom: .8rem; width: 8rem; height: .7rem; border-radius: .4rem; background: #021; box-shadow: inset 0 0 0 2px #3f7d73; }
 .ch-relay-slot-on { box-shadow: inset 0 0 0 2px var(--amber), 0 0 10px var(--amber); }
-.ch-shell .ch-relay-card {
-  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; column-gap: .75rem;
-  justify-self: center; width: min(100%, 20rem); padding: .5rem .75rem;
-  background: #f2e7cf; color: #2e2410; text-align: left; touch-action: none;
-}
-.ch-relay-card img { grid-row: span 2; width: 100%; border-radius: .2rem; pointer-events: none; }
-.ch-relay-card strong { align-self: end; font-size: 1.1rem; }
-.ch-relay-card small { align-self: start; color: #5b4a24; font-size: .85rem; }
+/* The relay card is just the card: pick it up and drag it onto the screen */
+.ch-shell .ch-relay-card { all: unset; box-sizing: border-box; justify-self: center; width: min(62%, 13rem); cursor: grab; touch-action: none;
+  border-radius: .6rem; box-shadow: 0 8px 18px #000a; transition: transform .15s, opacity .15s; }
+.ch-shell .ch-relay-card:hover { transform: translateY(-3px) rotate(-2deg); }
+.ch-shell .ch-relay-card:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.ch-shell .ch-relay-card { aspect-ratio: 1.6; overflow: hidden; }
+/* Until a transparent card picture exists, crop the square art down to the card itself */
+.ch-relay-card img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.45) rotate(9deg); border-radius: .6rem; pointer-events: none; }
+.ch-shell .ch-relay-card-lifted { opacity: .3; }
+.ch-relay-card-ghost { position: fixed; z-index: 3000; width: 9rem; aspect-ratio: 1.6; object-fit: cover; border-radius: .5rem; transform: translate(-50%, -50%) rotate(-6deg);
+  box-shadow: 0 12px 24px #000c; pointer-events: none; }
 
 /* 3.2 signals, the map, the log and program cards, and NOVA's settings */
 .ch-signal-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
@@ -1195,3 +1214,72 @@
 .ch-map-legend span { display: inline-flex; align-items: center; gap: .35rem; }
 .ch-map-legend svg { width: 1.1rem; color: #f4f1ea; }
 .ch-legend-point { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; background: #e9a84b; border: 2px solid #ffd28a; }
+.ch-debug-check { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .4rem; color: var(--ink); font-size: .9rem; }
+.ch-debug-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--amber); }
+
+/* 3.2 NAVIGATOR's entrance: a new connection pops up over the relay screen */
+.ch-new-connection { position: fixed; inset: 0; z-index: 4000; display: grid; place-items: center; padding: 1.2rem;
+  background: radial-gradient(circle at 50% 45%, #3a1f6acc, #07040fe6); animation: ch-nc-in .5s ease-out; }
+.ch-new-connection-card { display: grid; justify-items: center; gap: .6rem; width: min(100%, 22rem); padding: 1.6rem 1.3rem;
+  border: 2px solid #b48cff; border-radius: 1rem; background: #1a1030; color: #eadcff; text-align: center;
+  box-shadow: 0 0 0 6px #b48cff22, 0 0 40px #8f5cff88; }
+.ch-new-connection-card h3 { margin: 0; color: #d9c4ff; font: 800 1.25rem/1.2 ui-monospace, monospace; letter-spacing: .14em; }
+.ch-new-connection-card p { margin: 0 0 .4rem; font-size: 1.05rem; }
+.ch-new-connection-icon { display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%;
+  background: radial-gradient(#5b2fa8, #241040); box-shadow: 0 0 24px #a879ff; animation: ch-nc-pulse 2s ease-in-out infinite; }
+.ch-new-connection-icon .ch-avatar { width: 4rem; height: 4rem; color: #e6d6ff; }
+.ch-new-connection-icon .ch-avatar svg { width: 100%; height: 100%; }
+.ch-shell .ch-new-connection-card button { min-height: 52px; padding-inline: 2rem; font-size: 1.1rem; }
+@keyframes ch-nc-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ch-nc-pulse { 0%, 100% { box-shadow: 0 0 16px #a879ff; } 50% { box-shadow: 0 0 36px #c9a8ff; } }
+@media (prefers-reduced-motion: reduce) { .ch-new-connection, .ch-new-connection-icon { animation: none; } }
+/* NAVIGATOR in the dialogue: a purple glow around the brain portrait */
+.ch-avatar[data-speaker="NAVIGATOR"] { box-shadow: 0 0 10px #a879ff88; border-radius: 50%; }
+
+/* 3.2 NAVIGATOR's ship log sits right under the signals, with NAVIGATOR's portrait, and glows when it first appears */
+.ch-signal-log h3 { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.ch-signal-log h3 .ch-avatar { width: 1.6rem; height: 1.6rem; }
+.ch-signal-log h3 small { margin-left: auto; padding: .05rem .45rem; border-radius: 999px; background: #4a3280; color: #eadcff; font: 600 .7rem system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.ch-signal-log li { font-size: 1.05rem; }
+.ch-signal-log { animation: ch-log-in 1.6s ease-out; }
+@keyframes ch-log-in { 0% { box-shadow: 0 0 0 0 #b48cff00; transform: translateY(-4px); } 30% { box-shadow: 0 0 0 6px #b48cff66, 0 0 24px #a879ff; } 100% { box-shadow: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ch-signal-log { animation: none; } }
+
+/* 3.2 the three signals as a clear list: which signal, when it was heard, which way it came from, its source once found */
+.ch-signal-list { padding: .7rem .8rem; border: 1px solid #3f6b66; border-radius: .7rem; background: #0f2329; }
+.ch-signal-list h3 { margin: 0 0 .5rem; color: #a9e4d6; font: 700 .8rem ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.ch-signal-list ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.ch-signal-row { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "name time" "dir dir" "source source"; gap: .15rem .7rem;
+  padding: .55rem .7rem; border: 2px solid var(--sig); border-left-width: 8px; border-radius: .5rem; background: #13262b; color: var(--ink); }
+.ch-signal-name { grid-area: name; font-weight: 800; color: var(--sig); }
+.ch-signal-time { grid-area: time; justify-self: end; color: var(--dim); }
+.ch-signal-time strong { color: var(--ink); font-family: ui-monospace, monospace; }
+.ch-signal-dir { grid-area: dir; display: flex; align-items: center; gap: .5rem; font-size: 1.02rem; }
+.ch-signal-dir b { color: var(--sig); font-size: 1.5rem; line-height: 1; }
+.ch-signal-source { grid-area: source; color: var(--dim); font-size: .9rem; }
+.ch-signal-source:empty { display: none; }
+.ch-signal-source strong { color: var(--sig); font-size: 1.05rem; }
+.ch-signal-row.ch-signal-now { box-shadow: 0 0 0 3px var(--sig); }
+.ch-signal-row.ch-signal-found { background: #1d3438; }
+@media (min-width: 630px) {
+  .ch-signal-row { grid-template-columns: 6rem 8rem 1fr auto; grid-template-areas: "name time dir source"; align-items: center; }
+  .ch-signal-time { justify-self: start; }
+}
+
+/* 3.2 what to do on the map right now: big enough not to miss, in the current signal's colour */
+.ch-signal-prompt { margin: 0; padding: .75rem .9rem; border: 2px solid var(--sig, var(--amber)); border-left-width: 10px; border-radius: .6rem;
+  background: #1c2a1f; background: color-mix(in srgb, var(--sig, var(--amber)) 14%, #0f1d22); color: #ffffff;
+  font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+
+/* 3.2 NOVA's rules: each a question with Yes / No buttons that say what each answer means (Yes is the default) */
+.ch-shell .ch-settings .ch-setting { display: grid; gap: .5rem; margin: 0; padding: .75rem .85rem; border: 1px solid #4b6a68; border-radius: .6rem; background: #13262b; cursor: default; }
+.ch-shell .ch-settings fieldset.ch-setting { display: block; border: 0; box-shadow: inset 0 0 0 1px #4b6a68; padding: .8rem .85rem; }
+.ch-setting legend { float: left; width: 100%; padding: 0; margin: 0 0 .5rem; color: var(--ink); font-weight: 800; font-size: 1.05rem; line-height: 1.35; }
+.ch-setting-answers { clear: both; }
+.ch-setting-answers { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.ch-shell .ch-setting-answers button { display: grid; gap: .2rem; align-content: start; min-height: 4.2rem; padding: .55rem .65rem; text-align: left;
+  border: 2px solid #4b6a68; border-radius: .5rem; background: #0f1d22; color: var(--dim); }
+.ch-setting-answers strong { color: var(--ink); font-size: 1.1rem; }
+.ch-setting-answers small { font-size: .85rem; line-height: 1.3; }
+.ch-shell .ch-settings .ch-setting-answers button[aria-pressed="true"] { border: 2px solid var(--amber); background: #2a2614; color: #f3dfb0; box-shadow: 0 0 0 1px var(--amber); }
+.ch-shell .ch-settings .ch-setting-answers button[aria-pressed="true"] strong { color: var(--amber); }

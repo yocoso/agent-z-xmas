@@ -92,7 +92,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const liveLine = review.liveOnScreen || dialogue.choices.length ? line : null
   const displayedLine = review.line ?? liveLine ?? review.lastLine ?? review.fallbackLine
   const chapterId = view.chapterId
-  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02'
+  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02' || chapterId === 'ch03'
   const incomingLineId = hasChapterNarration ? `${chapterId}-incoming-call` : 'incoming-call'
   const blocked = !!panel || !!milestone || sound || preview || !!review.line || !liveLine
   const advance = !dialogue.browsing && !dialogue.choices.length
@@ -123,7 +123,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
       window.clearTimeout(timer.current)
       if (!preview) stopAudio()
     }
-  }, [line?.id, blocked, dialogue.browsing, topBar.mode, chapterId, hasChapterNarration])
+  }, [line?.id, line?.text, blocked, dialogue.browsing, topBar.mode, chapterId, hasChapterNarration])
 
   const greeting = view.incomingCall?.greeting
   useEffect(() => {
@@ -247,8 +247,9 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           aria-pressed={panel === 'journal'} onClick={() => { dispatch({ type: 'openJournal' }); setPanel('journal') }}>
           <ToolIcon name="journal" />{topBar.journalNew > 0 && <span className="journal-count">{topBar.journalNew}</span>}
         </button>
-        <button className="masthead-icon" aria-label="Items" aria-pressed={panel === 'items'} onClick={() => setPanel('items')}>
-          <ToolIcon name="items" />
+        <button className="masthead-icon" aria-label={topBar.itemsAlert ? 'Items, something to open' : 'Items'} aria-pressed={panel === 'items'}
+          data-testid="items" onClick={() => setPanel('items')}>
+          <ToolIcon name="items" />{topBar.itemsAlert && <span className="items-alert" aria-hidden="true" />}
         </button>
         <button className="masthead-icon" aria-label="Pause" aria-pressed={panel === 'pause'} onClick={() => setPanel('pause')}>
           <ToolIcon name="pause" />
@@ -299,7 +300,9 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           <button className="primary" onClick={() => setPanel(undefined)}>Resume</button>
           {onParent && <HoldButton onHold={onParent} />}
         </div></section> : panel ? <section className="ch-journal"><h2>{panel === 'journal' ? 'Journal' : 'Items'}</h2>
-          {cards.length ? cards.map(card => <AssetCard key={card.id} {...card} />) : <p>{panel === 'journal' ? 'Nothing in your journal yet. Look around.' : 'No items yet.'}</p>}
+          {cards.length ? cards.map(card => <div key={card.id} className={card.opens ? 'ch-item-open' : undefined}><AssetCard {...card} />
+            {card.opens && <button className="primary" data-testid={`open-${card.id}`} onClick={() => { setPanel(undefined); dispatch({ type: "useItem", id: card.id }) }}>Open</button>}
+          </div>) : <p>{panel === 'journal' ? 'Nothing in your journal yet. Look around.' : 'No items yet.'}</p>}
         </section> : rewardCards.length ? <section aria-label="New evidence">
           {rewardCards.map((card, i) => <AssetCard key={i} {...card} />)}
           <button className="primary" data-testid="rewards-ok" onClick={() => dispatch({ type: 'acknowledgeRewards' })}>Continue</button>
@@ -372,6 +375,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           <summary data-testid="debug-answer">Answer (debug)</summary><p>{revealAnswer(puzzle.puzzle.id)}</p>
         </details>}
         {!(puzzle.puzzle.type === 'rule-table' && puzzle.context.stage !== 'rule') &&
+          !(puzzle.puzzle.type === 'signal-map' && !['verify', 'settings'].includes(puzzle.context.stage ?? '')) &&
           <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
             onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>}
       </footer>}

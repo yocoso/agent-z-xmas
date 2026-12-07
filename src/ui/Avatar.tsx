@@ -16,10 +16,12 @@ const faces: Record<string, ReactNode> = {
     <path d="M6.5 10a5.5 5.5 0 0 1 11 0" /><rect x="5" y="9" width="2.4" height="3.6" rx="1" fill="currentColor" />
     <rect x="16.6" y="9" width="2.4" height="3.6" rx="1" fill="currentColor" /><path d="M17.8 12.6q0 2.4-3.3 2.6" />
   </>,
-  // Central AI: one eye inside a hexagon
+  // Central AI: a brain (two halves with folds) with two network nodes
   NAVIGATOR: <>
-    <path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" />
-    <path d="M6.5 12q5.5-6 11 0q-5.5 6-11 0z" /><circle cx="12" cy="12" r="1.8" fill="currentColor" />
+    <path d="M11.5 4.5a3 3 0 0 0-5 1.6 3 3 0 0 0-2.3 3.9 3.2 3.2 0 0 0 .6 5.2 3 3 0 0 0 3.2 3.5 2.8 2.8 0 0 0 3.5 1.3z" />
+    <path d="M12.5 4.5a3 3 0 0 1 5 1.6 3 3 0 0 1 2.3 3.9 3.2 3.2 0 0 1-.6 5.2 3 3 0 0 1-3.2 3.5 2.8 2.8 0 0 1-3.5 1.3z" />
+    <path d="M12 4.6v15.4" /><path d="M8 8.5q1.6.4 2 2" /><path d="M6.8 13q1.8-.3 2.8 1.2" /><path d="M16 8.5q-1.6.4-2 2" /><path d="M17.2 13q-1.8-.3-2.8 1.2" />
+    <circle cx="9" cy="17" r=".8" fill="currentColor" /><circle cx="15" cy="17" r=".8" fill="currentColor" />
   </>,
   // Dr. Orion: person with glasses
   ORION: <>

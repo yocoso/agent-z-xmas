@@ -4,6 +4,9 @@ const recordings = import.meta.glob<string>('./recordings/*.wav', { eager: true,
 const chapterRecordings = import.meta.glob<string>('./assets/ch*/voice/*.m4a', {
   eager: true, query: '?url&no-inline', import: 'default',
 })
+const chapterVariants = import.meta.glob<Record<string, Record<string, string>>>('./assets/ch*/voice/variants.json', {
+  eager: true, import: 'default',
+})
 let player: HTMLAudioElement | undefined
 let generation = 0
 let pace = 1
@@ -42,8 +45,10 @@ export function playNarration(id: string, text: string, onUnavailable?: (message
     window.speechSynthesis.speak(utterance)
   }
   const [chapter, line] = id.split(':')
-  const recording = line
-    ? chapterRecordings[`./assets/${chapter}/voice/${line}.m4a`]
+  const voiceDirectory = `./assets/${chapter}/voice`
+  const clip = chapterVariants[`${voiceDirectory}/variants.json`]?.[line]?.[text] ?? line
+  const recording = clip
+    ? chapterRecordings[`${voiceDirectory}/${clip}.m4a`]
     : recordings[`./recordings/${id}.wav`]
   if (recording) {
     // Reuse the media element so Safari can keep its playback permission between lines.

@@ -77,6 +77,8 @@ export interface Scene {
   id: string
   title: string
   art: string
+  /** The scene shown is the last one whose `when` holds (3: the port until 3.1 is solved, then the cabin). */
+  when?: Condition
   hotspots: Hotspot[]
 }
 
@@ -99,6 +101,8 @@ export interface Item {
   asset?: string
   /** The first state whose `when` holds replaces the picture and text (2.3: the Compass wakes up). */
   states?: { when: Condition; asset?: string; text: string }[]
+  /** An Open button on the item's card opens this puzzle while `when` holds (3.1: the Compass shows its message). */
+  opens?: { puzzle: string; when?: Condition }
 }
 
 // ---------- puzzles ----------
@@ -108,8 +112,8 @@ interface PuzzleBase {
   title: string
   minutes: number
   modes: PlayMode[]
-  /** Hotspot that opens the puzzle, or the puzzle it continues from. */
-  entry: { hotspot: string } | { after: string }
+  /** Hotspot that opens the puzzle, the puzzle it continues from, or the item whose Open button opens it (3.1). */
+  entry: { hotspot: string } | { after: string } | { item: string }
   requires: Condition
   /** Exactly three. The third gives a method, never the answer. */
   hints: [string, string, string]
@@ -273,7 +277,62 @@ export interface RuleTablePuzzle extends PuzzleBase {
   solution: { rule: RuleId }
 }
 
+/** A clue the engine can test against a code: how many digits are the same, their sum, where the only odd digit is. */
+export type ClueTest = { same: number } | { sum: number } | { onlyOddAt: number }
+
+/**
+ * Open a lock from clues, then use the answer (3.1). Steps: 'code' (dials; a wrong code marks each clue ✓/✗),
+ * 'deck' (the first digit is the deck: tap it on the ship's side view), 'board' (a real-world task; a grown-up
+ * presses the submit button, which stays locked until boarding time).
+ */
+export interface ClueLockPuzzle extends PuzzleBase {
+  type: 'clue-lock'
+  dials: number
+  /** Shown above the clues (the Compass screen). */
+  screen: string
+  clues: { text: string; test: ClueTest }[]
+  /** Deck numbers drawn on the side view, top to bottom. */
+  decks: number[]
+  /**
+   * The real-world task. `button` is pressed by the child once the family is in the cabin; `reminder` says to wait
+   * until then. Before `notBefore` (local time, e.g. "2026-12-21T13:30") the button is locked (no time is shown).
+   */
+  board: { task: string; tips: string[]; button: string; reminder: string; notBefore?: string }
+  solution: { code: string; deck: number }
+}
+
+/** One mystery signal: when it arrived and the way it came from, as a grid step (dx east, dy north). */
+export interface MapSignal { id: string; time: string; dir: [number, number] }
+
+/**
+ * Find where signals came from (3.2). Steps: 'connect' (use the relay card), 'wait' (NOVA has no ship positions;
+ * after a quiet moment a new connection pops up and Continue brings NAVIGATOR in), 'verify' (check NAVIGATOR's log
+ * against the daily program), 'trace' (place the ship for each signal, then pick the coast point its line
+ * reaches), 'settings' (NOVA's permissions; any answer). Lines are traced by the engine.
+ */
+export interface SignalMapPuzzle extends PuzzleBase {
+  type: 'signal-map'
+  size: number
+  coast: { id: string; x: number; y: number }[]
+  lighthouse: [number, number]
+  signals: MapSignal[]
+  /** Item the 'connect' step needs. */
+  card: string
+  /** The pop-up that brings NAVIGATOR in on the 'wait' step, shown after `afterSeconds` with no line playing. */
+  newConnection: { title: string; text: string; button: string; afterSeconds: number }
+  /** NAVIGATOR's ship log, by signal id. Shown from the 'verify' step on. */
+  log: Record<string, [number, number]>
+  /** Last night's daily program, shown as a card from the 'verify' step on. */
+  program: string[]
+  /** The 'verify' question and its two answers. */
+  verify: { question: string; options: { id: string; label: string }[] }
+  settings: { id: string; label: string; on: string; off: string }[]
+  solution: { verify: string; sources: Record<string, string> }
+}
+
 export type Puzzle =
+  | ClueLockPuzzle
+  | SignalMapPuzzle
   | CodeEntryPuzzle
   | TextComparePuzzle
   | RuleTablePuzzle

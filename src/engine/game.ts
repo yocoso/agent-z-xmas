@@ -3,9 +3,9 @@
  * new save. Story reactions (dialogue beats) are found by event name in the chapter data; the engine never
  * contains story text.
  */
-import type { Beat, Chapter, Condition, Hotspot, HotspotState, Puzzle, Reward, RoutePuzzle } from '../contracts/chapter'
+import type { Beat, Chapter, Condition, Hotspot, HotspotState, Puzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
-import { applyRule, canSubmit, check, emptyDraft, routeCost } from './puzzles'
+import { applyRule, canSubmit, check, emptyDraft, routeCost, sameCell } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
 
 const FULL_SCREEN_EVENTS = /^(chapter\.start|choice:b\.open:)/
@@ -33,6 +33,12 @@ export function holds(c: Condition | undefined, s: Save): boolean {
   return false
 }
 
+/** The scene on screen: the last scene whose `when` holds (3: the port, then the cabin once 3.1 is solved). */
+export function currentScene(ch: Chapter, s: Save): Scene {
+  const open = ch.scenes.filter(sc => holds(sc.when, s))
+  return open.at(-1) ?? ch.scenes.find(sc => sc.id === ch.startScene)!
+}
+
 export function hotspotState(h: Hotspot, s: Save): { state: HotspotState; index: number } {
   const index = h.states.findIndex(st => holds(st.when, s))
   return { state: h.states[index], index }
@@ -48,6 +54,14 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   }
   if (p?.type === 'grid-cipher') return s.flags.includes(`word:${id}`) ? 'followUp' : 'word'
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
+  if (p?.type === 'clue-lock') return s.flags.includes(`deck:${id}`) ? 'board' : s.flags.includes(`code:${id}`) ? 'deck' : 'code'
+  if (p?.type === 'signal-map') {
+    if (s.flags.includes(`traced:${id}`)) return 'settings'
+    if (s.flags.includes(`verified:${id}`)) return 'trace'
+    if (s.flags.includes(`answered:${id}`)) return 'verify'
+    if (s.flags.includes(`connected:${id}`)) return 'wait'
+    return 'connect'
+  }
   if (p?.type === 'rule-table') {
     if (s.flags.includes(`signed:${id}`)) return 'tune'
     if (s.flags.includes(`filled:${id}`)) return 'check'
@@ -124,7 +138,10 @@ function nextStep(ch: Chapter, s: Save): Save {
 }
 
 /** Fire a story event: play every matching beat whose condition holds. */
-export function fire(ch: Chapter, s: Save, event: string): Save {
+/** Fill `{name}` in a line with values from the moment it fires (3.1: "Your digits add up to {sum}"). */
+const fill = (text: string, vars?: Record<string, string>) => vars ? text.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m) : text
+
+export function fire(ch: Chapter, s: Save, event: string, vars?: Record<string, string>): Save {
   // An idle nudge plays once per visit to the puzzle (the UI may send it from a timer and from a tap)
   if (event.startsWith('puzzle.idle:') && s.firedEvents.includes(event)) return s
   let next = { ...s, firedEvents: add(s.firedEvents, event) }
@@ -139,6 +156,7 @@ export function fire(ch: Chapter, s: Save, event: string): Save {
     if (b.once !== false && !ENTRY_EVENTS.test(event) && next.firedBeats.includes(b.id)) continue
     lines.push(...b.lines.map((l, i) => ({
       ...l,
+      text: fill(l.text, vars),
       beat: b.id,
       ...(i === b.lines.length - 1 && b.choices ? { choices: b.choices } : {}),
       ...(FULL_SCREEN_EVENTS.test(event) ? { fullScreen: true } : {}),
@@ -199,11 +217,11 @@ function solve(ch: Chapter, s: Save, p: Puzzle): Save {
   return announceUnlocks(ch, next)
 }
 
-function fail(ch: Chapter, s: Save, p: Puzzle, reason?: string): Save {
+function fail(ch: Chapter, s: Save, p: Puzzle, reason?: string, vars?: Record<string, string>): Save {
   const count = (s.fails[p.id] ?? 0) + 1
   let next: Save = { ...s, fails: { ...s.fails, [p.id]: count }, rejected: { ...s.rejected, [p.id]: s.drafts[p.id] } }
   const specific = reason ? `p.${p.id}.${reason}` : null
-  next = fire(ch, next, specific && ch.beats.some(b => b.event === specific) ? specific : `puzzle.fail:${p.id}`)
+  next = fire(ch, next, specific && ch.beats.some(b => b.event === specific) ? specific : `puzzle.fail:${p.id}`, vars)
   if (count === 3) next = fire(ch, next, `puzzle.fail3:${p.id}`)
   return next
 }
@@ -229,6 +247,7 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     if (walk.at(-1) === q.finish && remaining < q.minimumRemaining) next = fire(ch, next, `p.${p.id}.exit-short`)
   }
   if (p.type === 'tuner') next = tunerHears(ch, next, p, draft as number)
+  if (p.type === 'signal-map') next = mapEvents(ch, next, p, draft as Drafts['signal-map'], previous as Drafts['signal-map'] | undefined)
   if (p.type === 'rule-table' && puzzleStage(ch, s, p.id) === 'check') {
     const before = previous as Drafts['rule-table'] | undefined
     const d = draft as Drafts['rule-table']
@@ -241,6 +260,30 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     // Every checked row now agrees with NOVA (and did not before): time to sign
     const agree = (x: Drafts['rule-table'] | undefined) => p.checkRows.every(r => (x?.checks[r] ?? '') === String(applyRule(p.solution.rule, p.rows[r])))
     if (agree(d) && !agree(before)) next = fire(ch, next, `p.${p.id}.checked`)
+  }
+  return next
+}
+
+/**
+ * 3.2 reacts to the map as the player works: a ship put somewhere the log does not say, or a coast point the line
+ * does not reach, gets an answer every time; once every source is found the settings step opens.
+ */
+function mapEvents(ch: Chapter, s: Save, p: SignalMapPuzzle, d: Drafts['signal-map'], before?: Drafts['signal-map']): Save {
+  const stage = puzzleStage(ch, s, p.id)
+  let next = s
+  if (stage !== 'trace') return next
+  for (const sig of p.signals) {
+    const placed = d.placed[sig.id]
+    if (placed && !sameCell(before?.placed[sig.id], placed) && !sameCell(placed, p.log[sig.id])) {
+      next = fire(ch, next, `p.${p.id}.place-wrong`, { time: sig.time })
+    }
+    const picked = d.picked[sig.id]
+    if (picked && picked !== before?.picked[sig.id] && sameCell(placed, p.log[sig.id]) && picked !== p.solution.sources[sig.id]) {
+      next = fire(ch, next, `p.${p.id}.point-wrong`, { time: sig.time })
+    }
+  }
+  if (p.signals.every(sig => sameCell(d.placed[sig.id], p.log[sig.id]) && d.picked[sig.id] === p.solution.sources[sig.id])) {
+    next = fire(ch, dropUnplayed({ ...next, flags: add(next.flags, `traced:${p.id}`) }), `p.${p.id}.traced`)
   }
   return next
 }
@@ -272,6 +315,17 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
     if (name === `p.${p.id}.fill` && stage === 'fill') return fire(ch, { ...s, flags: add(s.flags, `filled:${p.id}`) }, name)
     if (name === `p.${p.id}.lock` && stage === 'tune') return solve(ch, s, p)
     if (name === `p.${p.id}.fill` || name === `p.${p.id}.lock`) return s
+  }
+  if (p?.type === 'signal-map' && name === `p.${p.id}.insert`) {
+    // The relay card goes into the screen: only on the connect step, and only with the card in hand
+    if (puzzleStage(ch, s, p.id) !== 'connect') return s
+    if (!s.items.includes(p.card)) return fire(ch, s, `p.${p.id}.no-card`)
+    return fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `connected:${p.id}`) }), `p.${p.id}.connected`)
+  }
+  if (p?.type === 'signal-map' && name === `p.${p.id}.answer`) {
+    // Continue on the new-connection pop-up: NAVIGATOR comes in with the ship's positions
+    if (puzzleStage(ch, s, p.id) !== 'wait') return s
+    return fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `answered:${p.id}`) }), `p.${p.id}.navigator`)
   }
   if (p?.type === 'evidence-filter' && name === `p.${p.id}.verify`) {
     // Verify only means something on the evidence step (after "Check NOVA against our evidence")
@@ -355,7 +409,7 @@ function parentReset(ch: Chapter, s: Save, id: string): Save {
     solved: s.solved.filter(x => !ids.includes(x)),
     evidence: drop(s.evidence, 'evidence'),
     items: drop(s.items, 'items'),
-    flags: drop(s.flags, 'flags').filter(f => !ids.some(pid => f === `verified:${pid}` || f === `word:${pid}`)),
+    flags: drop(s.flags, 'flags').filter(f => !ids.some(pid => f.endsWith(`:${pid}`))),
     drafts: omit(s.drafts), hintsUsed: omit(s.hintsUsed), fails: omit(s.fails), choices: omit(s.choices),
     firedBeats: s.firedBeats.filter(b => !ch.beats.some(x => x.id === b && touches(x.event))),
     firedEvents: s.firedEvents.filter(e => !touches(e)),
@@ -393,11 +447,15 @@ export function ringing(s: Save): boolean {
 }
 
 export function reduce(ch: Chapter, s: Save, a: Action, now = new Date()): Save {
-  const next = apply(ch, s, a)
-  return next === s ? s : { ...next, updatedAt: now.toISOString() }
+  let next = apply(ch, s, a, now)
+  if (next === s) return s
+  // A new scene (3: the cabin once 3.1 is solved) says hello, after whatever the action itself said
+  const was = currentScene(ch, s).id, is = currentScene(ch, next).id
+  if (was !== is && !ringing(next)) next = fire(ch, next, `scene.enter:${is}`)
+  return { ...next, updatedAt: now.toISOString() }
 }
 
-function apply(ch: Chapter, s: Save, a: Action): Save {
+function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
   switch (a.type) {
     case 'tapHotspot': {
       const h = allHotspots(ch).find(x => x.id === a.id)
@@ -479,7 +537,7 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       const lines = d.lines.map((l, i) => (i === d.index ? { ...l, choices: undefined } : l))
       let next: Save = { ...s, choices: { ...s.choices, [context]: a.optionId }, dialogue: { ...d, lines, ended: d.index === d.lines.length - 1 } }
       next = fire(ch, next, `choice:${context}:${a.optionId}`)
-      if (context === 'b.open') next = fire(ch, next, `scene.enter:${ch.startScene}`)
+      if (context === 'b.open') next = fire(ch, next, `scene.enter:${currentScene(ch, next).id}`)
       return next
     }
     case 'hint': {
@@ -503,8 +561,10 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       const stage = puzzleStage(ch, s, p.id)
       const draft = s.drafts[p.id]
       if (!canSubmit(p, draft, stage)) return s
+      // 3.1: the cabin button stays locked until boarding time
+      if (p.type === 'clue-lock' && stage === 'board' && p.board.notBefore && now < new Date(p.board.notBefore)) return fail(ch, s, p, 'too-early')
       const result = check(p, draft, stage)
-      if (!result.ok) return fail(ch, s, p, result.reason)
+      if (!result.ok) return fail(ch, s, p, result.reason, result.vars)
       if (p.type === 'grid-cipher' && stage === 'word') {
         return fire(ch, { ...s, flags: add(s.flags, `word:${p.id}`) }, `p.${p.id}.word-solved`)
       }
@@ -512,9 +572,15 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       const step: Record<string, [string, string]> = {
         'text-compare:find': ['found', 'found'], 'text-compare:decide': ['decided', 'decided'],
         'rule-table:rule': ['rule', 'rule-ok'], 'rule-table:check': ['signed', 'signed'],
+        'clue-lock:code': ['code', 'code-ok'], 'clue-lock:deck': ['deck', 'deck-ok'], 'signal-map:verify': ['verified', 'verified'],
       }
       const next = step[`${p.type}:${stage}`]
-      if (next) return fire(ch, { ...s, flags: add(s.flags, `${next[0]}:${p.id}`) }, `p.${p.id}.${next[1]}`)
+      // A new step: what the last step still had queued is old news (like a solve)
+      if (next) return fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `${next[0]}:${p.id}`) }), `p.${p.id}.${next[1]}`)
+      if (p.type === 'signal-map') {
+        // NOVA's switches are kept (Chapter 8 looks back at them); any setting is fine
+        return solve(ch, { ...s, choices: { ...s.choices, [`${p.id}:settings`]: JSON.stringify((draft as Drafts['signal-map']).settings) } }, p)
+      }
       if (p.type === 'text-compare') {
         // The guess is kept (Chapter 9 looks back at it); any answer is fine
         const guess = (draft as Drafts['text-compare']).guess!
@@ -538,6 +604,13 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       return widgetEvent(ch, s, a.name)
     case 'answerCall':
       return ringing(s) ? fire(ch, s, 'chapter.start') : s
+    case 'useItem': {
+      // The Open button on an item card opens its puzzle (3.1: the Compass shows its message)
+      const item = ch.items.find(x => x.id === a.id)
+      if (!item?.opens || !s.items.includes(item.id) || !holds(item.opens.when, s) || s.solved.includes(item.opens.puzzle)) return s
+      const next = leaveScreen({ ...s, review: null, closeup: null, within: null })
+      return openPuzzle(ch, fire(ch, next, `item.use:${item.id}`), item.opens.puzzle)
+    }
     case 'parentSkip':
       return parentSkip(ch, s, a.puzzleId)
     case 'parentReset':

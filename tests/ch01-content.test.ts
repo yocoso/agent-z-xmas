@@ -39,7 +39,8 @@ describe('chapter 1 content: references', () => {
     for (const p of ch.puzzles) {
       expect(p.hints).toHaveLength(3)
       if ('hotspot' in p.entry) expect(hotspotIds.has(p.entry.hotspot)).toBe(true)
-      else expect(puzzleIds.has(p.entry.after)).toBe(true)
+      else if ('after' in p.entry) expect(puzzleIds.has(p.entry.after)).toBe(true)
+      else throw new Error(`Chapter 1 puzzles open from hotspots or other puzzles: ${p.id}`)
       expect(ch.beats.some(b => b.event === `puzzle.open:${p.id}`)).toBe(true)
       expect(ch.beats.some(b => b.event === `puzzle.solved:${p.id}`)).toBe(true)
     }

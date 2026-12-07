@@ -78,12 +78,37 @@ export interface PuzzleContext {
     rows: { values: [number, number, number]; result: number | null; check?: 'ok' | 'wrong' | null }[]
     trials: { rule: string; row: number; value: number; ok: boolean }[]
   }
+  /** 3.1 boarding step before boarding time: the button unlocks at this local time; refresh the view then. */
+  waitUntil?: string
+  /** 3.1 after a wrong code: for each clue, whether the rejected code fits it. Cleared when the dials change. */
+  clueMarks?: boolean[]
+  /**
+   * 3.2: what to draw on the map. `ship`: where the player has put the ship for the current signal.
+   * `traces`: lines worked out by the engine, from a cell along a signal's arrow until a coast point or the edge;
+   * `hit` is the coast point reached, or null when the line leaves the map. A signal's line is drawn only once its
+   * source has been picked correctly: placing the ship does not draw it, the player follows the arrow alone. `log` and `program` appear from the
+   * 'verify' step on. `found`: signal ids whose source has been picked correctly.
+   */
+  signalMap?: {
+    ship: [number, number] | null
+    traces: { signal: string; from: [number, number]; cells: [number, number][]; hit: string | null }[]
+    log: Record<string, [number, number]> | null
+    program: string[] | null
+    found: string[]
+    /** The signal the player is working on in the 'trace' step (the first not yet found). */
+    current: string | null
+    /** 'trace' step: the ship for the current signal is where the log says (now the player follows the arrow alone). */
+    shipOk?: boolean
+    /** 'wait' step and no line is playing: the UI starts the new-connection pop-up timer. */
+    quiet?: boolean
+  }
 }
 
 export interface ViewModel {
   chapterId: string
   /** `progress`: puzzles solved in this chapter, for the mission button and the mission list. */
-  topBar: { title: string; place: string; journalNew: number; mode: PlayMode; progress: { solved: number; total: number } }
+  /** `itemsAlert`: an item can be opened (show a dot on the Items button). */
+  topBar: { title: string; place: string; journalNew: number; mode: PlayMode; progress: { solved: number; total: number }; itemsAlert?: boolean }
   scene: { id: string; art: string; hotspots: HotspotView[] }
   /** While set, show the ringing incoming-call screen with an Answer button that sends `answerCall`. */
   incomingCall: { caller: string; greeting: string } | null
@@ -123,7 +148,8 @@ export interface ViewModel {
   milestone: { title: string; summary: string; evidence: { title: string; text: string; asset?: string }[]; nextMission: string; returnLabel?: string } | null
 }
 
-export interface JournalCard { id: string; title: string; text: string; asset?: string }
+/** `opens`: the item's card shows an Open button that sends `useItem` (3.1: the Compass has a message). */
+export interface JournalCard { id: string; title: string; text: string; asset?: string; opens?: boolean }
 
 /** Everything the UI can tell the engine. */
 export type Action =
@@ -156,6 +182,8 @@ export type Action =
   | { type: 'parentReset'; puzzleId: string }
   /** Widget-level events the story reacts to, e.g. 'p.1.7.listen' (see the Events list in the UI spec). */
   | { type: 'event'; name: string }
+  /** Open button on an item card (Items panel): opens the item's puzzle. */
+  | { type: 'useItem'; id: string }
 
 /** Props every puzzle widget receives. */
 export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
@@ -170,6 +198,15 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  * and checks it on submit.
  */
 export interface Drafts {
+  'clue-lock': { code: string; deck: number | null }
+  /**
+   * lighthouse: the lighthouse has been tapped. verify: the chosen answer. placed / picked: per signal id, the cell
+   * where the player put the ship and the coast point picked. settings: NOVA's switches.
+   */
+  'signal-map': {
+    lighthouse: boolean; verify: string | null
+    placed: Record<string, [number, number]>; picked: Record<string, string>; settings: Record<string, boolean>
+  }
   'code-entry': string
   'text-compare': { selected: number[]; table: Record<string, { before: string | null; after: string | null }>; guess: string | null }
   'rule-table': { trials: { rule: string; row: number }[]; rule: string | null; checks: Record<string, string> }

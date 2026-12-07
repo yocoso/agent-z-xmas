@@ -1,0 +1,1135 @@
+{
+ "id": "ch03",
+ "title": "The Mobile Relay Station",
+ "date": "2026-12-21",
+ "startScene": "port",
+ "start": {
+  "items": [
+   "compass"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "port",
+   "title": "Port of Los Angeles",
+   "art": "art.port",
+   "hotspots": [
+    {
+     "id": "ship",
+     "label": "Voyager of the Seas",
+     "asset": "hs.ship",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.ship",
+       "lines": [
+        "This is Voyager of the Seas.",
+        "It is about as long as three football fields."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "deckplan",
+     "label": "Deck plan",
+     "asset": "hs.deckplan",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.deckplan",
+       "lines": [
+        "Each floor on a ship is called a deck.",
+        "The bigger the number, the higher the deck."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tag",
+     "label": "Luggage tag",
+     "asset": "hs.tag",
+     "states": [
+      {
+       "when": {
+        "flag": "deck:3.1"
+       },
+       "status": "available",
+       "closeup": "art.tag",
+       "lines": [
+        "Cabin 6656 · Deck 6"
+       ]
+      },
+      {
+       "status": "available",
+       "closeup": "art.tag",
+       "lines": [
+        "Cabin: ____"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cabin",
+   "title": "Cabin 6656",
+   "art": "art.cabin",
+   "when": {
+    "solved": "3.1"
+   },
+   "hotspots": [
+    {
+     "id": "drawer",
+     "label": "Desk drawer",
+     "asset": "hs.drawer",
+     "states": [
+      {
+       "when": {
+        "hasItem": "relaycard"
+       },
+       "status": "done",
+       "closeup": "art.drawer",
+       "lines": [
+        "For Agent Z",
+        "The envelope is empty now."
+       ]
+      },
+      {
+       "status": "available",
+       "closeup": "art.drawer",
+       "lines": [
+        "For Agent Z"
+       ],
+       "take": {
+        "label": "Take the card",
+        "reward": {
+         "items": [
+          "relaycard"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "tv",
+     "label": "TV",
+     "asset": "hs.tv",
+     "states": [
+      {
+       "when": {
+        "solved": "3.2"
+       },
+       "status": "done",
+       "review": [
+        "3.2"
+       ]
+      },
+      {
+       "when": {
+        "hasItem": "relaycard"
+       },
+       "status": "available",
+       "puzzle": "3.2"
+      },
+      {
+       "status": "available"
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "label": "Window",
+     "asset": "hs.window",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.window",
+       "lines": [
+        "Los Angeles is getting smaller behind the ship."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "towel",
+     "label": "Towel animal",
+     "asset": "hs.towel",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.towel"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "3.1",
+   "type": "clue-lock",
+   "title": "Locate the Station",
+   "minutes": 14,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "item": "compass"
+   },
+   "requires": {
+    "all": []
+   },
+   "goal": "Unlock the message, find the cabin, and lead your family there.",
+   "recap": "Cabin 6656 on deck 6. The relay station was in our cabin.",
+   "reward": {
+    "evidence": [
+     "ev.cabin"
+    ]
+   },
+   "next": "scene",
+   "hints": [
+    "If three digits are the same and only one digit is odd, the three same digits must be even.",
+    "Try each even digit for the three that match. What would the last digit have to be to make 23?",
+    "Remember the odd digit goes third. Put it there, and the three matching digits around it."
+   ],
+   "dials": 4,
+   "screen": "RELAY STATION ABOARD. LOCATION LOCKED.",
+   "clues": [
+    {
+     "text": "Three digits are the same.",
+     "test": {
+      "same": 3
+     }
+    },
+    {
+     "text": "The digits add up to 23.",
+     "test": {
+      "sum": 23
+     }
+    },
+    {
+     "text": "The only odd digit is the third one.",
+     "test": {
+      "onlyOddAt": 2
+     }
+    }
+   ],
+   "decks": [
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "board": {
+    "task": "Board the ship. Then lead your family to cabin 6656 on deck 6.",
+    "tips": [
+     "Take the elevator to deck 6.",
+     "Follow the signs with cabin numbers."
+    ],
+    "button": "We're in the cabin",
+    "reminder": "Wait until your whole family is inside cabin 6656. Only then press the button.",
+    "notBefore": "2026-12-21T13:30"
+   },
+   "solution": {
+    "code": "6656",
+    "deck": 6
+   }
+  },
+  {
+   "id": "3.2",
+   "type": "signal-map",
+   "title": "Two AI Assistants",
+   "minutes": 14,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "hotspot": "tv"
+   },
+   "requires": {
+    "all": [
+     {
+      "solved": "3.1"
+     },
+     {
+      "hasItem": "relaycard"
+     }
+    ]
+   },
+   "goal": "Find where the three signals came from, and decide what NOVA is allowed to do.",
+   "recap": "NAVIGATOR's log checked out. The three signals came from points B, A and F on the coast.",
+   "reward": {
+    "evidence": [
+     "ev.log",
+     "ev.sources",
+     "ev.facilities"
+    ]
+   },
+   "next": "scene",
+   "hints": [
+    "The ship was in a different place each time a signal arrived.",
+    "Put the ship where NAVIGATOR's log says for that time, then follow that signal's arrow.",
+    "Follow the arrow one square at a time, diagonally if it points diagonally, until it reaches the coast."
+   ],
+   "size": 9,
+   "coast": [
+    {
+     "id": "A",
+     "x": 6,
+     "y": 8
+    },
+    {
+     "id": "B",
+     "x": 7,
+     "y": 6
+    },
+    {
+     "id": "C",
+     "x": 8,
+     "y": 4
+    },
+    {
+     "id": "D",
+     "x": 6,
+     "y": 3
+    },
+    {
+     "id": "E",
+     "x": 8,
+     "y": 2
+    },
+    {
+     "id": "F",
+     "x": 5,
+     "y": 0
+    }
+   ],
+   "lighthouse": [
+    2,
+    4
+   ],
+   "signals": [
+    {
+     "id": "s20",
+     "time": "20:00",
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "s22",
+     "time": "22:00",
+     "dir": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "s00",
+     "time": "00:00",
+     "dir": [
+      1,
+      -1
+     ]
+    }
+   ],
+   "card": "relaycard",
+   "newConnection": {
+    "title": "NEW CONNECTION",
+    "text": "An unknown system is calling the relay.",
+    "button": "Continue",
+    "afterSeconds": 10
+   },
+   "log": {
+    "s20": [
+     2,
+     6
+    ],
+    "s22": [
+     2,
+     4
+    ],
+    "s00": [
+     3,
+     2
+    ]
+   },
+   "program": [
+    "18:00 · Dinner in the main dining room",
+    "20:00 · Show in the theater",
+    "22:00 · Passing the lighthouse",
+    "23:00 · Movie on the pool deck"
+   ],
+   "verify": {
+    "question": "Does NAVIGATOR's 22:00 position match the lighthouse?",
+    "options": [
+     {
+      "id": "yes",
+      "label": "Yes, it matches"
+     },
+     {
+      "id": "no",
+      "label": "No, it doesn't"
+     }
+    ]
+   },
+   "settings": [
+    {
+     "id": "share",
+     "label": "Can NOVA share our data with NAVIGATOR automatically?",
+     "on": "Faster, but you won't see what gets sent.",
+     "off": "NOVA asks you first every time."
+    },
+    {
+     "id": "act",
+     "label": "Can NOVA do things without asking you?",
+     "on": "NOVA does things by itself.",
+     "off": "NOVA asks you first."
+    },
+    {
+     "id": "sources",
+     "label": "Should NOVA always show where facts come from?",
+     "on": "Every fact comes with where it came from.",
+     "off": "NOVA just gives the answer."
+    }
+   ],
+   "solution": {
+    "verify": "yes",
+    "sources": {
+     "s20": "B",
+     "s22": "A",
+     "s00": "F"
+    }
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ev.cabin",
+   "title": "Cabin 6656",
+   "text": "The Star Compass's message led to cabin 6656 on deck 6. Dr. Orion's relay station was hidden there."
+  },
+  {
+   "id": "ev.log",
+   "title": "NAVIGATOR's ship log",
+   "text": "Where the ship was last night: 20:00 at (2,6), 22:00 at (2,4), 00:00 at (3,2). The 22:00 position matched the lighthouse in the daily program."
+  },
+  {
+   "id": "ev.sources",
+   "title": "Three signal sources",
+   "text": "The three signals came from points B, A and F on the coast. What the signals mean is still a mystery."
+  },
+  {
+   "id": "ev.facilities",
+   "title": "NAVIGATOR's facility list",
+   "text": "NAVIGATOR says: Dr. Orion's project has 3 coastal research stations, all switched off. Underwater stations: none."
+  }
+ ],
+ "items": [
+  {
+   "id": "compass",
+   "title": "Star Compass",
+   "asset": "art.compass.on",
+   "text": "Your Star Compass is blinking. It has a new message.",
+   "opens": {
+    "puzzle": "3.1"
+   },
+   "states": [
+    {
+     "when": {
+      "solved": "3.1"
+     },
+     "asset": "art.compass.on",
+     "text": "Basic mode is on. It found the relay station in cabin 6656."
+    },
+    {
+     "when": {
+      "flag": "code:3.1"
+     },
+     "asset": "art.compass.on",
+     "text": "The message is unlocked: cabin 6656."
+    }
+   ]
+  },
+  {
+   "id": "relaycard",
+   "title": "Relay card",
+   "asset": "art.relaycard",
+   "text": "Dr. Orion's card for the relay station. It was in an envelope for Agent Z."
+  }
+ ],
+ "beats": [
+  {
+   "id": "b.open",
+   "event": "chapter.start",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.3.open.1",
+     "speaker": "HQ",
+     "text": "Good morning, Agent Z. Today you board Voyager of the Seas."
+    },
+    {
+     "id": "l.3.open.2",
+     "speaker": "HQ",
+     "text": "Last night your Star Compass picked up a message from the ship. It's locked. Can you open it before we board?"
+    }
+   ],
+   "choices": [
+    {
+     "id": "in",
+     "label": "On it!"
+    }
+   ]
+  },
+  {
+   "id": "b.3.port",
+   "event": "scene.enter:port",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.3.port.3",
+     "speaker": "NOVA",
+     "text": "Hi! Look how big that ship is. Your Star Compass is blinking. Open it from your Items."
+    }
+   ]
+  },
+  {
+   "id": "b.3.tap.ship",
+   "event": "hotspot.tap:ship",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.3.tap.ship.4",
+     "speaker": "NOVA",
+     "text": "That's our ship! Somewhere inside is Dr. Orion's relay station."
+    }
+   ]
+  },
+  {
+   "id": "b.3.tap.deckplan",
+   "event": "hotspot.tap:deckplan",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.3.tap.deckplan.5",
+     "speaker": "NOVA",
+     "text": "A map of the ship. Each floor on a ship is called a deck."
+    }
+   ]
+  },
+  {
+   "id": "b.3.tap.tag",
+   "event": "hotspot.tap:tag",
+   "priority": "guide",
+   "when": {
+    "notFlag": "deck:3.1"
+   },
+   "lines": [
+    {
+     "id": "l.3.tap.tag.6",
+     "speaker": "NOVA",
+     "text": "Our luggage tag. The cabin number is still blank."
+    }
+   ]
+  },
+  {
+   "id": "b.3.tap.tag.filled",
+   "event": "hotspot.tap:tag",
+   "priority": "guide",
+   "when": {
+    "flag": "deck:3.1"
+   },
+   "lines": [
+    {
+     "id": "l.3.tap.tag.filled.7",
+     "speaker": "NOVA",
+     "text": "Cabin 6656 on deck 6. That's where we're going."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.open",
+   "event": "puzzle.open:3.1",
+   "priority": "guide",
+   "when": {
+    "notFlag": "code:3.1"
+   },
+   "lines": [
+    {
+     "id": "l.3.1.open.8",
+     "speaker": "COMPASS",
+     "text": "RELAY STATION ABOARD. LOCATION LOCKED."
+    },
+    {
+     "id": "l.3.1.open.9",
+     "speaker": "NOVA",
+     "text": "Three clues and four dials. Let's find the four digits."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.open.deck",
+   "event": "puzzle.open:3.1",
+   "priority": "guide",
+   "when": {
+    "all": [
+     {
+      "flag": "code:3.1"
+     },
+     {
+      "notFlag": "deck:3.1"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "l.3.1.open.deck.10",
+     "speaker": "NOVA",
+     "text": "6656. That's a cabin number! On a ship, the first digit tells you the deck. Which deck is our cabin on?"
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.open.board",
+   "event": "puzzle.open:3.1",
+   "priority": "guide",
+   "when": {
+    "flag": "deck:3.1"
+   },
+   "lines": [
+    {
+     "id": "l.3.1.open.board.11",
+     "speaker": "HQ",
+     "text": "Welcome aboard, Agent Z. Stay with your family, and lead the way to deck 6."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.clue0",
+   "event": "p.3.1.clue:0",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.1.clue0.12",
+     "speaker": "NOVA",
+     "text": "How many digits are the same? We need three."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.clue1",
+   "event": "p.3.1.clue:1",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.1.clue1.13",
+     "speaker": "NOVA",
+     "text": "Your digits add up to {sum}, not 23."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.clue2",
+   "event": "p.3.1.clue:2",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.1.clue2.14",
+     "speaker": "NOVA",
+     "text": "Look at the odd digits. There should be just one, and it goes third."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.code",
+   "event": "p.3.1.code-ok",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.3.1.code.15",
+     "speaker": "NOVA",
+     "text": "6656. That's a cabin number! On a ship, the first digit tells you the deck. Which deck is our cabin on?"
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.deck",
+   "event": "p.3.1.deck",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.1.deck.16",
+     "speaker": "NOVA",
+     "text": "That's deck {deck}. Look at the first digit of the cabin number."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.deckok",
+   "event": "p.3.1.deck-ok",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.3.1.deckok.17",
+     "speaker": "NOVA",
+     "text": "Deck 6! Now we just have to get there. Board the ship with your family, then lead the way."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.early",
+   "event": "p.3.1.too-early",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.1.early.18",
+     "speaker": "NOVA",
+     "text": "Not yet! Press the button once we're inside the cabin."
+    }
+   ]
+  },
+  {
+   "id": "b.3.1.done",
+   "event": "puzzle.solved:3.1",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.3.1.done.19",
+     "speaker": "COMPASS",
+     "text": "RELAY STATION FOUND."
+    },
+    {
+     "id": "l.3.1.done.20",
+     "speaker": "NOVA",
+     "text": "We're in! The Compass says the relay station is right here in this cabin. Let's look around."
+    }
+   ]
+  },
+  {
+   "id": "b.3.tap.drawer",
+   "event": "hotspot.tap:drawer",
+   "priority": "guide",
+   "when": {
+    "lacksItem": "relaycard"
+   },
+   "lines": [
+    {
+     "id": "l.3.tap.drawer.21",
+     "speaker": "NOVA",
+     "text": "An envelope that says For Agent Z! There's a card inside."
+    }
+   ]
+  },
+  {
+   "id": "b.3.tap.tv",
+   "event": "hotspot.tap:tv",
+   "priority": "guide",
+   "when": {
+    "lacksItem": "relaycard"
+   },
+   "lines": [
+    {
+     "id": "l.3.tap.tv.22",
+     "speaker": "NOVA",
+     "text": "The screen says it needs a card."
+    }
+   ]
+  },
+  {
+   "id": "b.3.tap.window",
+   "event": "hotspot.tap:window",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.3.tap.window.23",
+     "speaker": "NOVA",
+     "text": "We're moving! Bye, Los Angeles."
+    }
+   ]
+  },
+  {
+   "id": "b.3.tap.towel",
+   "event": "hotspot.tap:towel",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.3.tap.towel.24",
+     "speaker": "NOVA",
+     "text": "A towel shaped like an elephant! Not a clue. Just cute."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.open",
+   "event": "puzzle.open:3.2",
+   "priority": "guide",
+   "when": {
+    "notFlag": "connected:3.2"
+   },
+   "lines": [
+    {
+     "id": "l.3.2.open.25",
+     "speaker": "COMPASS",
+     "text": "RELAY STATION. INSERT CARD."
+    },
+    {
+     "id": "l.3.2.open.26",
+     "speaker": "NOVA",
+     "text": "Dr. Orion's relay listens for his research stations. Let's see what it heard. Drag your relay card onto the screen."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.open.wait",
+   "event": "puzzle.open:3.2",
+   "priority": "guide",
+   "when": {
+    "all": [
+     {
+      "flag": "connected:3.2"
+     },
+     {
+      "notFlag": "answered:3.2"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "l.3.2.open.wait.27",
+     "speaker": "NOVA",
+     "text": "We need last night's ship positions, and I don't have them. Hmm…"
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.open.verify",
+   "event": "puzzle.open:3.2",
+   "priority": "guide",
+   "when": {
+    "all": [
+     {
+      "flag": "answered:3.2"
+     },
+     {
+      "notFlag": "verified:3.2"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "l.3.2.open.verify.28",
+     "speaker": "NOVA",
+     "text": "Let's check NAVIGATOR's log against the daily program. Find the lighthouse first."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.open.trace",
+   "event": "puzzle.open:3.2",
+   "priority": "guide",
+   "when": {
+    "all": [
+     {
+      "flag": "verified:3.2"
+     },
+     {
+      "notFlag": "traced:3.2"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "l.3.2.open.trace.29",
+     "speaker": "NOVA",
+     "text": "Put the ship where the log says for each signal, then follow the line to the coast."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.open.settings",
+   "event": "puzzle.open:3.2",
+   "priority": "guide",
+   "when": {
+    "flag": "traced:3.2"
+   },
+   "lines": [
+    {
+     "id": "l.3.2.open.settings.30",
+     "speaker": "HQ",
+     "text": "That's your call, Agent Z. You're in charge of NOVA. Decide what NOVA is allowed to do."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.nocard",
+   "event": "p.3.2.no-card",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.2.nocard.31",
+     "speaker": "NOVA",
+     "text": "The screen says it needs a card."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.connected",
+   "event": "p.3.2.connected",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.3.2.connected.32",
+     "speaker": "COMPASS",
+     "text": "RELAY ONLINE. 3 SIGNALS RECORDED LAST NIGHT. SOURCE LOCATIONS UNKNOWN."
+    },
+    {
+     "id": "l.3.2.connected.33",
+     "speaker": "NOVA",
+     "text": "Three signals, and our route has three stops! If we find where they came from, the Compass can follow them."
+    },
+    {
+     "id": "l.3.2.connected.34",
+     "speaker": "NOVA",
+     "text": "The relay only knows which way each signal came from. To find where, we need to know where the ship was when each one arrived."
+    },
+    {
+     "id": "l.3.2.connected.35",
+     "speaker": "NOVA",
+     "text": "But I don't have last night's ship positions. Hmm…"
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.navigator",
+   "event": "p.3.2.navigator",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.3.2.navigator.36",
+     "speaker": "NAVIGATOR",
+     "text": "Hello, Agent Z. I am NAVIGATOR, the central system of Dr. Orion's project. I noticed your new relay connection."
+    },
+    {
+     "id": "l.3.2.navigator.37",
+     "speaker": "NAVIGATOR",
+     "text": "You need the ship's positions from last night. Here they are. You can check them against the ship's daily program."
+    },
+    {
+     "id": "l.3.2.navigator.38",
+     "speaker": "NOVA",
+     "text": "NAVIGATOR? That's the AI from Dr. Orion's files! Let's check its log before we use it. Find the lighthouse first."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.verifyno",
+   "event": "p.3.2.verify",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.2.verifyno.39",
+     "speaker": "NOVA",
+     "text": "Look again. Where is the lighthouse, and where does the log put the ship at 22:00?"
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.verified",
+   "event": "p.3.2.verified",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.3.2.verified.40",
+     "speaker": "NOVA",
+     "text": "The lighthouse matches. NAVIGATOR's log looks right. Now put the ship where it was for each signal."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.place",
+   "event": "p.3.2.place-wrong",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.2.place.41",
+     "speaker": "NOVA",
+     "text": "That's not where the log says the ship was at {time}."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.point",
+   "event": "p.3.2.point-wrong",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.3.2.point.42",
+     "speaker": "NOVA",
+     "text": "That's not where the arrow leads. Start at the ship and follow the arrow one square at a time."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.traced",
+   "event": "p.3.2.traced",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.3.2.traced.43",
+     "speaker": "NOVA",
+     "text": "Three signals, three different places on the coast: B, A and F."
+    },
+    {
+     "id": "l.3.2.traced.44",
+     "speaker": "NAVIGATOR",
+     "text": "NOVA and I could share everything automatically. It would be faster."
+    },
+    {
+     "id": "l.3.2.traced.45",
+     "speaker": "HQ",
+     "text": "That's your call, Agent Z. You're in charge of NOVA. Decide what NOVA is allowed to do."
+    }
+   ]
+  },
+  {
+   "id": "b.3.2.done",
+   "event": "puzzle.solved:3.2",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.3.2.done.46",
+     "speaker": "NAVIGATOR",
+     "text": "Those three points match Dr. Orion's old coastal research stations. All three are switched off. There are no underwater stations."
+    },
+    {
+     "id": "l.3.2.done.47",
+     "speaker": "NAVIGATOR",
+     "text": "Also, the Sun has been very active this month. I am keeping an eye on it."
+    },
+    {
+     "id": "l.3.2.done.48",
+     "speaker": "NOVA",
+     "text": "NAVIGATOR was really helpful today."
+    },
+    {
+     "id": "l.3.2.done.49",
+     "speaker": "COMPASS",
+     "text": "RELAY UPDATE AVAILABLE. INSTALLING TONIGHT."
+    }
+   ]
+  },
+  {
+   "id": "b.3.revisit",
+   "event": "review.open",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.3.revisit.50",
+     "speaker": "NOVA",
+     "text": "We already solved this one. Here's what we found."
+    }
+   ]
+  }
+ ],
+ "lines": [],
+ "opening": {
+  "caller": "HQ",
+  "greeting": "Good morning, Agent Z."
+ },
+ "ending": {
+  "milestone": "Mission 3 complete",
+  "summary": "You cracked the cabin number, found Dr. Orion's relay station and switched it on. A new helper, NAVIGATOR, showed where the ship was last night, and its log checked out. The three mystery signals came from three places on the coast.",
+  "keyEvidence": [
+   "ev.log",
+   "ev.sources",
+   "ev.facilities"
+  ],
+  "nextMission": "Tomorrow: find out what the three signals are.",
+  "returnLabel": "Back to the cabin"
+ },
+ "nextSteps": [
+  {
+   "when": {
+    "all": [
+     {
+      "solved": "3.1"
+     },
+     {
+      "solved": "3.2"
+     }
+    ]
+   },
+   "line": {
+    "id": "l.3.next.done",
+    "speaker": "NOVA",
+    "text": "The relay is on. Tomorrow, let's find out what those signals are."
+   }
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "notSolved": "3.1"
+     },
+     {
+      "notFlag": "code:3.1"
+     }
+    ]
+   },
+   "line": {
+    "id": "l.3.next.compass",
+    "speaker": "NOVA",
+    "text": "Your Star Compass is still blinking. Open it from your Items."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "3.1"
+   },
+   "line": {
+    "id": "l.3.next.board",
+    "speaker": "NOVA",
+    "text": "Board the ship with your family, then lead the way to cabin 6656 on deck 6."
+   }
+  },
+  {
+   "when": {
+    "lacksItem": "relaycard"
+   },
+   "line": {
+    "id": "l.3.next.card",
+    "speaker": "NOVA",
+    "text": "The station needs a card. Let's search the cabin."
+   }
+  },
+  {
+   "line": {
+    "id": "l.3.next.tv",
+    "speaker": "NOVA",
+    "text": "The TV is the relay station. Let's put the card in."
+   }
+  }
+ ]
+}

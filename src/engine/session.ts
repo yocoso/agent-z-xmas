@@ -37,7 +37,12 @@ export interface Session {
   revealAnswer(puzzleId: string): string
 }
 
+/** Debug switch (stored on the device): treat every time lock as already open (3.1's cabin button before 1:30). */
+export const SKIP_TIME_LOCKS_KEY = 'agent-z:debug:skip-time-locks'
+const AFTER_EVERY_LOCK = new Date('2099-01-01T00:00:00')
+
 export function createSession(ch: Chapter, store: Store): Session {
+  const now = () => (store.getItem(SKIP_TIME_LOCKS_KEY) === '1' ? AFTER_EVERY_LOCK : new Date())
   const key = `agent-z:${ch.id}:save`
   const backupKey = `agent-z:${ch.id}:backup`
 
@@ -57,11 +62,13 @@ export function createSession(ch: Chapter, store: Store): Session {
   write(key, save)
 
   const session: Session = {
-    view: () => buildView(ch, save),
+    view: () => buildView(ch, save, now()),
     dispatch(action) {
-      const next = reduce(ch, save, action)
-      if (next !== save) { save = next; write(key, save) }
-      return buildView(ch, save)
+      const t = now()
+      // The save keeps the real time; only the time locks see the debug clock
+      const next = reduce(ch, save, action, t)
+      if (next !== save) { save = { ...next, updatedAt: new Date().toISOString() }; write(key, save) }
+      return buildView(ch, save, t)
     },
     debugComplete() {
       write(backupKey, save)

@@ -135,7 +135,8 @@ describe('chapter 2 content: matches the approved script', () => {
   const nvStart = page.indexOf('const NV=') + 'const NV='.length
   const nv = JSON.parse(page.slice(nvStart, page.indexOf(';\n', nvStart))) as Record<string, [string, string[][]][]>
   const chStart = page.indexOf('{"n": 2, "date"')
-  const opening = JSON.parse(page.slice(chStart, page.indexOf(',\n{n:3', chStart))).lines as string[][]
+  const chEnd = page.slice(chStart).search(/,\n\{"?n"?: ?3,/) + chStart
+  const opening = JSON.parse(page.slice(chStart, chEnd)).lines as string[][]
   const game = new Set([...ch.beats.flatMap(b => b.lines), ...ch.nextSteps.map(n => n.line)].map(l => `${l.speaker}|${l.text}`))
 
   it('has every line from the script artifact', () => {

@@ -4,20 +4,23 @@
  */
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
-import { findPuzzle, holds, hotspotState, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, emptyDraft } from './puzzles'
+import { currentScene, findPuzzle, holds, hotspotState, puzzleStage, ringing } from './game'
+import { applyRule, canSubmit, clueFits, emptyDraft, sameCell, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   'code-entry': 'Open', 'text-compare': 'Check', 'rule-table': 'Use this rule',
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
+  'clue-lock': 'Check', 'signal-map': 'Check',
 }
 
 function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'code-entry') return p.submitLabel
   if (stage === 'followUp' || stage === 'guess') return 'Choose'
   if (p.type === 'rule-table') return stage === 'check' ? 'Sign' : 'Use this rule'
+  if (p.type === 'clue-lock') return stage === 'deck' ? 'This deck' : stage === 'board' ? p.board.button : 'Check'
+  if (p.type === 'signal-map') return stage === 'settings' ? 'Save' : 'Check'
   return SUBMIT_LABEL[p.type]
 }
 
@@ -32,8 +35,9 @@ function evidenceText(ch: Chapter, s: Save, id: string) {
   return { id: e.id, title: e.title, text: [e.text, ...extra].join(' '), asset: e.asset }
 }
 
-function context(ch: Chapter, s: Save, p: Puzzle): PuzzleContext {
+function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   const c: PuzzleContext = { stage: puzzleStage(ch, s, p.id) }
+  if (p.type === 'clue-lock' && c.stage === 'board' && p.board.notBefore && now < new Date(p.board.notBefore)) c.waitUntil = p.board.notBefore
   if (p.type === 'tuner' && s.cues?.[p.id]) c.cue = s.cues[p.id]
   if (p.type === 'text-compare' && c.stage !== 'find') c.changed = [...p.solution.changed]
   if (p.type === 'rule-table') {
@@ -64,6 +68,25 @@ function context(ch: Chapter, s: Save, p: Puzzle): PuzzleContext {
     const answer = (d: unknown) => JSON.stringify(p.type === 'pin-deduction' ? (d as { code?: string } | undefined)?.code : d)
     if (answer(s.rejected[p.id]) === answer(s.drafts[p.id])) c.rejected = true
   }
+  if (p.type === 'clue-lock' && c.rejected && c.stage === 'code') {
+    const code = (s.drafts[p.id] as Drafts['clue-lock']).code
+    c.clueMarks = p.clues.map(cl => clueFits(cl.test, code))
+  }
+  if (p.type === 'signal-map') {
+    const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['signal-map']
+    const later = c.stage === 'verify' || c.stage === 'trace' || c.stage === 'settings'
+    const traces: NonNullable<PuzzleContext['signalMap']>['traces'] = []
+    let ship: [number, number] | null = null
+    const found = p.signals.filter(sig => sameCell(d.placed[sig.id], p.log[sig.id]) && d.picked[sig.id] === p.solution.sources[sig.id]).map(sig => sig.id)
+    const current = c.stage === 'trace' ? p.signals.find(sig => !found.includes(sig.id))?.id ?? null : null
+    if (c.stage === 'trace' || c.stage === 'settings') {
+      // A line is drawn only for a source already found: the player follows the arrow alone to find it
+      for (const sig of p.signals) if (found.includes(sig.id)) traces.push({ signal: sig.id, from: p.log[sig.id], ...traceLine(p, p.log[sig.id], sig) })
+      if (current && d.placed[current]) ship = d.placed[current]
+    }
+    const shipOk = Boolean(current && sameCell(d.placed[current], p.log[current]))
+    c.signalMap = { ship, traces, log: later ? { ...p.log } : null, program: later ? [...p.program] : null, found, current, ...(shipOk ? { shipOk } : {}) }
+  }
   if (p.type === 'evidence-filter') c.evidence = s.evidence.map(id => evidenceText(ch, s, id))
   if (p.type === 'grid-cipher') {
     c.items = [...s.items]
@@ -87,6 +110,9 @@ function reviewCard(ch: Chapter, s: Save): ViewModel['review'] {
   return items.length ? { title: h.label, items } : null
 }
 
+/** The item's Open button is shown: it opens a puzzle that is not solved yet, and its condition holds. */
+const canOpen = (item: Item, s: Save) => Boolean(item.opens) && s.items.includes(item.id) && holds(item.opens!.when, s) && !s.solved.includes(item.opens!.puzzle)
+
 /** An item's picture and text as they stand now (the Compass changes once it wakes up). */
 function itemNow(item: Item, s: Save): { asset?: string; text: string } {
   const state = item.states?.find(x => holds(x.when, s))
@@ -106,8 +132,8 @@ function closeupCopy(ch: Chapter, s: Save, asset: string, flipped: boolean): { t
   return {}
 }
 
-export function buildView(ch: Chapter, s: Save): ViewModel {
-  const scene = ch.scenes.find(x => x.id === ch.startScene)!
+export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
+  const scene = currentScene(ch, s)
   const hotspotView = (h: Chapter['scenes'][number]['hotspots'][number]): HotspotView => {
     const { state, index } = hotspotState(h, s)
     return {
@@ -141,6 +167,12 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
       .map(({ id, label, about, status, attention }) => ({ id, label, ...(about ? { about } : {}), status, attention }))
   }
 
+  const puzzleContext = p ? context(ch, s, p, now) : undefined
+  const waiting = Boolean(puzzleContext?.waitUntil)
+  const d0 = s.dialogue
+  const idle = d0.ended && !d0.lines[d0.index]?.choices
+  if (puzzleContext?.signalMap && puzzleContext.stage === 'wait' && idle) puzzleContext.signalMap.quiet = true
+
   const d = s.dialogue
   const line = d.ended && !d.lines[d.index]?.choices ? null : d.lines[d.index] ?? null
 
@@ -149,6 +181,7 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
     topBar: {
       title: ch.title, place: scene.title, journalNew: Math.max(0, s.evidence.length + s.items.length - s.journalSeen), mode: s.mode,
       progress: { solved: ch.puzzles.filter(p => s.solved.includes(p.id)).length, total: ch.puzzles.length },
+      ...(ch.items.some(item => canOpen(item, s)) ? { itemsAlert: true } : {}),
     },
     scene: { id: scene.id, art: scene.art, hotspots },
     incomingCall: ringing(s) ? { ...ch.opening } : null,
@@ -156,8 +189,10 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
       puzzle: toPublic(p),
       draft,
       hintsUsed: s.hintsUsed[p.id] ?? 0,
-      context: context(ch, s, p),
-      submit: { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage) },
+      context: puzzleContext!,
+      submit: waiting
+        ? { label: submitLabel(p, stage), enabled: false }
+        : { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage) },
     } : null,
     review: reviewCard(ch, s),
     closeup,
@@ -176,7 +211,10 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
     rewardCards: s.rewardCards,
     journal: {
       evidence: s.evidence.map(id => evidenceText(ch, s, id)),
-      items: s.items.map(id => ch.items.find(x => x.id === id)!).filter(Boolean).map(item => { const now = itemNow(item, s); return { id: item.id, title: item.title, text: now.text, asset: now.asset } }),
+      items: s.items.map(id => ch.items.find(x => x.id === id)!).filter(Boolean).map(item => {
+        const now = itemNow(item, s)
+        return { id: item.id, title: item.title, text: now.text, asset: now.asset, ...(canOpen(item, s) ? { opens: true } : {}) }
+      }),
     },
     // The chapter-end page waits until the last lines (the final reveal) have been played
     milestone: s.milestone && !s.milestoneClosed && !line ? {

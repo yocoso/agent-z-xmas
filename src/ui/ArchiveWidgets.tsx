@@ -10,7 +10,7 @@ type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] 
 const digits = '1234567890'.split('')
 
 /** Pointer drag (works with a finger): drag a token and drop it on any element marked with data-drop. */
-function useDrop<T>(onDrop: (token: T, target: string) => void) {
+export function useDrop<T>(onDrop: (token: T, target: string) => void) {
   const [ghost, setGhost] = useState<{ label: string; x: number; y: number; over?: string }>()
   const press = useRef<{ token: T; label: string; x: number; y: number; moved: boolean }>()
   const dragged = useRef(false)
@@ -38,7 +38,7 @@ function useDrop<T>(onDrop: (token: T, target: string) => void) {
   /** True once after a drag ended, so the click that follows a drag is ignored. */
   const consumeDrag = () => { const d = dragged.current; dragged.current = false; return d }
   const layer = ghost && <div className="ch-ev-ghost" aria-hidden="true" style={{ left: ghost.x, top: ghost.y }}>{ghost.label}</div>
-  return { handlers, consumeDrag, layer, over: ghost?.over }
+  return { handlers, consumeDrag, layer, over: ghost?.over, ghost }
 }
 
 // ---------- 2.1 code entry ----------

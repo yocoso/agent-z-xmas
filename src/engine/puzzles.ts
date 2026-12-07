@@ -3,6 +3,7 @@
  * Pure functions; no story text here.
  */
 import type {
+  ClueLockPuzzle, ClueTest, MapSignal, SignalMapPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
   RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle,
 } from '../contracts/chapter'
@@ -21,8 +22,45 @@ export function applyRule(rule: RuleId | string, row: [number, number, number]):
   }
 }
 
+/** Does a code fit one clue? (3.1) */
+export function clueFits(test: ClueTest, code: string): boolean {
+  const d = [...code].map(Number)
+  if ('same' in test) return Math.max(...d.map(x => d.filter(y => y === x).length)) === test.same
+  if ('sum' in test) return d.reduce((a, b) => a + b, 0) === test.sum
+  const odd = d.map((x, i) => (x % 2 ? i : -1)).filter(i => i >= 0)
+  return odd.length === 1 && odd[0] === test.onlyOddAt
+}
+
+/** Index of the first clue a code does not fit, or -1. */
+export function firstUnmetClue(p: ClueLockPuzzle, code: string): number {
+  return p.clues.findIndex(c => !clueFits(c.test, code))
+}
+
+/**
+ * A signal's line on the map (3.2): from the ship's cell, one step at a time along the arrow, until it reaches a
+ * coast point or leaves the map. `cells` are the steps taken (the hit point's cell included).
+ */
+export function traceLine(p: SignalMapPuzzle, from: [number, number], signal: MapSignal): { cells: [number, number][]; hit: string | null } {
+  const cells: [number, number][] = []
+  let [x, y] = from
+  for (;;) {
+    x += signal.dir[0]; y += signal.dir[1]
+    if (x < 0 || y < 0 || x >= p.size || y >= p.size) return { cells, hit: null }
+    cells.push([x, y])
+    const point = p.coast.find(c => c.x === x && c.y === y)
+    if (point) return { cells, hit: point.id }
+  }
+}
+
+export const sameCell = (a: [number, number] | undefined, b: [number, number]) => Boolean(a) && a![0] === b[0] && a![1] === b[1]
+
 export function emptyDraft(p: Puzzle): unknown {
   switch (p.type) {
+    case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
+    case 'signal-map': return {
+      lighthouse: false, verify: null, placed: {}, picked: {},
+      settings: Object.fromEntries(p.settings.map(x => [x.id, true])),
+    } satisfies Drafts['signal-map']
     case 'code-entry': return '' satisfies Drafts['code-entry']
     case 'text-compare': return { selected: [], table: {}, guess: null } satisfies Drafts['text-compare']
     case 'rule-table': return { trials: [], rule: null, checks: {} } satisfies Drafts['rule-table']
@@ -62,6 +100,16 @@ const letter = (cell: string) => cell.split('/')
 /** Can the submit button be pressed? */
 export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
   switch (p.type) {
+    case 'clue-lock': {
+      const d = draft as Drafts['clue-lock']
+      if (stage === 'deck') return d.deck !== null
+      return stage === 'board' || d.code.length === p.dials
+    }
+    case 'signal-map': {
+      const d = draft as Drafts['signal-map']
+      if (stage === 'verify') return Boolean(d.verify) && d.lighthouse
+      return stage === 'settings'
+    }
     case 'code-entry': return (draft as string).length > 0
     case 'text-compare': {
       const d = draft as Drafts['text-compare']
@@ -92,10 +140,28 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
 }
 
 /** On failure, `reason` is an event suffix: the engine fires `p.<puzzle>.<reason>` if a beat listens for it. */
-export type Check = { ok: true } | { ok: false; reason?: string }
+export type Check = { ok: true } | { ok: false; reason?: string; vars?: Record<string, string> }
 
 export function check(p: Puzzle, draft: unknown, stage?: string): Check {
   switch (p.type) {
+    case 'clue-lock': {
+      const q = p as ClueLockPuzzle
+      const d = draft as Drafts['clue-lock']
+      if (stage === 'deck') return d.deck === q.solution.deck ? { ok: true } : { ok: false, reason: 'deck', vars: { deck: String(d.deck) } }
+      if (stage === 'board') return { ok: true }
+      if (d.code === q.solution.code) return { ok: true }
+      // The first clue the code does not fit gets the answer (clue:0, clue:1, ...)
+      const miss = firstUnmetClue(q, d.code)
+      const sum = String([...d.code].reduce((a, b) => a + Number(b), 0))
+      return { ok: false, reason: miss >= 0 ? `clue:${miss}` : undefined, vars: { sum } }
+    }
+    case 'signal-map': {
+      const q = p as SignalMapPuzzle
+      const d = draft as Drafts['signal-map']
+      if (stage === 'verify') return d.verify === q.solution.verify ? { ok: true } : { ok: false, reason: 'verify' }
+      // Settings have no wrong answer; every other step moves on from the map, not from the button
+      return { ok: stage === 'settings' }
+    }
     case 'code-entry': {
       const q = p as CodeEntryPuzzle
       const code = draft as string

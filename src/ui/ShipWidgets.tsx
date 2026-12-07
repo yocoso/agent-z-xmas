@@ -1,11 +1,14 @@
 /**
  * Chapter 3 puzzle widgets: the clue lock on the Star Compass (3.1: dials, deck, boarding card) and the signal map
- * on the relay station (3.2: card, NOVA's guess, checking NAVIGATOR's log, tracing the lines, NOVA's settings).
+ * on the relay station (3.2: card, waiting for the ship's positions, NAVIGATOR's entrance, checking its log, tracing
+ * the lines, NOVA's settings).
  * They draw what the engine says (clue marks, traced lines) and send drafts and events back; no answer checking here.
  */
+import { useEffect, useState } from 'react'
 import type { ClueLockPuzzle, SignalMapPuzzle } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { useDrop } from './ArchiveWidgets'
+import { Avatar } from './Avatar'
 import relayCardArt from '../assets/ch03/relaycard.webp'
 
 type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] }
@@ -17,16 +20,28 @@ export function ClueLock({ view, onDraft }: Base) {
   const draft = view.draft as Drafts['clue-lock']
   const { stage, clueMarks, rejected } = view.context
 
-  if (stage === 'deck') return <div className="ch-stack ch-decks">
-    <p className="ch-cabin-number" aria-label={`Cabin ${draft.code}`}>Cabin <strong>{draft.code}</strong></p>
-    <p className="ch-ev-help">Which deck is the cabin on? Tap it on the ship, then press This deck.</p>
-    <div className="ch-ship-side" role="group" aria-label="Decks">
-      {puzzle.decks.map(n => <button key={n} type="button" data-testid={`deck-${n}`} aria-pressed={draft.deck === n}
-        className={`ch-deck${draft.deck === n ? ' ch-deck-on' : ''}${rejected && draft.deck === n ? ' ch-deck-wrong' : ''}`}
-        onClick={() => onDraft({ ...draft, deck: n })}>Deck {n}</button>)}
-      <span className="ch-ship-hull" aria-hidden="true" />
+  if (stage === 'deck') {
+    // The ship from the side: each deck is a floor, the top decks are narrower like a real ship's superstructure
+    const n = puzzle.decks.length
+    return <div className="ch-stack ch-decks">
+      <p className="ch-cabin-number" aria-label={`Cabin ${draft.code}`}>Cabin <strong>{draft.code}</strong></p>
+      <p className="ch-ev-help">Which deck is the cabin on? Tap that floor of the ship, then press This deck.</p>
+      <div className="ch-ship" role="group" aria-label="Decks">
+        <span className="ch-ship-funnel" aria-hidden="true" />
+        {puzzle.decks.map((d, i) => {
+          const on = draft.deck === d
+          const width = Math.min(100, 62 + (i / Math.max(1, n - 4)) * 38)
+          return <button key={d} type="button" data-testid={`deck-${d}`} aria-pressed={on} aria-label={`Deck ${d}`}
+            className={`ch-deck${on ? ' ch-deck-on' : ''}${rejected && on ? ' ch-deck-wrong' : ''}${i >= n - 3 ? ' ch-deck-hull' : ''}`}
+            style={{ width: `${width}%` }} onClick={() => onDraft({ ...draft, deck: d })}>
+            <span className="ch-deck-n">{d}</span><span className="ch-deck-windows" aria-hidden="true" />
+            {on && <span className="ch-deck-pin" aria-hidden="true">◀</span>}
+          </button>
+        })}
+        <span className="ch-ship-water" aria-hidden="true" />
+      </div>
     </div>
-  </div>
+  }
 
   if (stage === 'board') return <div className="ch-stack ch-board">
     <article className="ch-task-card">
@@ -34,7 +49,7 @@ export function ClueLock({ view, onDraft }: Base) {
       <p className="ch-task">{puzzle.board.task}</p>
       <ul>{puzzle.board.tips.map(t => <li key={t}>{t}</li>)}</ul>
     </article>
-    <p className="ch-grownup-note">For grown-ups: press the button below when you are all in the cabin.</p>
+    <p className="ch-board-reminder" role="note"><strong>Important:</strong> {puzzle.board.reminder}</p>
   </div>
 
   const set = (i: number, step: number) => {
@@ -67,6 +82,9 @@ export function ClueLock({ view, onDraft }: Base) {
 
 const ARROWS: Record<string, string> = { '1,0': '→', '1,1': '↗', '1,-1': '↘', '-1,0': '←', '0,1': '↑', '0,-1': '↓', '-1,1': '↖', '-1,-1': '↙' }
 const arrow = ([dx, dy]: [number, number]) => ARROWS[`${dx},${dy}`] ?? '?'
+const COMPASS_WORDS: Record<string, string> = { '1,0': 'the east', '1,1': 'the north-east', '1,-1': 'the south-east', '-1,0': 'the west',
+  '0,1': 'the north', '0,-1': 'the south', '-1,1': 'the north-west', '-1,-1': 'the south-west' }
+const fromWhere = ([dx, dy]: [number, number]) => COMPASS_WORDS[`${dx},${dy}`] ?? 'somewhere'
 const COLORS = ['#ffb347', '#7fd3ff', '#c99bff']
 
 function ShipIcon() {
@@ -82,24 +100,33 @@ export function SignalMap({ view, onDraft, onEvent }: Base) {
   const stage = view.context.stage
   const map = view.context.signalMap!
   const drop = useDrop<string>(() => onEvent(`p.${puzzle.id}.insert`))
+  // 'wait' step: after a quiet moment (no line playing) a new connection pops up; Continue brings NAVIGATOR in
+  const [calling, setCalling] = useState(false)
+  useEffect(() => {
+    if (stage !== 'wait' || !map.quiet) { setCalling(false); return }
+    const t = window.setTimeout(() => setCalling(true), puzzle.newConnection.afterSeconds * 1000)
+    return () => window.clearTimeout(t)
+  }, [stage, map.quiet, puzzle.newConnection.afterSeconds])
 
   if (stage === 'connect') return <div className="ch-stack ch-relay">
     <div className="ch-relay-screen" data-drop="slot">
       <p>RELAY STATION</p><strong>INSERT CARD</strong>
       <span className={`ch-relay-slot${drop.over === 'slot' ? ' ch-relay-slot-on' : ''}`} aria-hidden="true" />
     </div>
-    <button type="button" className="ch-relay-card" data-testid="use-card" {...drop.handlers('card', 'Relay card')}
-      onClick={() => { if (!drop.consumeDrag()) onEvent(`p.${puzzle.id}.insert`) }}>
+    {/* Only the card: it goes in by dragging it onto the screen (Enter also works, for keyboards) */}
+    <button type="button" className={`ch-relay-card${drop.ghost ? ' ch-relay-card-lifted' : ''}`} data-testid="use-card"
+      aria-label="Relay card. Drag it onto the screen." {...drop.handlers('card', '')}
+      onClick={() => { drop.consumeDrag() }}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEvent(`p.${puzzle.id}.insert`) } }}>
       <img src={relayCardArt} alt="" draggable={false} />
-      <strong>Relay card</strong><small>Drag it onto the screen, or tap to use it</small>
     </button>
-    {drop.layer}
+    {drop.ghost && <img className="ch-relay-card-ghost" src={relayCardArt} alt="" aria-hidden="true" style={{ left: drop.ghost.x, top: drop.ghost.y }} />}
   </div>
 
   const signal = (id: string) => puzzle.signals.find(s => s.id === id)!
   const color = (id: string) => COLORS[puzzle.signals.findIndex(s => s.id === id) % COLORS.length]
   const current = map.current ? signal(map.current) : null
-  const placedOk = current && map.traces.some(t => t.signal === current.id && t.kind === 'trace')
+  const placedOk = Boolean(map.shipOk)
 
   function tapCell(x: number, y: number) {
     if (stage === 'verify' && x === puzzle.lighthouse[0] && y === puzzle.lighthouse[1]) return onDraft({ ...draft, lighthouse: true })
@@ -115,27 +142,37 @@ export function SignalMap({ view, onDraft, onEvent }: Base) {
   const rows = Array.from({ length: puzzle.size }, (_, i) => puzzle.size - 1 - i)
   const cols = Array.from({ length: puzzle.size }, (_, i) => i)
 
-  const prompt = stage === 'guess' ? "NOVA's guess: the ship stayed here. Tap each signal to draw its line."
+  const prompt = stage === 'wait' ? "Waiting for the ship's positions…"
     : stage === 'verify' ? (draft.lighthouse ? "Now compare: where does NAVIGATOR's log put the ship at 22:00?" : 'Find the lighthouse on the map and tap it.')
-    : stage === 'trace' && current ? (placedOk ? `Follow the ${current.time} line. Tap the coast point it reaches.` : `${current.time} signal: tap where the ship was at ${current.time}.`)
+    : stage === 'trace' && current ? (placedOk
+      ? `Now follow Signal ${puzzle.signals.indexOf(current) + 1}'s arrow ${arrow(current.dir)} from the ship, one square at a time. Tap the coast point it reaches.`
+      : `Signal ${puzzle.signals.indexOf(current) + 1} was heard at ${current.time}. Tap where the ship was at ${current.time}.`)
     : stage === 'settings' ? 'All three found. Now choose what NOVA may do on its own.' : ''
 
   return <div className="ch-stack ch-signal">
-    <div className="ch-signal-chips" role="group" aria-label="Signals">
-      {puzzle.signals.map(s => {
-        const drawn = stage === 'guess' && draft.guessed.includes(s.id)
+    <section className="ch-signal-list" aria-label="Signals the relay heard last night">
+      <h3>Signals the relay heard last night</h3>
+      <ol>{puzzle.signals.map((s, i) => {
         const found = map.found.includes(s.id)
         const now = map.current === s.id
-        return <button key={s.id} type="button" data-testid={`signal-${s.id}`} style={{ ['--sig' as string]: color(s.id) }}
-          className={`ch-signal-chip${now ? ' ch-signal-now' : ''}${found ? ' ch-signal-found' : ''}`}
-          disabled={stage !== 'guess' || drawn} aria-pressed={drawn || found}
-          onClick={() => onDraft({ ...draft, guessed: [...draft.guessed, s.id] })}>
-          <strong>{s.time}</strong><span aria-label={`from the ${arrow(s.dir)}`}>{arrow(s.dir)}</span>
-          {found && <em>{draft.picked[s.id]}</em>}
-        </button>
-      })}
-    </div>
-    {prompt && <p className="ch-ev-help ch-signal-prompt">{prompt}</p>}
+        return <li key={s.id} data-testid={`signal-${s.id}`} style={{ ['--sig' as string]: color(s.id) }}
+          className={`ch-signal-row${now ? ' ch-signal-now' : ''}${found ? ' ch-signal-found' : ''}`}>
+          <span className="ch-signal-name">Signal {i + 1}</span>
+          <span className="ch-signal-time">Heard at <strong>{s.time}</strong></span>
+          <span className="ch-signal-dir"><b aria-hidden="true">{arrow(s.dir)}</b> Came from {fromWhere(s.dir)}</span>
+          <span className="ch-signal-source">{found ? <>Source: <strong>{draft.picked[s.id]}</strong></> : now ? 'Finding it now' : ''}</span>
+        </li>
+      })}</ol>
+    </section>
+    {(map.log || map.program) && <div className="ch-signal-cards">
+      {map.log && <article className="ch-signal-card ch-signal-log" data-testid="ship-log">
+        <h3><Avatar speaker="NAVIGATOR" /> NAVIGATOR's ship log <small>From NAVIGATOR</small></h3>
+        <ul>{puzzle.signals.map(s => <li key={s.id}><strong>{s.time}</strong> the ship was at ({map.log![s.id].join(', ')})</li>)}</ul></article>}
+      {map.program && <article className="ch-signal-card ch-signal-program"><h3>Last night's daily program</h3>
+        <ul>{map.program.map(l => <li key={l}>{l}</li>)}</ul></article>}
+    </div>}
+    {prompt && <p className="ch-signal-prompt" role="status" data-testid="map-prompt"
+      style={current ? { ['--sig' as string]: color(current.id) } : undefined}>{prompt}</p>}
 
     <div className="ch-map" role="grid" aria-label="Map" style={{ ['--n' as string]: puzzle.size }}>
       <div className="ch-map-plot">
@@ -161,8 +198,7 @@ export function SignalMap({ view, onDraft, onEvent }: Base) {
         <svg className="ch-map-traces" viewBox={`0 0 ${puzzle.size} ${puzzle.size}`} aria-hidden="true">
           {map.traces.filter(trace => trace.cells.length).map(trace => {
             const points = [trace.from, ...trace.cells].map(([x, y]) => `${x + .5},${puzzle.size - y - .5}`).join(' ')
-            return <polyline key={trace.signal} points={points} stroke={color(trace.signal)}
-              strokeDasharray={trace.kind === 'guess' ? '4 5' : undefined} vectorEffect="non-scaling-stroke" />
+            return <polyline key={trace.signal} points={points} stroke={color(trace.signal)} vectorEffect="non-scaling-stroke" />
           })}
         </svg>
       </div>
@@ -170,12 +206,6 @@ export function SignalMap({ view, onDraft, onEvent }: Base) {
     </div>
     <p className="ch-map-legend"><span><i className="ch-legend-point" /> Places on the coast</span><span><LighthouseIcon /> Lighthouse</span></p>
 
-    {(map.log || map.program) && <div className="ch-signal-cards">
-      {map.log && <article className="ch-signal-card ch-signal-log"><h3>NAVIGATOR's ship log</h3>
-        <ul>{puzzle.signals.map(s => <li key={s.id}><strong>{s.time}</strong> ({map.log![s.id].join(', ')})</li>)}</ul></article>}
-      {map.program && <article className="ch-signal-card ch-signal-program"><h3>Last night's daily program</h3>
-        <ul>{map.program.map(l => <li key={l}>{l}</li>)}</ul></article>}
-    </div>}
 
     {stage === 'verify' && <div className="ch-guess-options" role="group" aria-label={puzzle.verify.question}>
       <h3>{puzzle.verify.question}</h3>
@@ -183,14 +213,30 @@ export function SignalMap({ view, onDraft, onEvent }: Base) {
         disabled={!draft.lighthouse} onClick={() => onDraft({ ...draft, verify: o.id })}>{o.label}</button>)}
     </div>}
 
-    {stage === 'settings' && <div className="ch-settings" role="group" aria-label="NOVA's settings">
+    {calling && <div className="ch-new-connection" role="dialog" aria-modal="true" aria-labelledby="ch-nc-title">
+      <div className="ch-new-connection-card">
+        <span className="ch-new-connection-icon"><Avatar speaker="NAVIGATOR" size="large" /></span>
+        <h3 id="ch-nc-title">{puzzle.newConnection.title}</h3>
+        <p>{puzzle.newConnection.text}</p>
+        <button type="button" className="primary" data-testid="answer-connection" autoFocus
+          onClick={() => { setCalling(false); onEvent(`p.${puzzle.id}.answer`) }}>{puzzle.newConnection.button}</button>
+      </div>
+    </div>}
+
+    {stage === 'settings' && <div className="ch-settings" aria-label="NOVA's rules">
       {puzzle.settings.map(x => {
-        const on = draft.settings[x.id] ?? false
-        return <label key={x.id} className={`ch-setting${on ? ' ch-setting-on' : ''}`}>
-          <input type="checkbox" role="switch" data-testid={`setting-${x.id}`} checked={on}
-            onChange={e => onDraft({ ...draft, settings: { ...draft.settings, [x.id]: e.target.checked } })} />
-          <span className="ch-setting-text"><strong>{x.label}</strong><small>{on ? `On: ${x.on}` : `Off: ${x.off}`}</small></span>
-        </label>
+        const yes = draft.settings[x.id] ?? true
+        const pick = (v: boolean) => onDraft({ ...draft, settings: { ...draft.settings, [x.id]: v } })
+        // A plain question with two answers, each saying what it means (a switch's on/off is not obvious to a child)
+        return <fieldset key={x.id} className="ch-setting">
+          <legend>{x.label}</legend>
+          <div className="ch-setting-answers">
+            <button type="button" data-testid={`setting-${x.id}-yes`} aria-pressed={yes} onClick={() => pick(true)}>
+              <strong>Yes</strong><small>{x.on}</small></button>
+            <button type="button" data-testid={`setting-${x.id}-no`} aria-pressed={!yes} onClick={() => pick(false)}>
+              <strong>No</strong><small>{x.off}</small></button>
+          </div>
+        </fieldset>
       })}
     </div>}
   </div>

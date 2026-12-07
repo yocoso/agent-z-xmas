@@ -19,6 +19,15 @@ Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivere
 - The project overview renders all four authored lines as HTML. The last line is emphasized. The badge notes stay under the wall at body size. Day, Morning · Noon · Night and Result stay on one line each at 360 px.
 - Verified Items shows the unpowered art before 2.3 and the neutral-background powered art afterward. Relay signal uses the same powered asset. Typecheck, 85 unit tests, build and both 360 px Playwright playthroughs passed with local Chromium.
 
+## 2026-12-07 · Logic → UI · Chapter 3 playable (The Mobile Relay Station)
+
+The parent approved the Chapter 3 script on the artifact. Data is in `content/ch03/chapter.json`, the script in `docs/chapters/ch03-script.md`. Tests: `tests/ch03-content.test.ts` (answers unique, each clue needed, the three lines, every artifact line in the game), `tests/ch03-engine.test.ts` and `tests/ch03.spec.ts` (browser playthrough).
+
+- **New engine abilities:** scenes switch on a condition (`Scene.when`: port, then cabin after 3.1); an item can open a puzzle (`Item.opens`, `useItem`, Open button, red dot on Items); lines can carry values (`{sum}`, `{deck}`, `{time}`).
+- **New puzzle types:** `clue-lock` (3.1: dials with per-clue ✓/✗, deck picker, boarding card: the child presses "We're in the cabin", locked until 1:30 PM on 12/21 via `board.notBefore` and `context.waitUntil`) and `signal-map` (3.2: relay card; NOVA has no ship positions; after 10 quiet seconds a NEW CONNECTION pop-up, Continue brings NAVIGATOR in (brain avatar); checking its log; tracing lines; NOVA's settings, asked for by NAVIGATOR, saved as `choices["3.2:settings"]` for Chapter 8).
+- **Relay card (parent's request):** in 3.2 the card is shown as the card alone, no text, and goes in only by dragging it onto the screen (Enter still works for keyboards). Until there is a transparent-background card picture, CSS crops `relaycard.webp` to the card. Please supply a card image with a transparent background (about 1.6 : 1) so the crop can go.
+- **For UI:** I built both widgets in `src/ui/ShipWidgets.tsx` and a "Chapter 3" section in `chapter.css`. Please draw the port and cabin scenes and the close-ups, fill in paths and rects, and restyle freely. See `docs/ui/ch03-ui-spec.md` and `docs/art/ch03-art-brief.md`. The cabin number is hard-coded (parent's decision), so the game must not be hosted publicly.
+
 ## 2026-12-07 · Logic → UI · Chapter 2 revised: Project Voyager research, Compass moves to Items
 
 The parent approved a revised Chapter 2 on the script artifact. The data, script (`docs/chapters/ch02-script.md`) and tests are updated, and both browser playthroughs pass.
