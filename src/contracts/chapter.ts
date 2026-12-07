@@ -398,7 +398,22 @@ export interface FieldCheckPuzzle extends PuzzleBase {
   solution: { labels: Record<string, string> }
 }
 
+/**
+ * Check notes against a sign at a real place (6.1). Steps: 'visit' (as in field-check: an option that does not
+ * proceed keeps the puzzle on the question), then 'check' (mark each note right or wrong against the sign).
+ */
+export interface HistoryCheckPuzzle extends PuzzleBase {
+  type: 'history-check'
+  visit: { question: string; options: { id: string; label: string; proceeds: boolean }[] }
+  /** The sign at the place: a title and its lines, drawn as text. */
+  sign: { title: string; lines: string[] }
+  /** NOVA's notes, numbered in this order. */
+  notes: { id: string; text: string }[]
+  solution: { wrong: string[] }
+}
+
 export type Puzzle =
+  | HistoryCheckPuzzle
   | FieldCheckPuzzle
   | CompassRepairPuzzle
   | SignalMatchPuzzle

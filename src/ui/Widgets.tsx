@@ -4,6 +4,7 @@ import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { playNarration, stopAudio } from '../audio'
 import { ClueLock, SignalMap } from './ShipWidgets'
 import { RepairBench, SignalMatch } from './CompassWidgets'
+import { HistoryCheck } from './HistoryWidgets'
 import { FieldCheck, ProbeRoute } from './FieldWidgets'
 import { CodeEntry, RuleTable, TextCompare } from './ArchiveWidgets'
 
@@ -512,7 +513,7 @@ function Grid({ view, onDraft }: Props) {
 }
 
 const widgets = {
-  'clue-lock': ClueLock, 'signal-map': SignalMap, 'compass-repair': RepairBench, 'signal-match': SignalMatch, 'field-check': FieldCheck,
+  'clue-lock': ClueLock, 'signal-map': SignalMap, 'compass-repair': RepairBench, 'signal-match': SignalMatch, 'field-check': FieldCheck, 'history-check': HistoryCheck,
   'code-entry': CodeEntry, 'text-compare': TextCompare, 'rule-table': RuleTable,
   sort: Sort, 'pin-deduction': Pin, 'evidence-filter': EvidenceFilter, 'graph-route': (props: Props) => props.view.puzzle.type === 'graph-route' && props.view.puzzle.chargers ? <ProbeRoute {...props} /> : <Route {...props} />,
   sequence: Sequence, 'dial-lock': Dials, tuner: Tuner, 'lookup-fill': Lookup, 'grid-cipher': Grid,

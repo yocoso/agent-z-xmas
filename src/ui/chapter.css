@@ -1568,3 +1568,19 @@
 .ch-fc-photo .ch-fc-panorama img { border-radius: .7rem; border: 1px solid #3f6b66; }
 .ch-fc-photo figcaption { margin-top: .3rem; color: var(--dim); font-size: .9rem; text-align: center; }
 .ch-shell .ch-fc button.ch-fc-area { top: 36%; width: 32%; }
+
+/* Chapter 6: the sign at the old theatre and NOVA's notes (6.1) */
+.ch-hc-sign { padding: 1rem 1.1rem; border-radius: .5rem; background: linear-gradient(#cdbf9f, #b9a982); color: #2b2418;
+  border: 3px double #6f6046; box-shadow: inset 0 0 0 1px #e6dcc2; text-align: center; }
+.ch-hc-sign h3 { margin: 0 0 .55rem; font-size: 1.15rem; letter-spacing: .08em; color: #2b2418; }
+.ch-hc-sign p { margin: .35rem 0 0; font-size: 1.05rem; line-height: 1.45; }
+.ch-hc-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.ch-hc-note { padding: .7rem .8rem; border-radius: .6rem; background: #f6edd6; color: #2a2118; border: 1px solid #c8b48a; }
+.ch-hc-note p { display: flex; gap: .55rem; margin: 0 0 .55rem; font-size: 1.05rem; line-height: 1.4; }
+.ch-hc-num { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #2f6fa8; color: #fff; font-weight: 700; font-size: .9rem; }
+.ch-hc-marks { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.ch-shell .ch-hc button.ch-hc-mark { all: unset; box-sizing: border-box; min-height: 46px; display: grid; place-items: center; border-radius: .5rem;
+  border: 2px solid #c8b48a; background: #fffaf0; color: #2a2118; font-weight: 700; font-size: 1.02rem; cursor: pointer; }
+.ch-shell .ch-hc button.ch-hc-mark:focus-visible { outline: 3px solid #2f6fa8; }
+.ch-shell .ch-hc button.ch-hc-right[aria-pressed="true"] { background: #2e7d4f; border-color: #2e7d4f; color: #fff; }
+.ch-shell .ch-hc button.ch-hc-wrong[aria-pressed="true"] { background: #b3412f; border-color: #b3412f; color: #fff; }

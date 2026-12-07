@@ -37,6 +37,10 @@ function answerText(ch: Chapter, p: Puzzle): string {
       const labels = p.map.areas.map(a => `${a.side}: ${p.labels.find(l => l.id === p.solution.labels[a.id])?.text}`).join(', ')
       return `Answer the visit question with any option that goes on. Map: ${labels}.`
     }
+    case 'history-check': {
+      const marks = p.notes.map((n, i) => `${i + 1} ${p.solution.wrong.includes(n.id) ? 'wrong' : 'right'}`).join(', ')
+      return `Answer the visit question with any option that goes on. Notes: ${marks}.`
+    }
     case 'compass-repair': {
       const broken = p.blocks.map((b, i) => (b[0] + b[1] + b[2] === b[3] ? 0 : i + 1)).filter(Boolean).join(', ')
       return `Any plan. Test each part; the first to fail is ${p.parts.find(x => x.id === p.solution.part)?.label}. Broken blocks: ${broken}. Then Restore.`

@@ -3,7 +3,7 @@
  * Pure functions; no story text here.
  */
 import type {
-  ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
+  ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, HistoryCheckPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
   RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle,
 } from '../contracts/chapter'
@@ -80,6 +80,7 @@ export function emptyDraft(p: Puzzle): unknown {
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
     case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
+    case 'history-check': return { visit: null, marks: Object.fromEntries(p.notes.map(n => [n.id, null])) } satisfies Drafts['history-check']
     case 'signal-match': return {
       ran: [], port: Object.fromEntries(p.signals.map(s => [s, null])), color: Object.fromEntries(p.signals.map(s => [s, null])),
     } satisfies Drafts['signal-match']
@@ -147,6 +148,10 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
       const d = draft as Drafts['field-check']
       return stage === 'label' && Object.values(d.labels).every(Boolean)
     }
+    case 'history-check': {
+      const d = draft as Drafts['history-check']
+      return stage === 'check' && p.notes.every(n => d.marks[n.id])
+    }
     case 'compass-repair': {
       const d = draft as Drafts['compass-repair']
       if (stage === 'plan') return Boolean(d.plan)
@@ -204,6 +209,15 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
       const d = draft as Drafts['field-check']
       const ok = Object.entries(q.solution.labels).every(([area, label]) => d.labels[area] === label)
       return ok ? { ok: true } : { ok: false, reason: 'label' }
+    }
+    case 'history-check': {
+      const q = p as HistoryCheckPuzzle
+      const d = draft as Drafts['history-check']
+      // A right note marked wrong is named first; then a wrong note left as right
+      const strict = q.notes.findIndex(n => !q.solution.wrong.includes(n.id) && d.marks[n.id] === 'wrong')
+      if (strict >= 0) return { ok: false, reason: 'strict', vars: { n: String(strict + 1) } }
+      if (q.solution.wrong.some(id => d.marks[id] !== 'wrong')) return { ok: false, reason: 'missed' }
+      return { ok: true }
     }
     case 'compass-repair': {
       const q = p as CompassRepairPuzzle
@@ -302,8 +316,12 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
       if (left.remaining < q.minimumRemaining) return { ok: false, reason: 'exit-short' }
       return { ok: true }
     }
-    case 'sequence':
-      return { ok: (draft as Drafts['sequence']).join() === (p as SequencePuzzle).solution.order.join() }
+    case 'sequence': {
+      const order = (p as SequencePuzzle).solution.order
+      const wrongAt = (draft as Drafts['sequence']).findIndex((id, i) => id !== order[i])
+      // The first misplaced position, counted from 1 (a beat on p.<id>.misplaced can name it)
+      return wrongAt < 0 ? { ok: true } : { ok: false, reason: 'misplaced', vars: { n: String(wrongAt + 1) } }
+    }
     case 'dial-lock': {
       const code = draft as string
       const q = p as DialLockPuzzle

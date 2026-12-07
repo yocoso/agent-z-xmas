@@ -483,6 +483,69 @@
    "file": "src/assets/ch05/panorama.webp",
    "status": "done",
    "note": "5.1 panorama of the arch: the tip of the land, a narrow sand strip with a calm beach on the east and a wavy beach with a no-swimming sign on the west. Wide, about 3:1. No text."
+  },
+  {
+   "id": "art.oldtown",
+   "kind": "scene",
+   "file": null,
+   "status": "needs-art",
+   "note": "Chapter 6: Mazatlán old town in the morning: the old theatre (Teatro Ángela Peralta) on a small plaza, a pulmonía (open-air taxi) parked in front, the cathedral's two tall towers further back. See docs/art/ch06-art-brief.md."
+  },
+  {
+   "id": "hs.theatre",
+   "kind": "hotspot",
+   "scene": "art.oldtown",
+   "rect": { "x": 30, "y": 20, "w": 40, "h": 45 },
+   "note": "The old theatre. Placeholder rect."
+  },
+  {
+   "id": "hs.pulmonia",
+   "kind": "hotspot",
+   "scene": "art.oldtown",
+   "rect": { "x": 5, "y": 60, "w": 35, "h": 30 },
+   "note": "A pulmonía in front of the theatre. Placeholder rect."
+  },
+  {
+   "id": "hs.cathedral",
+   "kind": "hotspot",
+   "scene": "art.oldtown",
+   "rect": { "x": 72, "y": 5, "w": 25, "h": 40 },
+   "note": "The cathedral towers, further back. Placeholder rect."
+  },
+  {
+   "id": "art.theatre",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "The front of the Teatro Ángela Peralta with the sign by the door left blank (the sign text is drawn by the UI)."
+  },
+  {
+   "id": "art.pulmonia",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "A pulmonía: a small open-air taxi, Mazatlán style."
+  },
+  {
+   "id": "art.cathedral",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "Mazatlán's cathedral with its two tall towers."
+  },
+  {
+   "id": "art.crystal.time",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "The TIME crystal: a small blue crystal, no text."
+  },
+  {
+   "id": "art.compass.time",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "The Star Compass with the green crystal in the first socket, a blue crystal in the second, the third socket empty."
   }
  ]
 }

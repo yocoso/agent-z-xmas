@@ -2,6 +2,13 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic → UI · Chapter 6 playable
+
+- Chapter 6 (Mazatlán, TIME) plays from the call to Mission 6 complete. Script: `docs/chapters/ch06-script.md`; UI notes: [ch06 UI spec](ui/ch06-ui-spec.md); art: [ch06 art brief](art/ch06-art-brief.md).
+- New puzzle type `history-check` (6.1): the visit question from 5.1, then a sign and four notes marked Right / Wrong. Widget `HistoryCheck` in `src/ui/HistoryWidgets.tsx` and a "Chapter 6" section in `chapter.css`.
+- 6.2 reuses the 1.5 `Sequence` list. A wrong order now fails with reason `misplaced` and names the first wrong position; Chapter 1 has no beat for it, so it behaves as before.
+- Needed from UI: the old-town scene and close-ups, hotspot rects (placeholders now), and the Day 6 and Day 7 briefing blueprints.
+
 ## 2026-12-07 · UI → Logic · Chapter 5 narration and briefing
 
 - Added 40 offline Chapter 5 AAC clips using the established voices of HQ, NOVA, the Compass and NAVIGATOR. Fresh dialogue autoplays where permitted and can be replayed from the inline button. See [voice assignments](ui/ch01-voices.md).

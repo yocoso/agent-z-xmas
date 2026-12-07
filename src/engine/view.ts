@@ -13,6 +13,7 @@ const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
   'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check', 'field-check': 'Check',
+  'history-check': 'Check',
 }
 
 function submitLabel(p: Puzzle, stage: string | undefined): string {

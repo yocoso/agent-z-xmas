@@ -61,6 +61,7 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'grid-cipher') return s.flags.includes(`word:${id}`) ? 'followUp' : 'word'
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
   if (p?.type === 'field-check') return s.flags.includes(`visited:${id}`) ? 'label' : 'visit'
+  if (p?.type === 'history-check') return s.flags.includes(`visited:${id}`) ? 'check' : 'visit'
   if (p?.type === 'compass-repair') {
     if (s.flags.includes(`found:${id}`)) return 'ready'
     if (s.flags.includes(`diagnosed:${id}`)) return 'restore'
@@ -247,13 +248,14 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     const marks = (draft as Drafts['pin-deduction']).marks
     if (marks['0'] === 'out' && marks['9'] === 'out') next = fire(ch, next, `p.${p.id}.excluded-0-9`)
   }
-  const visit = p.type === 'field-check' && puzzleStage(ch, s, p.id) === 'visit' ? (draft as Drafts['field-check']).visit : null
-  if (p.type === 'field-check' && visit) {
+  const asks = p.type === 'field-check' || p.type === 'history-check'
+  const visit = asks && puzzleStage(ch, s, p.id) === 'visit' ? (draft as { visit: string | null }).visit : null
+  if (asks && visit) {
     const option = p.visit.options.find(o => o.id === visit)
-    // Going on moves to the map; "not yet" is cleared again so the question can be answered next time
+    // Going on moves to the next step; "not yet" is cleared again so the question can be answered next time
     next = option?.proceeds
       ? dropUnplayed({ ...next, flags: add(next.flags, `visited:${p.id}`) })
-      : { ...next, drafts: { ...next.drafts, [p.id]: { ...(draft as Drafts['field-check']), visit: null } } }
+      : { ...next, drafts: { ...next.drafts, [p.id]: { ...(draft as object), visit: null } } }
     if (option) next = fire(ch, next, `p.${p.id}.visit:${option.id}`)
   }
   if (p.type === 'graph-route') {

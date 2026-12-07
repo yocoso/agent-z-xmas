@@ -51,8 +51,8 @@
    "date": "2026-12-24",
    "title": "TIME: The City That Remembers",
    "context": "Mazatlán",
-   "status": "planned",
-   "briefing": "In the old town, find the place from the clue and check its history on the spot."
+   "status": "playable",
+   "briefing": "In the old town, find the old theatre and check NOVA's notes against the sign by the door. Tonight, tell the Star Compass what you found."
   },
   {
    "id": "day-07",
