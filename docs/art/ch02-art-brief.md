@@ -20,7 +20,9 @@
 | `hs.timeline` | 时间线展板 | 一块横向展板，留出空白放文字。 |
 | `hs.terminal` | 档案终端 | 一台立式触摸屏终端。 |
 | `hs.rules`、`hs.guide` | 两份文件 | 2.1 完成后才出现。可以画成终端旁的两个文件图标位置，或由 UI 以按钮叠在终端附近（不必画进图里）。 |
-| `hs.compass2` | 星盘 | 放在展台上或孩子的背包旁，外观沿用 [Star Compass 美术参考](star-compass.md)，黑屏状态。 |
+| `hs.project` | 项目简介 Project Voyager overview | 2.1 完成后出现在档案终端旁，和两份文件同一种画法。 |
+
+星盘不在展馆里（它一直在 Agent Z 的 Items 里），场景插图里不要画星盘。
 
 画好后把每个热点的 `rect` 填成百分比（目前是占位坐标）。
 
@@ -31,6 +33,7 @@
 | `art.shuttle` | 奋进号近景。 | 两句简介（数据里的 `lines`）。 |
 | `art.badges` | 徽章墙背景。徽章本身由 UI 画成可翻面的圆形卡片，图只做背景。 | 25 个飞行编号和年份。 |
 | `art.timeline` | 时间线展板背景。 | 4 个时间节点。 |
+| `art.project` | 档案文件卡（项目简介）。 | 四行文字，最后一句 "NAVIGATOR suggests. Humans decide." 要醒目。 |
 | `art.compass.on` | 星盘启动后：屏幕亮起，有一个方向箭头。和 `art.compass` 是同一件道具。 | BASIC MODE ON、船名、出发信息。 |
 
 ## 任务简报图

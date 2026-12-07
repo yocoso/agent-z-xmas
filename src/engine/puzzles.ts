@@ -107,7 +107,9 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
       const d = draft as Drafts['text-compare']
       if (stage === 'find') {
         const want = [...q.solution.changed].sort().join()
-        return [...d.selected].sort().join() === want ? { ok: true } : { ok: false, reason: 'find' }
+        if ([...d.selected].sort().join() === want) return { ok: true }
+        // A highlighted sentence that did not change gets its own answer; otherwise some changes are still missing
+        return { ok: false, reason: d.selected.some(i => !q.solution.changed.includes(i)) ? 'find-extra' : 'find' }
       }
       if (stage === 'decide') {
         const ok = q.solution.changed.every(i => d.table[i]?.before === q.solution.decide[i].before && d.table[i]?.after === q.solution.decide[i].after)

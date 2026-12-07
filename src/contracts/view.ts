@@ -104,7 +104,9 @@ export interface ViewModel {
     /** Paragraphs or timeline entries to draw as HTML (2.1 timeline). */
     lines?: string[]
     /** Cards to turn over one at a time with `flipCard` (2.1 badge wall). `back` is null until the card is turned. */
-    cards?: { front: string; back: string | null }[]
+    cards?: { front: string; back: string | null; note?: string | null }[]
+    /** Files on this close-up (the archive terminal). Tapping one sends `tapHotspot` with its id. */
+    files?: { id: string; label: string; about?: string; status: HotspotStatus; attention: boolean }[]
     /** Button such as "Take the binder"; send `takeFromCloseup`. */
     take?: { label: string }
   } | null
@@ -118,7 +120,7 @@ export interface ViewModel {
    * Chapter-end page: what happened today, what was found, the next mission. Null until the chapter ends and its
    * last lines have played, and again after the player closes it with `closeMilestone` (back to the room).
    */
-  milestone: { title: string; summary: string; evidence: { title: string; text: string; asset?: string }[]; nextMission: string } | null
+  milestone: { title: string; summary: string; evidence: { title: string; text: string; asset?: string }[]; nextMission: string; returnLabel?: string } | null
 }
 
 export interface JournalCard { id: string; title: string; text: string; asset?: string }

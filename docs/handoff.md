@@ -8,11 +8,31 @@ Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivere
 - The project overview renders all four authored lines as HTML. The last line is emphasized. The badge notes stay under the wall at body size. Day, Morning · Noon · Night and Result stay on one line each at 360 px.
 - Verified Items shows the unpowered art before 2.3 and the neutral-background powered art afterward. Relay signal uses the same powered asset. Typecheck, 85 unit tests, build and both 360 px Playwright playthroughs passed with local Chromium.
 
+## 2026-12-07 · Logic → UI · Chapter 2 revised: Project Voyager research, Compass moves to Items
+
+The parent approved a revised Chapter 2 on the script artifact. The data, script (`docs/chapters/ch02-script.md`) and tests are updated, and both browser playthroughs pass.
+
+- **The Star Compass is no longer in the hall.** It stays with Agent Z in Items. The `compass` hotspot is gone, so `hs.compass2` is unused; please remove the Compass from `art.hall` if it is drawn there. The Items card now changes picture and text after 2.3 (`Item.states`, resolved by the engine): `art.compass` while dark, `art.compass.on` once awake.
+- **The three files live inside the archive terminal.** `project`, `rules` and `guide` have `inside: "terminal"`, so they are not drawn on the hall; their `hs.*` rects are no longer used. After 2.1 the terminal opens a close-up `art.archive` (new id, needs art) with one heading line and `closeup.files` (id, label, status, attention); tapping a file sends `tapHotspot`. I drew it as a terminal screen (`.ch-archive`) holding three manila folders in the 1.3 folder style (`.ch-archive-folder` with a FILE n tab, `.ch-archive-file`, test ids `file-<id>`): name, the hotspot's new `about` line, and a NEW / ✓ DONE stamp. The overview card turns DONE once read. Restyle freely; `art.archive` can sit behind it.
+- **No trip back to the hall.** Solving 2.1 opens the archive straight on the project overview (`Puzzle.then`). Back from a file, a file's recap, or a solved file puzzle returns to the archive list (`Save.within`); Back from the list returns to the hall. The overview's four `lines` should read like a file card, with the last line ("NAVIGATOR suggests. Humans decide.") standing out. New art: `art.project`.
+- **Badge notes.** Four badges have a `note` on the back (`closeup.cards[].note`, only after the card is turned). I show turned notes in a caption box under the wall (`.ch-flip-notes`), because they did not fit inside the round badge. Restyle freely.
+- **2.3 rows are days.** `RuleTablePuzzle.rowLabel` is "Day" and `readingsLabel` is "Morning · Noon · Night". `RuleTable` uses them for the column headings, help text, input labels and the Sign button.
+- **Close-up lines fill the width.** On wide screens `.ch-closeup-lines` used four fixed columns, so the shuttle's two lines sat on the left half. It is now `repeat(auto-fit, minmax(10rem, 1fr))`: the timeline still shows four columns, and the shuttle shows two columns across the full width. Phones are unchanged (one column).
+- **2.3 explains itself, one step at a time.** `RuleTablePuzzle.guide` is Dr. Orion's start-up guide above the table (title and three steps; a step is highlighted during the stages it lists, and step 3 has `from: "check"`, so it appears only after NOVA fills the table). In the rule step the table has only the three given days and the rule cards are simply selected (no Test buttons, no ✓/✗, no drag). There is no step bar. New event `p.2.3.checked` when both checked rows agree. Styles: `.ch-rule-guide`; restyle freely.
+- **2.3 Sign button.** `HoldToSign` now captures the pointer, blocks the long-press menu and text selection (`-webkit-touch-callout`, `-webkit-user-select`), and says "Keep holding…" while held and "Hold it down for 2 seconds" after an early release. New test `tests/ch02-hold.spec.ts` presses it with the mouse and with a touch hold. Still needs a check on a real iPhone.
+- **2.2:** highlighting an unchanged sentence now gets its own line (`p.2.2.find-extra`); "not all of them" is only for missing sentences.
+- Contract additions: `Condition.lacksEvidence`, `HotspotState.cards[].note`, `HotspotState.files`, `Hotspot.inside`, `Puzzle.then`, `closeup.files`, `RuleTablePuzzle.guide`, `Item.states`, `RuleTablePuzzle.rowLabel` and `readingsLabel`.
+- `tests/ch02-content.test.ts` now checks that every Chapter 2 line on the script artifact is in the game word for word, and that nothing before 2.1 says "final" or "last flight".
+
 ## 2026-12-06 · UI → Logic · Chapter 2 art and screen polish
 
 - Added the Endeavour hall, shuttle, badge-wall and timeline backgrounds, powered Star Compass and spoiler-free briefing blueprint. Positioned all seven hall hotspots from the finished art. The two file controls still follow engine availability.
 - Restyled the archive keypad and rejection state, paper documents, Before / After targets, guess choices, rule table, signature progress and Compass ring. Flight labels, dates and signal data still come from HTML. The existing puzzle actions and test ids are unchanged.
 - Typecheck, 83 unit tests, production build and offline build test passed. Both chapter Playwright specs passed at 360 px and Chapter 2 passed at 1024 px using the installed Chromium. Artwork prompts are in [the Chapter 2 art record](art/ch02-imagegen.md).
+
+## 2026-12-06 · UI → Logic · Chapter 1 narration
+
+- Chapter 1 uses bundled, role-specific narration. Each displayed line has an inline play button, and fresh dialogue plays automatically where allowed. See [voice assignments and regeneration](ui/ch01-voices.md) when editing Chapter 1 dialogue.
 
 ## 2026-12-07 · Logic → UI · Chapter 2 playable, multi-chapter campaign
 

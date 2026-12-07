@@ -22,6 +22,7 @@ export function holds(c: Condition | undefined, s: Save): boolean {
   if ('solved' in c) return s.solved.includes(c.solved)
   if ('notSolved' in c) return !s.solved.includes(c.notSolved)
   if ('hasEvidence' in c) return s.evidence.includes(c.hasEvidence)
+  if ('lacksEvidence' in c) return !s.evidence.includes(c.lacksEvidence)
   if ('hasItem' in c) return s.items.includes(c.hasItem)
   if ('lacksItem' in c) return !s.items.includes(c.lacksItem)
   if ('flag' in c) return s.flags.includes(c.flag)
@@ -162,7 +163,20 @@ function announceUnlocks(ch: Chapter, s: Save): Save {
 
 /** Back in the room from a puzzle or close-up: drop that screen's unplayed lines and say what to do next. */
 function backToRoom(ch: Chapter, s: Save): Save {
+  if (s.within) return showCloseup(ch, { ...leaveScreen(s), within: null, review: null, openPuzzle: null }, s.within)
   return nextStep(ch, leaveScreen(s))
+}
+
+/** Open a hotspot's close-up without the usual tap (Back from a file, or the hotspot a solved puzzle opens next). */
+function showCloseup(ch: Chapter, s: Save, id: string): Save {
+  const h = allHotspots(ch).find(x => x.id === id)
+  if (!h) return s
+  const { state, index } = hotspotState(h, s)
+  if (!state.closeup) return s
+  let next: Save = { ...s, closeup: { hotspot: h.id, asset: state.closeup, flipped: false }, within: h.inside ?? null }
+  const key = `${h.id}#${index}`
+  if (!next.openedStates.includes(key)) next = grant(ch, { ...next, openedStates: add(next.openedStates, key) }, state.reward, false)
+  return next
 }
 
 function openPuzzle(ch: Chapter, s: Save, id: string): Save {
@@ -179,6 +193,8 @@ function solve(ch: Chapter, s: Save, p: Puzzle): Save {
   next = fire(ch, next, `puzzle.solved:${p.id}`)
   const follow = p.next === 'scene' ? undefined : p.next.find(n => holds(n.when, next))
   next = follow ? openPuzzle(ch, { ...next, openPuzzle: null }, follow.puzzle) : { ...next, openPuzzle: null }
+  if (!follow && p.then) next = fire(ch, showCloseup(ch, next, p.then.open), `hotspot.tap:${p.then.open}`)
+  else if (!follow && next.within) next = showCloseup(ch, { ...next, within: null }, next.within)
   if (ch.puzzles.every(x => next.solved.includes(x.id))) next = { ...next, milestone: true }
   return announceUnlocks(ch, next)
 }
@@ -222,6 +238,9 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
       // Only when the player has typed as many digits as the answer has, and the value just changed
       if (typed !== (before?.checks[r] ?? '') && typed.length >= want.length && typed !== want) next = fire(ch, next, `p.${p.id}.check-wrong`)
     }
+    // Every checked row now agrees with NOVA (and did not before): time to sign
+    const agree = (x: Drafts['rule-table'] | undefined) => p.checkRows.every(r => (x?.checks[r] ?? '') === String(applyRule(p.solution.rule, p.rows[r])))
+    if (agree(d) && !agree(before)) next = fire(ch, next, `p.${p.id}.checked`)
   }
   return next
 }
@@ -385,7 +404,7 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       if (!h) return s
       const { state, index } = hotspotState(h, s)
       if (state.status === 'hidden') return s
-      let next: Save = leaveScreen({ ...s, review: null, seenHotspots: h.id === 'summary' ? s.seenHotspots : add(s.seenHotspots, h.id) })
+      let next: Save = leaveScreen({ ...s, review: null, within: h.inside ?? null, seenHotspots: h.id === 'summary' ? s.seenHotspots : add(s.seenHotspots, h.id) })
       const key = `${h.id}#${index}`
       if (!next.openedStates.includes(key)) next = grant(ch, { ...next, openedStates: add(next.openedStates, key) }, state.reward, false)
       next = fire(ch, next, `hotspot.tap:${h.id}`)
@@ -429,7 +448,7 @@ function apply(ch: Chapter, s: Save, a: Action): Save {
       return announceUnlocks(ch, fire(ch, next, `closeup.take:${h.id}`))
     }
     case 'back':
-      if (s.review) return { ...s, review: null }
+      if (s.review) return s.within ? backToRoom(ch, { ...s, review: null }) : { ...s, review: null }
       if (s.closeup) return backToRoom(ch, { ...s, closeup: null })
       if (s.openPuzzle) return backToRoom(ch, { ...s, openPuzzle: null })
       return s

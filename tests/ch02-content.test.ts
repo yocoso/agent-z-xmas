@@ -1,6 +1,7 @@
 /**
  * Chapter 2 content proofs: every reference resolves, and every puzzle has exactly the answer the script says.
  */
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import raw from '../content/ch02/chapter.json'
 import registry from '../content/assets.json'
@@ -17,6 +18,7 @@ function refs(c: Condition | undefined, out: { puzzles: string[]; evidence: stri
   if ('solved' in c) out.puzzles.push(c.solved)
   if ('notSolved' in c) out.puzzles.push(c.notSolved)
   if ('hasEvidence' in c) out.evidence.push(c.hasEvidence)
+  if ('lacksEvidence' in c) out.evidence.push(c.lacksEvidence)
   if ('hasItem' in c) out.items.push(c.hasItem)
   if ('lacksItem' in c) out.items.push(c.lacksItem)
   if ('all' in c) c.all.forEach(x => refs(x, out))
@@ -95,16 +97,19 @@ describe('chapter 2 content: answers', () => {
     expect(years).not.toEqual([...years].sort((a, b) => a - b))
   })
 
-  it('2.2 the changed sentences are exactly the ones that differ, and each moves the decision to NAVIGATOR', () => {
+  it('2.2 the changed sentences are exactly the ones that differ, and after each one people can no longer decide', () => {
     const p = puzzle<TextComparePuzzle>('2.2')
     expect(p.current).toHaveLength(p.original.length)
     const differ = p.current.map((s, i) => (s !== p.original[i] ? i : -1)).filter(i => i >= 0)
     expect([...p.solution.changed].sort()).toEqual(differ)
     for (const i of p.solution.changed) {
-      expect(p.solution.decide[i]).toEqual({ before: 'Humans', after: 'NAVIGATOR' })
+      expect(p.solution.decide[i]).toEqual({ before: 'Yes', after: 'No' })
       expect(p.current[i]).toMatch(/NAVIGATOR/)
     }
-    expect(p.labels).toEqual(['Humans', 'NAVIGATOR'])
+    expect(p.labels).toEqual(['Yes', 'No'])
+    expect(p.question).toBe('Could people decide?')
+    // NAVIGATOR is not offered as a suspect in Chapter 2; the hidden name is revealed in Chapter 9
+    expect(p.guess.options.map(o => o.id)).toEqual(['team', 'outside', 'unsure'])
     // The log rule is deliberately unchanged (Chapter 9 relies on it)
     expect(p.current[4]).toBe(p.original[4])
   })
@@ -120,5 +125,29 @@ describe('chapter 2 content: answers', () => {
     const decoy = given.map((row, i) => applyRule('max-minus-first', row) === truth[i])
     expect(decoy).toEqual([true, false, true])
     expect(p.checkRows.map(r => applyRule(p.solution.rule, p.rows[r]))).toEqual([139, 142])
+  })
+})
+
+describe('chapter 2 content: matches the approved script', () => {
+  // The parent approves dialogue on the script artifact (docs/game-script.html). Every Chapter 2 line written there
+  // must be in the game, word for word and with the same speaker.
+  const page = readFileSync(new URL('../docs/game-script.html', import.meta.url), 'utf8')
+  const nvStart = page.indexOf('const NV=') + 'const NV='.length
+  const nv = JSON.parse(page.slice(nvStart, page.indexOf(';\n', nvStart))) as Record<string, [string, string[][]][]>
+  const chStart = page.indexOf('{"n": 2, "date"')
+  const opening = JSON.parse(page.slice(chStart, page.indexOf(',\n{n:3', chStart))).lines as string[][]
+  const game = new Set([...ch.beats.flatMap(b => b.lines), ...ch.nextSteps.map(n => n.line)].map(l => `${l.speaker}|${l.text}`))
+
+  it('has every line from the script artifact', () => {
+    const script = [...opening, ...Object.entries(nv).filter(([id]) => id.startsWith('2.')).flatMap(([, stages]) => stages.flatMap(([, lines]) => lines))]
+    expect(script.length).toBeGreaterThan(30)
+    expect(script.filter(([speaker, text]) => !game.has(`${speaker}|${text}`))).toEqual([])
+  })
+
+  it('never says "last" or "final" before 2.1 is solved', () => {
+    // Beats that can play before 2.1 is solved: the call, the hall, the objects and 2.1 itself
+    const early = ch.beats.filter(b => /^(chapter\.start|scene\.enter|hotspot\.tap:(shuttle|timeline|badges)|puzzle\.open:2\.1|p\.2\.1\.)/.test(b.event))
+    expect(early.length).toBeGreaterThan(5)
+    for (const l of early.flatMap(b => b.lines)) expect(l.text).not.toMatch(/\bfinal\b|\blast (flight|mission|one|time)\b/i)
   })
 })

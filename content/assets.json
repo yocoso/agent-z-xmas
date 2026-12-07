@@ -266,6 +266,13 @@
    "file": "src/assets/ch02/project.webp",
    "status": "needs-art",
    "note": "Project Voyager overview: an archive file card. The four lines are drawn by the UI."
+  },
+  {
+   "id": "art.archive",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "The archive terminal once it is open: a glowing screen with room for one heading line and a list of three file buttons, all drawn by the UI."
   }
  ]
 }

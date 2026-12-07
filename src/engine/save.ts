@@ -35,6 +35,8 @@ export interface Save {
   cardsTurned?: Record<string, number[]>
   /** Hotspot whose solved-puzzle recap is open. */
   review?: string | null
+  /** The close-up (e.g. the archive terminal) that the open file or puzzle came from; Back returns there. */
+  within?: string | null
   drafts: Record<string, unknown>
   hintsUsed: Record<string, number>
   fails: Record<string, number>

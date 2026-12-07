@@ -2,9 +2,9 @@
  * Turns a save into the ViewModel the UI renders (src/contracts/view.ts). Answers never leave this file:
  * puzzles are passed through `toPublic`, which drops `solution`, `hints`, `reward`, `next` and `requires`.
  */
-import type { Chapter, Puzzle } from '../contracts/chapter'
+import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
-import { findPuzzle, hotspotState, puzzleStage, ringing } from './game'
+import { findPuzzle, holds, hotspotState, puzzleStage, ringing } from './game'
 import { applyRule, canSubmit, emptyDraft } from './puzzles'
 import type { Save } from './save'
 
@@ -41,7 +41,9 @@ function context(ch: Chapter, s: Save, p: Puzzle): PuzzleContext {
     const filled = s.flags.includes(`filled:${p.id}`)
     const signed = s.flags.includes(`signed:${p.id}`)
     c.ruleTable = {
-      rows: p.rows.map((values, i) => {
+      // While the rule is being chosen only Dr. Orion's given days are on screen; once it is chosen, all 25 days
+      // appear with empty results for NOVA to fill
+      rows: p.rows.slice(0, c.stage === 'rule' ? p.given : p.rows.length).map((values, i) => {
         const checking = p.checkRows.includes(i)
         // Given rows always show; after NOVA fills, every row shows except the ones the player must check (until signed)
         const visible = i < p.given || (filled && (!checking || signed))
@@ -85,6 +87,12 @@ function reviewCard(ch: Chapter, s: Save): ViewModel['review'] {
   return items.length ? { title: h.label, items } : null
 }
 
+/** An item's picture and text as they stand now (the Compass changes once it wakes up). */
+function itemNow(item: Item, s: Save): { asset?: string; text: string } {
+  const state = item.states?.find(x => holds(x.when, s))
+  return state ? { asset: state.asset ?? item.asset, text: state.text } : { asset: item.asset, text: item.text }
+}
+
 function closeupCopy(ch: Chapter, s: Save, asset: string, flipped: boolean): { text?: string; grid?: string[][] } {
   const e = ch.evidence.find(x => x.asset === asset)
   if (e && flipped) return { text: (e.upgrades ?? []).filter(u => s.flags.includes(u.flag)).map(u => u.text).join(' ') || undefined }
@@ -92,7 +100,7 @@ function closeupCopy(ch: Chapter, s: Save, asset: string, flipped: boolean): { t
   const item = ch.items.find(x => x.asset === asset)
   const cipher = ch.puzzles.find(p => p.type === 'grid-cipher')
   if (item && cipher?.type === 'grid-cipher' && cipher.needsItem === item.id) return { text: item.text, grid: cipher.grid }
-  if (item) return { text: item.text }
+  if (item) return { text: itemNow(item, s).text }
   const lock = ch.puzzles.find(p => p.type === 'dial-lock')
   if (lock?.type === 'dial-lock' && asset.startsWith('art.safe')) return { text: lock.note }
   return {}
@@ -100,13 +108,14 @@ function closeupCopy(ch: Chapter, s: Save, asset: string, flipped: boolean): { t
 
 export function buildView(ch: Chapter, s: Save): ViewModel {
   const scene = ch.scenes.find(x => x.id === ch.startScene)!
-  const hotspots: HotspotView[] = scene.hotspots.map(h => {
+  const hotspotView = (h: Chapter['scenes'][number]['hotspots'][number]): HotspotView => {
     const { state, index } = hotspotState(h, s)
     return {
       id: h.id, label: h.label, status: state.status, asset: h.asset,
       attention: state.status === 'available' && !s.openedStates.includes(`${h.id}#${index}`),
     }
-  })
+  }
+  const hotspots = scene.hotspots.filter(h => !h.inside).map(hotspotView)
 
   const p = s.openPuzzle ? findPuzzle(ch, s.openPuzzle) : undefined
   const stage = p ? puzzleStage(ch, s, p.id) : undefined
@@ -122,9 +131,14 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
     if (state.lines) closeup.lines = [...state.lines]
     if (state.cards) {
       const turned = s.cardsTurned?.[h.id] ?? []
-      closeup.cards = state.cards.map((c, i) => ({ front: c.front, back: turned.includes(i) ? c.back : null }))
+      closeup.cards = state.cards.map((c, i) => turned.includes(i)
+        ? { front: c.front, back: c.back, ...(c.note ? { note: c.note } : {}) }
+        : { front: c.front, back: null })
     }
     if (state.take && !s.openedStates.includes(`${h.id}#${index}#take`)) closeup.take = { label: state.take.label }
+    if (state.files) closeup.files = state.files.map(id => scene.hotspots.find(x => x.id === id)).filter(x => x !== undefined)
+      .map(f => ({ ...hotspotView(f), about: f.about })).filter(f => f.status !== 'hidden')
+      .map(({ id, label, about, status, attention }) => ({ id, label, ...(about ? { about } : {}), status, attention }))
   }
 
   const d = s.dialogue
@@ -162,7 +176,7 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
     rewardCards: s.rewardCards,
     journal: {
       evidence: s.evidence.map(id => evidenceText(ch, s, id)),
-      items: s.items.map(id => ch.items.find(x => x.id === id)!).filter(Boolean).map(({ id, title, text, asset }) => ({ id, title, text, asset })),
+      items: s.items.map(id => ch.items.find(x => x.id === id)!).filter(Boolean).map(item => { const now = itemNow(item, s); return { id: item.id, title: item.title, text: now.text, asset: now.asset } }),
     },
     // The chapter-end page waits until the last lines (the final reveal) have been played
     milestone: s.milestone && !s.milestoneClosed && !line ? {
@@ -170,6 +184,7 @@ export function buildView(ch: Chapter, s: Save): ViewModel {
       summary: ch.ending.summary,
       evidence: ch.ending.keyEvidence.map(id => evidenceText(ch, s, id)).map(({ title, text, asset }) => ({ title, text, asset })),
       nextMission: ch.ending.nextMission,
+      ...(ch.ending.returnLabel ? { returnLabel: ch.ending.returnLabel } : {}),
     } : null,
   }
 }

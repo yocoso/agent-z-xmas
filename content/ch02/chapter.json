@@ -23,8 +23,8 @@
        "status": "available",
        "closeup": "art.shuttle",
        "lines": [
-        "Endeavour flew to space 25 times.",
-        "It is the youngest of NASA's space shuttles."
+        "Endeavour flew to space 25 times, from 1992 to 2011.",
+        "It carried science tools, too: a radar that made a 3D map of Earth's land, and a detector that catches tiny particles flying through space."
        ]
       }
      ]
@@ -69,10 +69,6 @@
          "back": "1996"
         },
         {
-         "front": "STS-134",
-         "back": "2011"
-        },
-        {
          "front": "STS-100",
          "back": "2001"
         },
@@ -94,7 +90,8 @@
         },
         {
          "front": "STS-61",
-         "back": "1993"
+         "back": "1993",
+         "note": "Fixed the Hubble Space Telescope"
         },
         {
          "front": "STS-97",
@@ -110,7 +107,8 @@
         },
         {
          "front": "STS-99",
-         "back": "2000"
+         "back": "2000",
+         "note": "Mapped Earth's land in 3D with radar"
         },
         {
          "front": "STS-49",
@@ -138,7 +136,13 @@
         },
         {
          "front": "STS-88",
-         "back": "1998"
+         "back": "1998",
+         "note": "Joined the first two parts of the space station"
+        },
+        {
+         "front": "STS-134",
+         "back": "2011",
+         "note": "Took a particle detector to the space station"
         },
         {
          "front": "STS-72",
@@ -174,8 +178,14 @@
         "solved": "2.1"
        },
        "status": "done",
-       "review": [
-        "2.1"
+       "closeup": "art.archive",
+       "lines": [
+        "Endeavour's last flight: STS-134. It opened Project Voyager's archive."
+       ],
+       "files": [
+        "project",
+        "rules",
+        "guide"
        ]
       },
       {
@@ -185,9 +195,54 @@
      ]
     },
     {
+     "id": "project",
+     "label": "Project Voyager overview",
+     "asset": "hs.project",
+     "inside": "terminal",
+     "about": "What Dr. Orion's team was building",
+     "states": [
+      {
+       "when": {
+        "hasEvidence": "ev.project"
+       },
+       "status": "done",
+       "closeup": "art.project",
+       "lines": [
+        "PROJECT VOYAGER · Started 2018 · Team lead: Dr. Orion",
+        "Goal: build NAVIGATOR, an AI that helps people get ready for disasters, like floods, wildfires and big storms.",
+        "NAVIGATOR learns from maps of the Earth, weather data, and particle detectors in space.",
+        "NAVIGATOR suggests. Humans decide."
+       ]
+      },
+      {
+       "when": {
+        "solved": "2.1"
+       },
+       "status": "available",
+       "closeup": "art.project",
+       "lines": [
+        "PROJECT VOYAGER · Started 2018 · Team lead: Dr. Orion",
+        "Goal: build NAVIGATOR, an AI that helps people get ready for disasters, like floods, wildfires and big storms.",
+        "NAVIGATOR learns from maps of the Earth, weather data, and particle detectors in space.",
+        "NAVIGATOR suggests. Humans decide."
+       ],
+       "reward": {
+        "evidence": [
+         "ev.project"
+        ]
+       }
+      },
+      {
+       "status": "hidden"
+      }
+     ]
+    },
+    {
      "id": "rules",
      "label": "Rule documents",
      "asset": "hs.rules",
+     "inside": "terminal",
+     "about": "The old rules and the new rules",
      "states": [
       {
        "when": {
@@ -200,7 +255,14 @@
       },
       {
        "when": {
-        "solved": "2.1"
+        "all": [
+         {
+          "solved": "2.1"
+         },
+         {
+          "hasEvidence": "ev.project"
+         }
+        ]
        },
        "status": "available",
        "puzzle": "2.2"
@@ -214,6 +276,8 @@
      "id": "guide",
      "label": "Compass start-up guide",
      "asset": "hs.guide",
+     "inside": "terminal",
+     "about": "How to wake up your Star Compass",
      "states": [
       {
        "when": {
@@ -226,36 +290,20 @@
       },
       {
        "when": {
-        "solved": "2.1"
+        "all": [
+         {
+          "solved": "2.1"
+         },
+         {
+          "hasEvidence": "ev.project"
+         }
+        ]
        },
        "status": "available",
        "puzzle": "2.3"
       },
       {
        "status": "hidden"
-      }
-     ]
-    },
-    {
-     "id": "compass",
-     "label": "Star Compass",
-     "asset": "hs.compass2",
-     "states": [
-      {
-       "when": {
-        "solved": "2.3"
-       },
-       "status": "available",
-       "closeup": "art.compass.on",
-       "lines": [
-        "BASIC MODE ON",
-        "RELAY SIGNAL: VOYAGER OF THE SEAS",
-        "DEPARTS LOS ANGELES 12/21 · ROUTE: 3 STOPS",
-        "Arrow: port of Los Angeles"
-       ]
-      },
-      {
-       "status": "locked"
       }
      ]
     }
@@ -267,7 +315,7 @@
    "id": "2.1",
    "type": "code-entry",
    "title": "Find the Flight Record",
-   "minutes": 10,
+   "minutes": 12,
    "modes": [
     "look"
    ],
@@ -277,13 +325,13 @@
    "requires": {
     "all": []
    },
-   "goal": "Find the number of the flight that holds Dr. Orion's plans.",
+   "goal": "Find the flight record that holds the P-12 Voyager plans.",
    "hints": [
-    "What did NOVA say happened to Endeavour after the plans were stored?",
-    "You need Endeavour's very last flight. Which year was that? The timeline knows.",
-    "Find the year on the timeline, then turn over badges until you find a flight from that year."
+    "What did NOVA say Endeavour did after that mission?",
+    "So which flight came right before Endeavour moved to the museum? The timeline knows the year.",
+    "Find that year on the timeline, then turn over badges until you find a flight from that year."
    ],
-   "recap": "Endeavour's last flight: STS-134.",
+   "recap": "Endeavour's last flight: STS-134. It opened Project Voyager's archive.",
    "reward": {
     "evidence": [
      "ev.flight"
@@ -321,6 +369,9 @@
    ],
    "solution": {
     "code": "134"
+   },
+   "then": {
+    "open": "project"
    }
   },
   {
@@ -337,13 +388,13 @@
    "requires": {
     "solved": "2.1"
    },
-   "goal": "Find every sentence that was changed, and work out who it gives the decision to.",
+   "goal": "Find every sentence that was changed, and work out if people can still decide.",
    "hints": [
     "Read both versions slowly, one sentence at a time.",
     "Look for new words, like \"unless\" or \"when NAVIGATOR decides\".",
-    "For each changed sentence, ask: before the change, who decided? And after?"
+    "For each changed sentence, ask: before the change, could people decide? And after?"
    ],
-   "recap": "Three rules were changed. Each change gives the decision to NAVIGATOR.",
+   "recap": "Three rules were changed on December 2 by someone who hid their name. After each change, people can't decide anymore.",
    "reward": {
     "evidence": [
      "ev.rules"
@@ -366,10 +417,15 @@
     "Record every change in a log that NAVIGATOR cannot edit.",
     "Share information when NAVIGATOR decides it is helpful."
    ],
+   "bylines": {
+    "original": "Written by Dr. Orion's team · 2018",
+    "current": "Last changed: Dec 2 · Changed by: ██████"
+   },
    "labels": [
-    "Humans",
-    "NAVIGATOR"
+    "Yes",
+    "No"
    ],
+   "question": "Could people decide?",
    "guess": {
     "prompt": "Who changed the rules, and why?",
     "options": [
@@ -378,12 +434,8 @@
       "label": "Someone on the team"
      },
      {
-      "id": "navigator",
-      "label": "NAVIGATOR itself"
-     },
-     {
       "id": "outside",
-      "label": "Someone outside"
+      "label": "Someone outside the team"
      },
      {
       "id": "unsure",
@@ -399,16 +451,16 @@
     ],
     "decide": {
      "1": {
-      "before": "Humans",
-      "after": "NAVIGATOR"
+      "before": "Yes",
+      "after": "No"
      },
      "2": {
-      "before": "Humans",
-      "after": "NAVIGATOR"
+      "before": "Yes",
+      "after": "No"
      },
      "5": {
-      "before": "Humans",
-      "after": "NAVIGATOR"
+      "before": "Yes",
+      "after": "No"
      }
     }
    }
@@ -429,11 +481,11 @@
    },
    "goal": "Find Dr. Orion's rule, let NOVA do the hard work, check it, and wake up the Star Compass.",
    "hints": [
-    "Try each rule card on all three of Dr. Orion's rows, not just one.",
-    "One rule works on rows 1 and 3 but not row 2. A rule only counts if it works on every row.",
-    "Work out rows 7 and 19 yourself with the rule you chose, then compare with NOVA."
+    "Try each rule card on all three of Dr. Orion's days, not just one.",
+    "One rule works on days 1 and 3 but not day 2. A rule only counts if it works on every day.",
+    "Work out days 7 and 19 yourself with the rule you chose, then compare with NOVA."
    ],
-   "recap": "Rule: biggest minus smallest. The Compass is awake and points to Voyager of the Seas.",
+   "recap": "Rule: biggest minus smallest (how much the readings jumped each day). The Compass is awake and points to Voyager of the Seas.",
    "reward": {
     "evidence": [
      "ev.signal"
@@ -592,6 +644,30 @@
    ],
    "solution": {
     "rule": "range"
+   },
+   "rowLabel": "Day",
+   "readingsLabel": "Morning · Noon · Night",
+   "guide": {
+    "title": "STAR COMPASS · START-UP GUIDE",
+    "steps": [
+     {
+      "text": "To wake up, the Compass needs a master key: 25 numbers, one for each day.",
+      "stages": []
+     },
+     {
+      "text": "The numbers come from our particle detector. It takes three readings every day: morning, noon and night. Use my rule to turn each day's three readings into one number. I did days 1 to 3. Only our team has these readings, so nobody else can make the key.",
+      "stages": [
+       "rule"
+      ]
+     },
+     {
+      "text": "The Compass only accepts a key that a person has checked. Check two days yourself, then sign.",
+      "stages": [
+       "check"
+      ],
+      "from": "check"
+     }
+    ]
    }
   }
  ],
@@ -605,12 +681,17 @@
   {
    "id": "ev.flight",
    "title": "Flight record STS-134",
-   "text": "Endeavour's last flight, in 2011. Dr. Orion's archive was stored with its records."
+   "text": "Endeavour's last flight, in 2011. It took a particle detector to the space station. Dr. Orion's archive was stored with its record."
+  },
+  {
+   "id": "ev.project",
+   "title": "Project Voyager file",
+   "text": "Project Voyager started in 2018, led by Dr. Orion. It was building NAVIGATOR, an AI that helps people get ready for disasters. NAVIGATOR suggests. Humans decide."
   },
   {
    "id": "ev.rules",
    "title": "Changed rules",
-   "text": "Three of NAVIGATOR's rules were changed. Each change gives the decision to NAVIGATOR."
+   "text": "Three of NAVIGATOR's rules were changed on December 2. After each change, people can't decide anymore. Whoever changed them hid their name."
   },
   {
    "id": "ev.signal",
@@ -624,7 +705,16 @@
    "id": "compass",
    "title": "Star Compass",
    "asset": "art.compass",
-   "text": "Dr. Orion's brass instrument, with three empty sockets."
+   "text": "Dr. Orion's brass instrument, with three empty sockets. It's dark. It won't wake up yet.",
+   "states": [
+    {
+     "when": {
+      "solved": "2.3"
+     },
+     "asset": "art.compass.on",
+     "text": "Basic mode is on. The arrow points to the port of Los Angeles."
+    }
+   ]
   }
  ],
  "beats": [
@@ -657,19 +747,19 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.2.2.hall.3",
+     "id": "l.2.hall.1",
      "speaker": "NOVA",
-     "text": "I'm here too! This whole hall is about Endeavour."
+     "text": "I'm here too! This whole hall is about Endeavour. Let's look around."
     },
     {
-     "id": "l.2.2.hall.4",
+     "id": "l.2.hall.2",
      "speaker": "NOVA",
-     "text": "Here's something I found in the archive. After the plans were stored, Endeavour never went to space again. It came here, to this museum, instead."
+     "text": "Here's something I found in the research network's notes. The plans are kept with one flight's record. After that mission, Endeavour never went to space again. It came here, to this museum."
     },
     {
-     "id": "l.2.2.hall.5",
+     "id": "l.2.hall.3",
      "speaker": "NOVA",
-     "text": "The archive terminal needs a flight number. Let's look around the hall."
+     "text": "So which flight was it? If you're at the museum, look around the real hall. If not, the timeline and the badge wall can tell us too."
     }
    ]
   },
@@ -679,9 +769,9 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.2.2.tap.shuttle.6",
+     "id": "l.2.tap.shuttle",
      "speaker": "NOVA",
-     "text": "This is Endeavour itself. It flew to space 25 times."
+     "text": "Endeavour carried science tools to space. Dr. Orion's project learned from data like this. Maybe that's why his files are kept here."
     }
    ]
   },
@@ -705,39 +795,25 @@
     {
      "id": "l.2.2.tap.badges.8",
      "speaker": "NOVA",
-     "text": "Every flight had its own badge. Tap one to turn it over."
+     "text": "Every flight had its own badge. Tap one to turn it over and see what year it flew."
     }
    ]
   },
   {
-   "id": "b.2.tap.compass",
-   "event": "hotspot.tap:compass",
-   "priority": "trigger",
+   "id": "b.2.tap.project",
+   "event": "hotspot.tap:project",
    "lines": [
     {
-     "id": "l.2.2.tap.compass.9",
+     "id": "l.2.project.1",
      "speaker": "NOVA",
-     "text": "It's dark. It won't wake up yet."
-    }
-   ],
-   "when": {
-    "notSolved": "2.3"
-   }
-  },
-  {
-   "id": "b.2.tap.compass.on",
-   "event": "hotspot.tap:compass",
-   "priority": "trigger",
-   "lines": [
+     "text": "So that's Project Voyager. They were building an AI called NAVIGATOR, to help people get ready for disasters."
+    },
     {
-     "id": "l.2.2.tap.compass.on.10",
+     "id": "l.2.project.3",
      "speaker": "NOVA",
-     "text": "The arrow still points at the port of Los Angeles. That's where the ship leaves from."
+     "text": "And look at the last line: NAVIGATOR suggests. Humans decide. Let's remember that."
     }
-   ],
-   "when": {
-    "solved": "2.3"
-   }
+   ]
   },
   {
    "id": "b.2.1.open",
@@ -783,14 +859,19 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.2.2.1.done.14",
+     "id": "l.2.1.done.1",
      "speaker": "NOVA",
      "text": "STS-134. The archive is opening!"
     },
     {
-     "id": "l.2.2.1.done.15",
+     "id": "l.2.1.done.2",
      "speaker": "NOVA",
-     "text": "Two files inside: Rule documents, and a Star Compass start-up guide."
+     "text": "STS-134 took a particle detector to the space station. Dr. Orion's project learned from data like that. I think that's why he kept his plans with this flight."
+    },
+    {
+     "id": "l.2.1.done.3",
+     "speaker": "NOVA",
+     "text": "The first file is an overview of Dr. Orion's project. Let's read it."
     }
    ]
   },
@@ -800,9 +881,14 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.2.2.2.open.16",
+     "id": "l.2.2.open.1",
      "speaker": "NOVA",
-     "text": "The archive has the original rules from 2018. And there's a key inside that opens the current version from Dr. Orion's computer."
+     "text": "These are NAVIGATOR's rules: the original from 2018, and the current version from Dr. Orion's computer."
+    },
+    {
+     "id": "l.2.2.open.hidden",
+     "speaker": "NOVA",
+     "text": "Someone changed the current version on December 2, and hid their name."
     },
     {
      "id": "l.2.2.2.open.17",
@@ -825,6 +911,19 @@
    "once": false
   },
   {
+   "id": "b.2.2.extra",
+   "event": "p.2.2.find-extra",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.2.extra",
+     "speaker": "NOVA",
+     "text": "Hmm, one of those didn't change. Compare it with the original again."
+    }
+   ],
+   "once": false
+  },
+  {
    "id": "b.2.2.found",
    "event": "p.2.2.found",
    "priority": "trigger",
@@ -837,7 +936,7 @@
     {
      "id": "l.2.2.2.found.20",
      "speaker": "NOVA",
-     "text": "Now let's look closer. Before each change, who made the decision? And after?"
+     "text": "Now let's look closer. Before each change, could people decide? And after?"
     }
    ]
   },
@@ -849,7 +948,7 @@
     {
      "id": "l.2.2.2.decide.21",
      "speaker": "NOVA",
-     "text": "Not quite. Read that sentence again: who gets to decide?"
+     "text": "Not quite. Read that sentence again: can people still decide?"
     }
    ],
    "once": false
@@ -862,12 +961,7 @@
     {
      "id": "l.2.2.2.decided.22",
      "speaker": "NOVA",
-     "text": "Every change gives the decision to NAVIGATOR."
-    },
-    {
-     "id": "l.2.2.2.decided.23",
-     "speaker": "NOVA",
-     "text": "Who would change rules like these? And why?"
+     "text": "After every change, people can't decide anymore. Who would change rules like these? And why?"
     }
    ]
   },
@@ -889,14 +983,19 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.2.2.3.open.25",
+     "id": "l.2.3.open.1",
      "speaker": "NOVA",
-     "text": "This guide says the Compass needs a master key: one number for each of these 25 readings. Dr. Orion did the first three, but he didn't write down how."
+     "text": "This is the start-up guide for your Star Compass. To wake up, it needs a master key: 25 numbers, one for each day."
     },
     {
-     "id": "l.2.2.3.open.26",
+     "id": "l.2.3.open.2",
      "speaker": "NOVA",
-     "text": "Drag a rule card onto one of his rows to test it. If you find his rule, I can do the other 22 in a blink."
+     "text": "The project's detector took three readings every day: morning, noon and night. Dr. Orion turned the first three days into numbers, but he didn't write down his rule."
+    },
+    {
+     "id": "l.2.3.open.3",
+     "speaker": "NOVA",
+     "text": "Which rule did he use? Try each rule on his three days in your head, then pick one."
     }
    ]
   },
@@ -908,7 +1007,7 @@
     {
      "id": "l.2.2.3.decoy.27",
      "speaker": "NOVA",
-     "text": "That rule doesn't work on row 2. Dr. Orion got 222."
+     "text": "That rule doesn't work on day 2. Dr. Orion got 222."
     }
    ],
    "once": false
@@ -921,7 +1020,7 @@
     {
      "id": "l.2.2.3.fail.28",
      "speaker": "NOVA",
-     "text": "That rule doesn't match Dr. Orion's rows."
+     "text": "That rule doesn't match Dr. Orion's days."
     }
    ],
    "once": false
@@ -934,7 +1033,7 @@
     {
      "id": "l.2.2.3.rule.29",
      "speaker": "NOVA",
-     "text": "That's his rule! Press the button and I'll do the other 22."
+     "text": "That's his rule! It shows how much the readings jumped each day. Press the button and I'll do the other 22."
     }
    ]
   },
@@ -946,12 +1045,12 @@
     {
      "id": "l.2.2.3.fill.30",
      "speaker": "NOVA",
-     "text": "Done! All 25 rows."
+     "text": "Done! All 25 days. Look at day 18: it jumped by 379. Something big happened that day."
     },
     {
      "id": "l.2.2.3.fill.31",
      "speaker": "COMPASS",
-     "text": "HUMAN CHECK REQUIRED. VERIFY ROWS 7 AND 19 BEFORE SIGNING."
+     "text": "HUMAN CHECK REQUIRED. VERIFY DAYS 7 AND 19 BEFORE SIGNING."
     }
    ]
   },
@@ -967,6 +1066,18 @@
     }
    ],
    "once": false
+  },
+  {
+   "id": "b.2.3.checked",
+   "event": "p.2.3.checked",
+   "priority": "feedback",
+   "lines": [
+    {
+     "id": "l.2.3.checked",
+     "speaker": "NOVA",
+     "text": "Both match! Now hold Sign. That tells the Compass a person checked the key, not just me."
+    }
+   ]
   },
   {
    "id": "b.2.3.signed",
@@ -1023,13 +1134,14 @@
  },
  "ending": {
   "milestone": "Mission 2 complete",
-  "summary": "You found Endeavour's last flight and opened Dr. Orion's archive. Someone changed NAVIGATOR's rules, and the Star Compass is awake. Its arrow points to a ship.",
+  "summary": "You found Endeavour's last flight and opened Dr. Orion's archive. Project Voyager was building NAVIGATOR, an AI to help people get ready for disasters. But someone changed its rules. Your Star Compass is awake, and its arrow points to a ship.",
   "keyEvidence": [
-   "ev.flight",
+   "ev.project",
    "ev.rules",
    "ev.signal"
   ],
-  "nextMission": "Tomorrow: board the ship and find the relay station the signal came from."
+  "nextMission": "Tomorrow: board the ship and find the relay station the signal came from.",
+  "returnLabel": "Back to the museum"
  },
  "nextSteps": [
   {
@@ -1056,7 +1168,7 @@
    "line": {
     "id": "l.2.next.flight",
     "speaker": "NOVA",
-    "text": "Let's find out which flight we need. The timeline and the badge wall might help."
+    "text": "Which flight record holds the P-12 Voyager plans? Remember, after that mission, Endeavour came straight here to the museum."
    }
   },
   {
@@ -1073,7 +1185,7 @@
    "line": {
     "id": "l.2.next.files",
     "speaker": "NOVA",
-    "text": "The archive is open. Two files are waiting for us."
+    "text": "Two more files are waiting in the archive."
    }
   },
   {

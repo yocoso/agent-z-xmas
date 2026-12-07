@@ -92,7 +92,9 @@ export function TextCompare({ view, onDraft }: Base) {
   </div>
 
   if (stage === 'decide') return <div className="ch-stack ch-decide">
-    <p className="ch-ev-help">For each change: who decided before, and who decides after? Drag a tag into a box, or tap a box and then a tag.</p>
+    <p className="ch-ev-help">{puzzle.question
+      ? <>For each change, answer before and after: <strong>{puzzle.question}</strong> Drag a tag into a box, or tap a box and then a tag.</>
+      : 'For each change: who decided before, and who decides after? Drag a tag into a box, or tap a box and then a tag.'}</p>
     <table className="ch-decide-table">
       <thead><tr><th>Changed sentence</th><th>Before</th><th>After</th></tr></thead>
       <tbody>{(view.context.changed ?? []).map(i => <tr key={i}>
@@ -119,8 +121,10 @@ export function TextCompare({ view, onDraft }: Base) {
   const toggle = (i: number) => onDraft({ ...draft, selected: draft.selected.includes(i) ? draft.selected.filter(x => x !== i) : [...draft.selected, i] })
   return <div className="ch-docs">
     <article className="ch-doc"><h3>Original version <small>2018</small></h3>
+      {puzzle.bylines?.original && <p className="ch-doc-byline">{puzzle.bylines.original}</p>}
       <p>{puzzle.original.map((sentence, i) => <span key={i}>{sentence} </span>)}</p></article>
     <article className="ch-doc ch-doc-current"><h3>Current version <small>2026</small></h3>
+      {puzzle.bylines?.current && <p className="ch-doc-byline">{puzzle.bylines.current}</p>}
       <p className="ch-ev-help">Tap every sentence that was changed.</p>
       <p>{puzzle.current.map((sentence, i) => <button key={i} type="button" data-testid={`sentence-${i}`}
         className={draft.selected.includes(i) ? 'ch-sentence ch-sentence-on' : 'ch-sentence'} aria-pressed={draft.selected.includes(i)}
@@ -135,45 +139,32 @@ export function RuleTable({ view, onDraft, onEvent, onSubmit }: Base) {
   const draft = view.draft as Drafts['rule-table']
   const table = view.context.ruleTable!
   const stage = view.context.stage
-  const drop = useDrop<string>((rule, row) => test(rule, Number(row)))
-  function test(rule: string, row: number) {
-    if (row >= puzzle.given) return
-    if (draft.trials.some(t => t.rule === rule && t.row === row)) return onDraft({ ...draft, rule })
-    onDraft({ ...draft, rule, trials: [...draft.trials, { rule, row }] })
-  }
-  const label = (id: string) => puzzle.rules.find(r => r.id === id)?.label ?? id
+  const unit = puzzle.rowLabel ?? 'Row'
+  const units = unit.toLowerCase() + 's'
+
+  const order = ['rule', 'fill', 'check', 'tune']
 
   if (stage === 'tune') return <CompassRing onLock={() => onEvent(`p.${puzzle.id}.lock`)} />
 
   return <div className="ch-stack ch-rule">
-    {stage === 'rule' && <>
-      <p className="ch-ev-help">Drag a rule card onto one of Dr. Orion's rows (1–3) to test it, or tap a card and then a row. Then press Use this rule.</p>
-      <div className="ch-rule-cards" role="group" aria-label="Rule cards">
-        {puzzle.rules.map(r => <button key={r.id} data-testid={`rule-${r.id}`} className="ch-rule-card" aria-pressed={draft.rule === r.id}
-          {...drop.handlers(r.id, r.label)} onClick={() => { if (!drop.consumeDrag()) onDraft({ ...draft, rule: r.id }) }}>{r.label}</button>)}
-      </div>
-    </>}
+    {puzzle.guide && <section className="ch-rule-guide" aria-label={puzzle.guide.title}>
+      <h3>{puzzle.guide.title}</h3>
+      {/* Steps with `from` stay hidden until that stage (the person check appears after NOVA fills the table) */}
+      <ol>{puzzle.guide.steps.filter(x => !x.from || order.indexOf(stage ?? '') >= order.indexOf(x.from)).map(x =>
+        <li key={x.text} className={stage && x.stages.includes(stage) ? 'ch-rule-guide-now' : undefined}>{x.text}</li>)}</ol>
+    </section>}
     {stage === 'fill' && <button className="primary ch-rule-fill" data-testid="ask-nova" onClick={() => onEvent(`p.${puzzle.id}.fill`)}>Ask NOVA to fill the rest</button>}
     <div className="ch-rule-scroll">
       <table className="ch-rule-table">
-        <thead><tr><th>#</th><th>Readings</th><th>Result</th></tr></thead>
+        <thead><tr><th>{unit}</th><th>{puzzle.readingsLabel ?? 'Readings'}</th><th>Result</th></tr></thead>
         <tbody>{table.rows.map((row, i) => {
           const given = i < puzzle.given
-          const trials = table.trials.filter(t => t.row === i)
           const checking = row.check !== undefined
-          return <tr key={i} className={given ? 'ch-rule-given' : checking ? 'ch-rule-checkrow' : undefined}
-            {...(given && stage === 'rule' ? { 'data-drop': String(i) } : {})}>
+          return <tr key={i} className={given ? 'ch-rule-given' : checking ? 'ch-rule-checkrow' : undefined}>
             <th>{i + 1}</th>
-            <td>{row.values.join(' · ')}
-              {given && stage === 'rule' && <>
-                <button className={`ch-rule-test${drop.over === String(i) ? ' ch-rule-test-on' : ''}`} data-testid={`test-row-${i}`}
-                  disabled={!draft.rule} onClick={() => draft.rule && test(draft.rule, i)}>Test {draft.rule ? `“${label(draft.rule)}”` : 'a card'} here</button>
-                {trials.length > 0 && <ul className="ch-rule-trials">{trials.map(t =>
-                  <li key={t.rule} className={t.ok ? 'ch-trial-ok' : 'ch-trial-no'}>{label(t.rule)}: {t.value} {t.ok ? '✓' : '✗'}</li>)}</ul>}
-              </>}
-            </td>
+            <td>{row.values.join(' · ')}</td>
             <td>{checking
-              ? <input aria-label={`Row ${i + 1} result`} data-testid={`check-${i}`} inputMode="numeric" maxLength={4}
+              ? <input aria-label={`${unit} ${i + 1} result`} data-testid={`check-${i}`} inputMode="numeric" maxLength={4}
                   aria-invalid={row.check === 'wrong' || undefined}
                   className={row.check === 'ok' ? 'ch-check-ok' : row.check === 'wrong' ? 'ch-check-wrong' : undefined}
                   value={draft.checks[i] ?? ''} onChange={e => onDraft({ ...draft, checks: { ...draft.checks, [i]: e.target.value.replace(/\D/g, '') } })} />
@@ -182,31 +173,51 @@ export function RuleTable({ view, onDraft, onEvent, onSubmit }: Base) {
         })}</tbody>
       </table>
     </div>
-    {stage === 'check' && <HoldToSign enabled={view.submit.enabled} onSign={onSubmit} />}
-    {drop.layer}
+    {stage === 'rule' && <>
+      <p className="ch-ev-help">Which rule turns each {unit.toLowerCase()}'s three readings into Dr. Orion's number? Pick one, then press Use this rule.</p>
+      <div className="ch-rule-cards" role="group" aria-label="Rule cards">
+        {puzzle.rules.map(r => <button key={r.id} data-testid={`rule-${r.id}`} className="ch-rule-card" aria-pressed={draft.rule === r.id}
+          onClick={() => onDraft({ ...draft, rule: r.id })}>{r.label}</button>)}
+      </div>
+    </>}
+    {stage === 'check' && <HoldToSign enabled={view.submit.enabled} onSign={onSubmit}
+      waiting={`Check ${units} ${puzzle.checkRows.map(r => r + 1).join(' and ')} to sign`} />}
   </div>
 }
 
 /** Hold the button for two seconds to sign (2.3). Lights up only when the checked rows agree. */
-function HoldToSign({ enabled, onSign }: { enabled: boolean; onSign: () => void }) {
+function HoldToSign({ enabled, onSign, waiting }: { enabled: boolean; onSign: () => void; waiting: string }) {
   const [held, setHeld] = useState(0)
+  const [early, setEarly] = useState(false)
   const timer = useRef<number>()
-  const start = () => {
+  const done = useRef(false)
+  const start = (e: ReactPointerEvent<HTMLButtonElement>) => {
     if (!enabled) return
+    e.preventDefault()
+    // Keep receiving this finger's events even if it slides a little off the button
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    done.current = false
+    setEarly(false)
     const t0 = performance.now()
     const tick = () => {
       const p = Math.min(1, (performance.now() - t0) / 2000)
       setHeld(p)
-      if (p >= 1) { onSign(); setHeld(0); return }
+      if (p >= 1) { done.current = true; setHeld(0); onSign(); return }
       timer.current = requestAnimationFrame(tick)
     }
     timer.current = requestAnimationFrame(tick)
   }
-  const stop = () => { if (timer.current) cancelAnimationFrame(timer.current); setHeld(0) }
+  const stop = () => {
+    if (timer.current) cancelAnimationFrame(timer.current)
+    timer.current = undefined
+    // Let go too soon: say so instead of doing nothing
+    if (!done.current && held > 0) setEarly(true)
+    setHeld(0)
+  }
   return <button className="ch-hold" data-testid="hold-sign" disabled={!enabled} style={{ ['--held' as string]: `${held * 360}deg` }}
-    onPointerDown={start} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
+    onPointerDown={start} onPointerUp={stop} onPointerCancel={stop} onContextMenu={e => e.preventDefault()}
     onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && enabled) { e.preventDefault(); onSign() } }}>
-    <span>{enabled ? 'Hold to sign' : 'Check rows 7 and 19 to sign'}</span>
+    <span>{!enabled ? waiting : held > 0 ? 'Keep holding…' : early ? 'Hold it down for 2 seconds' : 'Hold to sign'}</span>
   </button>
 }
 

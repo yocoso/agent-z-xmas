@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import registry from '../../content/assets.json'
 import campaign from '../../content/campaign.json'
 import type { Action, ViewModel } from '../contracts/view'
-import { playNarration, stopAudio } from '../audio'
+import { enableNarrationFromGesture, playNarration, stopAudio } from '../audio'
 import { HoldButton } from '../HoldButton'
 import { Avatar, ToolIcon } from './Avatar'
 import { MissionBriefing, todayIso } from './BriefingArt'
@@ -91,15 +91,20 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const review = useDialogueReview(view)
   const liveLine = review.liveOnScreen || dialogue.choices.length ? line : null
   const displayedLine = review.line ?? liveLine ?? review.lastLine ?? review.fallbackLine
-  const blocked = !!panel || sound || preview || !!review.line || !liveLine
+  const chapterOne = view.chapterId === 'ch01'
+  const blocked = !!panel || !!milestone || sound || preview || !!review.line || !liveLine
   const advance = !dialogue.browsing && !dialogue.choices.length
 
-  function read() {
-    if (!line || preview) return
+  function read(narrationLine: { id: string; text: string }, finishLine = false) {
+    if (preview || sound) return
     window.clearTimeout(timer.current)
     setStatus('')
-    playNarration(line.id, line.text, setStatus, () => {
-      if (advance) timer.current = window.setTimeout(() => current.current({ type: 'dialogueEnded', lineId: line.id }), 1500)
+    const recording = chapterOne ? `ch01:${narrationLine.id}` : narrationLine.id
+    playNarration(recording, narrationLine.text, setStatus, () => {
+      if (finishLine && advance) {
+        timer.current = window.setTimeout(() =>
+          current.current({ type: 'dialogueEnded', lineId: narrationLine.id }), 1500)
+      }
     })
   }
 
@@ -111,19 +116,19 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
 
   useEffect(() => {
     setStatus('')
-    if ((topBar.mode === 'listen' || dialogue.fullScreen) && !blocked && !dialogue.browsing) read()
+    if (liveLine && (chapterOne || topBar.mode === 'listen' || dialogue.fullScreen) && !blocked && !dialogue.browsing) read(liveLine, true)
     return () => {
       window.clearTimeout(timer.current)
       if (!preview) stopAudio()
     }
-  }, [line?.id, blocked, dialogue.browsing, topBar.mode])
+  }, [line?.id, blocked, dialogue.browsing, topBar.mode, chapterOne])
 
   const greeting = view.incomingCall?.greeting
   useEffect(() => {
     if (!greeting || preview) return
-    playNarration('incoming-call', `${greeting}`)
+    playNarration(chapterOne ? 'ch01:ch01-incoming-call' : 'incoming-call', greeting, setStatus)
     return () => stopAudio()
-  }, [greeting, preview])
+  }, [greeting, preview, chapterOne])
 
   const hasMarks = puzzle?.puzzle.type === 'pin-deduction' && (() => {
     const draft = puzzle.draft as { marks: Record<string, string>; positions: Record<string, string[]> }
@@ -159,6 +164,12 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
     }
   }
 
+  function playLineButton(narrationLine: { id: string; text: string }, finishLine = false) {
+    return <button type="button" className="ch-dialogue-play" data-testid="dialogue-replay"
+      aria-label="Play this line again" title="Play this line again" disabled={preview || sound}
+      onClick={() => read(narrationLine, finishLine)}>▶</button>
+  }
+
   const dialogueArrows = <span className="ch-review-buttons" role="group" aria-label="Dialogue on this screen">
     <button type="button" data-testid="dialogue-back" aria-label="Previous line"
       disabled={dialogue.fullScreen ? !dialogue.canBack : !review.canBack}
@@ -171,9 +182,12 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   if (view.incomingCall && !preview) return <main className="incoming-call ch-opening ch-ringing" aria-labelledby="ch-call-title">
     <div className="call-signal"><Avatar speaker="HQ" size="large" /></div>
     <div className="call-copy"><p className="call-source"><span aria-hidden="true" />Incoming call · {view.incomingCall.caller}</p>
-      <h1 id="ch-call-title">{view.incomingCall.greeting}</h1>
+      <h1 id="ch-call-title">{view.incomingCall.greeting}{' '}
+        {playLineButton({ id: chapterOne ? 'ch01-incoming-call' : 'incoming-call', text: view.incomingCall.greeting })}
+      </h1>
+      {status && <p role="status">{status}</p>}
       <button type="button" className="call-answer" data-testid="answer-call"
-        onClick={() => { stopAudio(); dispatch({ type: 'answerCall' }) }}>
+        onClick={() => { enableNarrationFromGesture(); dispatch({ type: 'answerCall' }) }}>
         <span className="call-microphone" aria-hidden="true" />Answer
       </button>
     </div>
@@ -188,7 +202,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   if (dialogue.fullScreen && line && !panel) return <main className="incoming-call ch-opening">
     <div className="call-signal"><Avatar speaker={line.speaker} size="large" /></div>
     <div className="call-copy"><div className="call-source">{line.speaker} · on the line</div>
-      <p className="ch-call-line">{line.text} {dialogueArrows}</p>
+      <p className="ch-call-line">{line.text} {playLineButton(line, true)}{dialogueArrows}</p>
       {status && <p role="status">{status}</p>}{choices}
     </div>
   </main>
@@ -243,7 +257,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           {(displayedLine || review.canBack) && <>
             {displayedLine && <b data-speaker={displayedLine.speaker}><Avatar speaker={displayedLine.speaker} />{displayedLine.speaker}</b>}
             {!review.line && dialogue.hintLevel && <small>Hint {dialogue.hintLevel}</small>}
-            <p>{displayedLine?.text}{' '}{dialogueArrows}</p>
+            <p>{displayedLine?.text}{' '}{displayedLine && playLineButton(displayedLine, displayedLine === liveLine)}{dialogueArrows}</p>
           </>}
         </div>
         {status && <p role="status">{status}</p>}
@@ -286,7 +300,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           {rewardCards.map((card, i) => <AssetCard key={i} {...card} />)}
           <button className="primary" data-testid="rewards-ok" onClick={() => dispatch({ type: 'acknowledgeRewards' })}>Continue</button>
         </section> : milestone ? <MissionComplete milestone={milestone} nextChapter={nextChapter}
-          returnLabel="Back to the office" onReturn={() => dispatch({ type: 'closeMilestone' })} />
+          returnLabel={milestone.returnLabel ?? 'Back to the office'} onReturn={() => dispatch({ type: 'closeMilestone' })} />
         : view.review ? <section className="ch-review" aria-label="Solved">
           <h2>{view.review.title}</h2>
           {view.review.items.map(item => <article key={item.puzzleId} className="ch-review-item">
@@ -302,17 +316,37 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
             <h2>{projectLines[0]}</h2>
             {projectLines.slice(1, -1).map(line => <p key={line}>{line}</p>)}
             <p className="ch-project-principle"><strong>{projectLines.at(-1)}</strong></p>
-          </article> : closeup.lines && <ol className="ch-closeup-lines" style={exhibitStyle}>
+          </article> : closeup.lines && !closeup.files && <ol className="ch-closeup-lines" style={exhibitStyle}>
             {closeup.lines.map(line => <li key={line}>{line}</li>)}
           </ol>}
           {closeup.cards && <div className="ch-flip-cards" style={exhibitStyle} role="group" aria-label={closeup.title}>
             {closeup.cards.map((c, i) => <button key={c.front} type="button" data-testid={`card-${i}`}
               className={c.back ? 'ch-flip-card ch-flip-card-turned' : 'ch-flip-card'} aria-pressed={Boolean(c.back)}
-              aria-label={c.back ? `${c.front}, ${c.back}` : `${c.front}, tap to turn over`}
+              aria-label={c.back ? [c.front, c.back, c.note].filter(Boolean).join(', ') : `${c.front}, tap to turn over`}
               onClick={() => !c.back && dispatch({ type: 'flipCard', index: i })}>
               <strong>{c.front}</strong>{c.back && <span>{c.back}</span>}
             </button>)}
           </div>}
+          {closeup.cards?.some(c => c.note) && <ul className="ch-flip-notes" style={exhibitStyle}>
+            {closeup.cards.filter(c => c.note).map(c => <li key={c.front}><strong>{c.front} · {c.back}</strong> {c.note}</li>)}
+          </ul>}
+          {closeup.files && <section className="ch-archive" aria-label="Archive">
+            <header className="ch-archive-head">
+              <span className="ch-archive-light" aria-hidden="true" />
+              <h3>Project Voyager archive</h3>
+              <span className="ch-archive-count">{closeup.files.length} files</span>
+            </header>
+            {closeup.lines?.map(l => <p key={l} className="ch-archive-sub">{l}</p>)}
+            <ul className="ch-archive-files" aria-label="Archive files">
+              {closeup.files.map((f, i) => <li key={f.id} className="ch-archive-folder" data-tab={`FILE ${i + 1}`}><button type="button" data-testid={`file-${f.id}`}
+                className={`ch-archive-file${f.attention ? ' ch-archive-file-new' : ''}${f.status === 'done' ? ' ch-archive-file-done' : ''}`}
+                onClick={() => dispatch({ type: 'tapHotspot', id: f.id })}>
+                <strong>{f.label}</strong>
+                {f.about && <small>{f.about}</small>}
+                <em className="ch-archive-stamp">{f.status === 'done' ? '✓ Done' : f.attention ? 'New' : 'Open'}</em>
+              </button></li>)}
+            </ul>
+          </section>}
           <div className="row">{closeup.take && <button className="primary" data-testid="closeup-take" onClick={() => dispatch({ type: 'takeFromCloseup' })}>{closeup.take.label}</button>}
             {closeup.canFlip && <button data-testid="closeup-flip" onClick={() => dispatch({ type: 'flipCloseup' })}>Flip</button>}
             <button data-testid="closeup-close" onClick={() => dispatch({ type: 'closeCloseup' })}>Close</button></div>

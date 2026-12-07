@@ -17,6 +17,7 @@ export type Condition =
   | { solved: string }
   | { notSolved: string }
   | { hasEvidence: string }
+  | { lacksEvidence: string }
   | { hasItem: string }
   | { lacksItem: string }
   | { flag: string }
@@ -52,10 +53,12 @@ export interface HotspotState {
   reward?: Reward
   /** Solved puzzles recapped when the hotspot is tapped in this state (a "done" computer shows its answers). */
   review?: string[]
+  /** Hotspots listed as files on this close-up (2.1: the archive terminal holds the project overview and the two puzzle files). */
+  files?: string[]
   /** Words shown with the close-up, one paragraph or timeline entry each (e.g. 2.1 timeline display). */
   lines?: string[]
   /** Cards on the close-up that the player turns over one by one; turned cards stay turned (e.g. 2.1 badge wall). */
-  cards?: { front: string; back: string }[]
+  cards?: { front: string; back: string; /** One more line on the back, under `back` (2.1: what the flight did). */ note?: string }[]
 }
 
 export interface Hotspot {
@@ -63,6 +66,10 @@ export interface Hotspot {
   label: string
   /** Asset id of the hotspot region inside the scene art (content/assets.json). */
   asset: string
+  /** Not drawn on the scene: it is a file listed on this hotspot's close-up, and Back returns there. */
+  inside?: string
+  /** One line saying what this file is, shown on its card in the parent's file list. */
+  about?: string
   states: HotspotState[]
 }
 
@@ -90,6 +97,8 @@ export interface Item {
   title: string
   text: string
   asset?: string
+  /** The first state whose `when` holds replaces the picture and text (2.3: the Compass wakes up). */
+  states?: { when: Condition; asset?: string; text: string }[]
 }
 
 // ---------- puzzles ----------
@@ -111,6 +120,8 @@ interface PuzzleBase {
   reward: Reward
   /** Where the player goes after solving: the first matching puzzle opens in the same screen, otherwise back to the scene. */
   next: { puzzle: string; when?: Condition }[] | 'scene'
+  /** Hotspot to open right after solving, instead of going back to the scene (2.1: the archive opens on the project overview). */
+  then?: { open: string }
 }
 
 export interface SortPuzzle extends PuzzleBase {
@@ -223,8 +234,12 @@ export interface TextComparePuzzle extends PuzzleBase {
   type: 'text-compare'
   original: string[]
   current: string[]
+  /** A line under each document's title: who wrote it and when (2.2: the current version hides who changed it). */
+  bylines?: { original?: string; current?: string }
   /** Tags placed in the Before / After table. */
   labels: string[]
+  /** The question each Before / After cell answers (2.2: "Could people decide?"). */
+  question?: string
   guess: { prompt: string; options: { id: string; label: string }[] }
   solution: {
     /** Indexes of changed sentences in `current`. */
@@ -246,6 +261,12 @@ export interface RuleTablePuzzle extends PuzzleBase {
   rows: [number, number, number][]
   /** The first `given` rows show their result from the start. */
   given: number
+  /** What one row is, for row names such as "Day 7". Default "Row". */
+  rowLabel?: string
+  /** Heading of the readings column. Default "Readings". */
+  readingsLabel?: string
+  /** Dr. Orion's start-up guide, always shown above the table. Each step is highlighted during the listed stages. */
+  guide?: { title: string; steps: { text: string; stages: string[]; /** Hidden until this stage (3: the person check appears once NOVA has filled the table). */ from?: string }[] }
   rules: { id: RuleId; label: string }[]
   /** Rows (0-based) the player must work out before signing. Not secret. */
   checkRows: number[]
@@ -320,5 +341,6 @@ export interface Chapter {
    */
   nextSteps: { when?: Condition; line: Line }[]
   /** Milestone card shown when the chapter ends. */
-  ending: { milestone: string; summary: string; keyEvidence: string[]; nextMission: string }
+  /** `returnLabel`: the button that closes the chapter-end page and goes back to the scene. Default "Back to the office". */
+  ending: { milestone: string; summary: string; keyEvidence: string[]; nextMission: string; returnLabel?: string }
 }

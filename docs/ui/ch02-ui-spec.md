@@ -14,10 +14,12 @@
 | 位置 | 组件 | 说明 |
 |---|---|---|
 | 特写 | 时间线文字 `closeup.lines` | 竖排时间轴（`.ch-closeup-lines`）。 |
-| 特写 | 翻面卡片 `closeup.cards` | 2.1 徽章墙，圆形徽章，点一下发 `flipCard`，翻过的保持翻开（`.ch-flip-card`）。 |
+| 特写 | 翻面卡片 `closeup.cards` | 2.1 徽章墙，圆形徽章，点一下发 `flipCard`，翻过的保持翻开（`.ch-flip-card`）。4 枚翻开后有 `note`，显示在徽章墙下方的说明栏（`.ch-flip-notes`）。 |
+| 特写 | 项目简介 `project` | 2.1 后出现，四行 `lines`；读完（得到 ev.project）才出现 2.2、2.3 两份文件。 |
+| Items | 星盘 | 不在展馆里。Items 卡片的图和文字由引擎按状态给出（2.3 后换成 `art.compass.on`）。 |
 | 2.1 | `CodeEntry` | STS- 前缀、数字键盘、答错时屏幕变红（`context.rejected`）。 |
 | 2.2 | `TextCompare` | 找不同（点句子划荧光笔）→ Before / After 表（标签拖进格子或点格子再点标签）→ 猜测卡。阶段看 `context.stage`：find / decide / guess。 |
-| 2.3 | `RuleTable` | 规则卡拖到第 1–3 行试算（结果和 ✓/✗ 由引擎在 `context.ruleTable.trials` 给出）→ Ask NOVA（事件 `p.2.3.fill`）→ 第 7、19 行手算（对绿错红）→ 按住两秒签名 → 转星盘外圈锁定（事件 `p.2.3.lock`）。阶段：rule / fill / check / tune。 |
+| 2.3 | `RuleTable` | 行是天（`rowLabel` Day，读数列标题 `readingsLabel`）。规则卡拖到第 1–3 天试算（结果和 ✓/✗ 由引擎在 `context.ruleTable.trials` 给出）→ Ask NOVA（事件 `p.2.3.fill`）→ 第 7、19 行手算（对绿错红）→ 按住两秒签名 → 转星盘外圈锁定（事件 `p.2.3.lock`）。阶段：rule / fill / check / tune。 |
 
 组件在 `src/ui/ArchiveWidgets.tsx`，样式在 `src/ui/chapter.css` 的 "Chapter 2" 段。2.3 在 fill、check、tune 阶段隐藏底部的提交按钮，由组件自己的按钮操作。
 

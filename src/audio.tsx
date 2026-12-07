@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 
 const recordings = import.meta.glob<string>('./recordings/*.wav', { eager: true, query: '?url', import: 'default' })
+const chapterOneRecordings = import.meta.glob<string>('./assets/ch01/voice/*.m4a', {
+  eager: true, query: '?url&no-inline', import: 'default',
+})
 let player: HTMLAudioElement | undefined
 let generation = 0
 let pace = 1
@@ -13,7 +16,7 @@ export function setNarrationPace(value: number) {
 export function stopAudio() {
   generation++
   player?.pause()
-  player = undefined
+  if (player) player.onended = null
   window.speechSynthesis?.cancel()
 }
 
@@ -38,15 +41,28 @@ export function playNarration(id: string, text: string, onUnavailable?: (message
     }
     window.speechSynthesis.speak(utterance)
   }
-  const recording = recordings['./recordings/' + id + '.wav']
+  const recording = id.startsWith('ch01:')
+    ? chapterOneRecordings[`./assets/ch01/voice/${id.slice('ch01:'.length)}.m4a`]
+    : recordings[`./recordings/${id}.wav`]
   if (recording) {
-    player = new Audio(recording)
+    // Reuse the media element so Safari can keep its playback permission between lines.
+    player ??= new Audio()
+    player.src = recording
     player.playbackRate = pace
     player.onended = () => { if (request === generation) onEnded?.() }
-    player.play().catch(speak)
+    player.play().catch((error: unknown) => {
+      if (request !== generation) return
+      if (error instanceof DOMException && error.name === 'NotAllowedError') {
+        onUnavailable?.('Tap Play to hear this line.')
+      } else speak()
+    })
   } else {
     speak()
   }
+}
+
+export function enableNarrationFromGesture() {
+  if (player?.paused) void player.play().catch(() => {})
 }
 
 export function Listen({ id, text, label = 'Listen' }: { id: string; text: string; label?: string }) {

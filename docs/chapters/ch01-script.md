@@ -52,7 +52,7 @@
 - 1.3 Project Investigation：Dr. Orion's project: P-12 Voyager. It opened the team list and the deleted-message log.
 - 1.4 The Backup Run：The backup reached the exit through the Workshop, Comms and Control, before the energy ran out.
 - 1.5 Rebuild the Note：IF THE RADIO EVER SPEAKS IN NUMBERS, LOOK BEHIND THE BRASS BOOKEND. — O.
-- 1.6 The Locked Safe：Safe code: 6294. Inside: the Star Compass and a card.
+- 1.6 The Locked Safe：Safe code: 6294. Inside: the Star Compass and Dr. Orion's card: "When all three are home…"
 - 1.7 Radio Frequency：Frequency: 89.7 MHz, the research network.
 - 1.8 Signal Reconstruction：The beeps: 15, 33, 14, 15, 11, 51, 34, 45, 42.
 - 1.9 Radio Decryption：ENDEAVOUR. The space shuttle at the California Science Center.

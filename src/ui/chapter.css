@@ -790,7 +790,7 @@
   background: #91bdb9; transform: rotate(45deg);
 }
 @media (min-width: 760px) {
-  .ch-closeup-lines { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ch-closeup-lines { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
   .ch-closeup-lines li { border-block-end: 0; border-block-start: 1px solid #8db2a780; padding: .85rem .25rem 0; }
   .ch-closeup-lines li::before { top: -.22rem; left: .3rem; }
 }
@@ -956,6 +956,7 @@
 .ch-shell .ch-hold {
   justify-self: center; display: grid; place-items: center; width: 8rem; aspect-ratio: 1;
   border-radius: 50%; color: var(--ink); font-weight: 800; touch-action: none; user-select: none;
+  -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
   background: conic-gradient(var(--amber) var(--held, 0deg), transparent 0),
     repeating-conic-gradient(#779d95 0 1deg, #293f46 1deg 10deg);
 }
@@ -984,3 +985,59 @@
 .ch-compass-meter { width: min(100%, 15rem); height: .65rem; border: 1px solid #65847e; border-radius: .1rem; background: #23393e; overflow: hidden; }
 .ch-compass-meter span { display: block; height: 100%; background: linear-gradient(90deg, #d79062, var(--amber), var(--mint)); }
 .ch-compass-read { margin: 0; color: var(--mint); font: 700 1rem ui-monospace, monospace; }
+
+:is(.ch-shell .ch-dialogue, .ch-opening) button.ch-dialogue-play {
+  display: inline-grid; place-items: center; vertical-align: baseline;
+  border: 0; border-radius: 50%; background: transparent; color: var(--mint);
+  padding: 0; font-size: .75rem;
+}
+:is(.ch-shell .ch-dialogue, .ch-opening) button.ch-dialogue-play:hover:not(:disabled) { background: #96daca1e; }
+
+/* Archive terminal (2.1 onward): a screen holding three paper files. The files live inside the terminal, not in the hall. */
+.ch-archive { max-width: 52rem; margin: 0 auto .8rem; padding: .9rem; border: 2px solid #3f6b66; border-radius: .8rem;
+  background: radial-gradient(120% 90% at 50% 0%, #17343a, #0b1a1f); box-shadow: inset 0 0 0 4px #0b1a1f, 0 6px 18px #0008; }
+.ch-archive-head { display: flex; align-items: center; gap: .55rem; padding-bottom: .5rem; border-bottom: 1px dashed #4f7c76; }
+.ch-archive-head h3 { margin: 0; color: #a9e4d6; font: 700 .95rem/1.2 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.ch-archive-light { width: .6rem; height: .6rem; border-radius: 50%; background: #6fe0b5; box-shadow: 0 0 8px #6fe0b5; }
+.ch-archive-count { margin-left: auto; white-space: nowrap; padding: .1rem .5rem; border-radius: 999px; background: #23443f; color: #cfeee6; font: 700 .8rem ui-monospace, monospace; }
+.ch-archive-sub { margin: .55rem 0 .8rem; color: #cfe3de; font-size: .95rem; line-height: 1.4; }
+.ch-archive-files { margin: 0; padding: 1.1rem 0 0; list-style: none; display: grid; gap: 1.6rem .8rem; }
+@media (min-width: 630px) { .ch-archive-files { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Each file is a manila folder, like the 1.3 project folders: a tab with the file number, a sheet peeking out */
+.ch-archive-folder { position: relative; }
+.ch-archive-folder::before {
+  content: attr(data-tab); position: absolute; top: -.9rem; left: 0; z-index: 1;
+  width: 44%; height: 1.2rem; padding: 0 .6rem; border-radius: .45rem .45rem 0 0;
+  background: #d9b876; color: #4a3a17; font: 700 .72rem/1.2rem ui-monospace, monospace; letter-spacing: .06em;
+}
+.ch-shell .ch-archive-file {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; column-gap: .6rem; row-gap: .25rem;
+  width: 100%; height: 100%; min-height: 6.5rem; padding: .9rem .8rem .8rem; text-align: left;
+  border: 0; border-radius: 0 .5rem .5rem .5rem;
+  background: linear-gradient(#ecd49c, #e2c584); color: #3b2f14;
+  box-shadow: 0 3px 0 #b8954f, 0 6px 14px #0007;
+}
+/* a sheet of paper peeking out of the folder */
+.ch-shell .ch-archive-file::after {
+  content: ''; position: absolute; top: -.4rem; right: .8rem; width: 38%; height: .65rem;
+  background: #fbf7ec; border-radius: .15rem .15rem 0 0; box-shadow: 0 -1px 0 #d8ccb0 inset;
+}
+.ch-shell .ch-archive-file:hover:not(:disabled) { background: linear-gradient(#f3dca6, #e8cc8c); filter: none; transform: translateY(-1px); }
+.ch-archive-file strong { grid-column: 1; font: 700 1.1rem/1.2 system-ui, sans-serif; color: #2e2410; }
+.ch-archive-file small { grid-column: 1; color: #5b4a24; font-size: .88rem; line-height: 1.3; }
+.ch-archive-stamp { grid-column: 2; grid-row: 1 / span 2; align-self: start; padding: .05rem .4rem; border: 2px solid #7a6a45; border-radius: .25rem;
+  color: #6a5a35; font: 800 .72rem ui-monospace, monospace; font-style: normal; letter-spacing: .06em; text-transform: uppercase; transform: rotate(6deg); background: #f3e2b588; }
+.ch-shell .ch-archive-file-new { box-shadow: 0 0 0 3px var(--amber), 0 3px 0 #b8954f, 0 6px 14px #0007; }
+.ch-archive-folder:has(.ch-archive-file-new)::before { background: var(--amber); color: #2e2410; }
+.ch-archive-file-new .ch-archive-stamp { border-color: #b4650a; color: #a3530a; }
+.ch-archive-file-done .ch-archive-stamp { border-color: #2f7d5f; color: #276b51; }
+
+/* 2.3 Dr. Orion's start-up guide card */
+.ch-rule-guide { margin: 0 0 .8rem; padding: .8rem 1rem; border: 1px solid #c8ae7699; border-radius: .45rem; background: #f2e7cf; color: #1f3231; }
+.ch-rule-guide h3 { margin: 0 0 .45rem; font: 700 .85rem/1.2 ui-monospace, monospace; letter-spacing: .04em; }
+.ch-rule-guide ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; line-height: 1.4; }
+.ch-rule-guide li { padding: .15rem .3rem; border-radius: .25rem; }
+.ch-rule-guide .ch-rule-guide-now { background: #ffd98a; font-weight: 600; }
+
+/* 2.2: who wrote each version; the current one hides the name */
+.ch-doc .ch-doc-byline { margin: -.2rem 0 .6rem; font: 600 .85rem/1.3 ui-monospace, monospace; opacity: .8; }
