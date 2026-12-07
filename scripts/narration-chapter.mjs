@@ -29,10 +29,14 @@ const authoredLines = [
 // Record the possible spoken variants of each runtime dialogue template.
 const lock = chapter.puzzles.find(puzzle => puzzle.type === 'clue-lock')
 const map = chapter.puzzles.find(puzzle => puzzle.type === 'signal-map')
+const repair = chapter.puzzles.find(puzzle => puzzle.type === 'compass-repair')
+const match = chapter.puzzles.find(puzzle => puzzle.type === 'signal-match')
 const valuesByVariable = {
   sum: lock && Array.from({ length: lock.dials * 9 + 1 }, (_, sum) => sum),
   deck: lock?.decks,
   time: map?.signals.map(signal => signal.time),
+  block: repair?.blocks.map((_, index) => index + 1),
+  clue: match?.clues.map((_, index) => index + 1),
 }
 const variants = {}
 const lines = authoredLines.flatMap(line => {

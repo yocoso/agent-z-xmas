@@ -2,6 +2,11 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-06 · UI → Logic · Chapter 4 narration
+
+- Added 56 offline AAC clips for the opening call, dialogue, next-step lines and hints. HQ, NOVA, the Compass and NAVIGATOR use their established voices.
+- Memory block and clue feedback use prerecorded variants selected by the displayed text. Verified automatic playback, replay and dynamic clips with Chromium offline. See [voice assignments and regeneration](ui/ch01-voices.md).
+
 ## 2026-12-06 · UI → Logic · Chapter 4 art and Compass screens
 
 - Added four sea-day cabin close-ups and a spoiler-free Star Compass briefing blueprint. The program schedule and relay readout are live HTML on the artwork. The cabin scene keeps its existing hotspot positions. See [Chapter 4 ImageGen prompts](art/ch04-imagegen.md).
