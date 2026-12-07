@@ -87,6 +87,11 @@ export interface PuzzleContext {
   /** 4.2: results of the tests run so far. */
   ran?: Record<string, string>
   /**
+   * 5.2 (a route with chargers): power left after the walk so far, the most it can hold, chargers already used, and
+   * the next stops the probe has enough power to reach.
+   */
+  route?: { remaining: number; capacity: number; used: string[]; reachable: string[] }
+  /**
    * 3.2: what to draw on the map. `ship`: where the player has put the ship for the current signal.
    * `traces`: lines worked out by the engine, from a cell along a signal's arrow until a coast point or the edge;
    * `hit` is the coast point reached, or null when the line leaves the map. A signal's line is drawn only once its
@@ -202,6 +207,8 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  * and checks it on submit.
  */
 export interface Drafts {
+  /** noted: features tapped. claim: the sentence picked as wrong. fix: the chosen fix. labels: sea area id → label id. */
+  'field-check': { noted: string[]; claim: number | null; fix: string | null; labels: Record<string, string | null> }
   /** plan: the chosen plan. tested: parts tested so far. pick: the part picked as first to fail. flagged: memory blocks marked (0-based). */
   'compass-repair': { plan: string | null; tested: string[]; pick: string | null; flagged: number[] }
   /** ran: tests run so far. port / color: per signal, the chosen port and colour ids. */

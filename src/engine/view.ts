@@ -5,14 +5,14 @@
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
 import { currentScene, findPuzzle, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, clueFits, emptyDraft, matchFits, sameCell, traceLine } from './puzzles'
+import { applyRule, canSubmit, clueFits, emptyDraft, matchFits, routeWalk, sameCell, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   'code-entry': 'Open', 'text-compare': 'Check', 'rule-table': 'Use this rule',
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
-  'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check',
+  'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check', 'field-check': 'Check',
 }
 
 function submitLabel(p: Puzzle, stage: string | undefined): string {
@@ -22,6 +22,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'clue-lock') return stage === 'deck' ? 'This deck' : stage === 'board' ? p.board.button : 'Check'
   if (p.type === 'signal-map') return stage === 'settings' ? 'Save' : 'Check'
   if (p.type === 'compass-repair') return stage === 'plan' ? 'Choose' : stage === 'diagnose' ? 'This one' : stage === 'ready' ? 'Restore from backup' : 'Check'
+  if (p.type === 'graph-route' && p.chargers) return 'Send probe'
   return SUBMIT_LABEL[p.type]
 }
 
@@ -72,6 +73,13 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   if (p.type === 'clue-lock' && c.rejected && c.stage === 'code') {
     const code = (s.drafts[p.id] as Drafts['clue-lock']).code
     c.clueMarks = p.clues.map(cl => clueFits(cl.test, code))
+  }
+  if (p.type === 'graph-route' && p.chargers) {
+    const walk = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['graph-route']
+    const w = routeWalk(p, walk)
+    const at = walk.at(-1)!
+    const reachable = p.edges.filter(([a, b]) => a === at || b === at).filter(([, , cost]) => w.remaining - cost >= 0).map(([a, b]) => (a === at ? b : a))
+    c.route = { remaining: w.remaining, capacity: p.capacity ?? p.energy, used: w.used, reachable }
   }
   if (p.type === 'compass-repair') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['compass-repair']

@@ -3,7 +3,7 @@
  * Pure functions; no story text here.
  */
 import type {
-  ClueLockPuzzle, ClueTest, CompassRepairPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
+  ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
   RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle,
 } from '../contracts/chapter'
@@ -79,6 +79,7 @@ export function emptyDraft(p: Puzzle): unknown {
   switch (p.type) {
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
+    case 'field-check': return { noted: [], claim: null, fix: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
     case 'signal-match': return {
       ran: [], port: Object.fromEntries(p.signals.map(s => [s, null])), color: Object.fromEntries(p.signals.map(s => [s, null])),
     } satisfies Drafts['signal-match']
@@ -113,6 +114,23 @@ export function routeCost(p: RoutePuzzle, walk: string[]): number | null {
   return cost
 }
 
+/**
+ * Walk a route with chargers (5.2): power left at the end, whether it ever ran out, and chargers used. Each charger
+ * adds its power the first time it is reached, never above `capacity`. Without chargers this is energy minus cost.
+ */
+export function routeWalk(p: RoutePuzzle, walk: string[]): { remaining: number; ranOut: boolean; used: string[] } {
+  let power = p.energy, ranOut = false
+  const used: string[] = []
+  for (let i = 1; i < walk.length; i++) {
+    const edge = p.edges.find(([a, b]) => (a === walk[i - 1] && b === walk[i]) || (b === walk[i - 1] && a === walk[i]))
+    power -= edge ? edge[2] : Infinity
+    if (power < 0) ranOut = true
+    const boost = p.chargers?.[walk[i]]
+    if (boost && !used.includes(walk[i]) && power >= 0) { used.push(walk[i]); power = Math.min(p.capacity ?? Infinity, power + boost) }
+  }
+  return { remaining: power, ranOut, used }
+}
+
 export function routeVisitsInOrder(p: RoutePuzzle, walk: string[]): boolean {
   let k = 0
   for (const stop of walk) if (stop === p.requiredOrder[k]) k++
@@ -125,6 +143,12 @@ const letter = (cell: string) => cell.split('/')
 /** Can the submit button be pressed? */
 export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
   switch (p.type) {
+    case 'field-check': {
+      const d = draft as Drafts['field-check']
+      if (stage === 'correct') return d.claim !== null && Boolean(d.fix)
+      if (stage === 'label') return Object.values(d.labels).every(Boolean)
+      return false
+    }
     case 'compass-repair': {
       const d = draft as Drafts['compass-repair']
       if (stage === 'plan') return Boolean(d.plan)
@@ -177,6 +201,16 @@ export type Check = { ok: true } | { ok: false; reason?: string; vars?: Record<s
 
 export function check(p: Puzzle, draft: unknown, stage?: string): Check {
   switch (p.type) {
+    case 'field-check': {
+      const q = p as FieldCheckPuzzle
+      const d = draft as Drafts['field-check']
+      if (stage === 'correct') {
+        if (d.claim !== q.solution.claim) return { ok: false, reason: 'claim' }
+        return d.fix === q.solution.fix ? { ok: true } : { ok: false, reason: 'fix' }
+      }
+      const ok = Object.entries(q.solution.labels).every(([area, label]) => d.labels[area] === label)
+      return ok ? { ok: true } : { ok: false, reason: 'label' }
+    }
     case 'compass-repair': {
       const q = p as CompassRepairPuzzle
       const d = draft as Drafts['compass-repair']
@@ -268,7 +302,10 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
       const cost = routeCost(q, walk)
       if (cost === null || walk[0] !== q.start || walk.at(-1) !== q.finish) return { ok: false }
       if (!routeVisitsInOrder(q, walk)) return { ok: false, reason: 'order' }
-      if (q.energy - cost < q.minimumRemaining) return { ok: false, reason: 'exit-short' }
+      // With chargers the power can go up again, so the walk itself decides what is left
+      const left = q.chargers ? routeWalk(q, walk) : { remaining: q.energy - cost, ranOut: false }
+      if (left.ranOut) return { ok: false, reason: 'no-power' }
+      if (left.remaining < q.minimumRemaining) return { ok: false, reason: 'exit-short' }
       return { ok: true }
     }
     case 'sequence':

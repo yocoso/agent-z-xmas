@@ -1466,3 +1466,76 @@
 .ch-shell .ch-tray .ch-token.ch-token-port[aria-pressed="true"] { background: #f2e7cf; color: #1f3231; }
 /* 4.2 these are still signals (the crystals come later): a signal icon in the chosen colour */
 .ch-crystal .ch-signal-icon { width: 2.8rem; height: 2.8rem; color: var(--gem); filter: drop-shadow(0 0 5px var(--gem)); }
+
+/* ---------- Chapter 5: field check (5.1) and probe route (5.2) ---------- */
+.ch-fc-picture, .ch-fc-map, .ch-probe-map { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; }
+.ch-fc-picture svg, .ch-fc-map svg, .ch-probe-map svg { display: block; width: 100%; height: auto; border-radius: .7rem; border: 1px solid #3f6b66; }
+.ch-shell .ch-fc button.ch-fc-spot { all: unset; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .35rem;
+  min-height: 44px; padding: 0 .6rem 0 .3rem; border-radius: 999px; background: rgba(15, 29, 34, .82); color: #fff; font-weight: 700;
+  font-size: .85rem; border: 2px solid #f2c14e; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); white-space: nowrap; }
+.ch-shell .ch-fc button.ch-fc-spot > span { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #f2c14e; color: #1f3231; }
+.ch-shell .ch-fc button.ch-fc-spot:focus-visible { outline: 3px solid #fff; }
+.ch-shell .ch-fc button.ch-fc-spot.ch-fc-seen { border-color: #6fd08c; cursor: default; }
+.ch-shell .ch-fc button.ch-fc-spot.ch-fc-seen > span { background: #6fd08c; }
+.ch-fc-notes, .ch-fc-claims, .ch-fc-fixes { padding: .7rem .9rem; border-radius: .7rem; background: #f6edd6; color: #2a2118; border: 1px solid #c8b48a; }
+.ch-fc-notes h3, .ch-fc-claims h3, .ch-fc-fixes h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .4rem; font-size: 1.05rem; color: #2a2118; }
+.ch-fc-notes h3 small { margin-left: auto; color: #6b5a40; font-weight: 600; }
+.ch-fc-notes ol, .ch-fc-claims ol { margin: 0; padding-left: 1.4rem; display: grid; gap: .35rem; font-size: 1.02rem; line-height: 1.4; }
+.ch-fc-notes .ch-fc-empty { color: #a8977a; }
+.ch-fc-claims .ch-ev-help { color: #5a4a36; margin: 0 0 .4rem; }
+.ch-fc-fixes > div { display: grid; gap: .45rem; }
+.ch-shell .ch-fc button.ch-fc-claim, .ch-shell .ch-fc button.ch-fc-fix { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 44px; padding: .55rem .75rem;
+  border-radius: .55rem; border: 2px solid #c8b48a; background: #fffaf0; color: #2a2118; font-size: 1.02rem; line-height: 1.35; cursor: pointer; }
+.ch-shell .ch-fc button.ch-fc-claim:focus-visible, .ch-shell .ch-fc button.ch-fc-fix:focus-visible { outline: 3px solid #2f6fa8; }
+.ch-shell .ch-fc button.ch-fc-claim.ch-fc-picked, .ch-shell .ch-fc button.ch-fc-fix.ch-fc-picked { border-color: #2f6fa8; background: #dcecfa; box-shadow: inset 0 0 0 1px #2f6fa8; }
+.ch-shell .ch-fc button.ch-fc-claim.ch-fc-wrong { border-color: #c0392b; background: #fbe3df; }
+.ch-shell .ch-fc button.ch-fc-area { all: unset; box-sizing: border-box; position: absolute; top: 14%; width: 36%; min-height: 4.2rem; display: grid; place-items: center;
+  align-content: center; gap: .15rem; padding: .4rem; border-radius: .7rem; border: 3px dashed #7da29b; background: rgba(31, 95, 143, .55);
+  color: #fff; text-align: center; cursor: pointer; }
+.ch-shell .ch-fc button.ch-fc-area-west { left: 4%; }
+.ch-shell .ch-fc button.ch-fc-area-east { right: 4%; }
+.ch-shell .ch-fc button.ch-fc-area small { font-size: .85rem; color: #cfe3dc; }
+.ch-shell .ch-fc button.ch-fc-area strong { font-size: 1.15rem; }
+.ch-shell .ch-fc button.ch-fc-area.ch-fc-filled { border-style: solid; border-color: #f2c14e; background: rgba(72, 183, 201, .55); }
+.ch-shell .ch-fc button.ch-fc-area.ch-slot-ready { border-color: #f2c14e; }
+.ch-shell .ch-fc button.ch-fc-area.ch-slot-over { border-color: #fff; background: rgba(242, 193, 78, .35); }
+.ch-shell .ch-tray .ch-token-sea { background: #cdeef3; border-color: #2f8a99; color: #0b2c33; }
+
+.ch-probe-status { display: grid; gap: .5rem; }
+.ch-probe-power { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; padding: .55rem .8rem; border-radius: .7rem;
+  background: #0f1d22; border: 2px solid #3f6b66; }
+.ch-probe-power-label { font-size: 1.2rem; font-weight: 800; color: #6fd08c; min-width: 8.5rem; }
+.ch-probe-power small { color: var(--dim); }
+.ch-probe-cells { display: inline-flex; gap: 4px; }
+.ch-probe-cells i { width: 1.35rem; height: 1.6rem; border-radius: 4px; border: 2px solid #3f6b66; background: #16282c; }
+.ch-probe-cells i.on { background: #6fd08c; border-color: #3f9c5c; }
+.ch-probe-low .ch-probe-power-label { color: #f2c14e; }
+.ch-probe-low .ch-probe-cells i.on { background: #f2c14e; border-color: #b8902e; }
+.ch-probe-out { border-color: #e0584f; }
+.ch-probe-out .ch-probe-power-label { color: #ff8a80; }
+.ch-probe-map svg { background: linear-gradient(#123a4a, #0a1f2a); }
+.ch-probe-edge line { stroke: #4f7f86; stroke-width: 3; }
+.ch-probe-edge circle { fill: #0e2024; stroke: #4f7f86; stroke-width: 2; }
+.ch-probe-edge text { fill: #e8f1ee; font-size: 17px; font-weight: 800; text-anchor: middle; }
+.ch-probe-edge.next line { stroke: #9fd3cf; stroke-dasharray: 8 6; }
+.ch-probe-edge.next circle { stroke: #9fd3cf; }
+.ch-probe-edge.far line { stroke: #b85a52; }
+.ch-probe-edge.far circle { stroke: #e0584f; }
+.ch-probe-edge.far text { fill: #ff8a80; }
+.ch-probe-edge.used line { stroke: var(--amber); stroke-width: 5; stroke-dasharray: none; }
+.ch-probe-edge.used circle { stroke: var(--amber); }
+.ch-probe-map { max-width: 26rem; }
+.ch-shell .ch-probe button.ch-probe-node { all: unset; box-sizing: border-box; position: absolute; transform: translate(-50%, -50%); width: 46px; height: 46px;
+  display: grid; place-items: center; border-radius: 50%; background: #1b3438; border: 3px solid #4f7f86; color: #e8f1ee; cursor: pointer; }
+.ch-shell .ch-probe button.ch-probe-node:disabled { cursor: default; }
+.ch-shell .ch-probe button.ch-probe-node:focus-visible { outline: 3px solid #fff; }
+.ch-shell .ch-probe button.ch-probe-node.ch-probe-go { border-color: #9fd3cf; background: #24494d; box-shadow: 0 0 0 5px rgba(159, 211, 207, .3); }
+.ch-shell .ch-probe button.ch-probe-node.ch-probe-finish { border-color: #f2c14e; }
+.ch-shell .ch-probe button.ch-probe-node.ch-probe-here { border-color: var(--amber); background: #6a5226; }
+.ch-probe-node > strong { position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .8rem;
+  line-height: 1.1; padding: 1px 5px; border-radius: 4px; background: rgba(10, 31, 42, .85); }
+.ch-probe-sub { color: #ffd27a; font-size: 1.2rem; line-height: 1; }
+.ch-probe-charge { position: absolute; top: -12px; right: -22px; padding: 0 .35rem; border-radius: 999px; background: #f2c14e; color: #1f3231;
+  font-weight: 800; font-size: .75rem; line-height: 1.4; white-space: nowrap; }
+.ch-probe-charge.spent { background: #3a4a4c; color: #9fb3b0; }
+.ch-shell .ch-tray .ch-token.ch-token-sea[aria-pressed="true"] { background: #cdeef3; color: #0b2c33; outline: 3px solid #f2c14e; }

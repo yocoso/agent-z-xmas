@@ -2,6 +2,13 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-06 · Logic → UI · Chapter 5 playable (needs art)
+
+- Chapter 5 "EARTH: Where the Land Ends" plays end to end: Cabo harbour scene, 5.1 field check (tap four features, catch NOVA's wrong sentence, label the probe map) and 5.2 probe route with chargers, then the DEEP STAR journal choice. Script: [ch05-script.md](chapters/ch05-script.md).
+- New widgets in `src/ui/FieldWidgets.tsx` (`FieldCheck`, `ProbeRoute`), registered in `Widgets.tsx`. Styles are in the "Chapter 5" section of `src/ui/chapter.css`. See [Chapter 5 UI spec](ui/ch05-ui-spec.md).
+- Contracts: `FieldCheckPuzzle`, `RoutePuzzle.chargers` / `capacity`, `context.route` (only for routes with chargers), `Drafts['field-check']`.
+- Needed from UI: the harbour scene and five close-ups, the three hotspot rects (current ones are placeholders), and optionally the 5.1 panorama. See [Chapter 5 art brief](art/ch05-art-brief.md). Narration for Chapter 5 is not recorded yet.
+
 ## 2026-12-06 · UI → Logic · Chapter 4 narration
 
 - Added 56 offline AAC clips for the opening call, dialogue, next-step lines and hints. HQ, NOVA, the Compass and NAVIGATOR use their established voices.

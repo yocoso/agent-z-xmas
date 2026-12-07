@@ -4,6 +4,7 @@ import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { playNarration, stopAudio } from '../audio'
 import { ClueLock, SignalMap } from './ShipWidgets'
 import { RepairBench, SignalMatch } from './CompassWidgets'
+import { FieldCheck, ProbeRoute } from './FieldWidgets'
 import { CodeEntry, RuleTable, TextCompare } from './ArchiveWidgets'
 
 type PublicWidgetPuzzle = { [Kind in Puzzle['type']]: PublicPuzzle<Extract<Puzzle, { type: Kind }>> }[Puzzle['type']]
@@ -511,9 +512,9 @@ function Grid({ view, onDraft }: Props) {
 }
 
 const widgets = {
-  'clue-lock': ClueLock, 'signal-map': SignalMap, 'compass-repair': RepairBench, 'signal-match': SignalMatch,
+  'clue-lock': ClueLock, 'signal-map': SignalMap, 'compass-repair': RepairBench, 'signal-match': SignalMatch, 'field-check': FieldCheck,
   'code-entry': CodeEntry, 'text-compare': TextCompare, 'rule-table': RuleTable,
-  sort: Sort, 'pin-deduction': Pin, 'evidence-filter': EvidenceFilter, 'graph-route': Route,
+  sort: Sort, 'pin-deduction': Pin, 'evidence-filter': EvidenceFilter, 'graph-route': (props: Props) => props.view.puzzle.type === 'graph-route' && props.view.puzzle.chargers ? <ProbeRoute {...props} /> : <Route {...props} />,
   sequence: Sequence, 'dial-lock': Dials, tuner: Tuner, 'lookup-fill': Lookup, 'grid-cipher': Grid,
 }
 export function Widgets(props: InputProps) {

@@ -5,7 +5,7 @@
  */
 import type { Beat, Chapter, Condition, Hotspot, HotspotState, Item, Puzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
-import { applyRule, canSubmit, check, emptyDraft, routeCost, sameCell } from './puzzles'
+import { applyRule, canSubmit, check, emptyDraft, routeCost, routeWalk, sameCell } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
 
 const FULL_SCREEN_EVENTS = /^(chapter\.start|choice:b\.open:)/
@@ -60,6 +60,7 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   }
   if (p?.type === 'grid-cipher') return s.flags.includes(`word:${id}`) ? 'followUp' : 'word'
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
+  if (p?.type === 'field-check') return s.flags.includes(`corrected:${id}`) ? 'label' : s.flags.includes(`observed:${id}`) ? 'correct' : 'observe'
   if (p?.type === 'compass-repair') {
     if (s.flags.includes(`found:${id}`)) return 'ready'
     if (s.flags.includes(`diagnosed:${id}`)) return 'restore'
@@ -165,7 +166,7 @@ export function fire(ch: Chapter, s: Save, event: string, vars?: Record<string, 
   const lines: DialogueLine[] = []
   let priority: Beat['priority'] = solved ? 'trigger' : 'guide'
   for (const b of ch.beats) {
-    if (b.event !== event || !holds(b.when, next)) continue
+    if ((b.event !== event && !b.alsoOn?.includes(event)) || !holds(b.when, next)) continue
     if (b.once !== false && !ENTRY_EVENTS.test(event) && next.firedBeats.includes(b.id)) continue
     lines.push(...b.lines.map((l, i) => ({
       ...l,
@@ -246,17 +247,24 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     const marks = (draft as Drafts['pin-deduction']).marks
     if (marks['0'] === 'out' && marks['9'] === 'out') next = fire(ch, next, `p.${p.id}.excluded-0-9`)
   }
+  if (p.type === 'field-check' && puzzleStage(ch, s, p.id) === 'observe' && p.features.every(f => (draft as Drafts['field-check']).noted.includes(f.id))) {
+    // Every feature noted: on to checking NOVA's description
+    next = fire(ch, dropUnplayed({ ...next, flags: add(next.flags, `observed:${p.id}`) }), `p.${p.id}.observed`)
+  }
   if (p.type === 'graph-route') {
     const walk = draft as Drafts['graph-route']
     const q = p as RoutePuzzle
     const cost = routeCost(q, walk) ?? 0
-    const remaining = q.energy - cost
+    const walked = q.chargers ? routeWalk(q, walk) : null
+    if (walked?.ranOut) next = fire(ch, next, `p.${p.id}.no-power`)
+    const remaining = walked ? walked.remaining : q.energy - cost
     // A required stop reached before the stop that must come first.
     q.requiredOrder.forEach((stop, k) => {
       const at = walk.indexOf(stop)
       if (k > 0 && at >= 0 && !walk.slice(0, at).includes(q.requiredOrder[k - 1])) next = fire(ch, next, `p.${p.id}.order:${stop}`)
     })
-    if (remaining < 5 && walk.at(-1) !== q.finish) next = fire(ch, next, `p.${p.id}.low-energy`)
+    // A route with chargers starts with little power, so it warns only when nearly empty
+    if (remaining < (q.chargers ? 2 : 5) && walk.at(-1) !== q.finish) next = fire(ch, next, `p.${p.id}.low-energy`)
     if (walk.at(-1) === q.finish && remaining < q.minimumRemaining) next = fire(ch, next, `p.${p.id}.exit-short`)
   }
   if (p.type === 'tuner') next = tunerHears(ch, next, p, draft as number)
@@ -454,8 +462,8 @@ function parentReset(ch: Chapter, s: Save, id: string): Save {
 /** A new chapter starts with the phone ringing; nothing is said until the player answers. */
 export function start(ch: Chapter, now = new Date()): Save {
   const s = emptySave(ch.id)
-  const items = ch.start?.items ?? []
-  return { ...s, items: [...items], journalSeen: items.length, updatedAt: now.toISOString() }
+  const items = ch.start?.items ?? [], evidence = ch.start?.evidence ?? []
+  return { ...s, items: [...items], evidence: [...evidence], journalSeen: items.length + evidence.length, updatedAt: now.toISOString() }
 }
 
 /** True until the player answers the opening call. */
@@ -589,6 +597,7 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       const step: Record<string, [string, string]> = {
         'text-compare:find': ['found', 'found'], 'text-compare:decide': ['decided', 'decided'],
         'rule-table:rule': ['rule', 'rule-ok'], 'rule-table:check': ['signed', 'signed'],
+        'field-check:correct': ['corrected', 'corrected'],
         'compass-repair:diagnose': ['diagnosed', 'diagnosed'], 'compass-repair:restore': ['found', 'found'],
         'clue-lock:code': ['code', 'code-ok'], 'clue-lock:deck': ['deck', 'deck-ok'], 'signal-map:verify': ['verified', 'verified'],
       }

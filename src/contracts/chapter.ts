@@ -172,6 +172,9 @@ export interface RoutePuzzle extends PuzzleBase {
   requiredOrder: string[]
   energy: number
   minimumRemaining: number
+  /** Stops that add power the first time they are reached (5.2), up to `capacity`. A walk may not run out of power. */
+  chargers?: Record<string, number>
+  capacity?: number
   /** Any valid walk is accepted; this is one known solution for tests and the parent panel. */
   solution: { example: string[] }
 }
@@ -379,7 +382,26 @@ export interface SignalMatchPuzzle extends PuzzleBase {
   solution: { port: Record<string, string>; color: Record<string, string> }
 }
 
+/**
+ * Check a place with your own eyes (5.1). Steps: 'observe' (tap each feature of the picture; each adds a note),
+ * 'correct' (pick NOVA's wrong sentence and its fix), 'label' (put the sea names on the probe map).
+ */
+export interface FieldCheckPuzzle extends PuzzleBase {
+  type: 'field-check'
+  screen: string
+  /** Things to tap in the picture; the note appears once tapped. */
+  features: { id: string; label: string; note: string }[]
+  /** NOVA's description, one sentence each. */
+  claims: string[]
+  fixes: { id: string; text: string }[]
+  /** The probe map: the named beaches and the empty sea areas, west and east. */
+  map: { places: { side: string; label: string }[]; areas: { id: string; side: string }[] }
+  labels: { id: string; text: string }[]
+  solution: { claim: number; fix: string; labels: Record<string, string> }
+}
+
 export type Puzzle =
+  | FieldCheckPuzzle
   | CompassRepairPuzzle
   | SignalMatchPuzzle
   | ClueLockPuzzle
@@ -421,6 +443,8 @@ export interface Beat {
    */
   once?: boolean
   priority: 'feedback' | 'trigger' | 'guide'
+  /** More events that play this beat (5.2: the same "which clue?" question after any wrong pick). */
+  alsoOn?: string[]
   lines: Line[]
   /**
    * Buttons shown under the last line. Choosing sends the event `choice:<context>:<option id>`, where context is
@@ -441,8 +465,11 @@ export interface Chapter {
   beats: Beat[]
   /** Lines referenced by hotspot states (`line`). */
   lines: Line[]
-  /** Items the player already carries when the chapter starts (e.g. the Star Compass from Chapter 1). */
-  start?: { items?: string[] }
+  /**
+   * What the player already carries when the chapter starts: items (the Star Compass from Chapter 1) and evidence
+   * from earlier chapters that this chapter's story uses (5: NAVIGATOR's facility list from Chapter 3).
+   */
+  start?: { items?: string[]; evidence?: string[] }
   /** The chapter opens with an incoming call from this caller; the story starts when the player answers. */
   opening: { caller: string; greeting: string }
   /**
