@@ -2,6 +2,11 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · UI → Logic · Chapter 5 narration and briefing
+
+- Added 40 offline Chapter 5 AAC clips using the established voices of HQ, NOVA, the Compass and NAVIGATOR. Fresh dialogue autoplays where permitted and can be replayed from the inline button. See [voice assignments](ui/ch01-voices.md).
+- Added the Day 5 Land’s End blueprint to the Mission 4 completion report and mission briefing. The illustration shows the arch, land and water with no puzzle clues. See [ImageGen prompt](art/ch05-imagegen.md).
+
 ## 2026-12-07 · Logic → UI · Chapter 5: 5.1 simplified
 
 - 5.1 is now two steps: "Have you been to the arch yet?" (Yes / Not yet / We can't go; Not yet keeps the puzzle on the question so it can be solved in the evening), then the probe map with HQ's three facts, the arch panorama and five sea names (two right, three distractors). The tap spots, notes and NOVA's wrong sentence are gone.
