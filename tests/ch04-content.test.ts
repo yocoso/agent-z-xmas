@@ -110,6 +110,13 @@ describe('chapter 4 content: answers', () => {
     const fit = (clues: SignalMatchPuzzle['clues']) => all.filter(m => matchComplete(p, m) && clues.every(c => matchFits(p, c.test, m.port, m.color)))
     expect(fit(p.clues)).toEqual([p.solution])
     for (let k = 0; k < p.clues.length; k++) expect(fit(p.clues.filter((_, i) => i !== k)).length, `without clue ${k + 1}`).toBeGreaterThan(1)
+    // Nothing lines up on screen: no signal sits above its own colour card or its own port card
+    const tray = p.trayPorts ?? p.ports.map(x => x.id)
+    expect(tray.slice().sort()).toEqual(p.ports.map(x => x.id).sort())
+    p.signals.forEach((sig, i) => {
+      expect(p.colors[i].id, `${sig} colour`).not.toBe(p.solution.color[sig])
+      expect(tray[i], `${sig} port`).not.toBe(p.solution.port[sig])
+    })
   })
 })
 

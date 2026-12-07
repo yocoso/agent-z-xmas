@@ -369,7 +369,11 @@ export interface SignalMatchPuzzle extends PuzzleBase {
   tests: { id: string; label: string; result: string }[]
   /** Ports in route order (port 1, 2, 3), with their dates for the route card. */
   ports: { id: string; label: string; date: string }[]
+  /** Colour cards, in the (mixed) order they sit in the tray. */
   colors: { id: string; label: string }[]
+  /** Port cards in the tray, in a mixed order so they don't line up with the route. Defaults to route order. */
+  trayPorts?: string[]
+  /** Signals in the (mixed) order they are shown. */
   signals: string[]
   clues: { text: string; test: MatchTest }[]
   solution: { port: Record<string, string>; color: Record<string, string> }

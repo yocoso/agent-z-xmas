@@ -179,7 +179,7 @@
 
 - 任务目标：Test the repaired Compass, then match each signal to its port and colour.
 - 第 1 步，自检：三项测试，每项一个 Run 按钮：Test tone（接收器）、Memory vs backup（记忆和备份对比）、Screen（显示屏）。逐项点，每项显示 PASS。三项都过后，星盘读出了第 2 章看不清的航线：ROUTE: 1 CABO · 2 MAZATLÁN · 3 PUERTO VALLARTA，三个信号也有了名字：EARTH、TIME、LIFE，但不知道哪个属于哪个港口、是什么颜色。
-- 第 2 步，对号入座：上方是航线卡（港口顺序）和四条线索。下面三个信号并排（EARTH、TIME、LIFE，现在还只是信号，不是晶石），每个信号下面两个空槽：Colour 和 Port。再下面是卡片托盘：三张颜色卡（Green / Blue / Red）和三张港口卡（Cabo / Mazatlán / Puerto Vallarta）。孩子把卡片拖进槽里（或先点卡片再点槽），放好的卡片从托盘上消失（每张只能用一次），点已放好的槽可以把卡片拿回来。颜色放好后，那个信号的图标和边框变成这个颜色。六个槽都放好才能按 Check。
+- 第 2 步，对号入座：上方是航线卡（港口顺序）和四条线索。下面三个信号并排（顺序打乱：TIME、LIFE、EARTH，现在还只是信号，不是晶石），每个信号下面两个空槽：Colour 和 Port。再下面是卡片托盘：三张颜色卡（Red / Green / Blue）和三张港口卡（Puerto Vallarta / Cabo / Mazatlán），顺序都打乱，和答案对不上。孩子把卡片拖进槽里（或先点卡片再点槽），放好的卡片从托盘上消失（每张只能用一次），点已放好的槽可以把卡片拿回来。颜色放好后，那个信号的图标和边框变成这个颜色。六个槽都放好才能按 Check。
 - 按 Check 答错时，每条线索旁出现 ✓ 或 ✗（和 3.1 一样），NOVA 指出第一条不符合的线索。全对后星盘把三个信号点亮成对应颜色。
 
 ### 界面

@@ -269,22 +269,27 @@
    ],
    "colors": [
     {
+     "id": "red",
+     "label": "Red"
+    },
+    {
      "id": "green",
      "label": "Green"
     },
     {
      "id": "blue",
      "label": "Blue"
-    },
-    {
-     "id": "red",
-     "label": "Red"
     }
    ],
+   "trayPorts": [
+    "vallarta",
+    "cabo",
+    "mazatlan"
+   ],
    "signals": [
-    "EARTH",
     "TIME",
-    "LIFE"
+    "LIFE",
+    "EARTH"
    ],
    "clues": [
     {

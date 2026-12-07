@@ -162,7 +162,8 @@ export function SignalMatch({ view, onDraft }: Base) {
     </div>
     <div className="ch-tray" aria-label="Cards to place">
       {(['color', 'port'] as Kind[]).map(kind => {
-        const left = (kind === 'color' ? puzzle.colors : puzzle.ports).filter(x => !used(kind).has(x.id))
+        const ports = puzzle.trayPorts ? puzzle.trayPorts.map(id => puzzle.ports.find(p => p.id === id)!) : puzzle.ports
+        const left = (kind === 'color' ? puzzle.colors : ports).filter(x => !used(kind).has(x.id))
         return <div key={kind} className="ch-tray-row"><span>{kind === 'color' ? 'Colours' : 'Ports'}</span>
           {left.length ? left.map(x => token(kind, x.id)) : <em className="ch-tray-done">All placed.</em>}</div>
       })}
