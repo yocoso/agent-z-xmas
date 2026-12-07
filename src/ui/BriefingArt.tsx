@@ -2,12 +2,16 @@ import endeavourBlueprint from '../assets/ch02/briefing.webp'
 import cruiseShipBlueprint from '../assets/ch03/briefing.webp'
 import compassBlueprint from '../assets/ch04/briefing.webp'
 import archBlueprint from '../assets/ch05/briefing.webp'
+import theatreBlueprint from '../assets/ch06/briefing.webp'
+import bayBlueprint from '../assets/ch07/briefing.webp'
 
 const blueprints: Record<string, { src: string; alt: string }> = {
   'day-02': { src: endeavourBlueprint, alt: 'Blueprint of a space shuttle' },
   'day-03': { src: cruiseShipBlueprint, alt: 'Blueprint of a cruise ship' },
   'day-04': { src: compassBlueprint, alt: 'Blueprint of the Star Compass' },
   'day-05': { src: archBlueprint, alt: "Blueprint of the arch at Land's End" },
+  'day-06': { src: theatreBlueprint, alt: 'Blueprint of the Teatro Ángela Peralta façade' },
+  'day-07': { src: bayBlueprint, alt: 'Blueprint of Puerto Vallarta Bay' },
 }
 
 export function BriefingArt({ chapterId }: { chapterId: string }) {

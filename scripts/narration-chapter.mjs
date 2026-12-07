@@ -18,11 +18,13 @@ const { positionals, values: voices } = parseArgs({
 const [chapterId = 'ch01'] = positionals
 if (positionals.length > 1 || !/^ch\d{2}$/.test(chapterId)) throw new Error('Pass a chapter ID such as ch02.')
 const chapter = JSON.parse(readFileSync(new URL(`../content/${chapterId}/chapter.json`, import.meta.url), 'utf8'))
+const log = chapter.puzzles.find(puzzle => puzzle.type === 'sequence' && puzzle.id === '6.2')
 const authoredLines = [
   { id: `${chapterId}-incoming-call`, speaker: 'HQ', text: chapter.opening.greeting },
   ...chapter.lines,
   ...chapter.beats.flatMap(beat => beat.lines),
   ...chapter.nextSteps.map(step => step.line),
+  ...(log?.pieces.map(piece => ({ ...piece, id: `log.${piece.id}`, speaker: 'NOVA' })) ?? []),
   ...chapter.puzzles.flatMap(puzzle => puzzle.hints.map((text, index) =>
     ({ id: `hint.${puzzle.id}.${index + 1}`, speaker: 'NOVA', text }))),
 ]
@@ -38,13 +40,19 @@ const valuesByVariable = {
   block: repair?.blocks.map((_, index) => index + 1),
   clue: match?.clues.map((_, index) => index + 1),
 }
+const numberedLines = new Map()
+for (const beat of chapter.beats) {
+  const puzzle = chapter.puzzles.find(p => beat.event === `p.${p.id}.strict` || beat.event === `p.${p.id}.misplaced`)
+  const entries = puzzle?.type === 'history-check' ? puzzle.notes : puzzle?.type === 'sequence' ? puzzle.pieces : undefined
+  if (entries) for (const line of beat.lines) numberedLines.set(line.id, entries.map((_, index) => index + 1))
+}
 const variants = {}
 const lines = authoredLines.flatMap(line => {
   const variables = [...new Set(Array.from(line.text.matchAll(/\{(\w+)\}/g), match => match[1]))]
   if (!variables.length) return [line]
   if (variables.length !== 1) throw new Error(`Specify narration variants for ${line.id}.`)
   const [variable] = variables
-  const values = valuesByVariable[variable]
+  const values = variable === 'n' ? numberedLines.get(line.id) : valuesByVariable[variable]
   if (!values?.length) throw new Error(`No narration values for ${variable} on ${line.id}.`)
   const byText = variants[line.id] = {}
   return values.map((value, index) => {

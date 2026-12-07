@@ -487,64 +487,64 @@
   {
    "id": "art.oldtown",
    "kind": "scene",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch06/oldtown.webp",
+   "status": "done",
    "note": "Chapter 6: Mazatlán old town in the morning: the old theatre (Teatro Ángela Peralta) on a small plaza, a pulmonía (open-air taxi) parked in front, the cathedral's two tall towers further back. See docs/art/ch06-art-brief.md."
   },
   {
    "id": "hs.theatre",
    "kind": "hotspot",
    "scene": "art.oldtown",
-   "rect": { "x": 30, "y": 20, "w": 40, "h": 45 },
+   "rect": { "x": 39, "y": 14, "w": 40, "h": 65 },
    "note": "The old theatre. Placeholder rect."
   },
   {
    "id": "hs.pulmonia",
    "kind": "hotspot",
    "scene": "art.oldtown",
-   "rect": { "x": 5, "y": 60, "w": 35, "h": 30 },
+   "rect": { "x": 1, "y": 57, "w": 36, "h": 37 },
    "note": "A pulmonía in front of the theatre. Placeholder rect."
   },
   {
    "id": "hs.cathedral",
    "kind": "hotspot",
    "scene": "art.oldtown",
-   "rect": { "x": 72, "y": 5, "w": 25, "h": 40 },
+   "rect": { "x": 80, "y": 10, "w": 18, "h": 43 },
    "note": "The cathedral towers, further back. Placeholder rect."
   },
   {
    "id": "art.theatre",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch06/theatre.webp",
+   "status": "done",
    "note": "The front of the Teatro Ángela Peralta with the sign by the door left blank (the sign text is drawn by the UI)."
   },
   {
    "id": "art.pulmonia",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch06/pulmonia.webp",
+   "status": "done",
    "note": "A pulmonía: a small open-air taxi, Mazatlán style."
   },
   {
    "id": "art.cathedral",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch06/cathedral.webp",
+   "status": "done",
    "note": "Mazatlán's cathedral with its two tall towers."
   },
   {
    "id": "art.crystal.time",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch06/crystal-time.webp",
+   "status": "done",
    "note": "The TIME crystal: a small blue crystal, no text."
   },
   {
    "id": "art.compass.time",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch06/compass-time.webp",
+   "status": "done",
    "note": "The Star Compass with the green crystal in the first socket, a blue crystal in the second, the third socket empty."
   }
  ]
