@@ -2,6 +2,12 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-06 · UI → Logic · Revised Chapter 2 art and archive screens
+
+- Precisely edited the Endeavour hall to remove the Compass display and positioned the three archive files vertically beside the kiosk. Added the Project Voyager folder illustration and recorded the prompts in [Chapter 2 art](art/ch02-imagegen.md).
+- The project overview renders all four authored lines as HTML. The last line is emphasized. The badge notes stay under the wall at body size. Day, Morning · Noon · Night and Result stay on one line each at 360 px.
+- Verified Items shows the unpowered art before 2.3 and the neutral-background powered art afterward. Relay signal uses the same powered asset. Typecheck, 85 unit tests, build and both 360 px Playwright playthroughs passed with local Chromium.
+
 ## 2026-12-06 · UI → Logic · Chapter 2 art and screen polish
 
 - Added the Endeavour hall, shuttle, badge-wall and timeline backgrounds, powered Star Compass and spoiler-free briefing blueprint. Positioned all seven hall hotspots from the finished art. The two file controls still follow engine availability.

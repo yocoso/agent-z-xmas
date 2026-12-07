@@ -196,7 +196,9 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const cards = panel === 'journal' ? view.journal.evidence : view.journal.items
   const activeIndex = Math.max(0, campaign.chapters.findIndex(c => c.id === activeDay))
   const activeChapter = campaign.chapters[activeIndex]
-  const exhibitArt = closeup && (closeup.asset === 'art.badges' || closeup.asset === 'art.timeline') ? picture(closeup.asset) : undefined
+  const projectLines = closeup?.asset === 'art.project' ? closeup.lines : undefined
+  const exhibitArt = closeup && (projectLines || closeup.asset === 'art.badges' || closeup.asset === 'art.timeline')
+    ? picture(closeup.asset) : undefined
   const exhibitStyle = exhibitArt ? { '--exhibit-art': `url("${exhibitArt}")` } as CSSProperties : undefined
   const nextChapter = campaign.chapters[activeIndex + 1]
   const briefed = campaign.chapters[briefing]
@@ -292,11 +294,17 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           </article>)}
           <button data-testid="review-close" onClick={() => dispatch({ type: 'back' })}>Close</button>
         </section> : closeup ? <section>
-          {exhibitArt ? <header className="ch-archive-closeup">
+          {projectLines ? null : exhibitArt ? <header className="ch-archive-closeup">
             <h2>{closeup.title}</h2>{closeup.text && <p>{closeup.text}</p>}
           </header> : <AssetCard title={closeup.title} asset={closeup.asset} text={closeup.text ?? getCloseup(closeup.asset)?.text} />}
           {(closeup.grid ?? (closeup.asset === 'art.binder' ? binderGrid : undefined)) && <CipherTable grid={(closeup.grid ?? binderGrid)!} />}
-          {closeup.lines && <ol className="ch-closeup-lines" style={exhibitStyle}>{closeup.lines.map(l => <li key={l}>{l}</li>)}</ol>}
+          {projectLines ? <article className="ch-project-file" style={exhibitStyle}>
+            <h2>{projectLines[0]}</h2>
+            {projectLines.slice(1, -1).map(line => <p key={line}>{line}</p>)}
+            <p className="ch-project-principle"><strong>{projectLines.at(-1)}</strong></p>
+          </article> : closeup.lines && <ol className="ch-closeup-lines" style={exhibitStyle}>
+            {closeup.lines.map(line => <li key={line}>{line}</li>)}
+          </ol>}
           {closeup.cards && <div className="ch-flip-cards" style={exhibitStyle} role="group" aria-label={closeup.title}>
             {closeup.cards.map((c, i) => <button key={c.front} type="button" data-testid={`card-${i}`}
               className={c.back ? 'ch-flip-card ch-flip-card-turned' : 'ch-flip-card'} aria-pressed={Boolean(c.back)}

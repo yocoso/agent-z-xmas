@@ -187,50 +187,50 @@
    "id": "hs.shuttle",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 8, "y": 11, "w": 50, "h": 31 },
+   "rect": { "x": 8.4, "y": 4, "w": 50.7, "h": 38.7 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.badges",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 66, "y": 11, "w": 31, "h": 31 },
+   "rect": { "x": 66.1, "y": 10.7, "w": 31.7, "h": 31.6 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.timeline",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 7, "y": 48, "w": 50, "h": 14 },
+   "rect": { "x": 7, "y": 48.5, "w": 50, "h": 13 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.terminal",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 65, "y": 45, "w": 19, "h": 17 },
+   "rect": { "x": 65.8, "y": 45.3, "w": 17.4, "h": 17.6 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.rules",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 64, "y": 64, "w": 19, "h": 10 },
+   "rect": { "x": 85.5, "y": 61.5, "w": 13, "h": 11.5 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
    "id": "hs.guide",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 64, "y": 77, "w": 19, "h": 10 },
+   "rect": { "x": 85.5, "y": 75, "w": 13, "h": 11.5 },
    "note": "Placeholder rect. The UI side replaces it once art.hall is final."
   },
   {
-   "id": "hs.compass2",
+   "id": "hs.project",
    "kind": "hotspot",
    "scene": "art.hall",
-   "rect": { "x": 21, "y": 66, "w": 29, "h": 20 },
-   "note": "Placeholder rect. The UI side replaces it once art.hall is final."
+   "rect": { "x": 85.5, "y": 48, "w": 13, "h": 11.5 },
+   "note": "Project Voyager overview file, next to the archive terminal after 2.1. Placeholder rect."
   },
   {
    "id": "art.shuttle",
@@ -259,6 +259,13 @@
    "file": "src/assets/ch02/compass-on.webp",
    "status": "needs-art",
    "note": "Star Compass awake: arrow and signal screen (text drawn by the UI)."
+  },
+  {
+   "id": "art.project",
+   "kind": "closeup",
+   "file": "src/assets/ch02/project.webp",
+   "status": "needs-art",
+   "note": "Project Voyager overview: an archive file card. The four lines are drawn by the UI."
   }
  ]
 }
