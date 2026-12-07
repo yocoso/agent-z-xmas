@@ -1567,3 +1567,4 @@
 .ch-fc-photo { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; }
 .ch-fc-photo .ch-fc-panorama img { border-radius: .7rem; border: 1px solid #3f6b66; }
 .ch-fc-photo figcaption { margin-top: .3rem; color: var(--dim); font-size: .9rem; text-align: center; }
+.ch-shell .ch-fc button.ch-fc-area { top: 36%; width: 32%; }

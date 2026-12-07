@@ -60,11 +60,13 @@ export function FieldCheck({ view, onDraft }: Base) {
     <p className="ch-ev-help">Drag the right sea name onto each side of the probe map (or tap a name, then a sea). Tap a filled sea to empty it.</p>
     <div className="ch-fc-map">
       <svg viewBox="0 0 600 340" aria-hidden="true">
-        <rect width="600" height="340" fill="#0e2024" />
-        <path d="M262 340 L280 120 Q300 60 320 120 L338 340 Z" fill="#5a4a36" stroke="#c8a776" strokeWidth="3" />
-        <path d="M282 104 Q300 50 318 104" fill="none" stroke="#f1d9a6" strokeWidth="6" />
-        <text x="300" y="40" fill="#f1d9a6" fontSize="16" textAnchor="middle" fontWeight="700">The arch</text>
-        <g transform="translate(548 286)">
+        {/* North is up: Baja California comes down from the top and ends at the arch */}
+        <rect width="600" height="340" fill="#123a4a" />
+        <path d="M170 0 C190 70 230 150 268 215 Q290 250 300 256 Q310 250 332 215 C370 150 410 70 430 0 Z" fill="#6b5a3e" stroke="#c8a776" strokeWidth="3" />
+        <text x="300" y="58" fill="#f1d9a6" fontSize="17" textAnchor="middle" fontWeight="700">Baja California</text>
+        <path d="M285 298 L289 276 Q300 260 311 276 L315 298 L307 298 L305 283 Q300 275 295 283 L293 298 Z" fill="#e2c48f" stroke="#f1d9a6" strokeWidth="1.5" />
+        <text x="300" y="326" fill="#f1d9a6" fontSize="16" textAnchor="middle" fontWeight="700">The arch</text>
+        <g transform="translate(548 56)">
           <circle r="34" fill="#16302f" stroke="#7da29b" strokeWidth="2" />
           <path d="M0 -26 L6 0 L0 26 L-6 0 Z" fill="#e0584f" />
           <text y="-38" fill="#cfe3dc" fontSize="14" textAnchor="middle" fontWeight="700">N</text>
