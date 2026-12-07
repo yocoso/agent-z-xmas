@@ -187,7 +187,7 @@
     "solved": "5.1"
    },
    "goal": "Steer the probe to the EARTH node without running out of power.",
-   "recap": "The probe reached the EARTH node. EARTH crystal: Authority key, value 8, ID A7-3.",
+   "recap": "The probe reached the EARTH node. The EARTH crystal is the Authority key, which decides who can give the Compass orders. Value 8, ID A7-3.",
    "reward": {
     "evidence": [
      "ev.earth",
@@ -328,7 +328,7 @@
    "id": "ev.earth",
    "title": "EARTH crystal",
    "asset": "art.crystal.earth",
-   "text": "The first crystal, now in the Star Compass. Authority key. Value 8. ID A7-3."
+   "text": "The first crystal, now in the Star Compass. It's the Authority key: it decides who can give the Compass orders. Value 8. ID A7-3."
   },
   {
    "id": "ev.deepstar",
@@ -641,7 +641,7 @@
     {
      "id": "l.5.2.done.24",
      "speaker": "NOVA",
-     "text": "A crystal! It slid into the first socket of your Star Compass."
+     "text": "A crystal! It slid into the first socket of your Star Compass. It's the Authority key: it decides who can give the Compass orders."
     },
     {
      "id": "l.5.2.done.25",

@@ -37,7 +37,7 @@ Cabo 港口  Items → 星盘：5.1 点四处观察 → 找 NOVA 的错句 → �
 ### 已解决卡片上的内容
 
 - 5.1 Field Investigation：NOVA said Lover's Beach faces the Pacific. Your eyes showed it faces the calm Sea of Cortez.
-- 5.2 Earth Key：The probe reached the EARTH node. EARTH crystal: Authority key, value 8, ID A7-3.
+- 5.2 Earth Key：The probe reached the EARTH node. The EARTH crystal is the Authority key, which decides who can give the Compass orders. Value 8, ID A7-3.
 
 ### 下一步（按顺序取第一条满足条件的）
 
@@ -188,7 +188,7 @@ Cabo 港口  Items → 星盘：5.1 点四处观察 → 找 NOVA 的错句 → �
 **完成**
 
 - **COMPASS**：EARTH CRYSTAL UNLOCKED. AUTHORITY KEY. VALUE 8. ID A7-3.
-- **NOVA**：A crystal! It slid into the first socket of your Star Compass.
+- **NOVA**：A crystal! It slid into the first socket of your Star Compass. It's the Authority key: it decides who can give the Compass orders.
 - **NOVA**：It opened an old archive, too: DEEP STAR. Project Voyager's underwater research station.
 - **NOVA**：Wait. Something in your journal says something different. Which one?
 
