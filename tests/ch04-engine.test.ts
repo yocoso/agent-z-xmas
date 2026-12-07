@@ -142,6 +142,14 @@ describe('chapter 4 engine', () => {
     expect(g.v.puzzle?.puzzle.id).toBe('4.2')
   })
 
+  it('shows a reworded line in its new words even if the save holds the old ones', () => {
+    const g = play().listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'useItem', id: 'compass' })
+    const s = g.s
+    const old = { ...s, dialogue: { ...s.dialogue, lines: s.dialogue.lines.map((l, i) => (i === s.dialogue.index ? { ...l, text: 'Old words.' } : l)) } }
+    expect(buildView(ch, old).dialogue.current?.text).toBe(g.line())
+    expect(buildView(ch, old).dialogue.current?.text).not.toBe('Old words.')
+  })
+
   it('debug "complete chapter" gives a finished Chapter 4', () => {
     const s = completeChapter(ch)
     expect(s.solved.sort()).toEqual(['4.1', '4.2'])

@@ -143,6 +143,15 @@ function closeupCopy(ch: Chapter, s: Save, asset: string, flipped: boolean): { t
   return {}
 }
 
+/**
+ * A line's words as the chapter says them now. Saves keep the text of queued lines, so a line reworded after it was
+ * queued would otherwise show its old words. Lines with filled-in values ({sum}) keep the saved text.
+ */
+function currentText(ch: Chapter, id: string, saved: string): string {
+  const now = ch.beats.flatMap(b => b.lines).find(l => l.id === id) ?? ch.nextSteps.map(n => n.line).find(l => l.id === id)
+  return now && !/\{\w+\}/.test(now.text) ? now.text : saved
+}
+
 export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
   const scene = currentScene(ch, s)
   const hotspotView = (h: Chapter['scenes'][number]['hotspots'][number]): HotspotView => {
@@ -208,7 +217,7 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
     review: reviewCard(ch, s),
     closeup,
     dialogue: {
-      current: line ? { id: line.id, speaker: line.speaker, text: line.text } : null,
+      current: line ? { id: line.id, speaker: line.speaker, text: currentText(ch, line.id, line.text) } : null,
       index: line ? d.index + 1 : 0,
       total: d.lines.length,
       canBack: d.index > 0,
