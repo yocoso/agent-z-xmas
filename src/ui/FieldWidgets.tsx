@@ -1,59 +1,23 @@
 /**
- * Chapter 5 puzzle widgets: checking the arch with your own eyes (5.1: tap what you see, catch NOVA's wrong
- * sentence, label the probe map) and steering the probe with chargers (5.2). They draw what the engine says
- * (stage, power left, reachable stops) and send drafts back; no answer checking here.
+ * Chapter 5 puzzle widgets: the arch (5.1: have you been there yet? then put the right sea name on each side of
+ * the probe map) and steering the probe with chargers (5.2). They draw what the engine says (stage, power left,
+ * reachable stops) and send drafts back; no answer checking here.
  */
 import { useState } from 'react'
 import type { FieldCheckPuzzle, RoutePuzzle } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { useDrop } from './ArchiveWidgets'
 import { Avatar } from './Avatar'
+import archPanorama from '../assets/ch05/panorama.webp'
 
 type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] }
 
 // ---------- 5.1 field check ----------
 
-/** Where each feature sits on the drawing, in percent of its width and height. */
-const spots: Record<string, { x: number; y: number }> = {
-  arch: { x: 74, y: 15 }, waves: { x: 21, y: 66 }, calm: { x: 79, y: 66 }, compass: { x: 23, y: 44 },
-}
-
-/** Land's End seen from the boat: Pacific with waves on the left (west), calm Sea of Cortez on the right (east). */
-function ArchPicture() {
-  return <svg viewBox="0 0 600 320" aria-hidden="true">
-    <defs>
-      <linearGradient id="fc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fd0ef" /><stop offset="1" stopColor="#dff3f7" /></linearGradient>
-    </defs>
-    <rect width="600" height="320" fill="url(#fc-sky)" />
-    {/* West: the Pacific, dark and rough */}
-    <path d="M0 120 H290 L250 320 H0 Z" fill="#1f5f8f" />
-    {[150, 190, 230, 270].map((y, i) => <path key={y} d={`M${10 + i * 8} ${y} q20 -14 40 0 t40 0 t40 0 t40 0`} fill="none" stroke="#e8f6ff" strokeWidth="5" strokeLinecap="round" />)}
-    {/* East: the Sea of Cortez, light and flat */}
-    <path d="M310 120 H600 V320 H350 Z" fill="#48b7c9" />
-    {[170, 230, 285].map(y => <line key={y} x1="420" x2="560" y1={y} y2={y} stroke="#bfeef3" strokeWidth="3" strokeLinecap="round" />)}
-    {/* The rocky spit and the arch at its tip */}
-    <path d="M250 320 L270 150 Q300 70 330 150 L350 320 Z" fill="#b98a5e" />
-    <path d="M262 130 Q300 20 338 130 L322 130 Q300 66 278 130 Z" fill="#9b6d45" />
-    {/* Beaches on each side of the rock */}
-    <path d="M230 320 L258 210 L268 320 Z" fill="#f1d9a6" />
-    <path d="M332 320 L342 210 L372 320 Z" fill="#f1d9a6" />
-    {/* "No swimming" sign on the wavy side */}
-    <rect x="190" y="228" width="34" height="26" rx="3" fill="#fff" stroke="#c0392b" strokeWidth="3" />
-    <line x1="207" y1="254" x2="207" y2="278" stroke="#5b4636" strokeWidth="4" />
-    <line x1="194" y1="231" x2="220" y2="251" stroke="#c0392b" strokeWidth="3" />
-    {/* Compass in the corner */}
-    <circle cx="66" cy="62" r="40" fill="#fdf6e3" stroke="#5b4636" strokeWidth="3" />
-    <path d="M66 30 L74 62 L66 94 L58 62 Z" fill="#c0392b" />
-    <text x="66" y="22" fontSize="16" textAnchor="middle" fill="#3b2a1e" fontWeight="700">N</text>
-    <text x="14" y="68" fontSize="16" textAnchor="middle" fill="#3b2a1e" fontWeight="700">W</text>
-    <text x="118" y="68" fontSize="16" textAnchor="middle" fill="#3b2a1e" fontWeight="700">E</text>
-  </svg>
-}
-
 export function FieldCheck({ view, onDraft }: Base) {
   const puzzle = view.puzzle as PublicPuzzle<FieldCheckPuzzle>
   const draft = view.draft as Drafts['field-check']
-  const { stage, rejected } = view.context
+  const { stage } = view.context
   const [held, setHeld] = useState<string | null>(null)
   const place = (label: string, area: string) => {
     const labels = { ...draft.labels }
@@ -64,51 +28,19 @@ export function FieldCheck({ view, onDraft }: Base) {
   }
   const drop = useDrop<string>(place)
 
-  const notes = <article className="ch-fc-notes" aria-label="Your notes">
-    <h3>Your notes <small>{draft.noted.length} / {puzzle.features.length}</small></h3>
-    <ol>{puzzle.features.map(f => {
-      const seen = draft.noted.includes(f.id)
-      return <li key={f.id} className={seen ? undefined : 'ch-fc-empty'}>{seen ? f.note : '…'}</li>
-    })}</ol>
-  </article>
-
   const screen = <p className="ch-repair-screen" role="status">
     {puzzle.screen.split(' · ').map(part => <span key={part}>{part}</span>)}
   </p>
 
-  if (stage === 'observe') return <div className="ch-stack ch-fc">
+  if (stage === 'visit') return <div className="ch-stack ch-fc">
     {screen}
-    <p className="ch-ev-help">Look at the arch, or at this picture. Tap the four things you see.</p>
-    <div className="ch-fc-picture">
-      <ArchPicture />
-      {puzzle.features.map(f => {
-        const seen = draft.noted.includes(f.id)
-        return <button key={f.id} type="button" data-testid={`feature-${f.id}`} className={`ch-fc-spot${seen ? ' ch-fc-seen' : ''}`}
-          style={{ left: `${spots[f.id]?.x ?? 50}%`, top: `${spots[f.id]?.y ?? 50}%` }} aria-pressed={seen}
-          onClick={() => { if (!seen) onDraft({ ...draft, noted: [...draft.noted, f.id] }) }}>
-          <span aria-hidden="true">{seen ? '✓' : '?'}</span>{f.label}
-        </button>
-      })}
-    </div>
-    {notes}
-  </div>
-
-  if (stage === 'correct') return <div className="ch-stack ch-fc">
-    {notes}
-    <article className="ch-fc-claims" aria-label="NOVA's description">
-      <h3><Avatar speaker="NOVA" /> NOVA's map description</h3>
-      <p className="ch-ev-help">One sentence is wrong. Tap it.</p>
-      <ol>{puzzle.claims.map((text, i) => <li key={text}>
-        <button type="button" data-testid={`claim-${i}`} aria-pressed={draft.claim === i}
-          className={`ch-fc-claim${draft.claim === i ? ' ch-fc-picked' : ''}${rejected && draft.claim === i ? ' ch-fc-wrong' : ''}`}
-          onClick={() => onDraft({ ...draft, claim: i, fix: null })}>{text}</button>
-      </li>)}</ol>
+    <article className="ch-fc-visit" aria-label="Question">
+      <h3><Avatar speaker="NOVA" /> {puzzle.visit.question}</h3>
+      <div className="ch-fc-visit-options" role="group">
+        {puzzle.visit.options.map(o => <button key={o.id} type="button" data-testid={`visit-${o.id}`} className="ch-fc-visit-option"
+          onClick={() => onDraft({ ...draft, visit: o.id })}>{o.label}</button>)}
+      </div>
     </article>
-    {draft.claim !== null && <article className="ch-fc-fixes" aria-label="Fix">
-      <h3>What should it say?</h3>
-      <div role="group">{puzzle.fixes.map(f => <button key={f.id} type="button" data-testid={`fix-${f.id}`} aria-pressed={draft.fix === f.id}
-        className={`ch-fc-fix${draft.fix === f.id ? ' ch-fc-picked' : ''}`} onClick={() => onDraft({ ...draft, fix: f.id })}>{f.text}</button>)}</div>
-    </article>}
   </div>
 
   // label: the probe map, with the two seas still blank
@@ -118,17 +50,25 @@ export function FieldCheck({ view, onDraft }: Base) {
     if (held) return place(held, area)
     if (draft.labels[area]) onDraft({ ...draft, labels: { ...draft.labels, [area]: null } })
   }
-  const beach = (side: string) => puzzle.map.places.find(p => p.side === side)?.label
   return <div className="ch-stack ch-fc">
-    <p className="ch-ev-help">Drag each sea name onto its side of the probe map (or tap a name, then a sea). Tap a filled sea to empty it.</p>
+    <article className="ch-fc-facts" aria-label="Facts from HQ">
+      <h3>Facts from HQ</h3>
+      <ul>{puzzle.facts.map(f => <li key={f}>{f}</li>)}</ul>
+    </article>
+    <figure className="ch-fc-photo">
+      <div className="ch-fc-panorama">
+        <img src={archPanorama} alt="The arch seen from the boat: big waves on the left, calm water on the right" width={1800} height={600} />
+        <span className="ch-fc-compass" aria-hidden="true"><b>N</b><span>W ↑ E</span></span>
+      </div>
+      <figcaption>The arch from the boat</figcaption>
+    </figure>
+    <p className="ch-ev-help">Drag the right sea name onto each side of the probe map (or tap a name, then a sea). Tap a filled sea to empty it.</p>
     <div className="ch-fc-map">
       <svg viewBox="0 0 600 340" aria-hidden="true">
         <rect width="600" height="340" fill="#0e2024" />
         <path d="M262 340 L280 120 Q300 60 320 120 L338 340 Z" fill="#5a4a36" stroke="#c8a776" strokeWidth="3" />
         <path d="M282 104 Q300 50 318 104" fill="none" stroke="#f1d9a6" strokeWidth="6" />
         <text x="300" y="40" fill="#f1d9a6" fontSize="16" textAnchor="middle" fontWeight="700">The arch</text>
-        <text x="250" y="318" fill="#f1d9a6" fontSize="17" textAnchor="end" fontWeight="700">{beach('west')}</text>
-        <text x="350" y="318" fill="#f1d9a6" fontSize="17" textAnchor="start" fontWeight="700">{beach('east')}</text>
         <g transform="translate(548 286)">
           <circle r="34" fill="#16302f" stroke="#7da29b" strokeWidth="2" />
           <path d="M0 -26 L6 0 L0 26 L-6 0 Z" fill="#e0584f" />
@@ -149,19 +89,18 @@ export function FieldCheck({ view, onDraft }: Base) {
     </div>
     <div className="ch-tray" aria-label="Sea names">
       <div className="ch-tray-row"><span>Seas</span>
-        {puzzle.labels.some(l => !placed.has(l.id))
-          ? puzzle.labels.filter(l => !placed.has(l.id)).map(l => <button key={l.id} type="button" data-testid={`label-${l.id}`}
-            className={`ch-token ch-token-sea${held === l.id ? ' ch-token-held' : ''}`} aria-pressed={held === l.id}
-            {...drop.handlers(l.id, l.text)} onClick={() => { if (!drop.consumeDrag()) setHeld(held === l.id ? null : l.id) }}>{l.text}</button>)
-          : <em className="ch-tray-done">All placed.</em>}
+        {puzzle.labels.filter(l => !placed.has(l.id)).map(l => <button key={l.id} type="button" data-testid={`label-${l.id}`}
+          className={`ch-token ch-token-sea${held === l.id ? ' ch-token-held' : ''}`} aria-pressed={held === l.id}
+          {...drop.handlers(l.id, l.text)} onClick={() => { if (!drop.consumeDrag()) setHeld(held === l.id ? null : l.id) }}>{l.text}</button>)}
       </div>
     </div>
-    {notes}
     {drop.layer}
   </div>
 }
 
 // ---------- 5.2 probe route with chargers ----------
+
+const laterCostBadges = new Set(['launch-buoy', 'launch-reef', 'reef-kelp', 'buoy-cache', 'cache-node', 'kelp-node'])
 
 export function ProbeRoute({ view, onDraft }: Base) {
   const puzzle = view.puzzle as PublicPuzzle<RoutePuzzle>
@@ -201,8 +140,9 @@ export function ProbeRoute({ view, onDraft }: Base) {
           const used = walk.some((stop, i) => i > 0 && edge(walk[i - 1], stop) === edge(a, b))
           const next = !out && !done && (a === at || b === at)
           const tooFar = next && cost > route.remaining
-          // Cost badge a little off the middle so badges of crossing lines don't overlap
-          const cx = from.x + (to.x - from.x) * .42, cy = from.y + (to.y - from.y) * .42
+          // Keep the cost badges on their edges, clear of the stop labels.
+          const t = laterCostBadges.has(`${a}-${b}`) ? .55 : .42
+          const cx = from.x + (to.x - from.x) * t, cy = from.y + (to.y - from.y) * t
           return <g key={`${a}-${b}`} className={`ch-probe-edge${used ? ' used' : ''}${next ? ' next' : ''}${tooFar ? ' far' : ''}`}>
             <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
             <circle cx={cx} cy={cy} r="15" />

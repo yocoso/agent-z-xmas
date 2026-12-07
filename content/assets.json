@@ -417,71 +417,71 @@
   {
    "id": "art.harbour",
    "kind": "scene",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch05/harbour.webp",
+   "status": "done",
    "note": "Chapter 5: the harbour at Cabo San Lucas with the arch far away, a glass-bottom boat and sea lions on rocks. See docs/art/ch05-art-brief.md."
   },
   {
    "id": "hs.arch",
    "kind": "hotspot",
    "scene": "art.harbour",
-   "rect": { "x": 58, "y": 8, "w": 32, "h": 34 },
+   "rect": { "x": 51, "y": 21, "w": 14, "h": 15 },
    "note": "The arch at Land's End, far away. Placeholder rect."
   },
   {
    "id": "hs.boat",
    "kind": "hotspot",
    "scene": "art.harbour",
-   "rect": { "x": 8, "y": 50, "w": 36, "h": 30 },
+   "rect": { "x": 3, "y": 30, "w": 42, "h": 40 },
    "note": "A glass-bottom boat at the pier. Placeholder rect."
   },
   {
    "id": "hs.sealions",
    "kind": "hotspot",
    "scene": "art.harbour",
-   "rect": { "x": 56, "y": 62, "w": 30, "h": 24 },
+   "rect": { "x": 64, "y": 45, "w": 35, "h": 28 },
    "note": "Sea lions on the rocks. Placeholder rect."
   },
   {
    "id": "art.arch",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch05/arch.webp",
+   "status": "done",
    "note": "El Arco at Land's End, close up from the water."
   },
   {
    "id": "art.boat",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch05/boat.webp",
+   "status": "done",
    "note": "A glass-bottom boat; the trip sign is drawn by the UI."
   },
   {
    "id": "art.sealions",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch05/sealions.webp",
+   "status": "done",
    "note": "Sea lions sunbathing on a rock."
   },
   {
    "id": "art.crystal.earth",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch05/crystal-earth.webp",
+   "status": "done",
    "note": "The EARTH crystal: a small green crystal, no text."
   },
   {
    "id": "art.compass.earth",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch05/compass-earth.webp",
+   "status": "done",
    "note": "The Star Compass with a green crystal in the first socket, two sockets empty."
   },
   {
    "id": "art.arch.panorama",
    "kind": "closeup",
-   "file": null,
-   "status": "needs-art",
+   "file": "src/assets/ch05/panorama.webp",
+   "status": "done",
    "note": "5.1 panorama of the arch: the tip of the land, a narrow sand strip with a calm beach on the east and a wavy beach with a no-swimming sign on the west. Wide, about 3:1. No text."
   }
  ]

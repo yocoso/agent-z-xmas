@@ -208,7 +208,7 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  */
 export interface Drafts {
   /** noted: features tapped. claim: the sentence picked as wrong. fix: the chosen fix. labels: sea area id → label id. */
-  'field-check': { noted: string[]; claim: number | null; fix: string | null; labels: Record<string, string | null> }
+  'field-check': { visit: string | null; labels: Record<string, string | null> }
   /** plan: the chosen plan. tested: parts tested so far. pick: the part picked as first to fail. flagged: memory blocks marked (0-based). */
   'compass-repair': { plan: string | null; tested: string[]; pick: string | null; flagged: number[] }
   /** ran: tests run so far. port / color: per signal, the chosen port and colour ids. */

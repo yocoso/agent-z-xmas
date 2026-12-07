@@ -1,6 +1,6 @@
 /**
- * Chapter 5 end to end in a phone-sized browser: the call, the harbour, 5.1 from the Compass in Items (tapping
- * what you see, a wrong sentence, the right fix, labelling the probe map), 5.2 in the same screen (running out of
+ * Chapter 5 end to end in a phone-sized browser: the call, the harbour, 5.1 from the Compass in Items (not been
+ * to the arch yet, then back from it; a distractor sea, then the right labels), 5.2 in the same screen (running out of
  * power, then the charger route), the DEEP STAR choice and the chapter-end page.
  */
 import { expect, test, type Page } from '@playwright/test'
@@ -41,41 +41,26 @@ test('plays Chapter 5 from the call to the chapter-end page', async ({ page }) =
   await expect(page.getByText('LOCAL OBSERVATION REQUIRED', { exact: true })).toBeVisible()
   await skipDialogue(page)
   await expect(id(page, 'submit')).toHaveCount(0)
-  for (const f of ['arch', 'waves']) await id(page, `feature-${f}`).click()
-  await shot(page, 'observe')
-  for (const f of ['calm', 'compass']) await id(page, `feature-${f}`).click()
-  await expect(page.getByText('One of my sentences is wrong.').first()).toBeVisible()
+  // Morning: not been yet, so NOVA says what to look for and the question stays
+  await shot(page, 'visit')
+  await id(page, 'visit-later').click()
+  await expect(page.getByText(/^Then let's go and look!/)).toBeVisible()
+  await skipDialogue(page)
+  await expect(id(page, 'visit-yes')).toBeVisible()
+  // Evening: back from the arch
+  await id(page, 'visit-yes').click()
+  await expect(page.getByText(/^Great! Which side of the arch was calm/)).toBeVisible()
   await skipDialogue(page)
 
-  // A sentence that is right, then the wrong one with a bad fix, then the right fix
-  await id(page, 'claim-0').click()
-  await id(page, 'fix-right').click()
-  await id(page, 'submit').click()
-  await expect(page.getByText('That sentence matches your notes. Look at the others.')).toBeVisible()
-  await skipDialogue(page)
-  await id(page, 'claim-1').click()
-  await id(page, 'fix-calm-pacific').click()
-  await shot(page, 'correct')
-  await id(page, 'submit').click()
-  await expect(page.getByText(/^That's the wrong sentence, but the fix/)).toBeVisible()
-  await skipDialogue(page)
-  await id(page, 'fix-right').click()
-  await id(page, 'submit').click()
-  await expect(page.getByText(/^You caught my mistake/)).toBeVisible()
-  await skipDialogue(page)
-
-  // Probe map: wrong way round, then right (one by dragging)
-  await id(page, 'label-cortez').click()
+  // A distractor on the west sea
+  await id(page, 'label-atlantic').click()
   await id(page, 'area-westsea').click()
-  await id(page, 'label-pacific').click()
-  await id(page, 'area-eastsea').click()
-  await id(page, 'submit').click()
-  await expect(page.getByText(/^Not yet\. Which beach is on each side/)).toBeVisible()
-  await skipDialogue(page)
-  await id(page, 'area-westsea').click()
-  await id(page, 'area-eastsea').click()
   await id(page, 'label-cortez').click()
   await id(page, 'area-eastsea').click()
+  await id(page, 'submit').click()
+  await expect(page.getByText(/^Not yet\. Which side had calm water/)).toBeVisible()
+  await skipDialogue(page)
+  await id(page, 'area-westsea').click()
   const chip = (await id(page, 'label-pacific').boundingBox())!
   const area = (await id(page, 'area-westsea').boundingBox())!
   await page.mouse.move(chip.x + chip.width / 2, chip.y + chip.height / 2)

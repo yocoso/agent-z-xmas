@@ -383,21 +383,20 @@ export interface SignalMatchPuzzle extends PuzzleBase {
 }
 
 /**
- * Check a place with your own eyes (5.1). Steps: 'observe' (tap each feature of the picture; each adds a note),
- * 'correct' (pick NOVA's wrong sentence and its fix), 'label' (put the sea names on the probe map).
+ * Check a place with your own eyes (5.1). Steps: 'visit' (has the player been there yet? An option that does not
+ * proceed keeps the puzzle on the question, so it can wait until after the outing), then 'label' (put the right
+ * name on each area of the map, helped by the facts and a picture; extra names are distractors).
  */
 export interface FieldCheckPuzzle extends PuzzleBase {
   type: 'field-check'
   screen: string
-  /** Things to tap in the picture; the note appears once tapped. */
-  features: { id: string; label: string; note: string }[]
-  /** NOVA's description, one sentence each. */
-  claims: string[]
-  fixes: { id: string; text: string }[]
-  /** The probe map: the named beaches and the empty sea areas, west and east. */
-  map: { places: { side: string; label: string }[]; areas: { id: string; side: string }[] }
+  visit: { question: string; options: { id: string; label: string; proceeds: boolean }[] }
+  /** Facts shown next to the map. */
+  facts: string[]
+  /** The probe map: the empty sea areas, west and east. */
+  map: { areas: { id: string; side: string }[] }
   labels: { id: string; text: string }[]
-  solution: { claim: number; fix: string; labels: Record<string, string> }
+  solution: { labels: Record<string, string> }
 }
 
 export type Puzzle =

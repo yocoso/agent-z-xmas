@@ -88,17 +88,25 @@ describe('chapter 5 content: references', () => {
 })
 
 describe('chapter 5 content: answers', () => {
-  it('5.1 exactly one of NOVA\'s sentences contradicts the notes, and the labels follow the corrected fact', () => {
+  it('5.1 asks first, and exactly one way of placing the sea names fits the facts and the picture', () => {
     const p = puzzle<FieldCheckPuzzle>('5.1')
-    expect(p.claims).toHaveLength(3)
-    expect(p.claims[p.solution.claim]).toMatch(/Lover's Beach .* Pacific/)
-    expect(p.fixes.find(f => f.id === p.solution.fix)?.text).toMatch(/calm water and faces the Sea of Cortez/)
-    // The notes say which beach is on which side and which sea is on which side
-    const notes = p.features.map(f => f.note).join(' ')
-    expect(notes).toMatch(/Lover's Beach: calm water, on the east side/)
-    expect(notes).toMatch(/Pacific Ocean is to the west\. The Sea of Cortez is to the east/)
+    // "Not yet" waits; the two other answers go on to the map
+    expect(p.visit.options.filter(o => !o.proceeds).map(o => o.id)).toEqual(['later'])
+    expect(p.visit.options.filter(o => o.proceeds)).toHaveLength(2)
+    // The picture (art brief, src/assets/ch05/panorama.webp): big waves on the west, calm water on the east
+    const picture: Record<string, RegExp> = { west: /big, strong waves/, east: /calm/ }
+    const fact = (label: string) => p.facts.find(f => f.includes(label)) ?? ''
+    const fits = (side: string, label: string) => picture[side].test(fact(label)) && !/far from here/.test(fact(label))
+    const ways: string[] = []
+    for (const w of p.labels) for (const e of p.labels) {
+      if (w.id !== e.id && fits('west', w.text) && fits('east', e.text)) ways.push(`${w.id}/${e.id}`)
+    }
+    expect(ways).toEqual([`${p.solution.labels.westsea}/${p.solution.labels.eastsea}`])
     const side = (id: string) => p.map.areas.find(a => a.id === id)!.side
     expect(Object.entries(p.solution.labels).map(([area, label]) => `${side(area)}:${label}`).sort()).toEqual(['east:cortez', 'west:pacific'])
+    // Three distractors, each ruled out by a fact
+    expect(p.labels).toHaveLength(5)
+    for (const l of p.labels.filter(x => !Object.values(p.solution.labels).includes(x.id))) expect(fact(l.text), l.text).toMatch(/far from here/)
   })
 
   it('5.2 exactly two walks reach the EARTH node, even allowing revisits', () => {

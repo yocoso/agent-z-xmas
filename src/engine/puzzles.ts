@@ -79,7 +79,7 @@ export function emptyDraft(p: Puzzle): unknown {
   switch (p.type) {
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
-    case 'field-check': return { noted: [], claim: null, fix: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
+    case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
     case 'signal-match': return {
       ran: [], port: Object.fromEntries(p.signals.map(s => [s, null])), color: Object.fromEntries(p.signals.map(s => [s, null])),
     } satisfies Drafts['signal-match']
@@ -145,9 +145,7 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
   switch (p.type) {
     case 'field-check': {
       const d = draft as Drafts['field-check']
-      if (stage === 'correct') return d.claim !== null && Boolean(d.fix)
-      if (stage === 'label') return Object.values(d.labels).every(Boolean)
-      return false
+      return stage === 'label' && Object.values(d.labels).every(Boolean)
     }
     case 'compass-repair': {
       const d = draft as Drafts['compass-repair']
@@ -204,10 +202,6 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
     case 'field-check': {
       const q = p as FieldCheckPuzzle
       const d = draft as Drafts['field-check']
-      if (stage === 'correct') {
-        if (d.claim !== q.solution.claim) return { ok: false, reason: 'claim' }
-        return d.fix === q.solution.fix ? { ok: true } : { ok: false, reason: 'fix' }
-      }
       const ok = Object.entries(q.solution.labels).every(([area, label]) => d.labels[area] === label)
       return ok ? { ok: true } : { ok: false, reason: 'label' }
     }

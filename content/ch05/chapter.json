@@ -66,7 +66,7 @@
    "id": "5.1",
    "type": "field-check",
    "title": "Field Investigation",
-   "minutes": 14,
+   "minutes": 10,
    "modes": [
     "look"
    ],
@@ -76,8 +76,8 @@
    "requires": {
     "all": []
    },
-   "goal": "Look at the arch with your own eyes, find NOVA's mistake, and label the probe map.",
-   "recap": "NOVA said Lover's Beach faces the Pacific. Your eyes showed it faces the calm Sea of Cortez.",
+   "goal": "See the arch, then put the right sea name on each side of the probe map.",
+   "recap": "The Pacific Ocean is west of the arch, with big waves. The calm Sea of Cortez is east.",
    "reward": {},
    "next": [
     {
@@ -85,63 +85,37 @@
     }
    ],
    "hints": [
-    "Tap everything in the picture first. Your notes are your evidence.",
-    "Which side is Lover's Beach on? And which sea is on that side?",
-    "Compare each of NOVA's sentences with your notes, one at a time."
+    "Think about what you saw, or look at the picture: which side of the arch was calm?",
+    "Read HQ's facts: which sea is calm, and which one has big waves? Which seas are far away?",
+    "Use the compass to find west and east, then match each side's water to a sea in HQ's facts."
    ],
    "screen": "NODE EARTH · LAND'S END · LOCAL OBSERVATION REQUIRED",
-   "features": [
-    {
-     "id": "arch",
-     "label": "The arch",
-     "note": "The arch is at the very tip of the land."
-    },
-    {
-     "id": "calm",
-     "label": "Calm beach",
-     "note": "Lover's Beach: calm water, on the east side."
-    },
-    {
-     "id": "waves",
-     "label": "Wavy beach",
-     "note": "Divorce Beach: big waves and a \"no swimming\" sign, on the west side."
-    },
-    {
-     "id": "compass",
-     "label": "Compass needle",
-     "note": "Compass: the Pacific Ocean is to the west. The Sea of Cortez is to the east."
-    }
-   ],
-   "claims": [
-    "The arch stands at the very tip of the land.",
-    "Lover's Beach has big waves and faces the Pacific Ocean.",
-    "Divorce Beach is on the other side of the sand."
-   ],
-   "fixes": [
-    {
-     "id": "calm-pacific",
-     "text": "Lover's Beach has calm water and faces the Pacific Ocean."
-    },
-    {
-     "id": "right",
-     "text": "Lover's Beach has calm water and faces the Sea of Cortez."
-    },
-    {
-     "id": "waves-cortez",
-     "text": "Lover's Beach has big waves and faces the Sea of Cortez."
-    }
-   ],
-   "map": {
-    "places": [
+   "visit": {
+    "question": "Have you been to the arch yet?",
+    "options": [
      {
-      "side": "west",
-      "label": "Divorce Beach"
+      "id": "yes",
+      "label": "Yes, I saw it!",
+      "proceeds": true
      },
      {
-      "side": "east",
-      "label": "Lover's Beach"
+      "id": "later",
+      "label": "Not yet",
+      "proceeds": false
+     },
+     {
+      "id": "picture",
+      "label": "We can't go",
+      "proceeds": true
      }
-    ],
+    ]
+   },
+   "facts": [
+    "The Pacific Ocean has big, strong waves.",
+    "The Sea of Cortez is calm. It lies between Baja California and mainland Mexico.",
+    "The Atlantic Ocean, the Gulf of Mexico and the Caribbean Sea are on the other side of Mexico, far from here."
+   ],
+   "map": {
     "areas": [
      {
       "id": "westsea",
@@ -155,17 +129,27 @@
    },
    "labels": [
     {
+     "id": "atlantic",
+     "text": "Atlantic Ocean"
+    },
+    {
      "id": "cortez",
      "text": "Sea of Cortez"
     },
     {
+     "id": "gulf",
+     "text": "Gulf of Mexico"
+    },
+    {
      "id": "pacific",
      "text": "Pacific Ocean"
+    },
+    {
+     "id": "caribbean",
+     "text": "Caribbean Sea"
     }
    ],
    "solution": {
-    "claim": 1,
-    "fix": "right",
     "labels": {
      "westsea": "pacific",
      "eastsea": "cortez"
@@ -379,6 +363,11 @@
      "id": "l.5.open.2",
      "speaker": "HQ",
      "text": "Your Star Compass is pointing at the arch at the very end of the land. That is where the EARTH signal comes from."
+    },
+    {
+     "id": "l.5.open.3",
+     "speaker": "HQ",
+     "text": "Go and see it today. Tonight, open the Star Compass and tell it what you saw."
     }
    ],
    "choices": [
@@ -394,7 +383,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.5.harbour.3",
+     "id": "l.5.harbour.4",
      "speaker": "NOVA",
      "text": "There's the arch! Let's open the Star Compass and see what it needs."
     }
@@ -406,7 +395,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.5.tap.arch.4",
+     "id": "l.5.tap.arch.5",
      "speaker": "NOVA",
      "text": "The arch! El Arco, at Land's End."
     }
@@ -418,7 +407,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.5.tap.boat.5",
+     "id": "l.5.tap.boat.6",
      "speaker": "NOVA",
      "text": "Glass-bottom boats go out to the arch. If your family takes one, look closely at the two beaches."
     }
@@ -430,7 +419,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.5.tap.sealions.6",
+     "id": "l.5.tap.sealions.7",
      "speaker": "NOVA",
      "text": "Sea lions, sunbathing on the rocks. Not a clue, just very relaxed."
     }
@@ -441,40 +430,18 @@
    "event": "puzzle.open:5.1",
    "priority": "guide",
    "when": {
-    "notFlag": "observed:5.1"
+    "notFlag": "visited:5.1"
    },
    "lines": [
     {
-     "id": "l.5.1.open.7",
+     "id": "l.5.1.open.8",
      "speaker": "COMPASS",
      "text": "NODE EARTH. LAND'S END. LOCAL OBSERVATION REQUIRED."
     },
     {
-     "id": "l.5.1.open.8",
+     "id": "l.5.1.open.9",
      "speaker": "NOVA",
-     "text": "I wrote a map description of the arch. Look at the arch yourself and tap what you see. If you are on the boat, use your own eyes!"
-    }
-   ]
-  },
-  {
-   "id": "b.5.1.open.correct",
-   "event": "puzzle.open:5.1",
-   "priority": "guide",
-   "when": {
-    "all": [
-     {
-      "flag": "observed:5.1"
-     },
-     {
-      "notFlag": "corrected:5.1"
-     }
-    ]
-   },
-   "lines": [
-    {
-     "id": "l.5.1.open.correct.9",
-     "speaker": "NOVA",
-     "text": "Four notes. Now check my description against them. One of my sentences is wrong."
+     "text": "The Compass wants to know what the arch really looks like. Have you been to the arch yet?"
     }
    ]
   },
@@ -483,63 +450,50 @@
    "event": "puzzle.open:5.1",
    "priority": "guide",
    "when": {
-    "flag": "corrected:5.1"
+    "flag": "visited:5.1"
    },
    "lines": [
     {
      "id": "l.5.1.open.label.10",
      "speaker": "NOVA",
-     "text": "Put the two sea names on the probe map. Lover's Beach faces the Sea of Cortez."
+     "text": "Put the right sea name on each side of the probe map. HQ's facts will help."
     }
    ]
   },
   {
-   "id": "b.5.1.observed",
-   "event": "p.5.1.observed",
+   "id": "b.5.1.yes",
+   "event": "p.5.1.visit:yes",
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.5.1.observed.11",
+     "id": "l.5.1.yes.11",
      "speaker": "NOVA",
-     "text": "Four notes. Now check my description against them. One of my sentences is wrong."
+     "text": "Great! Which side of the arch was calm, and which side had big waves? Put the right sea name on each side of the probe map."
     }
    ]
   },
   {
-   "id": "b.5.1.claim",
-   "event": "p.5.1.claim",
+   "id": "b.5.1.later",
+   "event": "p.5.1.visit:later",
    "priority": "feedback",
    "once": false,
    "lines": [
     {
-     "id": "l.5.1.claim.12",
+     "id": "l.5.1.later.12",
      "speaker": "NOVA",
-     "text": "That sentence matches your notes. Look at the others."
+     "text": "Then let's go and look! At the arch, check the water on both sides. Which side is calm, and which side has big waves? Come back tonight and open the Star Compass."
     }
    ]
   },
   {
-   "id": "b.5.1.fix",
-   "event": "p.5.1.fix",
-   "priority": "feedback",
-   "once": false,
-   "lines": [
-    {
-     "id": "l.5.1.fix.13",
-     "speaker": "NOVA",
-     "text": "That's the wrong sentence, but the fix doesn't match your notes yet. Which water does Lover's Beach have, and which sea is on its side?"
-    }
-   ]
-  },
-  {
-   "id": "b.5.1.corrected",
-   "event": "p.5.1.corrected",
+   "id": "b.5.1.picture",
+   "event": "p.5.1.visit:picture",
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.5.1.corrected.14",
+     "id": "l.5.1.picture.13",
      "speaker": "NOVA",
-     "text": "You caught my mistake. Lover's Beach is on the calm side, the Sea of Cortez. Now put the two sea names on the probe map."
+     "text": "That's okay. Look at the picture of the arch instead. Which side is calm, and which side has big waves?"
     }
    ]
   },
@@ -550,9 +504,9 @@
    "once": false,
    "lines": [
     {
-     "id": "l.5.1.label.15",
+     "id": "l.5.1.label.14",
      "speaker": "NOVA",
-     "text": "Not yet. Which beach is on each side? Lover's Beach faces the Sea of Cortez."
+     "text": "Not yet. Which side had calm water, and which side had big waves? Read HQ's facts again."
     }
    ]
   },
@@ -562,12 +516,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.5.1.done.16",
+     "id": "l.5.1.done.15",
      "speaker": "COMPASS",
      "text": "MAP ALIGNED. PROBE READY."
     },
     {
-     "id": "l.5.1.done.17",
+     "id": "l.5.1.done.16",
      "speaker": "NOVA",
      "text": "The map turned the right way round. Now we can send the probe down to the EARTH node."
     }
@@ -579,12 +533,12 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.5.2.open.18",
+     "id": "l.5.2.open.17",
      "speaker": "NOVA",
      "text": "The probe starts with 6 units of power and can hold 8. The direct way needs 11."
     },
     {
-     "id": "l.5.2.open.19",
+     "id": "l.5.2.open.18",
      "speaker": "NOVA",
      "text": "Visit the Sensor cache first, and use the chargers. Each charger works only once."
     }
@@ -597,7 +551,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.5.2.power.20",
+     "id": "l.5.2.power.19",
      "speaker": "NOVA",
      "text": "The probe doesn't have enough power for that path."
     }
@@ -610,7 +564,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.5.2.order.21",
+     "id": "l.5.2.order.20",
      "speaker": "NOVA",
      "text": "We need the Sensor cache before the EARTH node."
     }
@@ -622,7 +576,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.5.2.low.22",
+     "id": "l.5.2.low.21",
      "speaker": "NOVA",
      "text": "Careful, the probe is almost out of power."
     }
@@ -634,22 +588,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.5.2.done.23",
+     "id": "l.5.2.done.22",
      "speaker": "COMPASS",
      "text": "EARTH CRYSTAL UNLOCKED. AUTHORITY KEY. VALUE 8. ID A7-3."
     },
     {
-     "id": "l.5.2.done.24",
+     "id": "l.5.2.done.23",
      "speaker": "NOVA",
      "text": "A crystal! It slid into the first socket of your Star Compass. It's the Authority key: it decides who can give the Compass orders."
     },
     {
-     "id": "l.5.2.done.25",
+     "id": "l.5.2.done.24",
      "speaker": "NOVA",
      "text": "It opened an old archive, too: DEEP STAR. Project Voyager's underwater research station."
     },
     {
-     "id": "l.5.2.done.26",
+     "id": "l.5.2.done.25",
      "speaker": "NOVA",
      "text": "Wait. Something in your journal says something different. Which one?"
     }
@@ -678,17 +632,17 @@
    ],
    "lines": [
     {
-     "id": "l.5.right.27",
+     "id": "l.5.right.26",
      "speaker": "NOVA",
      "text": "Yes! NAVIGATOR told us there were no underwater stations."
     },
     {
-     "id": "l.5.right.28",
+     "id": "l.5.right.27",
      "speaker": "NAVIGATOR",
      "text": "DEEP STAR was shut down in 2024. That archive is old."
     },
     {
-     "id": "l.5.right.29",
+     "id": "l.5.right.28",
      "speaker": "NOVA",
      "text": "Maybe. Or maybe not. Let's keep both in the journal."
     }
@@ -706,7 +660,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.5.again.30",
+     "id": "l.5.again.29",
      "speaker": "NOVA",
      "text": "Hmm, that one doesn't talk about underwater stations. Look again."
     }
@@ -732,7 +686,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.5.revisit.31",
+     "id": "l.5.revisit.30",
      "speaker": "NOVA",
      "text": "We already solved this one. Here's what we found."
     }
@@ -746,7 +700,7 @@
  },
  "ending": {
   "milestone": "Mission 5 complete",
-  "summary": "You checked the arch with your own eyes and caught a mistake in NOVA's map. The probe reached the EARTH node, and the first crystal went into your Star Compass. It also opened an old archive about DEEP STAR, an underwater research station, but NAVIGATOR said there were none.",
+  "summary": "You looked at the arch with your own eyes and put the right seas on the probe map. The probe reached the EARTH node, and the first crystal went into your Star Compass. It also opened an old archive about DEEP STAR, an underwater research station, but NAVIGATOR said there were none.",
   "keyEvidence": [
    "ev.earth",
    "ev.deepstar",
@@ -780,7 +734,7 @@
    "line": {
     "id": "l.5.next.look",
     "speaker": "NOVA",
-    "text": "The Compass wants us to look at the arch. Open it from your Items."
+    "text": "Have you seen the arch yet? When you have, open the Star Compass from your Items."
    }
   },
   {

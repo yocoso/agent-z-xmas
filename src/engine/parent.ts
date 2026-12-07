@@ -34,9 +34,8 @@ export function revealAnswer(ch: Chapter, id: string): string {
 function answerText(ch: Chapter, p: Puzzle): string {
   switch (p.type) {
     case 'field-check': {
-      const fix = p.fixes.find(f => f.id === p.solution.fix)?.text
       const labels = p.map.areas.map(a => `${a.side}: ${p.labels.find(l => l.id === p.solution.labels[a.id])?.text}`).join(', ')
-      return `Tap every feature. Wrong sentence: "${p.claims[p.solution.claim]}" Fix: "${fix}" Map: ${labels}.`
+      return `Answer the visit question with any option that goes on. Map: ${labels}.`
     }
     case 'compass-repair': {
       const broken = p.blocks.map((b, i) => (b[0] + b[1] + b[2] === b[3] ? 0 : i + 1)).filter(Boolean).join(', ')

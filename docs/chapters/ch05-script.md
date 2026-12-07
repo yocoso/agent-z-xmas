@@ -7,10 +7,11 @@
 
 ## 开场
 
-邮轮停靠 Cabo San Lucas。总部来电，星盘第一次指向一个具体地点：陆地尽头的拱门 El Arco。场景是游戏里的 Cabo 港口：远处的拱门、去拱门的玻璃底游船、礁石上晒太阳的海狮。星盘仍在 Items 里，先打开 5.1，5.1 做完接着 5.2。第 3 章 NAVIGATOR 的设施清单和第 4 章的三个信号作为开局证据带进本章日志（结尾要用）。
+邮轮停靠 Cabo San Lucas。总部来电，星盘第一次指向一个具体地点：陆地尽头的拱门 El Arco。场景是游戏里的 Cabo 港口：远处的拱门、去拱门的玻璃底游船、礁石上晒太阳的海狮。本章计划白天上岸看拱门，晚上回船再解题。星盘仍在 Items 里，先打开 5.1，5.1 做完接着 5.2。第 3 章 NAVIGATOR 的设施清单和第 4 章的三个信号作为开局证据带进本章日志（结尾要用）。
 
 - **HQ**：Good morning, Agent Z. Welcome to Cabo San Lucas.
 - **HQ**：Your Star Compass is pointing at the arch at the very end of the land. That is where the EARTH signal comes from.
+- **HQ**：Go and see it today. Tonight, open the Star Compass and tell it what you saw.
 - **Z**：（孩子点按钮）Let's go!
 - **NOVA**：There's the arch! Let's open the Star Compass and see what it needs.
 
@@ -19,7 +20,7 @@
 一个场景：游戏里的 Cabo 港口。热点：远处的拱门、玻璃底游船、礁石上的海狮。两道题都从 Items 里的星盘打开，5.1 做完接着做 5.2。开局日志里已经有第 3 章的 NAVIGATOR's facility list 和第 4 章的 Three signals、Route decoded。
 
 ```
-Cabo 港口  Items → 星盘：5.1 点四处观察 → 找 NOVA 的错句 → 给探测地图标海名 → 5.2 带充电的探测器路线 → 日志对质
+Cabo 港口  Items → 星盘：5.1 去过拱门吗（没去过：NOVA 说看什么，晚上再来）→ 给探测地图标海名 → 5.2 带充电的探测器路线 → 日志对质
 ```
 
 ### 物件台词
@@ -36,33 +37,32 @@ Cabo 港口  Items → 星盘：5.1 点四处观察 → 找 NOVA 的错句 → �
 
 ### 已解决卡片上的内容
 
-- 5.1 Field Investigation：NOVA said Lover's Beach faces the Pacific. Your eyes showed it faces the calm Sea of Cortez.
+- 5.1 Field Investigation：The Pacific Ocean is west of the arch, with big waves. The calm Sea of Cortez is east.
 - 5.2 Earth Key：The probe reached the EARTH node. The EARTH crystal is the Authority key, which decides who can give the Compass orders. Value 8, ID A7-3.
 
 ### 下一步（按顺序取第一条满足条件的）
 
 1. **NOVA**：One crystal, and one big question. Tomorrow, Mazatlán.
-2. **NOVA**：The Compass wants us to look at the arch. Open it from your Items.
+2. **NOVA**：Have you seen the arch yet? When you have, open the Star Compass from your Items.
 3. **NOVA**：The probe is ready. Open the Star Compass from your Items.
 
 ### 结案报告
 
-- 总结：You checked the arch with your own eyes and caught a mistake in NOVA's map. The probe reached the EARTH node, and the first crystal went into your Star Compass. It also opened an old archive about DEEP STAR, an underwater research station, but NAVIGATOR said there were none.
+- 总结：You looked at the arch with your own eyes and put the right seas on the probe map. The probe reached the EARTH node, and the first crystal went into your Star Compass. It also opened an old archive about DEEP STAR, an underwater research station, but NAVIGATOR said there were none.
 - 三条证据：EARTH crystal / DEEP STAR archive / NAVIGATOR's facility list
 - 下一个任务：Tomorrow in Mazatlán: find out what the old town remembers.（任务简报见 `content/campaign.json` 第六章的 `briefing`）
 - 结案页按钮：Back to the harbour
 
 ## 5.1 Field Investigation
 
-约 14 分钟 · 产出：四条观察记录；改正 NOVA 地图描述里的错句；在探测地图上标对两片海
+约 10 分钟 · 产出：在探测地图上标对拱门西边和东边的海
 
 ### 互动
 
-- 任务目标：Look at the arch with your own eyes, find NOVA's mistake, and label the probe map.
-- 入口：Items 里的星盘（Open）。星盘屏幕：NODE EARTH · LAND'S END · LOCAL OBSERVATION REQUIRED，下面是 NOVA 写的一段地图描述（三句话）。
-- 第 1 步，观察：一张可以左右看的拱门全景图（游戏内插画）：陆地尽头的拱门、拱门附近一条窄窄的沙滩，沙滩两边各是一片海滩，一边海水平静、有人在游泳，一边浪很大、立着"禁止游泳"的牌子；角落有星盘的方向指针。孩子点四样东西，每点一样，观察记录里多一条：拱门、平静那边的海滩、浪大那边的海滩、方向指针。坐游船去拱门的话（家长陪同，可选），可以对照真的看。
-- 第 2 步，找 NOVA 的错误：NOVA 的三句描述并排列出，孩子点出错的那一句，再从三个改法里选对的一个，按 Check。点了对的句子时，NOVA 说那句和观察记录对得上；改法选错时，NOVA 请孩子再看记录。
-- 第 3 步，标地图：探测地图上画着陆地尽头和两片海滩（写着名字），两片海没有名字。孩子把 Pacific Ocean 和 Sea of Cortez 两个标签拖到对应的海上（或先点标签再点海），按 Check。
+- 任务目标：See the arch, then put the right sea name on each side of the probe map.
+- 入口：Items 里的星盘（Open）。星盘屏幕：NODE EARTH · LAND'S END · LOCAL OBSERVATION REQUIRED。
+- 第 1 步，先问：Have you been to the arch yet? 三个按钮：Yes, I saw it! / Not yet / We can't go。本章计划白天上岸、晚上回船再解题，早上打开时多半选 Not yet：NOVA 告诉孩子到了拱门看什么（哪边水平静、哪边浪大），题目停在这一步，晚上再从星盘进来。选 We can't go（天气不好、没坐游船等）时用游戏里的拱门图代替。
+- 第 2 步，标地图：上方是总部的三条事实，中间是拱门图（从海上看，带指南针，左西右东），下方是探测地图：中间是陆地尖端和拱门，两边各一片空着的海（West sea / East sea）。托盘里有五个海名（两个正确、三个干扰），拖到海上或先点名字再点海，按 Check。
 - 标对后地图转到正确方向，直接进入 5.2。
 
 ### 界面
@@ -71,44 +71,35 @@ Cabo 港口  Items → 星盘：5.1 点四处观察 → 找 NOVA 的错句 → �
 - 解锁：章节开始
 - 方式：看
 - 顶部：星盘屏幕一行 NODE EARTH · LAND'S END · LOCAL OBSERVATION REQUIRED。
-- 第 1 步：拱门全景图（可左右滑动），四个可点的地方有轻微发光；点过的打勾。右边（手机上在下方）是观察记录卡，一条条出现。
-- 第 2 步：NOVA 的三句描述（带 NOVA 头像），点一句选中；下方出现三个改法，选一个；按 Check。答错时选中的句子标红。
-- 第 3 步：探测地图（俯视）：陆地尽头、两片海滩写着名字、两片海是虚线空槽；下方两个可拖的标签。
+- 第 1 步：一个问题和三个大按钮（Yes, I saw it! / Not yet / We can't go）；这一步不显示 Check。
+- 第 2 步：总部事实卡；拱门图（带指南针）；探测地图（West sea、East sea 两个虚线空槽）；下方托盘五个海名标签，可拖动或点选，点满的槽可以清空；按 Check。
 
 ### NOVA 引导与对白
 
 **开场引导**
 
 - **COMPASS**：NODE EARTH. LAND'S END. LOCAL OBSERVATION REQUIRED.
-- **NOVA**：I wrote a map description of the arch. Look at the arch yourself and tap what you see. If you are on the boat, use your own eyes!
+- **NOVA**：The Compass wants to know what the arch really looks like. Have you been to the arch yet?
 
 **开场引导**
 
-- （触发：在第 2 步时重新打开）**NOVA**：Four notes. Now check my description against them. One of my sentences is wrong.
-
-**开场引导**
-
-- （触发：在第 3 步时重新打开）**NOVA**：Put the two sea names on the probe map. Lover's Beach faces the Sea of Cortez.
+- （触发：在第 2 步时重新打开）**NOVA**：Put the right sea name on each side of the probe map. HQ's facts will help.
 
 **过程中**
 
-- （触发：四处都点过）**NOVA**：Four notes. Now check my description against them. One of my sentences is wrong.
+- （触发：选 Yes, I saw it!）**NOVA**：Great! Which side of the arch was calm, and which side had big waves? Put the right sea name on each side of the probe map.
 
 **过程中**
 
-- （触发：选了对的句子（每次都说））**NOVA**：That sentence matches your notes. Look at the others.
+- （触发：选 Not yet（每次都说，题目停在第 1 步））**NOVA**：Then let's go and look! At the arch, check the water on both sides. Which side is calm, and which side has big waves? Come back tonight and open the Star Compass.
 
 **过程中**
 
-- （触发：句子选对、改法不对（每次都说））**NOVA**：That's the wrong sentence, but the fix doesn't match your notes yet. Which water does Lover's Beach have, and which sea is on its side?
+- （触发：选 We can't go）**NOVA**：That's okay. Look at the picture of the arch instead. Which side is calm, and which side has big waves?
 
 **过程中**
 
-- （触发：找到错句并改对）**NOVA**：You caught my mistake. Lover's Beach is on the calm side, the Sea of Cortez. Now put the two sea names on the probe map.
-
-**过程中**
-
-- （触发：海名放错（每次都说））**NOVA**：Not yet. Which beach is on each side? Lover's Beach faces the Sea of Cortez.
+- （触发：海名放错（每次都说））**NOVA**：Not yet. Which side had calm water, and which side had big waves? Read HQ's facts again.
 
 **完成**
 
@@ -118,31 +109,30 @@ Cabo 港口  Items → 星盘：5.1 点四处观察 → 找 NOVA 的错句 → �
 ### 完成、退出与衔接
 
 - 入口：接听总部来电、开场对白后进入 Cabo 港口场景。Items 里的星盘有红点和 Open 按钮。
-- 流程：观察、找错、标地图在同一个星盘界面里依次展开。
+- 第 1 步选 Not yet 时题目停在第 1 步，关掉星盘去现场；回来后从 Items 打开星盘会再问一次。
 - 完成：地图标对后不回场景，直接进入 5.2。
-- 中途离开：记下的观察、选过的句子和放好的标签都保留；从 Items 打开星盘回到原来的步骤。
+- 中途离开：第 2 步放好的标签保留；从 Items 打开星盘回到原来的步骤。
 
 ### 谜题数据
 
-- NOVA 的地图描述：1. The arch stands at the very tip of the land.（对）/ 2. Lover's Beach has big waves and faces the Pacific Ocean.（错）/ 3. Divorce Beach is on the other side of the sand.（对）
-- 观察记录（点了才出现）：拱门 → The arch is at the very tip of the land. / 平静的海滩 → Lover's Beach: calm water, on the east side. / 浪大的海滩 → Divorce Beach: big waves and a "no swimming" sign, on the west side. / 方向指针 → Compass: the Pacific Ocean is to the west. The Sea of Cortez is to the east.
-- 改法选项：Lover's Beach has calm water and faces the Sea of Cortez.（对）/ Lover's Beach has calm water and faces the Pacific Ocean. / Lover's Beach has big waves and faces the Sea of Cortez.
-- 探测地图：两片海滩的名字已标出；西边和东边两片海空着。标签：Pacific Ocean → 西边（Divorce Beach 那一边）；Sea of Cortez → 东边（Lover's Beach 那一边）。
-- 真实地理（出发前请家长核对）：El Arco 在 Baja California 半岛最南端；Lover's Beach（Playa del Amor）朝向 Sea of Cortez，海水平静；Divorce Beach（Playa del Divorcio）朝向太平洋，浪大，不能游泳。
+- 总部的事实（游戏内文字）：The Pacific Ocean has big, strong waves. / The Sea of Cortez is calm. It lies between Baja California and mainland Mexico. / The Atlantic Ocean, the Gulf of Mexico and the Caribbean Sea are on the other side of Mexico, far from here.
+- 海名卡（打乱顺序）：Atlantic Ocean / Sea of Cortez / Gulf of Mexico / Pacific Ocean / Caribbean Sea
+- 拱门图：左边（西）浪大，沙滩上有"禁止游泳"牌；右边（东）水面平静；角落指南针 N 朝上、W 在左、E 在右。
+- 真实地理（出发前请家长核对）：El Arco 在 Baja California 半岛最南端；西边是太平洋，浪大（Divorce Beach，不能游泳）；东边是 Sea of Cortez，水面平静（Lover's Beach）。
 
 ### 答案
 
-错句是第 2 句；改成 Lover's Beach has calm water and faces the Sea of Cortez.；地图上 Pacific Ocean 标在西边，Sea of Cortez 标在东边。
+West sea = Pacific Ocean；East sea = Sea of Cortez。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
-1. Tap everything in the picture first. Your notes are your evidence.
-2. Which side is Lover's Beach on? And which sea is on that side?
-3. Compare each of NOVA's sentences with your notes, one at a time.
+1. Think about what you saw, or look at the picture: which side of the arch was calm?
+2. Read HQ's facts: which sea is calm, and which one has big waves? Which seas are far away?
+3. Use the compass to find west and east, then match each side's water to a sea in HQ's facts.
 
 ### 备注
 
-现场能见度、天气和是否坐游船都不可控，游戏内全景图是完整的备用方案；现场只是对照。三步层层递进：先观察（记录）、再用记录核实 AI 的说法、最后把改正后的事实用到地图上。NOVA 只错一句，另外两句是对的，孩子要逐句核对。
+现场能见度、天气和是否坐游船都不可控：Not yet 不扣分、不限次数；We can't go 用游戏内的图，是完整的备用方案。三个干扰项用事实卡排除：大西洋、墨西哥湾、加勒比海都在墨西哥的另一边。
 
 ## 5.2 Earth Key
 

@@ -40,7 +40,7 @@ function AssetCard({ id, title, text, asset }: Card) {
 }
 
 function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: Action) => void }) {
-  const labelledScene = ['art.hall', 'art.port', 'art.cabin'].includes(scene.art)
+  const labelledScene = ['art.hall', 'art.port', 'art.cabin', 'art.harbour'].includes(scene.art)
   const hotspots = scene.hotspots.filter(h => h.status !== 'hidden' && h.id !== 'summary')
   function control(h: typeof hotspots[number]) {
     const rect = assets.get(h.asset)?.rect as { x: number; y: number; w: number; h: number } | null
@@ -213,7 +213,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const activeIndex = Math.max(0, campaign.chapters.findIndex(c => c.id === activeDay))
   const activeChapter = campaign.chapters[activeIndex]
   const projectLines = closeup?.asset === 'art.project' ? closeup.lines : undefined
-  const labelArt = closeup?.lines?.length && ['art.tag', 'art.drawer'].includes(closeup.asset)
+  const labelArt = closeup?.lines?.length && ['art.tag', 'art.drawer', 'art.boat'].includes(closeup.asset)
     ? picture(closeup.asset) : undefined
   const cabinExhibit = closeup?.asset === 'art.program' ? 'program'
     : closeup?.asset === 'art.relayscreen' ? 'relay' : undefined
@@ -387,7 +387,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
         {!(puzzle.puzzle.type === 'rule-table' && puzzle.context.stage !== 'rule') &&
           !(puzzle.puzzle.type === 'signal-map' && !['verify', 'settings'].includes(puzzle.context.stage ?? '')) &&
           !(puzzle.puzzle.type === 'signal-match' && puzzle.context.stage === 'selftest') &&
-          !(puzzle.puzzle.type === 'field-check' && puzzle.context.stage === 'observe') &&
+          !(puzzle.puzzle.type === 'field-check' && puzzle.context.stage === 'visit') &&
           <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
             onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>}
       </footer>}

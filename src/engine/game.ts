@@ -60,7 +60,7 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   }
   if (p?.type === 'grid-cipher') return s.flags.includes(`word:${id}`) ? 'followUp' : 'word'
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
-  if (p?.type === 'field-check') return s.flags.includes(`corrected:${id}`) ? 'label' : s.flags.includes(`observed:${id}`) ? 'correct' : 'observe'
+  if (p?.type === 'field-check') return s.flags.includes(`visited:${id}`) ? 'label' : 'visit'
   if (p?.type === 'compass-repair') {
     if (s.flags.includes(`found:${id}`)) return 'ready'
     if (s.flags.includes(`diagnosed:${id}`)) return 'restore'
@@ -247,9 +247,14 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     const marks = (draft as Drafts['pin-deduction']).marks
     if (marks['0'] === 'out' && marks['9'] === 'out') next = fire(ch, next, `p.${p.id}.excluded-0-9`)
   }
-  if (p.type === 'field-check' && puzzleStage(ch, s, p.id) === 'observe' && p.features.every(f => (draft as Drafts['field-check']).noted.includes(f.id))) {
-    // Every feature noted: on to checking NOVA's description
-    next = fire(ch, dropUnplayed({ ...next, flags: add(next.flags, `observed:${p.id}`) }), `p.${p.id}.observed`)
+  const visit = p.type === 'field-check' && puzzleStage(ch, s, p.id) === 'visit' ? (draft as Drafts['field-check']).visit : null
+  if (p.type === 'field-check' && visit) {
+    const option = p.visit.options.find(o => o.id === visit)
+    // Going on moves to the map; "not yet" is cleared again so the question can be answered next time
+    next = option?.proceeds
+      ? dropUnplayed({ ...next, flags: add(next.flags, `visited:${p.id}`) })
+      : { ...next, drafts: { ...next.drafts, [p.id]: { ...(draft as Drafts['field-check']), visit: null } } }
+    if (option) next = fire(ch, next, `p.${p.id}.visit:${option.id}`)
   }
   if (p.type === 'graph-route') {
     const walk = draft as Drafts['graph-route']
@@ -597,7 +602,6 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       const step: Record<string, [string, string]> = {
         'text-compare:find': ['found', 'found'], 'text-compare:decide': ['decided', 'decided'],
         'rule-table:rule': ['rule', 'rule-ok'], 'rule-table:check': ['signed', 'signed'],
-        'field-check:correct': ['corrected', 'corrected'],
         'compass-repair:diagnose': ['diagnosed', 'diagnosed'], 'compass-repair:restore': ['found', 'found'],
         'clue-lock:code': ['code', 'code-ok'], 'clue-lock:deck': ['deck', 'deck-ok'], 'signal-map:verify': ['verified', 'verified'],
       }

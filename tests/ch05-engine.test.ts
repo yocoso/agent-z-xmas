@@ -1,5 +1,5 @@
 /**
- * Chapter 5 through the engine: the call, the harbour, 5.1 (notes, NOVA's wrong sentence and its fix, sea labels),
+ * Chapter 5 through the engine: the call, the harbour, 5.1 (have you been to the arch? then the sea labels),
  * straight on to 5.2 (the probe route with chargers), the crystal, the "which clue?" question and the chapter end.
  */
 import { describe, expect, it } from 'vitest'
@@ -36,9 +36,19 @@ function play() {
   return g
 }
 const field = (d: Partial<Drafts['field-check']>): Drafts['field-check'] =>
-  ({ noted: ['arch', 'calm', 'waves', 'compass'], claim: null, fix: null, labels: { westsea: null, eastsea: null }, ...d })
+  ({ visit: null, labels: { westsea: null, eastsea: null }, ...d })
 
 describe('chapter 5 engine', () => {
+  it("goes on with the picture when the family can't go to the arch", () => {
+    const g = play().listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'useItem', id: 'compass' })
+    g.listen().draft('5.1', field({ visit: 'picture' }))
+    expect(g.line()).toMatch(/^That's okay\. Look at the picture/)
+    expect(g.v.puzzle?.context.stage).toBe('label')
+    // Reopening the Compass later goes straight back to the map
+    g.do({ type: 'back' }).listen().do({ type: 'useItem', id: 'compass' })
+    expect(g.line()).toMatch(/^Put the right sea name on each side/)
+  })
+
   it('starts at the harbour with the earlier clues in the journal', () => {
     const g = play().listen().do({ type: 'choose', optionId: 'in' })
     expect(g.v.scene.hotspots.map(h => h.id)).toEqual(['arch', 'boat', 'sealions'])
@@ -49,23 +59,25 @@ describe('chapter 5 engine', () => {
   it('plays the whole chapter', () => {
     const g = play().listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'useItem', id: 'compass' })
     expect(g.v.puzzle?.puzzle.id).toBe('5.1')
-    expect(g.v.puzzle?.context.stage).toBe('observe')
-    g.listen().draft('5.1', field({ noted: ['arch', 'calm', 'waves'] }))
-    expect(g.v.puzzle?.context.stage).toBe('observe')
-    g.draft('5.1', field({}))
-    expect(g.line()).toMatch(/^Four notes\. Now check my description/)
-    expect(g.v.puzzle?.context.stage).toBe('correct')
-    // A true sentence, then the right sentence with a wrong fix, then the right fix
-    g.listen().draft('5.1', field({ claim: 0, fix: 'right' })).submit('5.1')
-    expect(g.line()).toBe('That sentence matches your notes. Look at the others.')
-    g.draft('5.1', field({ claim: 1, fix: 'calm-pacific' })).submit('5.1')
-    expect(g.line()).toMatch(/^That's the wrong sentence, but the fix doesn't match/)
-    g.draft('5.1', field({ claim: 1, fix: 'right' })).submit('5.1')
-    expect(g.line()).toMatch(/^You caught my mistake/)
+    expect(g.v.puzzle?.context.stage).toBe('visit')
+    // Not been yet: NOVA says what to look for, every time, and the puzzle waits on the question
+    g.listen().draft('5.1', field({ visit: 'later' }))
+    expect(g.line()).toMatch(/^Then let's go and look!/)
+    expect(g.v.puzzle?.context.stage).toBe('visit')
+    expect((g.v.puzzle?.draft as Drafts['field-check']).visit).toBeNull()
+    g.listen().draft('5.1', field({ visit: 'later' }))
+    expect(g.line()).toMatch(/^Then let's go and look!/)
+    // Back from the arch
+    g.listen().draft('5.1', field({ visit: 'yes' }))
+    expect(g.line()).toMatch(/^Great! Which side of the arch was calm/)
     expect(g.v.puzzle?.context.stage).toBe('label')
-    g.listen().draft('5.1', field({ claim: 1, fix: 'right', labels: { westsea: 'cortez', eastsea: 'pacific' } })).submit('5.1')
-    expect(g.line()).toMatch(/^Not yet\. Which beach is on each side/)
-    g.draft('5.1', field({ claim: 1, fix: 'right', labels: { westsea: 'pacific', eastsea: 'cortez' } })).submit('5.1')
+    expect(g.v.puzzle?.submit.label).toBe('Check')
+    // A distractor, then the seas the wrong way round, then right
+    g.listen().draft('5.1', field({ visit: 'yes', labels: { westsea: 'atlantic', eastsea: 'cortez' } })).submit('5.1')
+    expect(g.line()).toMatch(/^Not yet\. Which side had calm water/)
+    g.listen().draft('5.1', field({ visit: 'yes', labels: { westsea: 'cortez', eastsea: 'pacific' } })).submit('5.1')
+    expect(g.line()).toMatch(/^Not yet\. Which side had calm water/)
+    g.draft('5.1', field({ visit: 'yes', labels: { westsea: 'pacific', eastsea: 'cortez' } })).submit('5.1')
     expect(g.s.solved).toContain('5.1')
     expect(g.line()).toBe('MAP ALIGNED. PROBE READY.')
     expect(g.v.puzzle?.puzzle.id).toBe('5.2')

@@ -2,6 +2,18 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic → UI · Chapter 5: 5.1 simplified
+
+- 5.1 is now two steps: "Have you been to the arch yet?" (Yes / Not yet / We can't go; Not yet keeps the puzzle on the question so it can be solved in the evening), then the probe map with HQ's three facts, the arch panorama and five sea names (two right, three distractors). The tap spots, notes and NOVA's wrong sentence are gone.
+- Contract: `FieldCheckPuzzle` now has `visit`, `facts`, `map.areas`, `labels`, `solution.labels`; `Drafts['field-check']` is `{ visit, labels }`. Stages are `visit` and `label`.
+- `FieldWidgets.tsx` was rewritten for 5.1 (5.2 unchanged); new styles at the end of `chapter.css`. The old `.ch-fc-spot`, `.ch-fc-notes`, `.ch-fc-claim(s)`, `.ch-fc-fix(es)` and `.ch-fc-picture` rules are no longer used and can be removed. See [Chapter 5 UI spec](ui/ch05-ui-spec.md).
+
+## 2026-12-06 · UI → Logic · Chapter 5 Cabo artwork
+
+- Added the swipeable Cabo harbour, five close-ups and a 3:1 panorama. Registered the seven WebPs and aligned the arch, boat and sea lion hotspots to the scene. The boat trip sign is live HTML. The EARTH Compass keeps two sockets empty. See [Chapter 5 ImageGen prompts](art/ch05-imagegen.md).
+- The 5.1 panorama keeps the rough Pacific on the west (left) and calm Sea of Cortez on the east (right). The four tap labels sit outside the image. In 5.2, adjusted the cost badge positions along their original edges.
+- Passed typecheck, 126 unit tests, offline precaching and the Chapter 5 Playwright spec at 360 px. Browser measurements confirmed the harbour pans, the 5.1 labels clear the artwork, and the 5.2 names clear every cost circle. Chapter 5 logic and dialogue are unchanged.
+
 ## 2026-12-06 · Logic → UI · Chapter 5 playable (needs art)
 
 - Chapter 5 "EARTH: Where the Land Ends" plays end to end: Cabo harbour scene, 5.1 field check (tap four features, catch NOVA's wrong sentence, label the probe map) and 5.2 probe route with chargers, then the DEEP STAR journal choice. Script: [ch05-script.md](chapters/ch05-script.md).

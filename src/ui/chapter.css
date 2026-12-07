@@ -1469,14 +1469,28 @@
 
 /* ---------- Chapter 5: field check (5.1) and probe route (5.2) ---------- */
 .ch-fc-picture, .ch-fc-map, .ch-probe-map { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; }
-.ch-fc-picture svg, .ch-fc-map svg, .ch-probe-map svg { display: block; width: 100%; height: auto; border-radius: .7rem; border: 1px solid #3f6b66; }
-.ch-shell .ch-fc button.ch-fc-spot { all: unset; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .35rem;
-  min-height: 44px; padding: 0 .6rem 0 .3rem; border-radius: 999px; background: rgba(15, 29, 34, .82); color: #fff; font-weight: 700;
-  font-size: .85rem; border: 2px solid #f2c14e; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); white-space: nowrap; }
-.ch-shell .ch-fc button.ch-fc-spot > span { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #f2c14e; color: #1f3231; }
-.ch-shell .ch-fc button.ch-fc-spot:focus-visible { outline: 3px solid #fff; }
-.ch-shell .ch-fc button.ch-fc-spot.ch-fc-seen { border-color: #6fd08c; cursor: default; }
-.ch-shell .ch-fc button.ch-fc-spot.ch-fc-seen > span { background: #6fd08c; }
+.ch-fc-map svg, .ch-probe-map svg {
+  display: block; width: 100%; height: auto; border-radius: .7rem; border: 1px solid #3f6b66;
+}
+.ch-fc-picture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.ch-fc-panorama { grid-area: 2 / 1 / 3 / -1; position: relative; }
+.ch-fc-panorama img { display: block; width: 100%; height: auto; border-radius: .25rem; }
+.ch-fc-compass {
+  position: absolute; inset: .25rem auto auto .3rem; display: grid; justify-items: center; padding: .2rem .3rem;
+  border-radius: .2rem; background: #102932; color: #f6edd6; font: 700 .69rem/1 ui-monospace, monospace;
+}
+.ch-fc-compass span { white-space: pre; }
+.ch-shell .ch-fc button.ch-fc-spot {
+  all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: .32rem;
+  min-width: 44px; min-height: 44px; padding: .2rem .32rem; border-radius: .2rem; background: #172f35; color: #fff;
+  font: 700 .82rem/1.15 system-ui, sans-serif; cursor: pointer;
+}
+.ch-shell .ch-fc button.ch-fc-spot > span {
+  flex: 0 0 1.2rem; display: grid; place-items: center; height: 1.2rem; border-radius: 50%;
+  background: var(--amber); color: #1f3231;
+}
+.ch-shell .ch-fc button.ch-fc-spot:focus-visible { outline: 2px solid #fff; }
+.ch-shell .ch-fc button.ch-fc-spot.ch-fc-seen > span { background: var(--mint); }
 .ch-fc-notes, .ch-fc-claims, .ch-fc-fixes { padding: .7rem .9rem; border-radius: .7rem; background: #f6edd6; color: #2a2118; border: 1px solid #c8b48a; }
 .ch-fc-notes h3, .ch-fc-claims h3, .ch-fc-fixes h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .4rem; font-size: 1.05rem; color: #2a2118; }
 .ch-fc-notes h3 small { margin-left: auto; color: #6b5a40; font-weight: 600; }
@@ -1539,3 +1553,17 @@
   font-weight: 800; font-size: .75rem; line-height: 1.4; white-space: nowrap; }
 .ch-probe-charge.spent { background: #3a4a4c; color: #9fb3b0; }
 .ch-shell .ch-tray .ch-token.ch-token-sea[aria-pressed="true"] { background: #cdeef3; color: #0b2c33; outline: 3px solid #f2c14e; }
+
+.ch-prop-boat { --label-x: 50%; --label-y: 26%; --label-width: 57%; --label-angle: 0deg; }
+/* 5.1 (simplified): "Have you been to the arch yet?", then HQ's facts, the arch photo and the probe map */
+.ch-fc-visit, .ch-fc-facts { padding: .8rem .95rem; border-radius: .7rem; background: #f6edd6; color: #2a2118; border: 1px solid #c8b48a; }
+.ch-fc-visit h3, .ch-fc-facts h3 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .6rem; font-size: 1.15rem; color: #2a2118; }
+.ch-fc-visit-options { display: grid; gap: .55rem; }
+.ch-shell .ch-fc button.ch-fc-visit-option { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 52px; padding: .7rem .9rem;
+  border-radius: .6rem; border: 2px solid #c8b48a; background: #fffaf0; color: #2a2118; font-size: 1.1rem; font-weight: 700; text-align: center; cursor: pointer; }
+.ch-shell .ch-fc button.ch-fc-visit-option:hover { border-color: #2f6fa8; background: #eef5fb; }
+.ch-shell .ch-fc button.ch-fc-visit-option:focus-visible { outline: 3px solid #2f6fa8; }
+.ch-fc-facts ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; font-size: 1.02rem; line-height: 1.4; }
+.ch-fc-photo { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; }
+.ch-fc-photo .ch-fc-panorama img { border-radius: .7rem; border: 1px solid #3f6b66; }
+.ch-fc-photo figcaption { margin-top: .3rem; color: var(--dim); font-size: .9rem; text-align: center; }
