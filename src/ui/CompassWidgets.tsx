@@ -3,8 +3,10 @@
  * blocks) and testing it (4.2: self-tests, then matching each signal to a port and a colour). They draw what the
  * engine says (test results, clue marks) and send drafts back; no answer checking here.
  */
+import { useState } from 'react'
 import type { CompassRepairPuzzle, SignalMatchPuzzle } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
+import { useDrop } from './ArchiveWidgets'
 import { Avatar } from './Avatar'
 
 type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] }
@@ -94,7 +96,33 @@ export function SignalMatch({ view, onDraft }: Base) {
     </li>)}</ul>
   </div>
 
-  const pick = (sig: string, kind: 'port' | 'color', id: string) => onDraft({ ...draft, [kind]: { ...draft[kind], [sig]: draft[kind][sig] === id ? null : id } })
+  type Kind = 'port' | 'color'
+  // A token is "port:cabo" or "color:red"; a slot is "EARTH|port"
+  const [held, setHeld] = useState<string | null>(null)
+  const place = (token: string, slot: string) => {
+    const [kind, id] = token.split(':') as [Kind, string]
+    const [sig, slotKind] = slot.split('|') as [string, Kind]
+    if (kind !== slotKind) return
+    // Each token is used once: take it off any other signal first
+    const next = { ...draft[kind] }
+    for (const k of Object.keys(next)) if (next[k] === id) next[k] = null
+    next[sig] = id
+    onDraft({ ...draft, [kind]: next })
+    setHeld(null)
+  }
+  const drop = useDrop<string>(place)
+  const clear = (sig: string, kind: Kind) => onDraft({ ...draft, [kind]: { ...draft[kind], [sig]: null } })
+  const tapSlot = (sig: string, kind: Kind) => {
+    if (held?.startsWith(`${kind}:`)) return place(held, `${sig}|${kind}`)
+    if (draft[kind][sig]) clear(sig, kind)
+  }
+  const used = (kind: Kind) => new Set(Object.values(draft[kind]).filter(Boolean))
+  const label = (kind: Kind, id: string) => (kind === 'port' ? puzzle.ports : puzzle.colors).find(x => x.id === id)?.label ?? id
+  const token = (kind: Kind, id: string) => <button key={id} type="button" data-testid={`chip-${kind}-${id}`}
+    className={`ch-token ch-token-${kind}${kind === 'color' ? ` ch-token-${id}` : ''}${held === `${kind}:${id}` ? ' ch-token-held' : ''}`}
+    aria-pressed={held === `${kind}:${id}`} {...drop.handlers(`${kind}:${id}`, label(kind, id))}
+    onClick={() => { if (!drop.consumeDrag()) setHeld(held === `${kind}:${id}` ? null : `${kind}:${id}`) }}>{label(kind, id)}</button>
+
   return <div className="ch-stack ch-match">
     <article className="ch-route-card" aria-label="Route">
       <h3>Route</h3>
@@ -109,22 +137,36 @@ export function SignalMatch({ view, onDraft }: Base) {
         </li>
       })}
     </ol>
-    <p className="ch-ev-help">Give each signal a port and a colour. Each port and each colour is used once.</p>
-    <div className="ch-match-cards">
+
+    <p className="ch-ev-help">Drag a colour and a port into each signal's slots (or tap a card, then a slot). Tap a filled slot to empty it.</p>
+    <div className="ch-crystals">
       {puzzle.signals.map(sig => {
-        const color = draft.color[sig]
-        return <section key={sig} className={`ch-match-card${color ? ` ch-match-${color}` : ''}`} aria-label={sig}>
+        const color = draft.color[sig], port = draft.port[sig]
+        return <section key={sig} className={`ch-crystal${color ? ` ch-crystal-${color}` : ''}`} aria-label={sig}>
+          <svg className="ch-signal-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="4" fill="currentColor" />
+            <path d="M16 22a11 11 0 0 1 16 0M10 16a19 19 0 0 1 28 0M4 10a27 27 0 0 1 40 0" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" /></svg>
           <h3>{sig}</h3>
-          <div className="ch-match-row" role="group" aria-label={`${sig} port`}>
-            {puzzle.ports.map(p => <button key={p.id} type="button" data-testid={`${sig}-port-${p.id}`} aria-pressed={draft.port[sig] === p.id}
-              onClick={() => pick(sig, 'port', p.id)}>{p.label}</button>)}
-          </div>
-          <div className="ch-match-row" role="group" aria-label={`${sig} colour`}>
-            {puzzle.colors.map(c => <button key={c.id} type="button" data-testid={`${sig}-color-${c.id}`} aria-pressed={color === c.id}
-              className={`ch-swatch ch-swatch-${c.id}`} onClick={() => pick(sig, 'color', c.id)}>{c.label}</button>)}
-          </div>
+          {(['color', 'port'] as Kind[]).map(kind => {
+            const value = kind === 'color' ? color : port
+            const slot = `${sig}|${kind}`
+            return <button key={kind} type="button" data-testid={`slot-${sig}-${kind}`} data-drop={slot}
+              className={`ch-slot ch-slot-${kind}${value ? ' ch-slot-full' : ''}${kind === 'color' && value ? ` ch-slot-${value}` : ''}${drop.over === slot ? ' ch-slot-over' : ''}${held?.startsWith(`${kind}:`) && !value ? ' ch-slot-ready' : ''}`}
+              aria-label={`${sig} ${kind === 'color' ? 'colour' : 'port'}: ${value ? label(kind, value) : 'empty'}`}
+              onClick={() => tapSlot(sig, kind)}>
+              <small>{kind === 'color' ? 'Colour' : 'Port'}</small>
+              <strong>{value ? label(kind, value) : '—'}</strong>
+            </button>
+          })}
         </section>
       })}
     </div>
+    <div className="ch-tray" aria-label="Cards to place">
+      {(['color', 'port'] as Kind[]).map(kind => {
+        const left = (kind === 'color' ? puzzle.colors : puzzle.ports).filter(x => !used(kind).has(x.id))
+        return <div key={kind} className="ch-tray-row"><span>{kind === 'color' ? 'Colours' : 'Ports'}</span>
+          {left.length ? left.map(x => token(kind, x.id)) : <em className="ch-tray-done">All placed.</em>}</div>
+      })}
+    </div>
+    {drop.layer}
   </div>
 }

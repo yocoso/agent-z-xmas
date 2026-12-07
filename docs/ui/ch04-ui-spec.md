@@ -11,7 +11,7 @@
 | 题目 | 组件 | 阶段（`context.stage`）和控件 |
 |---|---|---|
 | 4.1 | `RepairBench` | `plan`：星盘屏幕一行更新记录（`SIGNATURE: NONE`、`SIGNALS: 0` 红色）和两张方案卡（`plan-<id>`，卡上有提出者头像）；按 Choose。`diagnose`：五个模块排成一条链，每个有 Test 按钮（`test-<id>`），结果来自 `context.repair.results`；点模块（`part-<id>`）选中，按 This one。`restore`：八块记忆（`block-<n>`），点选坏块，按 Check。`ready`：坏块标红，按 Restore from backup。 |
-| 4.2 | `SignalMatch` | `selftest`：三行测试，每行 Run（`run-<id>`），结果来自 `context.ran`；这一阶段隐藏底部提交按钮。`match`：航线卡、四条线索（答错时 `context.clueMarks` 给出 ✓/✗，同 3.1）、三张信号卡，每张两排按钮：港口（`<SIGNAL>-port-<id>`）和颜色（`<SIGNAL>-color-<id>`）；卡片左边框随选中的颜色变色。 |
+| 4.2 | `SignalMatch` | `selftest`：三行测试，每行 Run（`run-<id>`），结果来自 `context.ran`；这一阶段隐藏底部提交按钮。`match`：航线卡、四条线索（答错时 `context.clueMarks` 给出 ✓/✗，同 3.1）、三个信号（信号图标，现在还不是晶石），每个下面两个槽 Colour / Port（`slot-<SIGNAL>-color/port`）；下方托盘里是颜色卡和港口卡（`chip-color-<id>`、`chip-port-<id>`），拖进槽里或先点卡片再点槽，点满的槽可以清空。 |
 
 样式在 `src/ui/chapter.css` 的 "Chapter 4" 段。
 

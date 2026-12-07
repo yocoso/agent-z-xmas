@@ -74,20 +74,36 @@ test('plays Chapter 4 from the call to the chapter-end page', async ({ page }) =
 
   // 4.2 self-tests in the same screen
   for (const t of ['tone', 'memory', 'screen']) await id(page, `run-${t}`).click()
-  await expect(page.getByText(/^ALL TESTS PASSED\. ROUTE DECODED/)).toBeVisible()
+  await expect(page.getByText(/^ALL TESTS PASSED\. THE 3 SIGNALS FROM THE RELAY ARE BACK/)).toBeVisible()
   await skipDialogue(page)
 
   // A wrong match: clue marks; then the right one
+  // Tap a card, then a slot (dragging works too)
+  const put = async (kind: 'port' | 'color', value: string, sig: string) => { await id(page, `chip-${kind}-${value}`).click(); await id(page, `slot-${sig}-${kind}`).click() }
   const set = async (port: Record<string, string>, color: Record<string, string>) => {
-    for (const sig of ['EARTH', 'TIME', 'LIFE']) { await id(page, `${sig}-port-${port[sig]}`).click(); await id(page, `${sig}-color-${color[sig]}`).click() }
+    for (const sig of ['EARTH', 'TIME', 'LIFE']) { await put('color', color[sig], sig); await put('port', port[sig], sig) }
   }
+  if (shots) await page.locator('.ch-crystals').screenshot({ path: `${shots}/ch04-crystals-empty.png` })
+  await id(page, 'chip-color-green').click()
+  if (shots) await page.locator('.ch-tray').screenshot({ path: `${shots}/ch04-tray.png` })
+  await id(page, 'chip-color-green').click()
   await set({ EARTH: 'mazatlan', TIME: 'cabo', LIFE: 'vallarta' }, { EARTH: 'green', TIME: 'blue', LIFE: 'red' })
   await id(page, 'submit').click()
   await expect(page.getByText("Clue 2 doesn't fit. Look at it again.")).toBeVisible()
   await expect(page.getByLabel('does not fit')).toHaveCount(2)
   await shot(page, 'match-wrong')
-  await id(page, 'EARTH-port-cabo').click()
-  await id(page, 'TIME-port-mazatlan').click()
+  // Empty EARTH's and TIME's ports (tap the slots), then swap them; one by dragging
+  await id(page, 'slot-EARTH-port').click()
+  await id(page, 'slot-TIME-port').click()
+  await put('port', 'cabo', 'EARTH')
+  const chip = (await id(page, 'chip-port-mazatlan').boundingBox())!
+  const slot = (await id(page, 'slot-TIME-port').boundingBox())!
+  await page.mouse.move(chip.x + chip.width / 2, chip.y + chip.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(chip.x + chip.width / 2, chip.y - 20, { steps: 4 })
+  await page.mouse.move(slot.x + slot.width / 2, slot.y + slot.height / 2, { steps: 8 })
+  await page.mouse.up()
+  await expect(id(page, 'slot-TIME-port')).toContainText('Mazatlán')
   await shot(page, 'match')
   await id(page, 'submit').click()
   await expect(page.getByText(/^EARTH · CABO · GREEN/)).toBeVisible()

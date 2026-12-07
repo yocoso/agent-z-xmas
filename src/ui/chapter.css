@@ -1434,3 +1434,35 @@
 .ch-shell .ch-main :is(.ch-repair, .ch-match) button:focus-visible {
   outline: 2px solid #f8f4df; outline-offset: 2px;
 }
+
+/* 4.2 three signals, each with a colour slot and a port slot (classes say crystal for history); the cards to place sit in a tray below */
+.ch-crystals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.ch-crystal { display: grid; justify-items: center; gap: .35rem; padding: .6rem .4rem .7rem; border: 2px solid #4b6a68; border-radius: .7rem; background: #13262b; --gem: #8aa3a0; }
+.ch-crystal-green { --gem: #49b36b; border-color: #49b36b; } .ch-crystal-blue { --gem: #4f9fe0; border-color: #4f9fe0; } .ch-crystal-red { --gem: #e0584f; border-color: #e0584f; }
+.ch-crystal-gem { width: 2.6rem; height: 3rem; background: linear-gradient(135deg, #ffffff88, transparent 45%), var(--gem);
+  clip-path: polygon(50% 0, 100% 30%, 82% 100%, 18% 100%, 0 30%); filter: drop-shadow(0 0 6px var(--gem)); }
+.ch-crystal h3 { margin: 0; color: var(--ink); font: 800 .95rem ui-monospace, monospace; letter-spacing: .08em; }
+.ch-shell .ch-crystal .ch-slot { display: grid; justify-items: center; gap: .05rem; width: 100%; min-height: 3.2rem; padding: .3rem .25rem;
+  border: 2px dashed #5f7f7b; border-radius: .5rem; background: #0b171b; color: var(--dim); }
+.ch-slot small { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+.ch-slot strong { color: var(--ink); font-size: .9rem; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.ch-shell .ch-crystal .ch-slot-full { border-style: solid; border-color: #8aa3a0; background: #1b3034; }
+.ch-shell .ch-crystal .ch-slot-green { border-color: #49b36b; } .ch-shell .ch-crystal .ch-slot-blue { border-color: #4f9fe0; } .ch-shell .ch-crystal .ch-slot-red { border-color: #e0584f; }
+.ch-shell .ch-crystal .ch-slot-ready { border-color: var(--amber); }
+.ch-shell .ch-crystal .ch-slot-over { border-color: var(--amber); background: #2a2614; }
+.ch-tray { display: grid; gap: .5rem; padding: .6rem .7rem; border-radius: .7rem; background: #0f1d22; border: 1px solid #3f6b66; }
+.ch-tray-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; min-height: 48px; }
+.ch-tray-row > span { width: 4.2rem; color: var(--dim); font-size: .85rem; }
+.ch-shell .ch-tray .ch-token { min-height: 44px; padding: 0 .85rem; border: 2px solid #8aa3a0; border-radius: 999px; background: #f2e7cf; color: #1f3231;
+  font-weight: 800; touch-action: none; cursor: grab; }
+.ch-shell .ch-tray .ch-token-green { background: #49b36b; border-color: #2f7d4a; color: #06200f; }
+.ch-shell .ch-tray .ch-token-blue { background: #4f9fe0; border-color: #2f6fa8; color: #04182b; }
+.ch-shell .ch-tray .ch-token-red { background: #e0584f; border-color: #a33a33; color: #2a0805; }
+.ch-shell .ch-tray .ch-token-held { box-shadow: 0 0 0 3px var(--amber); transform: translateY(-2px); }
+.ch-tray-done { color: var(--mint); font-style: normal; font-weight: 700; }
+.ch-shell .ch-tray .ch-token.ch-token-green[aria-pressed="true"] { background: #49b36b; color: #06200f; }
+.ch-shell .ch-tray .ch-token.ch-token-blue[aria-pressed="true"] { background: #4f9fe0; color: #04182b; }
+.ch-shell .ch-tray .ch-token.ch-token-red[aria-pressed="true"] { background: #e0584f; color: #2a0805; }
+.ch-shell .ch-tray .ch-token.ch-token-port[aria-pressed="true"] { background: #f2e7cf; color: #1f3231; }
+/* 4.2 these are still signals (the crystals come later): a signal icon in the chosen colour */
+.ch-crystal .ch-signal-icon { width: 2.8rem; height: 2.8rem; color: var(--gem); filter: drop-shadow(0 0 5px var(--gem)); }

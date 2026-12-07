@@ -108,7 +108,7 @@ describe('chapter 4 engine', () => {
     g.draft('4.2', match({ ran: ['tone', 'memory'] }))
     expect(g.v.puzzle?.context.ran).toEqual({ tone: 'PASS', memory: 'PASS · all blocks match' })
     g.draft('4.2', match({}))
-    expect(g.line()).toMatch(/^ALL TESTS PASSED\. ROUTE DECODED: CABO, MAZATLÁN, PUERTO VALLARTA/)
+    expect(g.line()).toMatch(/^ALL TESTS PASSED\. THE 3 SIGNALS FROM THE RELAY ARE BACK/)
     expect(g.v.puzzle?.context.stage).toBe('match')
 
     // An incomplete match, a wrong one (clue marks), then the right one

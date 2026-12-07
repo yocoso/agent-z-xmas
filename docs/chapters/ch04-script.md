@@ -179,7 +179,7 @@
 
 - 任务目标：Test the repaired Compass, then match each signal to its port and colour.
 - 第 1 步，自检：三项测试，每项一个 Run 按钮：Test tone（接收器）、Memory vs backup（记忆和备份对比）、Screen（显示屏）。逐项点，每项显示 PASS。三项都过后，星盘读出了第 2 章看不清的航线：ROUTE: 1 CABO · 2 MAZATLÁN · 3 PUERTO VALLARTA，三个信号也有了名字：EARTH、TIME、LIFE，但不知道哪个属于哪个港口、是什么颜色。
-- 第 2 步，对号入座：三张信号卡（EARTH、TIME、LIFE），每张有两排小按钮：港口（Cabo / Mazatlán / Puerto Vallarta）和颜色（green / blue / red），点选。上方是航线卡（港口顺序）和四条线索。三个港口、三种颜色各用一次，都选好才能按 Check。
+- 第 2 步，对号入座：上方是航线卡（港口顺序）和四条线索。下面三个信号并排（EARTH、TIME、LIFE，现在还只是信号，不是晶石），每个信号下面两个空槽：Colour 和 Port。再下面是卡片托盘：三张颜色卡（Green / Blue / Red）和三张港口卡（Cabo / Mazatlán / Puerto Vallarta）。孩子把卡片拖进槽里（或先点卡片再点槽），放好的卡片从托盘上消失（每张只能用一次），点已放好的槽可以把卡片拿回来。颜色放好后，那个信号的图标和边框变成这个颜色。六个槽都放好才能按 Check。
 - 按 Check 答错时，每条线索旁出现 ✓ 或 ✗（和 3.1 一样），NOVA 指出第一条不符合的线索。全对后星盘把三个信号点亮成对应颜色。
 
 ### 界面
@@ -188,7 +188,7 @@
 - 解锁：4.1 完成
 - 方式：看
 - 第 1 步：三行自检，每行一个 Run 按钮，跑完显示 PASS。
-- 第 2 步：上方航线卡（三个港口按顺序）和四条线索卡；下方三张信号卡，每张两排选择按钮（港口、颜色），选中的高亮。Check 答错时线索旁标 ✓/✗；全对后三张卡亮成对应颜色。
+- 第 2 步：上方航线卡和四条线索卡；中间三个信号（信号图标 + 名字），每个下面两个虚线空槽 Colour / Port；下方托盘里是颜色卡和港口卡，可拖动，也可以点卡片再点槽。放好的卡片离开托盘，托盘一行放完时显示 All placed.。Check 答错时线索旁标 ✓/✗；颜色放好后信号图标和边框变色。
 
 ### NOVA 引导与对白
 
@@ -198,12 +198,12 @@
 
 **开场引导**
 
-- （触发：在第 2 步时重新打开）**NOVA**：The three stops from Endeavour's signal! Each signal belongs to one port and has one colour. Use the clues to match them.
+- （触发：在第 2 步时重新打开）**NOVA**：Our three signals from the relay are back, and now they have names! Each one belongs to one of our three stops and has its own colour. Use the clues to match them.
 
 **过程中**
 
-- （触发：三项自检都跑完）**COMPASS**：ALL TESTS PASSED. ROUTE DECODED: CABO, MAZATLÁN, PUERTO VALLARTA. SIGNALS: EARTH, TIME, LIFE.
-- **NOVA**：The three stops from Endeavour's signal! Each signal belongs to one port and has one colour. Use the clues to match them.
+- （触发：三项自检都跑完）**COMPASS**：ALL TESTS PASSED. THE 3 SIGNALS FROM THE RELAY ARE BACK. THEIR NAMES: EARTH, TIME, LIFE. OUR 3 STOPS: CABO, MAZATLÁN, PUERTO VALLARTA.
+- **NOVA**：Our three signals from the relay are back, and now they have names! Each one belongs to one of our three stops and has its own colour. Use the clues to match them.
 
 **过程中**
 
