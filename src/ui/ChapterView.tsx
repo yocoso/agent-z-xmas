@@ -91,7 +91,9 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const review = useDialogueReview(view)
   const liveLine = review.liveOnScreen || dialogue.choices.length ? line : null
   const displayedLine = review.line ?? liveLine ?? review.lastLine ?? review.fallbackLine
-  const chapterOne = view.chapterId === 'ch01'
+  const chapterId = view.chapterId
+  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02'
+  const incomingLineId = hasChapterNarration ? `${chapterId}-incoming-call` : 'incoming-call'
   const blocked = !!panel || !!milestone || sound || preview || !!review.line || !liveLine
   const advance = !dialogue.browsing && !dialogue.choices.length
 
@@ -99,7 +101,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
     if (preview || sound) return
     window.clearTimeout(timer.current)
     setStatus('')
-    const recording = chapterOne ? `ch01:${narrationLine.id}` : narrationLine.id
+    const recording = hasChapterNarration ? `${chapterId}:${narrationLine.id}` : narrationLine.id
     playNarration(recording, narrationLine.text, setStatus, () => {
       if (finishLine && advance) {
         timer.current = window.setTimeout(() =>
@@ -116,19 +118,19 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
 
   useEffect(() => {
     setStatus('')
-    if (liveLine && (chapterOne || topBar.mode === 'listen' || dialogue.fullScreen) && !blocked && !dialogue.browsing) read(liveLine, true)
+    if (liveLine && (hasChapterNarration || topBar.mode === 'listen' || dialogue.fullScreen) && !blocked && !dialogue.browsing) read(liveLine, true)
     return () => {
       window.clearTimeout(timer.current)
       if (!preview) stopAudio()
     }
-  }, [line?.id, blocked, dialogue.browsing, topBar.mode, chapterOne])
+  }, [line?.id, blocked, dialogue.browsing, topBar.mode, chapterId, hasChapterNarration])
 
   const greeting = view.incomingCall?.greeting
   useEffect(() => {
     if (!greeting || preview) return
-    playNarration(chapterOne ? 'ch01:ch01-incoming-call' : 'incoming-call', greeting, setStatus)
+    playNarration(hasChapterNarration ? `${chapterId}:${incomingLineId}` : incomingLineId, greeting, setStatus)
     return () => stopAudio()
-  }, [greeting, preview, chapterOne])
+  }, [greeting, preview, chapterId, hasChapterNarration, incomingLineId])
 
   const hasMarks = puzzle?.puzzle.type === 'pin-deduction' && (() => {
     const draft = puzzle.draft as { marks: Record<string, string>; positions: Record<string, string[]> }
@@ -183,7 +185,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
     <div className="call-signal"><Avatar speaker="HQ" size="large" /></div>
     <div className="call-copy"><p className="call-source"><span aria-hidden="true" />Incoming call · {view.incomingCall.caller}</p>
       <h1 id="ch-call-title">{view.incomingCall.greeting}{' '}
-        {playLineButton({ id: chapterOne ? 'ch01-incoming-call' : 'incoming-call', text: view.incomingCall.greeting })}
+        {playLineButton({ id: incomingLineId, text: view.incomingCall.greeting })}
       </h1>
       {status && <p role="status">{status}</p>}
       <button type="button" className="call-answer" data-testid="answer-call"

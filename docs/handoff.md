@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-06 · UI → Logic · Chapter 2 narration
+
+- Chapter 2 now plays bundled HQ, NOVA and COMPASS recordings for the call, dialogue, next-step lines and hints. It shares Chapter 1’s autoplay and inline replay. After changing dialogue, regenerate the corresponding chapter with the [voice workflow](ui/ch01-voices.md).
+
 ## 2026-12-06 · UI → Logic · Revised Chapter 2 art and archive screens
 
 - Precisely edited the Endeavour hall to remove the Compass display and positioned the three archive files vertically beside the kiosk. Added the Project Voyager folder illustration and recorded the prompts in [Chapter 2 art](art/ch02-imagegen.md).
