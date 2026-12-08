@@ -74,8 +74,17 @@ test('plays Chapter 6 from the call to the chapter-end page', async ({ page }) =
   await expect(page.getByText(/^Good idea\./)).toBeVisible()
   await skipDialogue(page)
 
+  // Back to the record to read it again, then on to the theatre once more
+  await id(page, 'visit-back').click()
+  await expect(page.getByText(/^TIME CRYSTAL\. HISTORICAL AUTHENTICATION/)).toBeVisible()
+  await skipDialogue(page)
+  await expect(page.getByText('Year: ????')).toBeVisible()
+  await id(page, 'ask-go').click()
+  await skipDialogue(page)
+
   // Not been yet, then the family can't see the sign: the backup file opens
   await expect(id(page, 'submit')).toHaveCount(0)
+  await shot(page, 'visit')
   await id(page, 'visit-later').click()
   await expect(page.getByText(/^Then let's go and look!/)).toBeVisible()
   await skipDialogue(page)
@@ -83,6 +92,12 @@ test('plays Chapter 6 from the call to the chapter-end page', async ({ page }) =
   await expect(page.getByText(/^That's okay\. The Compass has a backup file/)).toBeVisible()
   await skipDialogue(page)
   await expect(page.getByText('After years of restoration, the theatre opened again in 1992.')).toBeVisible()
+
+  // The record can be read again on the later steps
+  await id(page, 'record-again').click()
+  await expect(page.getByText('Event: Opening Ceremony')).toBeVisible()
+  await shot(page, 'record-again')
+  await id(page, 'record-again').click()
 
   // The report: "yes" first, then "no"
   await id(page, 'report-opened').fill('1874')

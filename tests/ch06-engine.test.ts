@@ -64,6 +64,22 @@ describe('chapter 6 engine', () => {
     expect((g.v.puzzle?.draft as Drafts['record-auth']).visit).toBe('picture')
   })
 
+  it('goes back from the visit question to the record, and on again', () => {
+    const g = toVisit().listen()
+    expect(g.v.puzzle?.context.stage).toBe('visit')
+    g.do({ type: 'event', name: 'p.6.1.back' })
+    expect(g.v.puzzle?.context.stage).toBe('claim')
+    expect(g.line()).toMatch(/^TIME CRYSTAL\. HISTORICAL AUTHENTICATION/)
+    g.listen().draft('6.1', ra({ year: '1874' })).submit('6.1')
+    expect(g.line()).toMatch(/^HISTORICAL RECORD MATCHED/)
+    g.listen().do({ type: 'event', name: 'p.6.1.ask:unsure' })
+    expect(g.v.puzzle?.context.stage).toBe('visit')
+    // Back does nothing once the family has been to the theatre
+    g.listen().draft('6.1', ra({ year: '1874', visit: 'yes' }))
+    g.do({ type: 'event', name: 'p.6.1.back' })
+    expect(g.v.puzzle?.context.stage).toBe('report')
+  })
+
   it('keeps its own hints for each step', () => {
     const g = toVisit().listen().draft('6.1', ra({ visit: 'yes' }))
     g.do({ type: 'hint' })

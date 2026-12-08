@@ -3,6 +3,7 @@
  * the theatre yet, the field report, the two backup records, the decoder. It draws what the engine says (stage) and
  * sends drafts and events back; no answer checking here, and nothing on the matrix is highlighted for the player.
  */
+import { useState } from 'react'
 import type { RecordAuthPuzzle } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { Avatar } from './Avatar'
@@ -21,6 +22,19 @@ function Sign({ puzzle, draft, onDraft }: { puzzle: PublicPuzzle<RecordAuthPuzzl
     {open && <article className="ch-hc-sign" aria-label="Backup file: the theatre sign">
       <h3>{puzzle.sign.title}</h3>
       {puzzle.sign.lines.map(line => <p key={line}>{line}</p>)}
+    </article>}
+  </section>
+}
+
+/** The broken record, folded away on the later steps so the player can read the question again. */
+function RecordAgain({ puzzle }: { puzzle: PublicPuzzle<RecordAuthPuzzle> }) {
+  const [open, setOpen] = useState(false)
+  return <section className="ch-ra-backup">
+    <button type="button" className="ch-ra-toggle" data-testid="record-again" aria-expanded={open} onClick={() => setOpen(!open)}>
+      {open ? 'Close the Star Compass record' : 'Read the Star Compass record again'}</button>
+    {open && <article className="ch-ra-screen" aria-label="Star Compass record">
+      <h3>{puzzle.record.title}</h3>
+      {puzzle.record.lines.map(line => <p key={line}>{line}</p>)}
     </article>}
   </section>
 }
@@ -44,7 +58,7 @@ export function RecordAuth({ view, onDraft, onEvent }: Base) {
     </div>
   </div>
 
-  if (stage === 'visit') return <div className="ch-stack ch-fc">
+  if (stage === 'visit') return <div className="ch-stack ch-fc ch-ra">
     <article className="ch-fc-visit" aria-label="Question">
       <h3><Avatar speaker="NOVA" /> {puzzle.visit.question}</h3>
       <div className="ch-fc-visit-options" role="group">
@@ -52,9 +66,12 @@ export function RecordAuth({ view, onDraft, onEvent }: Base) {
           onClick={() => onDraft({ ...draft, visit: o.id })}>{o.label}</button>)}
       </div>
     </article>
+    <button type="button" className="ch-ra-toggle" data-testid="visit-back" onClick={() => onEvent(`p.${puzzle.id}.back`)}>
+      ‹ Back to the Star Compass record</button>
   </div>
 
   if (stage === 'report') return <div className="ch-stack ch-ra ch-hc">
+    <RecordAgain puzzle={puzzle} />
     <Sign puzzle={puzzle} draft={draft} onDraft={onDraft} />
     <article className="ch-ra-form" aria-label="Field evidence report">
       <h3>AGENT Z: FIELD EVIDENCE REPORT</h3>
@@ -70,6 +87,7 @@ export function RecordAuth({ view, onDraft, onEvent }: Base) {
   </div>
 
   if (stage === 'restore') return <div className="ch-stack ch-ra">
+    <RecordAgain puzzle={puzzle} />
     {puzzle.records.map(r => {
       const need = [...r.pattern].filter(c => c === '?').length
       let k = 0
@@ -90,6 +108,7 @@ export function RecordAuth({ view, onDraft, onEvent }: Base) {
 
   const mark = (key: string) => onDraft({ ...draft, cells: draft.cells.includes(key) ? draft.cells.filter(c => c !== key) : [...draft.cells, key] })
   return <div className="ch-stack ch-ra">
+    <RecordAgain puzzle={puzzle} />
     <article className="ch-ra-screen" aria-label="Time decoder">
       <h3>TIME DECODER</h3>
       <ol className="ch-ra-steps">{puzzle.decoder.steps.map(step => <li key={step}>{step}</li>)}</ol>

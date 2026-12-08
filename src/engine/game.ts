@@ -371,6 +371,13 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
     if (!ask) return s
     return ask.proceeds ? fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `claimed:${p.id}`) }), name) : fire(ch, s, name)
   }
+  if (p?.type === 'record-auth' && name === `p.${p.id}.back`) {
+    // 6.1: from the visit question back to the broken record, to read it again; its opening plays again
+    if (puzzleStage(ch, s, p.id) !== 'visit') return s
+    const draft = s.drafts[p.id] as Drafts['record-auth']
+    const next = { ...s, flags: s.flags.filter(f => f !== `claimed:${p.id}`), drafts: { ...s.drafts, [p.id]: { ...draft, visit: null } } }
+    return fire(ch, dropUnplayed(next), `puzzle.open:${p.id}`)
+  }
   if (p?.type === 'signal-map' && name === `p.${p.id}.insert`) {
     // The relay card goes into the screen: only on the connect step, and only with the card in hand
     if (puzzleStage(ch, s, p.id) !== 'connect') return s
