@@ -73,6 +73,17 @@ describe('chapter 8 engine', () => {
     expect(g.v.dialogue.choices).toEqual([])
   })
 
+  it('keeps the cards hidden until the opening reaches its last line, and not again once a card is played', () => {
+    const g = toTalk()
+    expect(g.talk().briefing).toBe(true)
+    g.toLast()
+    expect(g.line()).toBe("You don't have to decide yet. Ask NAVIGATOR a question, or offer something smaller. Pick a card.")
+    expect(g.talk().briefing).toBe(false)
+    g.card('why').listen().do({ type: 'back' }).listen().do({ type: 'tapHotspot', id: 'tv' })
+    expect(g.line()).toBe('Good morning, Agent Z. The solar storm forecast is getting worse, and I need to be ready for it.')
+    expect(g.talk().briefing).toBe(false)
+  })
+
   it('does not ask when sharing was off; cancelling sends nothing', () => {
     expect(toTalk().listen().v.dialogue.choices).toEqual([])
     const g = toTalk(['carry:share']).listen().do({ type: 'choose', optionId: 'cancel' })

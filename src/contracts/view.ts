@@ -58,9 +58,9 @@ export interface PuzzleView<T extends Puzzle = Puzzle> {
 export interface PuzzleContext {
   /**
    * 8.1: the board. `learned`: clue cards found; `given`: what the player handed over; `answers`: question id →
-   * NAVIGATOR's answer, or null if not asked yet; `asking`: the Day 3 send queue is waiting for an answer.
+   * NAVIGATOR's answer, or null if not asked yet; `asking`: the Day 3 send queue is waiting for an answer. `briefing`: the opening lines are still playing and no card has been played yet; the cards stay hidden until NOVA's last opening line.
    */
-  talk?: { played: string[]; learned: { id: string; title: string; text: string }[]; given: string[]; answers: Record<string, string | null>; asking: boolean }
+  talk?: { played: string[]; learned: { id: string; title: string; text: string }[]; given: string[]; answers: Record<string, string | null>; asking: boolean; briefing: boolean }
   /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */
   recap?: string
   /**

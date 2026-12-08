@@ -26,10 +26,14 @@ export function Negotiation({ view, onEvent }: Base) {
       <p><b>Wants:</b> {puzzle.offer.wants}</p>
       <p><b>Gives:</b> {puzzle.offer.gives}</p>
     </article>
-    {talk.asking && <p className="ch-ev-help">Answer NOVA's question first.</p>}
-    {group('ask', 'Ask')}
-    {group('offer', 'Offer')}
-    {group('end', 'Finish')}
+    {talk.briefing
+      ? <p className="ch-ev-help" data-testid="talk-wait">Listen first. Tap › to go on, and your cards will appear.</p>
+      : <>
+        {talk.asking && <p className="ch-ev-help">Answer NOVA's question first.</p>}
+        {group('ask', 'Ask')}
+        {group('offer', 'Offer')}
+        {group('end', 'Finish')}
+      </>}
     <section className="ch-talk-board" aria-label="Talk board" data-testid="talk-board">
       <div><h3>What we learned</h3>
         {talk.learned.length || notes.length ? <ul>{talk.learned.map(l => <li key={l.id}><b>{l.title}:</b> {l.text}</li>)}{notes.map(n => <li key={n}>{n}</li>)}</ul> : <p className="ch-talk-none">Nothing yet.</p>}</div>

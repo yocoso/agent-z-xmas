@@ -2,6 +2,13 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-08 · Logic → UI · 8.1 cards wait for the opening
+
+The parent asked for the 8.1 cards to stay hidden until the story reaches them.
+
+- New `context.talk.briefing`: true while the 8.1 opening lines are still ahead and no card has been played.
+- `Negotiation` in `src/ui/CommandWidgets.tsx` hides the three card groups while it is true and shows a note (`talk-wait`). Please keep this when you next change the widget.
+
 ## 2026-12-08 · Logic → UI · The greeting is said once (re-record seven opening lines)
 
 The incoming-call screen already says "Good morning, Agent Z." (Chapter 7: "Merry Christmas, Agent Z!"), so the first opening line of Chapters 2–8 no longer repeats it. Chapter 1 is unchanged.

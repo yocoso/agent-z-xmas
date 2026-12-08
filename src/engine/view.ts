@@ -53,6 +53,15 @@ function evidenceText(ch: Chapter, s: Save, id: string) {
   return { id: e.id, title: e.title, text: [e.text, ...extra].join(' '), asset: e.asset }
 }
 
+/** True while the puzzle's opening lines (its `puzzle.open` beats) are still ahead of the line being shown. */
+function openingAhead(ch: Chapter, s: Save, puzzleId: string): boolean {
+  const open = new Set(ch.beats.filter(b => b.event === `puzzle.open:${puzzleId}`).map(b => b.id))
+  const d = s.dialogue
+  let last = -1
+  d.lines.forEach((l, i) => { if (l.beat && open.has(l.beat)) last = i })
+  return d.index < last
+}
+
 function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   const c: PuzzleContext = { stage: puzzleStage(ch, s, p.id) }
   if (c.stage === 'done' && p.recap) c.recap = p.recap
@@ -67,6 +76,7 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
       given: [...new Set(p.cards.filter(x => x.give && d.played.includes(x.id)).map(x => x.give!))],
       answers: Object.fromEntries(p.questions.map(q => [q.id, p.cards.some(x => x.answers === q.id && d.played.includes(x.id)) ? q.answer : null])),
       asking: Boolean(p.queue && s.flags.includes(p.queue.flag) && !s.flags.includes(`queued:${p.id}`)),
+      briefing: d.played.length === 0 && openingAhead(ch, s, p.id),
     }
   }
   if (p.type === 'reef-sim') {
