@@ -20,6 +20,14 @@ async function skipDialogue(page: Page) {
 async function acknowledgeRewards(page: Page) {
   if (await id(page, 'rewards-ok').isVisible()) await id(page, 'rewards-ok').click()
 }
+/** Step day by day to the last day (there is no skip button). */
+async function nextDays(page: Page) {
+  while (await id(page, 'next-day').count()) {
+    await id(page, 'next-day').click()
+    // After the last day, stop: the caller reads what NOVA says about it
+    if (await id(page, 'next-day').count()) await skipDialogue(page)
+  }
+}
 async function shot(page: Page, name: string) {
   if (shots) await page.screenshot({ path: `${shots}/ch07-${name}.png`, fullPage: true })
 }
@@ -90,9 +98,10 @@ test('plays Chapter 7 from the call to the chapter-end page', async ({ page }) =
   await expect(id(page, 'submit')).toHaveCount(0)
   for (let d = 1; d <= 3; d++) { await id(page, 'next-day').click(); await skipDialogue(page) }
   await expect(id(page, 'reef-day')).toContainText('Day 3')
+  await expect(id(page, 'skip-days')).toHaveCount(0)
   await expect(id(page, 'bar-algae')).toHaveClass(/ch-reef-low/)
   await shot(page, 'day3')
-  await id(page, 'skip-days').click()
+  await nextDays(page)
   await expect(page.getByText(/^Day 10: only 7 small fish left/)).toBeVisible()
   await skipDialogue(page)
 
@@ -112,7 +121,7 @@ test('plays Chapter 7 from the call to the chapter-end page', async ({ page }) =
   await id(page, 'choice-no').click()
   await expect(page.getByText(/^Plan C: build more hiding places/).first()).toBeVisible()
   await skipDialogue(page)
-  await id(page, 'skip-days').click()
+  await nextDays(page)
   await expect(page.getByText(/^Day 10: everybody is above the safe line/)).toBeVisible()
   // The crystal card waits until the story has been heard
   await expect(id(page, 'rewards-ok')).toHaveCount(0)

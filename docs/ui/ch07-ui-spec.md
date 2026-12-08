@@ -20,7 +20,7 @@
 | 题目 | 组件 | 阶段（`context.stage`）和控件 |
 |---|---|---|
 | 7.1 | `Observation`（类型 `observation`） | `visit`：和 5.1 相同的问题卡（`visit-<id>`），不显示底部按钮。`card`：三个问题，每题一组可多选的选项按钮（`pick-<id>`）；选 We couldn't go 时上方显示礁石插图 `art.reef`（还没有图时显示一句占位文字）；底部按钮 Send to the Star Compass，三题都至少选一项才能按。 |
-| 7.2 | `ReefSim`（类型 `reef-sim`） | 数据都在 `context.reef`：`plan`、`day`、`last`、`counts`（与 `species` 同顺序）、`below`（低于安全线的物种）、`rulesOpen`、`asking`。<br>`goal`：底部按钮 Send to NOVA。<br>`run`：两个按钮 Next day（事件 `p.7.2.next`）和 Skip to day 10（事件 `p.7.2.skip`），不显示底部按钮，不自动播放。<br>`rules`：四张规则卡（`rule-<id>`，可多选），底部按钮 Update rules。<br>`ask`：NOVA 在对话区问能不能移走动物，用对话区的两个选项按钮回答，不显示底部按钮。 |
+| 7.2 | `ReefSim`（类型 `reef-sim`） | 数据都在 `context.reef`：`plan`、`day`、`last`、`counts`（与 `species` 同顺序）、`below`（低于安全线的物种）、`rulesOpen`、`asking`。<br>`goal`：底部按钮 Send to NOVA。<br>`run`：一个按钮 Next day（事件 `p.7.2.next`），没有跳到最后一天的按钮（家长要求孩子一天一天看），不显示底部按钮，不自动播放。<br>`rules`：四张规则卡（`rule-<id>`，可多选），底部按钮 Update rules。<br>`ask`：NOVA 在对话区问能不能移走动物，用对话区的两个选项按钮回答，不显示底部按钮。 |
 
 ## 7.2 的图表
 

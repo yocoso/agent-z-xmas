@@ -85,7 +85,6 @@ export function ReefSim({ view, onDraft, onEvent }: Base) {
       <p className="ch-ev-help">The line on each bar is its safe line. A red bar is below it.</p>
       {stage === 'run' && <div className="ch-reef-days">
         <button type="button" className="ch-reef-day" data-testid="next-day" onClick={() => onEvent(`p.${puzzle.id}.next`)}>Next day ›</button>
-        <button type="button" className="ch-reef-day" data-testid="skip-days" onClick={() => onEvent(`p.${puzzle.id}.skip`)}>Skip to day {reef.last}</button>
       </div>}
     </section>
     {reef.rulesOpen && <fieldset className="ch-reef-rules" disabled={stage !== 'rules'}>
