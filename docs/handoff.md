@@ -2,6 +2,25 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic → UI · Chapter 7 playable (needs art and narration)
+
+- Chapter 7 "LIFE: The Balance of Nature" plays from the call to Mission 7 complete.
+  - Script: [ch07-script.md](chapters/ch07-script.md).
+  - UI notes: [ch07 UI spec](ui/ch07-ui-spec.md).
+  - Art: [ch07 art brief](art/ch07-art-brief.md).
+- New puzzle types:
+  - `observation` (7.1): the visit question from 5.1, then a three-question card where any answers are right.
+  - `reef-sim` (7.2): NOVA's reef plans, stepped day by day; rule cards after the first failed run.
+- New widgets `Observation` and `ReefSim` are in `src/ui/SeaWidgets.tsx`, registered in `Widgets.tsx`, with a "Chapter 7" section at the end of `chapter.css`.
+- Contracts: `ObservationPuzzle`, `ReefSimPuzzle`, `Drafts.observation`, `Drafts['reef-sim']`, `context.reef`.
+- 7.2 asks "may I move them away?" through dialogue choices (`choice-yes` / `choice-no`). The submit button is hidden on the `run` and `ask` steps.
+- Needed from UI:
+  - the bay scene and close-ups, with the three hotspot rects (placeholders now);
+  - the reef picture `art.reef`, which is 7.1's offline backup and must exist before the trip;
+  - the Day 8 briefing blueprint;
+  - Chapter 7 narration (add `ch07` to `hasChapterNarration`);
+  - a 360 px check.
+
 ## 2026-12-07 · Logic → UI · Dialogue waits for ›, play button pauses, going back (missions and 6.1)
 
 The parent asked for these changes, and the logic side made them in UI files. Please keep them when you next change these files.

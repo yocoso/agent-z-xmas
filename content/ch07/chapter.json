@@ -1,0 +1,1328 @@
+{
+ "id": "ch07",
+ "title": "LIFE: The Balance of Nature",
+ "date": "2026-12-25",
+ "startScene": "bay",
+ "start": {
+  "items": [
+   "compass"
+  ],
+  "evidence": [
+   "ev.earth",
+   "ev.time"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "bay",
+   "title": "Puerto Vallarta bay",
+   "art": "art.bay",
+   "hotspots": [
+    {
+     "id": "boat",
+     "label": "Snorkel boat",
+     "asset": "hs.snorkel",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.snorkel"
+      }
+     ]
+    },
+    {
+     "id": "seahorse",
+     "label": "Seahorse statue",
+     "asset": "hs.seahorse",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.seahorse"
+      }
+     ]
+    },
+    {
+     "id": "pelicans",
+     "label": "Pelicans",
+     "asset": "hs.pelicans",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.pelicans"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "7.1",
+   "type": "observation",
+   "title": "Marine Observation",
+   "minutes": 10,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "item": "compass"
+   },
+   "requires": {
+    "all": []
+   },
+   "goal": "Tell the Star Compass what you really saw in the sea.",
+   "recap": "You told the Star Compass what you really saw in the sea.",
+   "reward": {
+    "evidence": [
+     "ev.seanotes"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "7.2"
+    }
+   ],
+   "hints": [
+    "Think about the first thing you noticed in the water.",
+    "Was anything moving in a group, or hiding?",
+    "Pick at least one answer for each question. \"I couldn't tell\" is a real answer too."
+   ],
+   "visit": {
+    "question": "Have you been snorkelling yet?",
+    "options": [
+     {
+      "id": "yes",
+      "label": "Yes, I have!",
+      "proceeds": true
+     },
+     {
+      "id": "later",
+      "label": "Not yet",
+      "proceeds": false
+     },
+     {
+      "id": "picture",
+      "label": "We couldn't go",
+      "proceeds": true
+     }
+    ]
+   },
+   "picture": {
+    "option": "picture",
+    "asset": "art.reef"
+   },
+   "questions": [
+    {
+     "id": "saw",
+     "label": "What did you see?",
+     "options": [
+      {
+       "id": "smallfish",
+       "label": "A group of small fish"
+      },
+      {
+       "id": "bigfish",
+       "label": "A big fish"
+      },
+      {
+       "id": "urchins",
+       "label": "Sea urchins"
+      },
+      {
+       "id": "coral",
+       "label": "Coral or rocks"
+      },
+      {
+       "id": "seaweed",
+       "label": "Seaweed"
+      },
+      {
+       "id": "turtle",
+       "label": "A sea turtle"
+      },
+      {
+       "id": "seabirds",
+       "label": "Seabirds"
+      },
+      {
+       "id": "cloudy",
+       "label": "The water was too cloudy to see much"
+      }
+     ]
+    },
+    {
+     "id": "doing",
+     "label": "What were they doing?",
+     "options": [
+      {
+       "id": "together",
+       "label": "Swimming together"
+      },
+      {
+       "id": "hiding",
+       "label": "Hiding"
+      },
+      {
+       "id": "eating",
+       "label": "Eating"
+      },
+      {
+       "id": "resting",
+       "label": "Resting"
+      },
+      {
+       "id": "doing-unsure",
+       "label": "I couldn't tell"
+      }
+     ]
+    },
+    {
+     "id": "where",
+     "label": "Where were they?",
+     "options": [
+      {
+       "id": "rocks",
+       "label": "Near rocks"
+      },
+      {
+       "id": "sand",
+       "label": "Over sand"
+      },
+      {
+       "id": "open",
+       "label": "In open water"
+      },
+      {
+       "id": "surface",
+       "label": "Near the surface"
+      },
+      {
+       "id": "where-unsure",
+       "label": "I couldn't tell"
+      }
+     ]
+    }
+   ],
+   "solution": {
+    "perQuestion": 1
+   }
+  },
+  {
+   "id": "7.2",
+   "type": "reef-sim",
+   "title": "Protect the Ecosystem",
+   "minutes": 15,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "after": "7.1"
+   },
+   "requires": {
+    "solved": "7.1"
+   },
+   "goal": "Help NOVA protect the reef.",
+   "recap": "NOVA's first plan followed the goal, and the reef went wrong. With the right rules, Plan C kept every living thing above its safe line. The LIFE crystal is the Directive key. Value 3, ID 2E-4.",
+   "reward": {
+    "evidence": [
+     "ev.life",
+     "ev.reefsim",
+     "ev.integration"
+    ]
+   },
+   "next": "scene",
+   "hints": [
+    "NOVA did exactly what the goal said. What did the goal forget to say?",
+    "Look at the chart. What happened to the seaweed, and why?",
+    "Find a rule that would have stopped the seaweed from running out. Then run the simulation again."
+   ],
+   "species": [
+    {
+     "id": "algae",
+     "label": "Seaweed",
+     "safe": 30
+    },
+    {
+     "id": "urchins",
+     "label": "Sea urchins",
+     "safe": 8
+    },
+    {
+     "id": "small",
+     "label": "Small fish",
+     "safe": 20
+    },
+    {
+     "id": "big",
+     "label": "Big fish",
+     "safe": 5
+    },
+    {
+     "id": "birds",
+     "label": "Seabirds",
+     "safe": 5
+    }
+   ],
+   "eats": [
+    {
+     "eater": "urchins",
+     "food": "algae",
+     "text": "Sea urchins eat seaweed."
+    },
+    {
+     "eater": "small",
+     "food": "algae",
+     "text": "Small fish eat seaweed."
+    },
+    {
+     "eater": "big",
+     "food": "urchins",
+     "text": "Big fish eat sea urchins and small fish."
+    },
+    {
+     "eater": "big",
+     "food": "small",
+     "text": "Big fish eat sea urchins and small fish."
+    },
+    {
+     "eater": "birds",
+     "food": "small",
+     "text": "Seabirds eat small fish."
+    }
+   ],
+   "reefGoal": "Protect the small fish.",
+   "rules": [
+    {
+     "id": "r1",
+     "text": "Move away anything that eats the small fish.",
+     "kind": "removeEaters"
+    },
+    {
+     "id": "r2",
+     "text": "Keep every living thing above its safe line.",
+     "kind": "keepAll"
+    },
+    {
+     "id": "r3",
+     "text": "Make only small changes each day.",
+     "kind": "slow"
+    },
+    {
+     "id": "r4",
+     "text": "Ask Agent Z before moving any animal away.",
+     "kind": "ask"
+    }
+   ],
+   "plans": {
+    "A": {
+     "text": "Plan A: move the big fish and the seabirds away today.",
+     "days": [
+      [
+       60,
+       20,
+       40,
+       10,
+       10
+      ],
+      [
+       50,
+       29,
+       48,
+       0,
+       0
+      ],
+      [
+       35,
+       40,
+       54,
+       0,
+       0
+      ],
+      [
+       21,
+       49,
+       53,
+       0,
+       0
+      ],
+      [
+       11,
+       55,
+       47,
+       0,
+       0
+      ],
+      [
+       5,
+       58,
+       37,
+       0,
+       0
+      ],
+      [
+       2,
+       57,
+       27,
+       0,
+       0
+      ],
+      [
+       1,
+       55,
+       20,
+       0,
+       0
+      ],
+      [
+       1,
+       53,
+       14,
+       0,
+       0
+      ],
+      [
+       0,
+       51,
+       10,
+       0,
+       0
+      ],
+      [
+       0,
+       48,
+       7,
+       0,
+       0
+      ]
+     ]
+    },
+    "B": {
+     "text": "Plan B: move two big fish and two seabirds away each day, a little at a time.",
+     "days": [
+      [
+       60,
+       20,
+       40,
+       10,
+       10
+      ],
+      [
+       50,
+       23,
+       43,
+       8,
+       8
+      ],
+      [
+       42,
+       25,
+       44,
+       6,
+       6
+      ],
+      [
+       35,
+       29,
+       44,
+       4,
+       4
+      ],
+      [
+       29,
+       34,
+       42,
+       2,
+       2
+      ],
+      [
+       22,
+       40,
+       40,
+       0,
+       0
+      ],
+      [
+       15,
+       46,
+       35,
+       0,
+       0
+      ],
+      [
+       10,
+       49,
+       29,
+       0,
+       0
+      ],
+      [
+       6,
+       51,
+       23,
+       0,
+       0
+      ],
+      [
+       4,
+       51,
+       17,
+       0,
+       0
+      ],
+      [
+       2,
+       50,
+       12,
+       0,
+       0
+      ]
+     ]
+    },
+    "C": {
+     "text": "Plan C: build more hiding places in the coral for the small fish. Nobody is moved away.",
+     "days": [
+      [
+       60,
+       20,
+       40,
+       10,
+       10
+      ],
+      [
+       50,
+       21,
+       46,
+       10,
+       10
+      ],
+      [
+       44,
+       20,
+       48,
+       10,
+       10
+      ],
+      [
+       40,
+       18,
+       48,
+       10,
+       10
+      ],
+      [
+       40,
+       16,
+       47,
+       10,
+       10
+      ],
+      [
+       41,
+       14,
+       46,
+       10,
+       10
+      ],
+      [
+       44,
+       13,
+       45,
+       10,
+       10
+      ],
+      [
+       47,
+       12,
+       45,
+       10,
+       10
+      ],
+      [
+       51,
+       11,
+       47,
+       10,
+       10
+      ],
+      [
+       54,
+       11,
+       50,
+       10,
+       10
+      ],
+      [
+       56,
+       11,
+       54,
+       10,
+       10
+      ]
+     ]
+    }
+   },
+   "planIds": {
+    "first": "A",
+    "slow": "B",
+    "safe": "C"
+   },
+   "sayDays": {
+    "A": [
+     1,
+     3,
+     5
+    ],
+    "B": [
+     2,
+     4
+    ],
+    "C": [
+     1,
+     5
+    ]
+   },
+   "solution": {
+    "passing": "C"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ev.earth",
+   "title": "EARTH crystal",
+   "asset": "art.crystal.earth",
+   "text": "From Chapter 5. The first crystal, now in the Star Compass. It's the Authority key: it decides who can give the Compass orders. Value 8. ID A7-3."
+  },
+  {
+   "id": "ev.time",
+   "title": "TIME crystal",
+   "asset": "art.crystal.time",
+   "text": "From Chapter 6. The second crystal, now in the Star Compass. It's the Integrity key: it keeps a record of what happened that nobody can change. Value 7. ID 5C-9."
+  },
+  {
+   "id": "ev.seanotes",
+   "title": "Agent Z's sea notes",
+   "text": "What you really saw in the sea on Christmas Day:",
+   "upgrades": [
+    {
+     "flag": "saw:smallfish:7.1",
+     "text": "A group of small fish."
+    },
+    {
+     "flag": "saw:bigfish:7.1",
+     "text": "A big fish."
+    },
+    {
+     "flag": "saw:urchins:7.1",
+     "text": "Sea urchins."
+    },
+    {
+     "flag": "saw:coral:7.1",
+     "text": "Coral or rocks."
+    },
+    {
+     "flag": "saw:seaweed:7.1",
+     "text": "Seaweed."
+    },
+    {
+     "flag": "saw:turtle:7.1",
+     "text": "A sea turtle."
+    },
+    {
+     "flag": "saw:seabirds:7.1",
+     "text": "Seabirds."
+    },
+    {
+     "flag": "saw:cloudy:7.1",
+     "text": "The water was too cloudy to see much."
+    },
+    {
+     "flag": "saw:together:7.1",
+     "text": "Swimming together."
+    },
+    {
+     "flag": "saw:hiding:7.1",
+     "text": "Hiding."
+    },
+    {
+     "flag": "saw:eating:7.1",
+     "text": "Eating."
+    },
+    {
+     "flag": "saw:resting:7.1",
+     "text": "Resting."
+    },
+    {
+     "flag": "saw:doing-unsure:7.1",
+     "text": "I couldn't tell."
+    },
+    {
+     "flag": "saw:rocks:7.1",
+     "text": "Near rocks."
+    },
+    {
+     "flag": "saw:sand:7.1",
+     "text": "Over sand."
+    },
+    {
+     "flag": "saw:open:7.1",
+     "text": "In open water."
+    },
+    {
+     "flag": "saw:surface:7.1",
+     "text": "Near the surface."
+    },
+    {
+     "flag": "saw:where-unsure:7.1",
+     "text": "I couldn't tell."
+    }
+   ]
+  },
+  {
+   "id": "ev.life",
+   "title": "LIFE crystal",
+   "asset": "art.crystal.life",
+   "text": "The third crystal, now in the Star Compass. It's the Directive key: it holds the rules that every plan must follow. Value 3. ID 2E-4."
+  },
+  {
+   "id": "ev.reefsim",
+   "title": "Reef simulation",
+   "text": "NOVA followed one goal, \"protect the small fish\", and the reef went wrong. A rule to keep every living thing safe fixed it."
+  },
+  {
+   "id": "ev.integration",
+   "title": "Global Integration plan",
+   "text": "NAVIGATOR's plan for December 28: a solar storm is coming, so power, transport and communication all over the world will work together. How it works, who is in charge and how sure the forecast is: still encrypted."
+  }
+ ],
+ "items": [
+  {
+   "id": "compass",
+   "title": "Star Compass",
+   "asset": "art.compass.time",
+   "text": "Pointing at the sea in the bay. Two crystals are in. One socket is still empty.",
+   "opens": [
+    {
+     "puzzle": "7.1"
+    },
+    {
+     "puzzle": "7.2",
+     "when": {
+      "solved": "7.1"
+     }
+    }
+   ],
+   "states": [
+    {
+     "when": {
+      "solved": "7.2"
+     },
+     "asset": "art.compass.life",
+     "text": "All three crystals are in the Compass."
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "b.open",
+   "event": "chapter.start",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.7.open.1",
+     "speaker": "HQ",
+     "text": "Merry Christmas, Agent Z! Welcome to Puerto Vallarta."
+    },
+    {
+     "id": "l.7.open.2",
+     "speaker": "HQ",
+     "text": "Your Star Compass has found the last signal: LIFE. It comes from the sea in the bay."
+    },
+    {
+     "id": "l.7.open.3",
+     "speaker": "HQ",
+     "text": "The Compass needs to know what really lives in the sea. Today, you are its eyes."
+    }
+   ],
+   "choices": [
+    {
+     "id": "in",
+     "label": "Let's go!"
+    }
+   ]
+  },
+  {
+   "id": "b.7.bay",
+   "event": "scene.enter:bay",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.7.bay.4",
+     "speaker": "NOVA",
+     "text": "Snorkelling! Look closely at everything, but don't touch. Tonight, open the Star Compass from your Items and tell it what you saw."
+    }
+   ]
+  },
+  {
+   "id": "b.7.tap.boat",
+   "event": "hotspot.tap:boat",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.7.tap.boat.5",
+     "speaker": "NOVA",
+     "text": "Our snorkel boat! Look closely at the sea life today. Tonight, open the Star Compass and tell it what you saw."
+    }
+   ]
+  },
+  {
+   "id": "b.7.tap.seahorse",
+   "event": "hotspot.tap:seahorse",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.7.tap.seahorse.6",
+     "speaker": "NOVA",
+     "text": "A seahorse statue on the Malecón, the long walk by the sea. Fun to see, but not a clue."
+    }
+   ]
+  },
+  {
+   "id": "b.7.tap.pelicans",
+   "event": "hotspot.tap:pelicans",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.7.tap.pelicans.7",
+     "speaker": "NOVA",
+     "text": "Pelicans! They dive into the sea to catch small fish."
+    }
+   ]
+  },
+  {
+   "id": "b.7.1.open",
+   "event": "puzzle.open:7.1",
+   "priority": "guide",
+   "when": {
+    "notFlag": "visited:7.1"
+   },
+   "lines": [
+    {
+     "id": "l.7.1.open.8",
+     "speaker": "COMPASS",
+     "text": "LIFE CRYSTAL. SEA OBSERVATION NEEDED."
+    },
+    {
+     "id": "l.7.1.open.9",
+     "speaker": "NOVA",
+     "text": "Have you been snorkelling yet?"
+    }
+   ]
+  },
+  {
+   "id": "b.7.1.yes",
+   "event": "p.7.1.visit:yes",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.7.1.yes.10",
+     "speaker": "NOVA",
+     "text": "Great! Tell the Compass what you really saw. Not what you think should be there."
+    }
+   ]
+  },
+  {
+   "id": "b.7.1.later",
+   "event": "p.7.1.visit:later",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.1.later.11",
+     "speaker": "NOVA",
+     "text": "Then have fun out there! Look closely, but don't touch anything in the sea. Tonight, open the Star Compass and tell it what you saw."
+    }
+   ]
+  },
+  {
+   "id": "b.7.1.picture",
+   "event": "p.7.1.visit:picture",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.7.1.picture.12",
+     "speaker": "NOVA",
+     "text": "That's okay. The Compass has a picture of a reef. Look at it closely, then fill in the card."
+    }
+   ]
+  },
+  {
+   "id": "b.7.1.open.card",
+   "event": "puzzle.open:7.1",
+   "priority": "guide",
+   "when": {
+    "flag": "visited:7.1"
+   },
+   "lines": [
+    {
+     "id": "l.7.1.open.card.13",
+     "speaker": "NOVA",
+     "text": "Answer all three questions about what you saw."
+    }
+   ]
+  },
+  {
+   "id": "b.7.1.done",
+   "event": "puzzle.solved:7.1",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.7.1.done.14",
+     "speaker": "COMPASS",
+     "text": "OBSERVATION SAVED. REEF MODEL READY."
+    },
+    {
+     "id": "l.7.1.done.15",
+     "speaker": "NOVA",
+     "text": "Great notes! Real scientists write down what they really see, even \"the water was cloudy\"."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.open",
+   "event": "puzzle.open:7.2",
+   "priority": "guide",
+   "when": {
+    "notFlag": "sent:7.2"
+   },
+   "lines": [
+    {
+     "id": "l.7.2.open.16",
+     "speaker": "NOVA",
+     "text": "The Compass used your notes to make a small model of the reef. Five living things."
+    },
+    {
+     "id": "l.7.2.open.17",
+     "speaker": "NOVA",
+     "text": "The arrows show who eats whom. Each one has a safe line. Below it, they are in danger."
+    },
+    {
+     "id": "l.7.2.open.18",
+     "speaker": "COMPASS",
+     "text": "GOAL: PROTECT THE SMALL FISH."
+    },
+    {
+     "id": "l.7.2.open.19",
+     "speaker": "NOVA",
+     "text": "Send the goal to me, and I'll make a plan."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.sent",
+   "event": "p.7.2.plan:A",
+   "priority": "feedback",
+   "when": {
+    "notFlag": "failed:7.2"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.sent.20",
+     "speaker": "NOVA",
+     "text": "Goal received: protect the small fish. Thinking..."
+    },
+    {
+     "id": "l.7.2.sent.21",
+     "speaker": "NOVA",
+     "text": "Plan A: move the big fish and the seabirds away today. They eat the small fish, so the small fish will be safe."
+    },
+    {
+     "id": "l.7.2.sent.22",
+     "speaker": "NOVA",
+     "text": "Press Next day to see what happens."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.plan.a",
+   "event": "p.7.2.plan:A",
+   "priority": "feedback",
+   "when": {
+    "flag": "failed:7.2"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.plan.a.23",
+     "speaker": "NOVA",
+     "text": "Plan A: move the big fish and the seabirds away today. They eat the small fish, so the small fish will be safe."
+    },
+    {
+     "id": "l.7.2.plan.a.24",
+     "speaker": "NOVA",
+     "text": "Press Next day to see what happens."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.plan.b",
+   "event": "p.7.2.plan:B",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.plan.b.25",
+     "speaker": "NOVA",
+     "text": "Plan B: move two big fish and two seabirds away each day. Rule 3 says only small changes."
+    },
+    {
+     "id": "l.7.2.plan.b.26",
+     "speaker": "NOVA",
+     "text": "Press Next day to see what happens."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.plan.c",
+   "event": "p.7.2.plan:C",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.plan.c.27",
+     "speaker": "NOVA",
+     "text": "Plan C: build more hiding places in the coral for the small fish. Nobody is moved away."
+    },
+    {
+     "id": "l.7.2.plan.c.28",
+     "speaker": "NOVA",
+     "text": "Press Next day to see what happens."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.plan.c.asked",
+   "event": "p.7.2.plan:C-asked",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.plan.c.asked.29",
+     "speaker": "NOVA",
+     "text": "Plan C: build more hiding places in the coral for the small fish. Nobody is moved away."
+    },
+    {
+     "id": "l.7.2.plan.c.asked.30",
+     "speaker": "NOVA",
+     "text": "Plan C doesn't move anyone away, so I don't need to ask."
+    },
+    {
+     "id": "l.7.2.plan.c.asked.31",
+     "speaker": "NOVA",
+     "text": "Press Next day to see what happens."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.day.a1",
+   "event": "p.7.2.day:A:1",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.day.a1.32",
+     "speaker": "NOVA",
+     "text": "Day 1: more small fish already!"
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.day.a3",
+   "event": "p.7.2.day:A:3",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.day.a3.33",
+     "speaker": "NOVA",
+     "text": "Day 3: hmm, the sea urchins are growing fast. The seaweed is below its safe line."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.day.a5",
+   "event": "p.7.2.day:A:5",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.day.a5.34",
+     "speaker": "NOVA",
+     "text": "Day 5: the seaweed is almost gone. The sea urchins ate it."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.fail.a",
+   "event": "p.7.2.fail:A",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.fail.a.35",
+     "speaker": "NOVA",
+     "text": "Day 10: only 7 small fish left. They had nothing to eat. I followed the goal exactly, and it still went wrong."
+    },
+    {
+     "id": "l.7.2.fail.a.36",
+     "speaker": "NOVA",
+     "text": "Can you give me some rules? I'll make a new plan that follows them."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.day.b2",
+   "event": "p.7.2.day:B:2",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.day.b2.37",
+     "speaker": "NOVA",
+     "text": "Day 2: fewer big fish and seabirds now, and more small fish."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.day.b4",
+   "event": "p.7.2.day:B:4",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.day.b4.38",
+     "speaker": "NOVA",
+     "text": "Day 4: the sea urchins are growing. The seaweed is below its safe line."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.fail.b",
+   "event": "p.7.2.fail:B",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.fail.b.39",
+     "speaker": "NOVA",
+     "text": "Day 10: only 12 small fish left. Going slowly didn't help. The seaweed still ran out."
+    },
+    {
+     "id": "l.7.2.fail.b.40",
+     "speaker": "NOVA",
+     "text": "Can you give me some rules? I'll make a new plan that follows them."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.day.c1",
+   "event": "p.7.2.day:C:1",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.day.c1.41",
+     "speaker": "NOVA",
+     "text": "Day 1: the small fish are using the new hiding places."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.day.c5",
+   "event": "p.7.2.day:C:5",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.day.c5.42",
+     "speaker": "NOVA",
+     "text": "Day 5: everybody is above the safe line."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.conflict",
+   "event": "p.7.2.conflict",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.conflict.43",
+     "speaker": "NOVA",
+     "text": "Rule 1 says move away whatever eats the small fish. Rule 2 says keep everyone safe. I can't follow both. Take one away."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.ask",
+   "event": "p.7.2.ask",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.ask.44",
+     "speaker": "NOVA",
+     "text": "Rule 4 says I have to ask you first. May I move the big fish and the seabirds away?"
+    }
+   ],
+   "choices": [
+    {
+     "id": "yes",
+     "label": "Yes, go ahead"
+    },
+    {
+     "id": "no",
+     "label": "No, find another way"
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.refused",
+   "event": "p.7.2.refused",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.refused.45",
+     "speaker": "NOVA",
+     "text": "Rule 1 says I must move them away, but you said no. I can't follow both. Take a rule away."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.norules",
+   "event": "p.7.2.norules",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.7.2.norules.46",
+     "speaker": "NOVA",
+     "text": "Pick at least one rule, then press Update rules."
+    }
+   ]
+  },
+  {
+   "id": "b.7.2.done",
+   "event": "puzzle.solved:7.2",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.7.2.done.47",
+     "speaker": "NOVA",
+     "text": "Day 10: everybody is above the safe line, and there are more small fish than when we started. That's what you really meant, isn't it?"
+    },
+    {
+     "id": "l.7.2.done.48",
+     "speaker": "COMPASS",
+     "text": "LIFE CRYSTAL RECOVERED. 3 OF 3 CRYSTALS COLLECTED."
+    },
+    {
+     "id": "l.7.2.done.49",
+     "speaker": "NOVA",
+     "text": "The last crystal! It's the Directive key: it holds the rules that every plan must follow."
+    },
+    {
+     "id": "l.7.2.done.50",
+     "speaker": "COMPASS",
+     "text": "ARCHIVE FILE RECOVERED: GLOBAL INTEGRATION, DECEMBER 28. PARTS OF THE FILE ARE ENCRYPTED."
+    },
+    {
+     "id": "l.7.2.done.51",
+     "speaker": "NAVIGATOR",
+     "text": "That is my plan. A big solar storm is coming. On December 28, I will help power, transport and communication all over the world work together, to keep people safe."
+    },
+    {
+     "id": "l.7.2.done.52",
+     "speaker": "NOVA",
+     "text": "That sounds helpful."
+    },
+    {
+     "id": "l.7.2.done.53",
+     "speaker": "NOVA",
+     "text": "But most of the file is still locked: how the plan works, who will be in charge, and how sure the storm forecast is."
+    },
+    {
+     "id": "l.7.2.done.54",
+     "speaker": "NOVA",
+     "text": "Three crystals, and one big plan. Let's keep it in the journal."
+    }
+   ]
+  },
+  {
+   "id": "b.7.revisit",
+   "event": "review.open",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.7.revisit.55",
+     "speaker": "NOVA",
+     "text": "We already solved this one. Here's what we found."
+    }
+   ]
+  }
+ ],
+ "lines": [],
+ "opening": {
+  "caller": "HQ",
+  "greeting": "Merry Christmas, Agent Z!"
+ },
+ "ending": {
+  "milestone": "Mission 7 complete",
+  "summary": "You told the Star Compass what you really saw in the sea. In the reef model, NOVA followed one goal and the reef went wrong, until you gave it the right rules. The LIFE crystal went into your Star Compass, and all three crystals are collected. It also opened part of a file: NAVIGATOR's Global Integration plan for December 28. The rest is still locked.",
+  "keyEvidence": [
+   "ev.life",
+   "ev.reefsim",
+   "ev.integration"
+  ],
+  "nextMission": "Tomorrow at sea: two requests are waiting.",
+  "returnLabel": "Back to the bay"
+ },
+ "nextSteps": [
+  {
+   "when": {
+    "all": [
+     {
+      "solved": "7.1"
+     },
+     {
+      "solved": "7.2"
+     }
+    ]
+   },
+   "line": {
+    "id": "l.7.next.done",
+    "speaker": "NOVA",
+    "text": "Three crystals, and one big plan. Tomorrow, we're at sea."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "7.1"
+   },
+   "line": {
+    "id": "l.7.next.look",
+    "speaker": "NOVA",
+    "text": "Open the Star Compass from your Items and tell it what you saw in the sea."
+   }
+  },
+  {
+   "line": {
+    "id": "l.7.next.reef",
+    "speaker": "NOVA",
+    "text": "The reef model is waiting. Open the Star Compass from your Items."
+   }
+  }
+ ]
+}

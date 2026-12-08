@@ -55,6 +55,13 @@ export interface PuzzleView<T extends Puzzle = Puzzle> {
 }
 
 export interface PuzzleContext {
+  /**
+   * 7.2: the reef now. `plan`: NOVA's current plan (null before the goal is sent). `day`: the day shown, 0 to `last`.
+   * `counts`: each species on that day (same order as the puzzle's species). `below`: species ids under their safe
+   * line that day. `rulesOpen`: the rule cards are shown (after the first failed run). `asking`: NOVA is waiting for
+   * a yes or no.
+   */
+  reef?: { plan: string | null; day: number; last: number; counts: number[]; below: string[]; rulesOpen: boolean; asking: boolean }
   /** 6.1 decode step: each backup record's year as the player restored it (record id → year). */
   years?: Record<string, string>
   /** Evidence cards the player has, for evidence slots (1.3). */
@@ -211,6 +218,13 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  * and checks it on submit.
  */
 export interface Drafts {
+  /** visit: as in field-check. picks: question id → the option ids chosen. */
+  observation: { visit: string | null; picks: Record<string, string[]> }
+  /**
+   * rules: the rule ids ticked (the widget changes only this). plan / day: NOVA's plan and the day shown; asking: NOVA
+   * waits for a yes or no. The engine sets these three on the goal, update, next-day and answer events.
+   */
+  'reef-sim': { rules: string[]; plan: string | null; day: number; asking: boolean }
   /** noted: features tapped. claim: the sentence picked as wrong. fix: the chosen fix. labels: sea area id → label id. */
   'field-check': { visit: string | null; labels: Record<string, string | null> }
   /**

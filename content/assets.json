@@ -546,6 +546,76 @@
    "file": "src/assets/ch06/compass-time.webp",
    "status": "done",
    "note": "The Star Compass with the green crystal in the first socket, a blue crystal in the second, the third socket empty."
+  },
+  {
+   "id": "art.bay",
+   "kind": "scene",
+   "file": null,
+   "status": "needs-art",
+   "note": "Chapter 7: Puerto Vallarta on Christmas morning: the bay with a small snorkel boat at the pier, the seahorse statue on the Malecón (the walk by the sea), pelicans on the pier posts. See docs/art/ch07-art-brief.md."
+  },
+  {
+   "id": "hs.snorkel",
+   "kind": "hotspot",
+   "scene": "art.bay",
+   "rect": { "x": 8, "y": 45, "w": 38, "h": 30 },
+   "note": "The snorkel boat. Placeholder rect."
+  },
+  {
+   "id": "hs.seahorse",
+   "kind": "hotspot",
+   "scene": "art.bay",
+   "rect": { "x": 50, "y": 20, "w": 20, "h": 50 },
+   "note": "The seahorse statue. Placeholder rect."
+  },
+  {
+   "id": "hs.pelicans",
+   "kind": "hotspot",
+   "scene": "art.bay",
+   "rect": { "x": 74, "y": 30, "w": 22, "h": 30 },
+   "note": "Pelicans on the pier posts. Placeholder rect."
+  },
+  {
+   "id": "art.snorkel",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "A small snorkel boat at the pier, masks and fins on board."
+  },
+  {
+   "id": "art.seahorse",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "The bronze statue of a boy riding a seahorse on the Malecón."
+  },
+  {
+   "id": "art.pelicans",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "Brown pelicans on wooden pier posts, one diving into the sea."
+  },
+  {
+   "id": "art.reef",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "7.1 backup picture: an underwater reef seen while snorkelling: a group of small fish swimming together near the rocks, one big fish in open water, sea urchins and seaweed on the rocks, a pelican diving at the surface. No labels or text."
+  },
+  {
+   "id": "art.crystal.life",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "The LIFE crystal: a small crystal, a different colour from EARTH (green) and TIME (blue), no text."
+  },
+  {
+   "id": "art.compass.life",
+   "kind": "closeup",
+   "file": null,
+   "status": "needs-art",
+   "note": "The Star Compass with all three sockets filled: EARTH, TIME and LIFE crystals."
   }
  ]
 }

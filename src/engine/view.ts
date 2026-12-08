@@ -5,7 +5,7 @@
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
 import { currentScene, findPuzzle, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, routeWalk, sameCell, traceLine } from './puzzles'
+import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, reefBelow, routeWalk, sameCell, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
@@ -13,7 +13,7 @@ const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
   'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check', 'field-check': 'Check',
-  'record-auth': 'Check',
+  'record-auth': 'Check', observation: 'Send to the Star Compass', 'reef-sim': 'Update rules',
 }
 
 function submitLabel(p: Puzzle, stage: string | undefined): string {
@@ -24,6 +24,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'signal-map') return stage === 'settings' ? 'Save' : 'Check'
   if (p.type === 'compass-repair') return stage === 'plan' ? 'Choose' : stage === 'diagnose' ? 'This one' : stage === 'ready' ? 'Restore from backup' : 'Check'
   if (p.type === 'graph-route' && p.chargers) return 'Send probe'
+  if (p.type === 'reef-sim') return stage === 'goal' ? 'Send to NOVA' : 'Update rules'
   if (p.type === 'record-auth') return { claim: 'Try this year', report: 'Send report', restore: 'Restore records', decode: 'Unlock TIME crystal' }[stage ?? ''] ?? 'Check'
   return SUBMIT_LABEL[p.type]
 }
@@ -44,6 +45,15 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   if (p.type === 'clue-lock' && c.stage === 'board' && p.board.notBefore && now < new Date(p.board.notBefore)) c.waitUntil = p.board.notBefore
   if (p.type === 'tuner' && s.cues?.[p.id]) c.cue = s.cues[p.id]
   if (p.type === 'text-compare' && c.stage !== 'find') c.changed = [...p.solution.changed]
+  if (p.type === 'reef-sim') {
+    const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['reef-sim']
+    const plan = d.plan ?? p.planIds.first
+    const day = d.plan ? d.day : 0
+    c.reef = {
+      plan: d.plan, day, last: p.plans[plan].days.length - 1, counts: p.plans[plan].days[day], below: d.plan ? reefBelow(p, plan, day) : [],
+      rulesOpen: s.flags.includes(`failed:${p.id}`), asking: d.asking,
+    }
+  }
   if (p.type === 'record-auth' && c.stage === 'decode') {
     const d = s.drafts[p.id] as Drafts['record-auth'] | undefined
     c.years = Object.fromEntries(p.records.map(r => [r.id, fillPattern(r.pattern, d?.digits[r.id])]))

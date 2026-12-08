@@ -33,6 +33,12 @@ export function revealAnswer(ch: Chapter, id: string): string {
 
 function answerText(ch: Chapter, p: Puzzle): string {
   switch (p.type) {
+    case 'observation':
+      return 'Answer the visit question with any option that goes on, then pick at least one answer for each question. Any answers are right.'
+    case 'reef-sim': {
+      const rule = (kind: string) => p.rules.findIndex(r => r.kind === kind) + 1
+      return `Send the goal, step through Plan ${p.planIds.first} to the last day, then tick rule ${rule('keepAll')} (not rule ${rule('removeEaters')}) and update the rules: NOVA uses Plan ${p.solution.passing}. Or tick rule ${rule('ask')} alone and answer No.`
+    }
     case 'field-check': {
       const labels = p.map.areas.map(a => `${a.side}: ${p.labels.find(l => l.id === p.solution.labels[a.id])?.text}`).join(', ')
       return `Answer the visit question with any option that goes on. Map: ${labels}.`

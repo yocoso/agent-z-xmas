@@ -3,9 +3,9 @@
  * new save. Story reactions (dialogue beats) are found by event name in the chapter data; the engine never
  * contains story text.
  */
-import type { Beat, Chapter, Condition, Hotspot, HotspotState, Item, Puzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
+import type { Beat, Chapter, Condition, Hotspot, HotspotState, Item, Puzzle, ReefSimPuzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
-import { applyRule, canSubmit, check, emptyDraft, routeCost, routeWalk, sameCell } from './puzzles'
+import { applyRule, canSubmit, check, emptyDraft, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
 
 const FULL_SCREEN_EVENTS = /^(chapter\.start|choice:b\.open:)/
@@ -61,6 +61,14 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'grid-cipher') return s.flags.includes(`word:${id}`) ? 'followUp' : 'word'
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
   if (p?.type === 'field-check') return s.flags.includes(`visited:${id}`) ? 'label' : 'visit'
+  if (p?.type === 'observation') return s.flags.includes(`visited:${id}`) ? 'card' : 'visit'
+  if (p?.type === 'reef-sim') {
+    const d = s.drafts[id] as Drafts['reef-sim'] | undefined
+    if (!s.flags.includes(`sent:${id}`)) return 'goal'
+    if (d?.asking) return 'ask'
+    if (d?.plan && d.day < p.plans[d.plan].days.length - 1) return 'run'
+    return 'rules'
+  }
   if (p?.type === 'record-auth') {
     if (s.flags.includes(`restored:${id}`)) return 'decode'
     if (s.flags.includes(`reported:${id}`)) return 'restore'
@@ -264,7 +272,7 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     const marks = (draft as Drafts['pin-deduction']).marks
     if (marks['0'] === 'out' && marks['9'] === 'out') next = fire(ch, next, `p.${p.id}.excluded-0-9`)
   }
-  const asks = p.type === 'field-check' || p.type === 'record-auth'
+  const asks = p.type === 'field-check' || p.type === 'record-auth' || p.type === 'observation'
   const visit = asks && puzzleStage(ch, s, p.id) === 'visit' ? (draft as { visit: string | null }).visit : null
   if (asks && visit) {
     const option = p.visit.options.find(o => o.id === visit)
@@ -354,9 +362,41 @@ function tunerHears(ch: Chapter, s: Save, p: Extract<Puzzle, { type: 'tuner' }>,
 }
 
 /** Events the UI sends from inside a widget. */
+// ---------- 7.2 reef ----------
+
+/** NOVA starts a plan on day 0 and says what it is ("plan:C-asked" adds that it does not need to ask). */
+function reefPlan(ch: Chapter, s: Save, p: ReefSimPuzzle, plan: string): Save {
+  const d = s.drafts[p.id] as Drafts['reef-sim']
+  const next = dropUnplayed({ ...s, drafts: { ...s.drafts, [p.id]: { ...d, plan, day: 0, asking: false } } })
+  const asked = plan === p.planIds.safe && p.rules.some(r => r.kind === 'ask' && d.rules.includes(r.id))
+  return fire(ch, next, `p.${p.id}.plan:${plan}${asked ? '-asked' : ''}`)
+}
+
+/** One day on (or straight to the last day). The last day either solves the puzzle or fails with the plan's line. */
+function reefStep(ch: Chapter, s: Save, p: ReefSimPuzzle, skip: boolean): Save {
+  if (puzzleStage(ch, s, p.id) !== 'run') return s
+  const d = s.drafts[p.id] as Drafts['reef-sim']
+  const last = p.plans[d.plan!].days.length - 1
+  const day = skip ? last : d.day + 1
+  let next = dropUnplayed({ ...s, drafts: { ...s.drafts, [p.id]: { ...d, day } } })
+  if (day < last) return p.sayDays[d.plan!]?.includes(day) ? fire(ch, next, `p.${p.id}.day:${d.plan}:${day}`) : next
+  if (reefPasses(p, d.plan!)) return solve(ch, next, p)
+  next = { ...next, flags: add(next.flags, `failed:${p.id}`) }
+  return fail(ch, next, p, `fail:${d.plan}`)
+}
+
+/** The answer to "may I move them away?" (rule "ask Agent Z"). */
+function reefAnswered(ch: Chapter, s: Save, p: ReefSimPuzzle, yes: boolean): Save {
+  const d = s.drafts[p.id] as Drafts['reef-sim']
+  const answer = reefAnswer(p, d.rules, yes)
+  if (answer.kind === 'plan') return reefPlan(ch, s, p, answer.plan)
+  return fail(ch, { ...s, drafts: { ...s.drafts, [p.id]: { ...d, asking: false } } }, p, 'refused')
+}
+
 function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   const id = s.openPuzzle
   const p = id ? findPuzzle(ch, id) : undefined
+  if (p?.type === 'reef-sim' && (name === `p.${p.id}.next` || name === `p.${p.id}.skip`)) return reefStep(ch, s, p, name.endsWith('.skip'))
   if (p?.type === 'rule-table') {
     const stage = puzzleStage(ch, s, p.id)
     // NOVA fills the table once the rule is chosen; the Compass ring locks once the key is signed
@@ -622,6 +662,8 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       let next: Save = { ...s, choices: { ...s.choices, [context]: a.optionId }, dialogue: { ...d, lines, ended: d.index === d.lines.length - 1 } }
       next = fire(ch, next, `choice:${context}:${a.optionId}`)
       if (context === 'b.open') next = fire(ch, next, `scene.enter:${currentScene(ch, next).id}`)
+      const open = s.openPuzzle ? findPuzzle(ch, s.openPuzzle) : undefined
+      if (open?.type === 'reef-sim' && puzzleStage(ch, next, open.id) === 'ask') next = reefAnswered(ch, next, open, a.optionId === 'yes')
       return next
     }
     case 'hint': {
@@ -652,6 +694,19 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       if (!result.ok) return fail(ch, s, p, result.reason, result.vars)
       if (p.type === 'grid-cipher' && stage === 'word') {
         return fire(ch, { ...s, flags: add(s.flags, `word:${p.id}`) }, `p.${p.id}.word-solved`)
+      }
+      if (p.type === 'reef-sim') {
+        // The goal goes to NOVA (plan A), or the rules are updated: NOVA asks first or starts a plan
+        if (stage === 'goal') return reefPlan(ch, { ...s, flags: add(s.flags, `sent:${p.id}`) }, p, p.planIds.first)
+        const decision = reefDecision(p, (draft as Drafts['reef-sim']).rules)
+        if (decision.kind === 'ask') return fire(ch, dropUnplayed({ ...s, drafts: { ...s.drafts, [p.id]: { ...(draft as Drafts['reef-sim']), asking: true } } }), `p.${p.id}.ask`)
+        if (decision.kind === 'plan') return reefPlan(ch, s, p, decision.plan)
+        return s
+      }
+      if (p.type === 'observation') {
+        // What was seen goes on the sea-notes card (evidence upgrades keyed by these flags)
+        const picks = Object.values((draft as Drafts['observation']).picks).flat()
+        return solve(ch, { ...s, flags: [...s.flags, ...picks.map(o => `saw:${o}:${p.id}`).filter(f => !s.flags.includes(f))] }, p)
       }
       // Multi-step puzzles: each step's success sets a flag (which moves the stage on) and fires its own event
       const step: Record<string, [string, string]> = {

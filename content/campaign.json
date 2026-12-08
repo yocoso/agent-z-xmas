@@ -52,7 +52,7 @@
    "title": "TIME: The City That Remembers",
    "context": "Mazatlán",
    "status": "playable",
-   "briefing": "In the old town, find the old theatre and check NOVA's notes against the sign by the door. Tonight, tell the Star Compass what you found."
+   "briefing": "In the old town, find the old theatre and look for a sign about its history. Tonight, help the Star Compass with a broken record."
   },
   {
    "id": "day-07",
@@ -60,8 +60,8 @@
    "date": "2026-12-25",
    "title": "LIFE: The Balance of Nature",
    "context": "Puerto Vallarta",
-   "status": "planned",
-   "briefing": "Watch the sea life closely. What you see will unlock the last location."
+   "status": "playable",
+   "briefing": "Go snorkelling and watch the sea life closely. Tonight, tell the Star Compass what you really saw."
   },
   {
    "id": "day-08",

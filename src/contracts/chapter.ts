@@ -435,7 +435,48 @@ export interface RecordAuthPuzzle extends PuzzleBase {
   }
 }
 
+/**
+ * Chapter 7.1: what the player really saw in the sea. Steps: 'visit' (as in field-check: been snorkelling yet?), then
+ * 'card' (three questions, at least one answer each; any honest answer is right). "We couldn't go" shows a reef
+ * picture to record from instead.
+ */
+export interface ObservationPuzzle extends PuzzleBase {
+  type: 'observation'
+  visit: { question: string; options: { id: string; label: string; proceeds: boolean }[] }
+  /** The visit option that shows the reef picture (art id) to record from. */
+  picture: { option: string; asset: string }
+  questions: { id: string; label: string; options: { id: string; label: string }[] }[]
+  /** Answers needed per question; any answers are right. */
+  solution: { perQuestion: number }
+}
+
+/**
+ * Chapter 7.2: NOVA protects a reef with one goal, then with the rules the player adds. Steps: 'goal' (send the goal),
+ * 'run' (step through the days of NOVA's plan), 'rules' (after a failed run: pick rules and update), 'ask' (rule
+ * "ask Agent Z" before moving animals away: the player answers yes or no in the dialogue). The plans' day-by-day
+ * numbers are fixed tables, so every run is the same. A run passes when every species stays at or above its safe line.
+ */
+export interface ReefSimPuzzle extends PuzzleBase {
+  type: 'reef-sim'
+  species: { id: string; label: string; safe: number }[]
+  /** Food chain sentences, in order ("Sea urchins eat seaweed."). */
+  eats: { eater: string; food: string; text: string }[]
+  /** The goal card NOVA receives ("Protect the small fish."). */
+  reefGoal: string
+  /** `kind` drives NOVA's plan: removeEaters, keepAll, slow, ask. */
+  rules: { id: string; text: string; kind: 'removeEaters' | 'keepAll' | 'slow' | 'ask' }[]
+  /** Plan id → its text and the count of each species (same order as `species`) for day 0 to the last day. */
+  plans: Record<string, { text: string; days: number[][] }>
+  /** NOVA's plan with no rules (A), with "slow" (B), and the one that moves no one away (C). */
+  planIds: { first: string; slow: string; safe: string }
+  /** Days with something to say, per plan (fires `p.<id>.day:<plan>:<day>`). */
+  sayDays: Record<string, number[]>
+  solution: { passing: string }
+}
+
 export type Puzzle =
+  | ObservationPuzzle
+  | ReefSimPuzzle
   | RecordAuthPuzzle
   | FieldCheckPuzzle
   | CompassRepairPuzzle

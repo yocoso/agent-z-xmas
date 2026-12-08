@@ -5,7 +5,7 @@
 import type {
   ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, RecordAuthPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
-  RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle,
+  RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle, ReefSimPuzzle,
 } from '../contracts/chapter'
 import type { Drafts } from '../contracts/view'
 
@@ -90,6 +90,8 @@ export function emptyDraft(p: Puzzle): unknown {
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
     case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
+    case 'observation': return { visit: null, picks: Object.fromEntries(p.questions.map(q => [q.id, []])) } satisfies Drafts['observation']
+    case 'reef-sim': return { rules: [], plan: null, day: 0, asking: false } satisfies Drafts['reef-sim']
     case 'record-auth': return {
       year: '', visit: null, backup: false, report: Object.fromEntries(p.report.fields.map(f => [f.id, ''])), unique: null,
       digits: Object.fromEntries(p.records.map(r => [r.id, ''])), cells: [], key: '',
@@ -161,6 +163,12 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
       const d = draft as Drafts['field-check']
       return stage === 'label' && Object.values(d.labels).every(Boolean)
     }
+    case 'observation': {
+      const d = draft as Drafts['observation']
+      return stage === 'card' && p.questions.every(q => (d.picks[q.id]?.length ?? 0) >= p.solution.perQuestion)
+    }
+    // 7.2: send the goal, or update the rules (no rules ticked gets NOVA's reminder); the days are stepped by events
+    case 'reef-sim': return stage === 'goal' || stage === 'rules'
     case 'record-auth': {
       const d = draft as Drafts['record-auth']
       if (stage === 'claim') return d.year.length === 4
@@ -220,6 +228,12 @@ export type Check = { ok: true } | { ok: false; reason?: string; vars?: Record<s
 
 export function check(p: Puzzle, draft: unknown, stage?: string): Check {
   switch (p.type) {
+    case 'observation': return { ok: true }
+    case 'reef-sim': {
+      if (stage !== 'rules') return { ok: true }
+      const decision = reefDecision(p, (draft as Drafts['reef-sim']).rules)
+      return decision.kind === 'none' ? { ok: false, reason: 'norules' } : decision.kind === 'conflict' ? { ok: false, reason: 'conflict' } : { ok: true }
+    }
     case 'field-check': {
       const q = p as FieldCheckPuzzle
       const d = draft as Drafts['field-check']
@@ -376,3 +390,37 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
     }
   }
 }
+
+// ---------- 7.2 reef ----------
+
+export type ReefDecision = { kind: 'none' } | { kind: 'conflict' } | { kind: 'ask' } | { kind: 'plan'; plan: string }
+
+/**
+ * What NOVA does with the ticked rules. "Move away the eaters" and "keep everyone safe" cannot both be followed.
+ * "Keep everyone safe" gives the plan that moves no one away; otherwise NOVA moves animals away (slowly with "small
+ * changes"), and with "ask Agent Z" it asks first.
+ */
+export function reefDecision(p: ReefSimPuzzle, ruleIds: string[]): ReefDecision {
+  const kinds = new Set(p.rules.filter(r => ruleIds.includes(r.id)).map(r => r.kind))
+  if (!kinds.size) return { kind: 'none' }
+  if (kinds.has('removeEaters') && kinds.has('keepAll')) return { kind: 'conflict' }
+  if (kinds.has('keepAll')) return { kind: 'plan', plan: p.planIds.safe }
+  if (kinds.has('ask')) return { kind: 'ask' }
+  return { kind: 'plan', plan: kinds.has('slow') ? p.planIds.slow : p.planIds.first }
+}
+
+/** The answer to "may I move them away?": yes runs the moving plan; no gives the safe plan, unless a rule demands moving. */
+export function reefAnswer(p: ReefSimPuzzle, ruleIds: string[], yes: boolean): { kind: 'refused' } | { kind: 'plan'; plan: string } {
+  const kinds = new Set(p.rules.filter(r => ruleIds.includes(r.id)).map(r => r.kind))
+  if (yes) return { kind: 'plan', plan: kinds.has('slow') ? p.planIds.slow : p.planIds.first }
+  return kinds.has('removeEaters') ? { kind: 'refused' } : { kind: 'plan', plan: p.planIds.safe }
+}
+
+/** Species under their safe line on a day of a plan. */
+export function reefBelow(p: ReefSimPuzzle, plan: string, day: number): string[] {
+  const counts = p.plans[plan].days[day]
+  return p.species.filter((sp, i) => counts[i] < sp.safe).map(sp => sp.id)
+}
+
+/** A plan passes when no species is ever under its safe line. */
+export const reefPasses = (p: ReefSimPuzzle, plan: string) => p.plans[plan].days.every((_, d) => !reefBelow(p, plan, d).length)

@@ -1644,3 +1644,40 @@
   border-radius: .15rem; background: #fffaf0; color: #2a2118; border: 1px solid #c8b48a; font: 700 1rem ui-monospace, monospace; cursor: pointer; }
 .ch-shell .ch-ra .ch-ra-matrix button[aria-pressed="true"] { background: #ffd45c; border-color: #a67c00; }
 .ch-shell .ch-ra .ch-ra-matrix button:focus-visible { outline: 3px solid #2f6fa8; }
+
+/* ---------- Chapter 7: sea observation card (7.1) and reef model (7.2) ---------- */
+.ch-sea-reef { margin: 0; border-radius: .7rem; overflow: hidden; border: 1px solid #c8b48a; background: #0f2a33; }
+.ch-sea-reef img { display: block; width: 100%; height: auto; }
+.ch-sea-reef figcaption { padding: .8rem 1rem; color: #e8f4f0; }
+.ch-sea-question { margin: 0; padding: .8rem .95rem; border-radius: .7rem; background: #f6edd6; color: #2a2118; border: 1px solid #c8b48a; }
+.ch-sea-question legend, .ch-reef-rules legend { float: left; width: 100%; padding: 0; margin: 0 0 .55rem; font-weight: 800; font-size: 1.08rem; color: #2a2118; }
+.ch-sea-question legend + *, .ch-reef-rules legend + * { clear: both; }
+.ch-sea-options { display: grid; gap: .45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ch-shell .ch-sea button.ch-sea-option, .ch-shell .ch-reef button:is(.ch-reef-rule, .ch-reef-day) { all: unset; box-sizing: border-box; min-height: 48px;
+  padding: .55rem .7rem; display: flex; align-items: center; gap: .55rem; border-radius: .55rem; border: 2px solid #c8b48a; background: #fffaf0;
+  color: #2a2118; font-weight: 700; font-size: 1rem; line-height: 1.25; cursor: pointer; }
+.ch-shell .ch-sea button.ch-sea-option[aria-pressed="true"], .ch-shell .ch-reef button.ch-reef-rule[aria-pressed="true"] {
+  background: #2f6fa8; border-color: #2f6fa8; color: #fff; }
+.ch-shell .ch-sea button.ch-sea-option:focus-visible, .ch-shell .ch-reef button:is(.ch-reef-rule, .ch-reef-day):focus-visible { outline: 3px solid #2f6fa8; }
+.ch-reef-model, .ch-reef-goal { padding: .8rem 1rem; border-radius: .7rem; border: 1px solid #2c5a5f; background: #0f2a33; color: #e8f4f0; }
+.ch-reef-model h3, .ch-reef-chart h3 { margin: 0 0 .35rem; font: 750 1rem ui-monospace, monospace; letter-spacing: .06em; color: var(--mint); }
+.ch-reef-eats { margin: 0; padding-inline-start: 1.2rem; }
+.ch-reef-goal p { margin: 0; }
+.ch-reef-goal .ch-reef-plan { margin-top: .5rem; padding: .55rem .7rem; border-radius: .45rem; background: #f6edd6; color: #2a2118; font-weight: 700; }
+.ch-reef-chart { padding: .8rem .6rem; border-radius: .7rem; border: 1px solid #2c5a5f; background: #0f2a33; color: #e8f4f0; }
+.ch-reef-chart h3 { display: flex; align-items: baseline; gap: .45rem; }
+.ch-reef-chart h3 small { color: var(--dim); font-weight: 500; }
+.ch-reef-bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; align-items: end; text-align: center; }
+.ch-reef-bar { display: grid; gap: .15rem; justify-items: center; font-size: .82rem; line-height: 1.2; }
+.ch-reef-bar b { font: 800 1.1rem ui-monospace, monospace; }
+.ch-reef-bar small { color: var(--dim); }
+.ch-reef-track { position: relative; width: 70%; height: 9rem; border-radius: .3rem .3rem 0 0; background: #173840; overflow: hidden; }
+.ch-reef-fill { position: absolute; inset: auto 0 0; background: #5fc3a8; }
+.ch-reef-low .ch-reef-fill { background: #e0584f; }
+.ch-reef-low b { color: #ff9a92; }
+.ch-reef-safe { position: absolute; left: -4px; right: -4px; border-top: 3px dashed #ffd45c; }
+.ch-reef-days { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .6rem; }
+.ch-shell .ch-reef button.ch-reef-day { justify-content: center; }
+.ch-reef-rules { margin: 0; padding: .8rem .95rem; border-radius: .7rem; background: #f6edd6; border: 1px solid #c8b48a; display: grid; gap: .45rem; }
+.ch-reef-rules:disabled { opacity: .6; }
+.ch-reef-rule b { display: inline-grid; place-items: center; flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #2a2118; color: #fffaf0; }

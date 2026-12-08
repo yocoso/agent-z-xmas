@@ -1,0 +1,112 @@
+/**
+ * Chapter 7 end to end in a phone-sized browser: the call, the bay, 7.1 from the Compass in Items (not been yet,
+ * then "we couldn't go" and the observation card), 7.2 in the same screen (the goal, Plan A day by day, clashing
+ * rules, NOVA asking first, Plan C), the crystal, the plan file and the chapter-end page.
+ */
+import { expect, test, type Page } from '@playwright/test'
+
+const id = (page: Page, testId: string) => page.getByTestId(testId)
+const shots = process.env.SHOTS
+
+async function skipDialogue(page: Page) {
+  for (let i = 0; i < 40; i++) {
+    if (await page.locator('[data-testid^="choice-"]').count()) return
+    if (await id(page, 'open-report').count()) return
+    const forward = id(page, 'dialogue-forward')
+    if (!(await forward.count()) || !(await forward.isEnabled())) return
+    await forward.click()
+  }
+}
+async function acknowledgeRewards(page: Page) {
+  if (await id(page, 'rewards-ok').isVisible()) await id(page, 'rewards-ok').click()
+}
+async function shot(page: Page, name: string) {
+  if (shots) await page.screenshot({ path: `${shots}/ch07-${name}.png`, fullPage: true })
+}
+
+test('plays Chapter 7 from the call to the chapter-end page', async ({ page }) => {
+  await page.goto('/?debug')
+  await id(page, 'debug-menu').click()
+  await id(page, 'debug-start-7').click()
+
+  await expect(page.getByRole('heading', { name: 'Merry Christmas, Agent Z!' })).toBeVisible()
+  await id(page, 'answer-call').click()
+  await skipDialogue(page)
+  await id(page, 'choice-in').click()
+  await skipDialogue(page)
+  await expect(id(page, 'missions')).toContainText('Mission 7')
+  await shot(page, 'bay')
+
+  // 7.1: not been yet, then "we couldn't go" and the card
+  await id(page, 'items').click()
+  await id(page, 'open-compass').click()
+  await expect(page.getByText('LIFE CRYSTAL. SEA OBSERVATION NEEDED.')).toBeVisible()
+  await skipDialogue(page)
+  await expect(id(page, 'submit')).toHaveCount(0)
+  await id(page, 'visit-later').click()
+  await expect(page.getByText(/^Then have fun out there!/)).toBeVisible()
+  await skipDialogue(page)
+  await id(page, 'visit-picture').click()
+  await expect(page.getByText(/^That's okay\. The Compass has a picture of a reef/)).toBeVisible()
+  await skipDialogue(page)
+  await expect(id(page, 'submit')).toHaveText('Send to the Star Compass')
+  await expect(id(page, 'submit')).toBeDisabled()
+  await id(page, 'pick-smallfish').click()
+  await id(page, 'pick-urchins').click()
+  await id(page, 'pick-together').click()
+  await expect(id(page, 'submit')).toBeDisabled()
+  await id(page, 'pick-rocks').click()
+  await expect(id(page, 'pick-urchins')).toHaveAttribute('aria-pressed', 'true')
+  await shot(page, 'card')
+  await id(page, 'submit').click()
+  await expect(page.getByText('OBSERVATION SAVED. REEF MODEL READY.')).toBeVisible()
+  await acknowledgeRewards(page)
+  await skipDialogue(page)
+
+  // 7.2: the goal, then Plan A day by day
+  await expect(id(page, 'submit')).toHaveText('Send to NOVA')
+  await shot(page, 'goal')
+  await id(page, 'submit').click()
+  await expect(page.getByText('Goal received: protect the small fish. Thinking...')).toBeVisible()
+  await skipDialogue(page)
+  await expect(id(page, 'reef-plan')).toContainText('Plan A')
+  await expect(id(page, 'submit')).toHaveCount(0)
+  for (let d = 1; d <= 3; d++) { await id(page, 'next-day').click(); await skipDialogue(page) }
+  await expect(id(page, 'reef-day')).toContainText('Day 3')
+  await expect(id(page, 'bar-algae')).toHaveClass(/ch-reef-low/)
+  await shot(page, 'day3')
+  await id(page, 'skip-days').click()
+  await expect(page.getByText(/^Day 10: only 7 small fish left/)).toBeVisible()
+  await skipDialogue(page)
+
+  // Rules: 1 and 2 clash; rule 4 asks first, "no" gives Plan C
+  await expect(id(page, 'submit')).toHaveText('Update rules')
+  await id(page, 'rule-r1').click()
+  await id(page, 'rule-r2').click()
+  await id(page, 'submit').click()
+  await expect(page.getByText(/^Rule 1 says move away whatever eats/)).toBeVisible()
+  await skipDialogue(page)
+  await id(page, 'rule-r1').click()
+  await id(page, 'rule-r2').click()
+  await id(page, 'rule-r4').click()
+  await shot(page, 'rules')
+  await id(page, 'submit').click()
+  await expect(page.getByText(/^Rule 4 says I have to ask you first/)).toBeVisible()
+  await id(page, 'choice-no').click()
+  await expect(page.getByText(/^Plan C: build more hiding places/).first()).toBeVisible()
+  await skipDialogue(page)
+  await id(page, 'skip-days').click()
+  await expect(page.getByText(/^Day 10: everybody is above the safe line/)).toBeVisible()
+  await shot(page, 'day10')
+  await acknowledgeRewards(page)
+  await skipDialogue(page)
+  await expect(page.getByText(/Let's keep it in the journal\./)).toBeVisible()
+  await id(page, 'open-report').click()
+  await acknowledgeRewards(page)
+
+  await expect(page.getByRole('heading', { name: /Mission 7 complete/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Back to the bay' })).toBeVisible()
+  await shot(page, 'complete')
+  await page.reload()
+  await expect(page.getByRole('heading', { name: /Mission 7 complete/ })).toBeVisible()
+})

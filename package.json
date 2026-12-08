@@ -7,10 +7,10 @@
     "build": "vite build && node scripts/precache.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run tests/engine.test.ts tests/optimization.test.ts tests/ch01-content.test.ts tests/ch01-engine.test.ts tests/ch01-transfer.test.ts tests/ch01-parent.test.ts tests/ch01-fixtures.test.ts tests/ch02-content.test.ts tests/ch02-engine.test.ts tests/ch03-content.test.ts tests/ch03-engine.test.ts tests/ch04-content.test.ts tests/ch04-engine.test.ts tests/ch05-content.test.ts tests/ch05-engine.test.ts tests/ch06-content.test.ts tests/ch06-engine.test.ts",
+    "test": "vitest run tests/engine.test.ts tests/optimization.test.ts tests/ch01-content.test.ts tests/ch01-engine.test.ts tests/ch01-transfer.test.ts tests/ch01-parent.test.ts tests/ch01-fixtures.test.ts tests/ch02-content.test.ts tests/ch02-engine.test.ts tests/ch03-content.test.ts tests/ch03-engine.test.ts tests/ch04-content.test.ts tests/ch04-engine.test.ts tests/ch05-content.test.ts tests/ch05-engine.test.ts tests/ch06-content.test.ts tests/ch06-engine.test.ts tests/ch07-content.test.ts tests/ch07-engine.test.ts",
     "test:e2e": "playwright test",
     "test:offline": "node --test tests/offline-build.test.mjs",
-    "fixtures:ch01": "UPDATE_FIXTURES=1 vitest run tests/ch01-fixtures.test.ts tests/ch02-content.test.ts tests/ch02-engine.test.ts tests/ch03-content.test.ts tests/ch03-engine.test.ts tests/ch04-content.test.ts tests/ch04-engine.test.ts tests/ch05-content.test.ts tests/ch05-engine.test.ts tests/ch06-content.test.ts tests/ch06-engine.test.ts"
+    "fixtures:ch01": "UPDATE_FIXTURES=1 vitest run tests/ch01-fixtures.test.ts tests/ch02-content.test.ts tests/ch02-engine.test.ts tests/ch03-content.test.ts tests/ch03-engine.test.ts tests/ch04-content.test.ts tests/ch04-engine.test.ts tests/ch05-content.test.ts tests/ch05-engine.test.ts tests/ch06-content.test.ts tests/ch06-engine.test.ts tests/ch07-content.test.ts tests/ch07-engine.test.ts"
   },
   "dependencies": {
     "react": "18.3.1",
