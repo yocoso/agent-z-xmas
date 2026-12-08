@@ -29,6 +29,8 @@ export interface MissionInfo {
   built: boolean
   progress: { solved: number; total: number }
   complete: boolean
+  /** The call has been answered, so the mission can be re-entered before its date. */
+  started?: boolean
   clues: number
 }
 

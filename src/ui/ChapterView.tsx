@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import registry from '../../content/assets.json'
 import campaign from '../../content/campaign.json'
 import type { Action, ViewModel } from '../contracts/view'
-import { enableNarrationFromGesture, playNarration, stopAudio } from '../audio'
+import { enableNarrationFromGesture, isNarrating, playNarration, stopAudio, toggleNarration, useNarrationState } from '../audio'
 import { HoldButton } from '../HoldButton'
 import { Avatar, ToolIcon } from './Avatar'
 import { MissionBriefing, todayIso } from './BriefingArt'
@@ -95,21 +95,17 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02' || chapterId === 'ch03' || chapterId === 'ch04' || chapterId === 'ch05' || chapterId === 'ch06'
   const incomingLineId = hasChapterNarration ? `${chapterId}-incoming-call` : 'incoming-call'
   const blocked = !!panel || !!milestone || sound || preview || !!review.line || !liveLine
-  const advance = !dialogue.browsing && !dialogue.choices.length
+  const narration = useNarrationState()
 
   const isTextOnly = (id: string) => chapterId === 'ch06' && id === 'l.6.1.nomatch.13'
 
-  function read(narrationLine: { id: string; text: string }, finishLine = false) {
+  const recordingId = (lineId: string) => hasChapterNarration ? `${chapterId}:${lineId}` : lineId
+  // The voice plays by itself, but the next line waits for the child to tap ›.
+  function read(narrationLine: { id: string; text: string }) {
     if (preview || sound || isTextOnly(narrationLine.id)) return
     window.clearTimeout(timer.current)
     setStatus('')
-    const recording = hasChapterNarration ? `${chapterId}:${narrationLine.id}` : narrationLine.id
-    playNarration(recording, narrationLine.text, setStatus, () => {
-      if (finishLine && advance) {
-        timer.current = window.setTimeout(() =>
-          current.current({ type: 'dialogueEnded', lineId: narrationLine.id }), 1500)
-      }
-    })
+    playNarration(recordingId(narrationLine.id), narrationLine.text, setStatus)
   }
 
   useEffect(() => {
@@ -120,7 +116,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
 
   useEffect(() => {
     setStatus('')
-    if (liveLine && (hasChapterNarration || topBar.mode === 'listen' || dialogue.fullScreen) && !blocked && !dialogue.browsing) read(liveLine, true)
+    if (liveLine && (hasChapterNarration || topBar.mode === 'listen' || dialogue.fullScreen) && !blocked && !dialogue.browsing) read(liveLine)
     return () => {
       window.clearTimeout(timer.current)
       if (!preview) stopAudio()
@@ -168,11 +164,13 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
     }
   }
 
-  function playLineButton(narrationLine: { id: string; text: string }, finishLine = false) {
+  function playLineButton(narrationLine: { id: string; text: string }) {
     if (isTextOnly(narrationLine.id)) return null
+    const playing = isNarrating(narration, recordingId(narrationLine.id), narrationLine.text) && narration.status === 'playing'
+    const name = playing ? 'Pause' : 'Play this line'
     return <button type="button" className="ch-dialogue-play" data-testid="dialogue-replay"
-      aria-label="Play this line again" title="Play this line again" disabled={preview || sound}
-      onClick={() => read(narrationLine, finishLine)}>▶</button>
+      aria-label={name} title={name} aria-pressed={playing} disabled={preview || sound}
+      onClick={() => toggleNarration(recordingId(narrationLine.id), narrationLine.text, () => read(narrationLine))}>{playing ? '❚❚' : '▶'}</button>
   }
 
   const dialogueArrows = <span className="ch-review-buttons" role="group" aria-label="Dialogue on this screen">
@@ -207,7 +205,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   if (dialogue.fullScreen && line && !panel) return <main className="incoming-call ch-opening">
     <div className="call-signal"><Avatar speaker={line.speaker} size="large" /></div>
     <div className="call-copy"><div className="call-source">{line.speaker} · on the line</div>
-      <p className="ch-call-line">{line.text} {playLineButton(line, true)}{dialogueArrows}</p>
+      <p className="ch-call-line">{line.text} {playLineButton(line)}{dialogueArrows}</p>
       {status && <p role="status">{status}</p>}{choices}
     </div>
   </main>
@@ -268,7 +266,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           {(displayedLine || review.canBack) && <>
             {displayedLine && <b data-speaker={displayedLine.speaker}><Avatar speaker={displayedLine.speaker} />{displayedLine.speaker}</b>}
             {!review.line && dialogue.hintLevel && <small>Hint {dialogue.hintLevel}</small>}
-            <p>{displayedLine?.text}{' '}{displayedLine && playLineButton(displayedLine, displayedLine === liveLine)}{dialogueArrows}</p>
+            <p>{displayedLine?.text}{' '}{displayedLine && playLineButton(displayedLine)}{dialogueArrows}</p>
           </>}
         </div>
         {status && <p role="status">{status}</p>}
@@ -294,8 +292,9 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
               else onOpenReport?.(chapter.id)
               return
             }
-            // The next mission: on its day and built, enter it; otherwise show its briefing
-            if (missions[index]?.built && todayIso() >= chapter.date && onEnterChapter) { setPanel(undefined); onEnterChapter(chapter.id); return }
+            // The next mission: on its day and built, or already started (the player went back to an earlier one), enter it;
+            // otherwise show its briefing
+            if (missions[index]?.built && (todayIso() >= chapter.date || missions[index].started) && onEnterChapter) { setPanel(undefined); onEnterChapter(chapter.id); return }
             setBriefing(index)
             setPanel('briefing')
           }} />

@@ -57,7 +57,7 @@ export default function ChapterApp() {
     if (!built) return { chapter, built, progress: { solved: 0, total: 0 }, complete: false, clues: 0 }
     const v = chapter.id === active ? view : session(chapter.id).view()
     const progress = v.topBar.progress
-    return { chapter, built, progress, complete: progress.total > 0 && progress.solved >= progress.total, clues: v.journal.evidence.length }
+    return { chapter, built, progress, complete: progress.total > 0 && progress.solved >= progress.total, started: !v.incomingCall, clues: v.journal.evidence.length }
   })
 
   const current = session(active)

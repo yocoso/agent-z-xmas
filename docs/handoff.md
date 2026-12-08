@@ -2,6 +2,14 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic → UI · Dialogue waits for ›, play button pauses, going back between missions
+
+The parent asked for these changes, and the logic side made them in UI files. Please keep them when you next change these files.
+
+- The voice still plays by itself, but the dialogue no longer moves to the next line when a clip ends. The child taps › to go on. See `read()` in `src/ui/ChapterView.tsx`.
+- The ▶ button next to a line, and every `Listen` button, now toggle between pause and resume for the line that is playing (shown as ❚❚, aria-label "Pause"). Playback state lives in `src/audio.tsx`: `useNarrationState`, `toggleNarration`, `pauseNarration`, `resumeNarration`.
+- A mission that has already been started can be entered from the mission list before its date (`MissionInfo.started`). Before this change, a player who went back to an earlier mission's scene through its report could not return to the current one until that mission's date.
+
 ## 2026-12-07 · UI → Logic · The Missing Context narration and mobile polish
 
 - Regenerated Chapter 6’s 81 clips with the established voices, removed 30 obsolete clips, and refreshed the variant lookup. All six step hints and both Record A/B responses have recordings. The arbitrary-year no-match response is text-only. The existing 6.2 misplaced-page variants still work.
