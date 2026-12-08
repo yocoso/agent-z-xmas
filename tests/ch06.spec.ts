@@ -159,7 +159,12 @@ test('plays Chapter 6 from the call to the chapter-end page', async ({ page }) =
   await skipDialogue(page)
   await id(page, 'choice-calendar').click()
   await expect(page.getByText(/^Yes! Dr\. Orion's calendar/)).toBeVisible()
-  await skipDialogue(page)
+  await expect(id(page, 'open-report')).toHaveCount(0)
+  // Up to the last line; the button under it opens the chapter-end page
+  while (!(await id(page, 'open-report').count())) await id(page, 'dialogue-forward').click()
+  await expect(page.getByText(/Let's keep it in the journal\./)).toBeVisible()
+  await shot(page, 'last-line')
+  await id(page, 'open-report').click()
   await acknowledgeRewards(page)
 
   await expect(page.getByRole('heading', { name: /Mission 6 complete/ })).toBeVisible()

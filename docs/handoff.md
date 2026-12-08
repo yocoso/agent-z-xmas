@@ -9,6 +9,7 @@ The parent asked for these changes, and the logic side made them in UI files. Pl
 - The voice still plays by itself, but the dialogue no longer moves to the next line when a clip ends. The child taps › to go on. See `read()` in `src/ui/ChapterView.tsx`.
 - The ▶ button next to a line, and every `Listen` button, now toggle between pause and resume for the line that is playing (shown as ❚❚, aria-label "Pause"). Playback state lives in `src/audio.tsx`: `useNarrationState`, `toggleNarration`, `pauseNarration`, `resumeNarration`.
 - 6.1: the visit question has "‹ Back to the Star Compass record" (event `p.6.1.back`, `data-testid="visit-back"`). It returns to the claim step and plays the opening again. The report, restore and decode steps have a fold-out copy of the record (`data-testid="record-again"`), styled like the backup-file toggle.
+- On the last line of a chapter, `dialogue.opensReport` is true and a "See the mission report" button (`data-testid="open-report"`) appears under the line. It sends `dialogueEnded`, which opens the chapter-end page. Without auto-advance, the child otherwise had no sign that the report was waiting.
 - A mission that has already been started can be entered from the mission list before its date (`MissionInfo.started`). Before this change, a player who went back to an earlier mission's scene through its report could not return to the current one until that mission's date.
 
 ## 2026-12-07 · UI → Logic · The Missing Context narration and mobile polish

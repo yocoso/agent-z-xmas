@@ -240,6 +240,7 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
       choices: line?.choices ?? [],
       ...(line?.hintLevel ? { hintLevel: line.hintLevel } : {}),
       fullScreen: Boolean(line?.fullScreen),
+      ...(line && !line.choices && d.index === d.lines.length - 1 && s.milestone && !s.milestoneClosed ? { opensReport: true } : {}),
     },
     bottomBar: { hint: Boolean(p) && (s.hintsUsed[hintSet(ch, s, p!).key] ?? 0) < 3 },
     rewardCards: s.rewardCards,

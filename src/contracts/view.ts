@@ -38,6 +38,8 @@ export interface DialogueView {
   hintLevel?: 1 | 2 | 3
   /** Full-screen call layout (opening call). */
   fullScreen: boolean
+  /** The last line of the chapter: the chapter-end page opens when the player finishes it. */
+  opensReport?: boolean
 }
 
 export interface PuzzleView<T extends Puzzle = Puzzle> {

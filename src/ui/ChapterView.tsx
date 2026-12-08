@@ -271,6 +271,10 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
         </div>
         {status && <p role="status">{status}</p>}
         {!review.line && !!choices.length && <div className="row">{choices}</div>}
+        {!review.line && liveLine && dialogue.opensReport && <div className="row">
+          <button type="button" className="primary" data-testid="open-report"
+            onClick={() => dispatch({ type: 'dialogueEnded', lineId: liveLine.id })}>See the mission report</button>
+        </div>}
         {summary && <div className="ch-line ch-summary-entry">
           {displayedLine?.speaker !== 'NOVA' && <b data-speaker="NOVA"><Avatar speaker="NOVA" />NOVA</b>}
           <div className="row">
