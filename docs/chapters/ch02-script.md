@@ -9,7 +9,7 @@
 
 在博物馆里（或在酒店，用游戏内的展馆代替）。手机响起，又是总部来电，和第一章同样的接听界面。接听后进入游戏里的奋进号展馆：一张插图场景，上面有航天飞机、任务徽章墙、时间线展板和档案终端四个热点。星盘不在展馆里：它一直在 Agent Z 身上（第一章从保险箱里拿到），放在顶栏的 Items 里，现在还是黑屏。
 
-- **HQ**：Good morning, Agent Z. You made it to Endeavour.
+- **HQ**：You made it to Endeavour.
 - **HQ**：Last night's radio message said a copy of Dr. Orion's original plans is kept with one of Endeavour's flight records. Today, we find out which one.
 - **Z**：（孩子点按钮）Let's go!
 - **NOVA**：I'm here too! This whole hall is about Endeavour. Let's look around.

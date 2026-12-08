@@ -9,7 +9,7 @@
 
 邮轮停靠 Mazatlán，这天是平安夜。总部来电：TIME 信号来自老城区的老剧院 Teatro Ángela Peralta。星盘收到一条和 TIME 晶石有关的历史记录，但记录坏了一部分：只知道是这座剧院的"开幕典礼"，年份和事件说明都丢了。场景是游戏里的老城区：老剧院、敞篷出租车 pulmonía、有两座高塔的大教堂。本章和第 5 章一样，白天上岸看，晚上回船再解题。星盘仍在 Items 里，先打开 6.1，6.1 做完接着 6.2。第 1 章的日历、第 4 章的路线和第 5 章的 DEEP STAR 档案作为开局证据带进本章日志（结尾要用）。
 
-- **HQ**：Good morning, Agent Z. Welcome to Mazatlán, and happy Christmas Eve!
+- **HQ**：Welcome to Mazatlán, and happy Christmas Eve!
 - **HQ**：Your Star Compass is pointing at an old theatre in the old town, the Teatro Ángela Peralta. That is where the TIME signal comes from.
 - **HQ**：The Compass has found an old record about the theatre, but part of it is broken. You may need your own eyes for this one.
 - **Z**：（孩子点按钮）Let's go!

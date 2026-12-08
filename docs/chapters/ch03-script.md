@@ -9,7 +9,7 @@
 
 本章有两个场景。上午在游戏里的邮轮码头（现实中是在酒店或去港口的路上）：总部来电，星盘收到一条锁着的消息，孩子解出房间号、找出甲板层数。下午登船后，孩子带全家走到房间，孩子按"我们到房间了"（1:30 PM 以后才能按），场景换成游戏里的客舱：找到博士留下的中继卡，打开中继站，和 NOVA、NAVIGATOR 一起查出昨晚三个神秘信号的来源。NAVIGATOR 本章第一次出场。
 
-- **HQ**：Good morning, Agent Z. Today you board Voyager of the Seas.
+- **HQ**：Today you board Voyager of the Seas.
 - **HQ**：Last night your Star Compass picked up a message from the ship. It's locked. Can you open it before we board?
 - **Z**：（孩子点按钮）On it!
 - **NOVA**：Hi! Look how big that ship is. Your Star Compass is blinking. Open it from your Items.

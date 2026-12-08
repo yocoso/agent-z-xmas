@@ -9,7 +9,7 @@
 
 邮轮停靠 Cabo San Lucas。总部来电，星盘第一次指向一个具体地点：陆地尽头的拱门 El Arco。场景是游戏里的 Cabo 港口：远处的拱门、去拱门的玻璃底游船、礁石上晒太阳的海狮。本章计划白天上岸看拱门，晚上回船再解题。星盘仍在 Items 里，先打开 5.1，5.1 做完接着 5.2。第 3 章 NAVIGATOR 的设施清单和第 4 章的三个信号作为开局证据带进本章日志（结尾要用）。
 
-- **HQ**：Good morning, Agent Z. Welcome to Cabo San Lucas.
+- **HQ**：Welcome to Cabo San Lucas.
 - **HQ**：Your Star Compass is pointing at the arch at the very end of the land. That is where the EARTH signal comes from.
 - **HQ**：Go and see it today. Tonight, open the Star Compass and tell it what you saw.
 - **Z**：（孩子点按钮）Let's go!

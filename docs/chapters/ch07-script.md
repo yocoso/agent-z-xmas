@@ -9,7 +9,7 @@
 
 圣诞节，邮轮停靠 Puerto Vallarta。总部来电：最后一个信号 LIFE 来自海湾里的海。星盘需要知道海里真正有什么，今天孩子去浮潜，就是星盘的眼睛。场景是游戏里的 Puerto Vallarta 海边：浮潜船、海滨步道 Malecón 上的海马雕像、码头上的鹈鹕。和第 5、6 章一样，白天去看，晚上回船再解题。两道题都从 Items 里的星盘打开，7.1 做完接着 7.2。第 5 章的 EARTH 晶石和第 6 章的 TIME 晶石作为开局证据带进本章日志。
 
-- **HQ**：Merry Christmas, Agent Z! Welcome to Puerto Vallarta.
+- **HQ**：Welcome to Puerto Vallarta.
 - **HQ**：Your Star Compass has found the last signal: LIFE. It comes from the sea in the bay.
 - **HQ**：The Compass needs to know what really lives in the sea. Today, you are its eyes.
 - **Z**：（孩子点按钮）Let's go!

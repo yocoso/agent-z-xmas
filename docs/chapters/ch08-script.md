@@ -9,7 +9,7 @@
 
 海上航行日。三枚晶石都已经在星盘里（第 7 章集齐）。总部来电：NAVIGATOR 发来一个请求，星盘也有一条提示，两边说的不一样。场景沿用第 3、4 章的客舱（航行日版本）：电视是中继屏幕，NAVIGATOR 在上面等着；窗外是海；桌上有今天的活动表。8.1 从电视打开，8.1 做完后 8.2 从 Items 里的星盘打开。第 5–7 章的三枚晶石和 Global Integration 计划摘要作为开局证据带进本章日志。第 3 章孩子给 NOVA 的权限设置在 8.1 回看。
 
-- **HQ**：Good morning, Agent Z. A quiet day at sea, and all three crystals are safe in your Star Compass.
+- **HQ**：A quiet day at sea, and all three crystals are safe in your Star Compass.
 - **HQ**：But NAVIGATOR has sent a request, and the Compass has a message too. They don't agree.
 - **HQ**：Listen to both. Then you decide.
 - **Z**：（孩子点按钮）Let's go!

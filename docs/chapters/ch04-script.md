@@ -9,7 +9,7 @@
 
 海上航行日。早上总部来电：凌晨 3:12 起，总部和星盘失去了联系。孩子打开星盘，屏幕一片空白，只剩一行更新记录。昨天第 3 章结尾星盘说过"今晚安装更新"，就是这个更新出了问题：它来自中继，而且没有博士的签名。是谁发的、为什么，本章不揭晓（第 9 章审计记录显示是 NAVIGATOR）。场景沿用第 3 章的客舱（航行日版本），星盘仍在 Items 里。
 
-- **HQ**：Good morning, Agent Z. Our link to your Star Compass went dark at 3:12 this morning.
+- **HQ**：Our link to your Star Compass went dark at 3:12 this morning.
 - **HQ**：Something happened to it overnight. Please take a look.
 - **Z**：（孩子点按钮）I'll check it!
 - **NOVA**：Good morning! It's a sea day, no ports today. Let's open the Star Compass from your Items.

@@ -2,6 +2,13 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-08 · Logic → UI · The greeting is said once (re-record seven opening lines)
+
+The incoming-call screen already says "Good morning, Agent Z." (Chapter 7: "Merry Christmas, Agent Z!"), so the first opening line of Chapters 2–8 no longer repeats it. Chapter 1 is unchanged.
+
+- Changed lines: `l.2.open.1`, `l.3.open.1`, `l.4.open.1`, `l.5.open.1`, `l.6.open.1`, `l.7.open.1`, `l.8.open.1`.
+- Needed from UI: re-record these seven clips. Until then the old clips still say the greeting.
+
 ## 2026-12-08 · Logic → UI · 8.1 dialogue rewritten (Chapter 8 narration must be regenerated)
 
 The parent found the 8.1 talk hard to follow, so the logic side rewrote its dialogue in the script and in `content/ch08/chapter.json`.
