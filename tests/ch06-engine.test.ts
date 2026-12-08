@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import raw from '../content/ch06/chapter.json'
 import type { Chapter } from '../src/contracts/chapter'
 import type { Action, Drafts } from '../src/contracts/view'
-import { reduce, start } from '../src/engine/game'
+import { fitSave, reduce, start } from '../src/engine/game'
 import { completeChapter } from '../src/engine/parent'
 import type { Save } from '../src/engine/save'
 import { buildView } from '../src/engine/view'
@@ -178,5 +178,19 @@ describe('chapter 6 engine', () => {
     const s = completeChapter(ch)
     expect(s.solved.sort()).toEqual(['6.1', '6.2'])
     expect(buildView(ch, s).milestone?.title).toBe('Mission 6 complete')
+  })
+  it('resets a 6.1 left half-done by the old sign check (saved before the redesign)', () => {
+    const g = play().listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'useItem', id: 'compass' }).listen()
+    const old: Save = { ...g.s, flags: [...g.s.flags, 'visited:6.1'], drafts: { ...g.s.drafts, '6.1': { visit: 'yes', marks: { 1: 'right' } } } }
+    expect(() => buildView(ch, old)).toThrow()
+    const s = fitSave(ch, old)
+    expect(s.drafts['6.1']).toBeUndefined()
+    expect(s.flags).not.toContain('visited:6.1')
+    let t = reduce(ch, s, { type: 'useItem', id: 'compass' })
+    for (let cur = buildView(ch, t).dialogue.current; cur; cur = buildView(ch, t).dialogue.current) t = reduce(ch, t, { type: 'dialogueEnded', lineId: cur.id })
+    const v = buildView(ch, t)
+    expect(v.puzzle?.puzzle.id).toBe('6.1')
+    expect(v.puzzle?.context.stage).toBe('claim')
+    expect(fitSave(ch, s)).toBe(s)
   })
 })

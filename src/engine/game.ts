@@ -450,6 +450,28 @@ function parentSkip(ch: Chapter, s: Save, id: string): Save {
   return next
 }
 
+/**
+ * A save written before a puzzle was redesigned can hold a draft in the old shape (Chapter 6.1 changed type on
+ * 2026-12-07). An unsolved puzzle whose draft lacks a field of the current empty draft is reset, as the parent's
+ * Reset would; a solved one only gets a fresh draft.
+ */
+export function fitSave(ch: Chapter, s: Save): Save {
+  let next = s
+  for (const [id, draft] of Object.entries(s.drafts)) {
+    const p = findPuzzle(ch, id)
+    if (!p) continue
+    const empty = emptyDraft(p)
+    const fits = Array.isArray(empty) ? Array.isArray(draft)
+      : typeof draft === 'object' && draft !== null && !Array.isArray(draft) &&
+        Object.keys(empty as object).every(k => k in draft)
+    if (fits) continue
+    next = next.solved.includes(id)
+      ? { ...next, drafts: { ...next.drafts, [id]: empty }, rejected: { ...next.rejected, [id]: undefined } }
+      : parentReset(ch, next, id)
+  }
+  return next
+}
+
 function parentReset(ch: Chapter, s: Save, id: string): Save {
   const ids = withDependents(ch, id)
   const touches = (event: string) => ids.some(pid =>

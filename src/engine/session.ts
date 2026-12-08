@@ -9,7 +9,7 @@
  */
 import type { Chapter } from '../contracts/chapter'
 import type { Action, ParentView, ViewModel } from '../contracts/view'
-import { reduce, start } from './game'
+import { fitSave, reduce, start } from './game'
 import { completeChapter, parentView, revealAnswer } from './parent'
 import { SAVE_VERSION, type Save } from './save'
 import { decodeTransfer, encodeTransfer, importSave, summarize } from './transfer'
@@ -49,7 +49,7 @@ export function createSession(ch: Chapter, store: Store): Session {
   const read = (k: string): Save | null => {
     try {
       const s = JSON.parse(store.getItem(k) ?? 'null') as Save | null
-      return s && s.version === SAVE_VERSION && s.chapterId === ch.id ? s : null
+      return s && s.version === SAVE_VERSION && s.chapterId === ch.id ? fitSave(ch, s) : null
     } catch {
       return null
     }
@@ -87,7 +87,7 @@ export function createSession(ch: Chapter, store: Store): Session {
     async importCode(code) {
       const result = importSave(save, await decodeTransfer(code, ch.id))
       write(backupKey, result.backup)
-      save = result.save
+      save = fitSave(ch, result.save)
       write(key, save)
       return buildView(ch, save)
     },
