@@ -16,7 +16,16 @@ const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   'record-auth': 'Check', observation: 'Send to the Star Compass', 'reef-sim': 'Update rules',
 }
 
+/** Why the button cannot be pressed yet, when the reason is not obvious (7.1: which questions still need an answer). */
+function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { note?: string } {
+  if (p.type !== 'observation' || stage !== 'card' || canSubmit(p, draft, stage)) return {}
+  const picks = (draft as Drafts['observation']).picks
+  const missing = p.questions.filter(q => !(picks[q.id]?.length)).map(q => q.label)
+  return { note: `Pick an answer for: ${missing.join(' / ')}` }
+}
+
 function submitLabel(p: Puzzle, stage: string | undefined): string {
+  if (stage === 'done') return 'Continue'
   if (p.type === 'code-entry') return p.submitLabel
   if (stage === 'followUp' || stage === 'guess') return 'Choose'
   if (p.type === 'rule-table') return stage === 'check' ? 'Sign' : 'Use this rule'
@@ -42,6 +51,7 @@ function evidenceText(ch: Chapter, s: Save, id: string) {
 
 function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   const c: PuzzleContext = { stage: puzzleStage(ch, s, p.id) }
+  if (c.stage === 'done' && p.recap) c.recap = p.recap
   if (p.type === 'clue-lock' && c.stage === 'board' && p.board.notBefore && now < new Date(p.board.notBefore)) c.waitUntil = p.board.notBefore
   if (p.type === 'tuner' && s.cues?.[p.id]) c.cue = s.cues[p.id]
   if (p.type === 'text-compare' && c.stage !== 'find') c.changed = [...p.solution.changed]
@@ -236,7 +246,13 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
       context: puzzleContext!,
       submit: waiting
         ? { label: submitLabel(p, stage), enabled: false }
-        : { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage) },
+        : stage === 'done'
+          // Continue waits for the last line of what NOVA is saying about this puzzle
+          ? {
+              label: s.milestone && !s.milestoneClosed ? 'See the mission report' : 'Continue',
+              ...(d0.ended || d0.index >= d0.lines.length - 1 ? { enabled: true } : { enabled: false, note: 'Listen to the rest first. Tap › to go on.' }),
+            }
+          : { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage), ...submitNote(p, draft, stage) },
     } : null,
     review: reviewCard(ch, s),
     closeup,
@@ -250,9 +266,9 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
       choices: line?.choices ?? [],
       ...(line?.hintLevel ? { hintLevel: line.hintLevel } : {}),
       fullScreen: Boolean(line?.fullScreen),
-      ...(line && !line.choices && d.index === d.lines.length - 1 && s.milestone && !s.milestoneClosed ? { opensReport: true } : {}),
+      ...(line && !line.choices && d.index === d.lines.length - 1 && s.milestone && !s.milestoneClosed && !s.holding ? { opensReport: true } : {}),
     },
-    bottomBar: { hint: Boolean(p) && (s.hintsUsed[hintSet(ch, s, p!).key] ?? 0) < 3 },
+    bottomBar: { hint: Boolean(p) && s.holding !== p!.id && (s.hintsUsed[hintSet(ch, s, p!).key] ?? 0) < 3 },
     rewardCards: s.rewardCards,
     journal: {
       evidence: s.evidence.map(id => evidenceText(ch, s, id)),
@@ -262,7 +278,7 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
       }),
     },
     // The chapter-end page waits until the last lines (the final reveal) have been played
-    milestone: s.milestone && !s.milestoneClosed && !line ? {
+    milestone: s.milestone && !s.milestoneClosed && !line && !s.heldCards?.length && !s.releasing ? {
       title: ch.ending.milestone,
       summary: ch.ending.summary,
       evidence: ch.ending.keyEvidence.map(id => evidenceText(ch, s, id)).map(({ title, text, asset }) => ({ title, text, asset })),

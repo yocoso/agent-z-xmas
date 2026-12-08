@@ -40,7 +40,7 @@ function AssetCard({ id, title, text, asset }: Card) {
 }
 
 function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: Action) => void }) {
-  const labelledScene = ['art.hall', 'art.port', 'art.cabin', 'art.harbour', 'art.oldtown'].includes(scene.art)
+  const labelledScene = ['art.hall', 'art.port', 'art.cabin', 'art.harbour', 'art.oldtown', 'art.bay'].includes(scene.art)
   const hotspots = scene.hotspots.filter(h => h.status !== 'hidden' && h.id !== 'summary')
   function control(h: typeof hotspots[number]) {
     const rect = assets.get(h.asset)?.rect as { x: number; y: number; w: number; h: number } | null
@@ -92,7 +92,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const liveLine = review.liveOnScreen || dialogue.choices.length ? line : null
   const displayedLine = review.line ?? liveLine ?? review.lastLine ?? review.fallbackLine
   const chapterId = view.chapterId
-  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02' || chapterId === 'ch03' || chapterId === 'ch04' || chapterId === 'ch05' || chapterId === 'ch06'
+  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02' || chapterId === 'ch03' || chapterId === 'ch04' || chapterId === 'ch05' || chapterId === 'ch06' || chapterId === 'ch07'
   const incomingLineId = hasChapterNarration ? `${chapterId}-incoming-call` : 'incoming-call'
   const blocked = !!panel || !!milestone || sound || preview || !!review.line || !liveLine
   const narration = useNarrationState()
@@ -380,6 +380,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
         </section> : puzzle ? <section>
           <h2>{puzzle.puzzle.title}</h2>
           {puzzle.puzzle.goal && <p className="ch-goal">{puzzle.puzzle.goal}</p>}
+          {puzzle.context.recap && <p className="ch-solved-banner" role="status" data-testid="solved-banner"><b aria-hidden="true">✓</b> {puzzle.context.recap}</p>}
           <Widgets key={puzzleId} view={puzzle} mode={topBar.mode} onDraft={draft => dispatch({ type: 'draft', puzzleId: puzzle.puzzle.id, draft })}
             onSubmit={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}
             onEvent={name => dispatch({ type: 'event', name })} onSound={setSound} preview={preview} />
@@ -396,8 +397,11 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           !((puzzle.puzzle.type === 'field-check' || puzzle.puzzle.type === 'record-auth') && puzzle.context.stage === 'visit') &&
           !(puzzle.puzzle.type === 'observation' && puzzle.context.stage === 'visit') &&
           !(puzzle.puzzle.type === 'reef-sim' && (puzzle.context.stage === 'run' || puzzle.context.stage === 'ask')) &&
-          <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
-            onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>}
+          <>
+            {puzzle.submit.note && <p className="ch-submit-note" role="status" data-testid="submit-note">{puzzle.submit.note}</p>}
+            <button type="button" className="ch-check" data-testid="submit" disabled={!puzzle.submit.enabled || !hasCipherReference(puzzle)}
+              onClick={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}>{puzzle.submit.label}</button>
+          </>}
       </footer>}
     </div>
   </div>

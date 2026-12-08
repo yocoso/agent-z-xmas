@@ -133,6 +133,11 @@ interface PuzzleBase {
   next: { puzzle: string; when?: Condition }[] | 'scene'
   /** Hotspot to open right after solving, instead of going back to the scene (2.1: the archive opens on the project overview). */
   then?: { open: string }
+  /**
+   * Stay on the solved puzzle (stage 'done', with its recap) until the player presses Continue; only then go where
+   * `next` / `then` say (Chapter 7).
+   */
+  holdOnSolve?: boolean
 }
 
 export interface SortPuzzle extends PuzzleBase {

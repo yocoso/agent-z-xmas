@@ -52,6 +52,7 @@ export function hotspotState(h: Hotspot, s: Save): { state: HotspotState; index:
 
 /** Stage of a multi-step puzzle, derived from the save. */
 export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefined {
+  if (s.holding === id) return 'done'
   const p = findPuzzle(ch, id)
   if (p?.type === 'evidence-filter') {
     if (s.flags.includes(`verified:${id}`)) return 'filter'
@@ -246,14 +247,31 @@ function openPuzzle(ch: Chapter, s: Save, id: string): Save {
 
 function solve(ch: Chapter, s: Save, p: Puzzle): Save {
   let next: Save = { ...s, solved: add(s.solved, p.id), fails: { ...s.fails, [p.id]: 0 } }
-  next = grant(ch, next, p.reward, true)
+  if (p.holdOnSolve) {
+    // The cards wait until the story about this puzzle has been heard and the player presses its button
+    const withCards = grant(ch, next, p.reward, true)
+    next = { ...withCards, rewardCards: next.rewardCards, heldCards: withCards.rewardCards.slice(next.rewardCards.length) }
+  } else next = grant(ch, next, p.reward, true)
   next = fire(ch, next, `puzzle.solved:${p.id}`)
+  if (!p.holdOnSolve) next = moveOn(ch, next, p)
+  else next = { ...next, holding: p.id }
+  if (ch.puzzles.every(x => next.solved.includes(x.id))) next = { ...next, milestone: true }
+  return announceUnlocks(ch, next)
+}
+
+/** A held puzzle lets go: at the chapter's end the report opens (it shows once the dialogue has ended), else move on. */
+function release(ch: Chapter, s: Save, p: Puzzle): Save {
+  return s.milestone && !s.milestoneClosed ? s : announceUnlocks(ch, moveOn(ch, s, p))
+}
+
+/** After a solve (or Continue on a held puzzle): the next puzzle in the same screen, a hotspot, or back to the scene. */
+function moveOn(ch: Chapter, s: Save, p: Puzzle): Save {
+  let next: Save = { ...s, holding: null }
   const follow = p.next === 'scene' ? undefined : p.next.find(n => holds(n.when, next))
   next = follow ? openPuzzle(ch, { ...next, openPuzzle: null }, follow.puzzle) : { ...next, openPuzzle: null }
   if (!follow && p.then) next = fire(ch, showCloseup(ch, next, p.then.open), `hotspot.tap:${p.then.open}`)
   else if (!follow && next.within) next = showCloseup(ch, { ...next, within: null }, next.within)
-  if (ch.puzzles.every(x => next.solved.includes(x.id))) next = { ...next, milestone: true }
-  return announceUnlocks(ch, next)
+  return next
 }
 
 function fail(ch: Chapter, s: Save, p: Puzzle, reason?: string, vars?: Record<string, string>): Save {
@@ -538,6 +556,8 @@ function parentReset(ch: Chapter, s: Save, id: string): Save {
     firedBeats: s.firedBeats.filter(b => !ch.beats.some(x => x.id === b && touches(x.event))),
     firedEvents: s.firedEvents.filter(e => !touches(e)),
     openPuzzle: s.openPuzzle && ids.includes(s.openPuzzle) ? null : s.openPuzzle,
+    holding: s.holding && ids.includes(s.holding) ? null : s.holding ?? null,
+    heldCards: s.holding && ids.includes(s.holding) ? [] : s.heldCards,
     milestone: false,
   }
   // Hotspot rewards that only made sense after a reset puzzle (e.g. the binder after 1.5) are taken back too.
@@ -632,7 +652,11 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
     case 'back':
       if (s.review) return s.within ? backToRoom(ch, { ...s, review: null }) : { ...s, review: null }
       if (s.closeup) return backToRoom(ch, { ...s, closeup: null })
-      if (s.openPuzzle) return backToRoom(ch, { ...s, openPuzzle: null })
+      if (s.openPuzzle) {
+        // Leaving a held puzzle early: its cards still come up
+        const cards = s.heldCards ?? []
+        return backToRoom(ch, { ...s, openPuzzle: null, holding: null, rewardCards: [...s.rewardCards, ...cards], heldCards: [], releasing: false })
+      }
       return s
     case 'dialogueBack': {
       const d = s.dialogue
@@ -679,12 +703,20 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
     }
     case 'draft': {
       const p = findPuzzle(ch, a.puzzleId)
-      if (!p || s.openPuzzle !== p.id) return s
+      if (!p || s.openPuzzle !== p.id || s.holding === p.id) return s
       return draftEvents(ch, { ...s, drafts: { ...s.drafts, [p.id]: a.draft } }, p, a.draft, s.drafts[p.id])
     }
     case 'submit': {
       const p = findPuzzle(ch, a.puzzleId)
       if (!p || s.openPuzzle !== p.id) return s
+      if (s.holding === p.id) {
+        // Continue: only once NOVA is on the last line; that line ends here. With the chapter done, the report opens
+        const d = s.dialogue
+        if (!d.ended && d.index < d.lines.length - 1) return s
+        const ended: Save = d.ended ? s : { ...s, dialogue: { ...d, ended: true } }
+        if (ended.heldCards?.length) return { ...ended, rewardCards: [...ended.rewardCards, ...ended.heldCards], heldCards: [], releasing: true }
+        return release(ch, ended, p)
+      }
       const stage = puzzleStage(ch, s, p.id)
       const draft = s.drafts[p.id]
       if (!canSubmit(p, draft, stage)) return s
@@ -741,9 +773,13 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         ? { ...s, milestoneClosed: false, review: null, closeup: null, openPuzzle: null, dialogue: { ...s.dialogue, ended: true, browsing: false } }
         : s
     case 'closeMilestone':
-      return s.milestone && !s.milestoneClosed ? backToRoom(ch, { ...s, milestoneClosed: true }) : s
-    case 'acknowledgeRewards':
-      return s.rewardCards.length ? { ...s, rewardCards: [] } : s
+      return s.milestone && !s.milestoneClosed ? backToRoom(ch, { ...s, milestoneClosed: true, openPuzzle: s.holding ? null : s.openPuzzle, holding: null }) : s
+    case 'acknowledgeRewards': {
+      if (!s.rewardCards.length) return s
+      const closed: Save = { ...s, rewardCards: [], releasing: false }
+      const held = s.releasing && s.holding ? findPuzzle(ch, s.holding) : undefined
+      return held ? release(ch, closed, held) : closed
+    }
     case 'openJournal':
       return { ...s, journalSeen: s.evidence.length + s.items.length }
     case 'setMode':

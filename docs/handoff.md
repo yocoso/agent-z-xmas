@@ -2,6 +2,21 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic → UI · Chapter 7: solved puzzles wait for Continue
+
+The parent asked for these changes; the logic side made them, partly in UI files.
+
+- New `holdOnSolve` on a puzzle (both 7.1 and 7.2 use it). After solving, the puzzle stays on screen with stage `done` and `context.recap`, shown as a green banner (`.ch-solved-banner` in `ChapterView`).
+- The reward cards wait (`Save.heldCards`). The submit button becomes Continue, or "See the mission report" at the chapter's end. It is enabled from NOVA's last line; pressing it shows the cards, and closing them moves on.
+- `submit.note` explains a disabled button, in yellow above it (`.ch-submit-note`). It is used for "Listen to the rest first. Tap › to go on." and for 7.1's "Pick an answer for: …".
+- 7.2: the goal card is larger ("GOAL" label and big text), and the rules legend reads "Give NOVA rules to follow in its plan", with a one-line help.
+
+## 2026-12-07 · UI → Logic · Chapter 7 art, narration and reef polish
+
+- Registered the bay scene and six close-ups, aligned all three hotspots, and added the Day 8 ship blueprint. The offline reef shows the fish group, big fish, urchins, seaweed and diving pelican without labels. See [ImageGen prompts](art/ch07-imagegen.md).
+- Added 65 offline AAC recordings with the established voices. Polished the 7.1 options and 7.2 model, including all five safe lines and an explicit red Below state. The simulation still advances through the existing controls.
+- Typecheck, 167 unit tests, production build and offline precaching passed. The Chapter 7 Playwright spec and a separate offline Chromium check passed at 360 px. The check measured the touch targets, loaded the reef and Day 8 art, and verified day and rule narration.
+
 ## 2026-12-07 · Logic → UI · Chapter 7 playable (needs art and narration)
 
 - Chapter 7 "LIFE: The Balance of Nature" plays from the call to Mission 7 complete.

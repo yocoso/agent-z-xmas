@@ -33,7 +33,6 @@ export function Observation({ view, onDraft }: Base) {
     const now = draft.picks[q] ?? []
     onDraft({ ...draft, picks: { ...draft.picks, [q]: now.includes(o) ? now.filter(x => x !== o) : [...now, o] } })
   }
-  const missing = puzzle.questions.filter(q => !(draft.picks[q.id]?.length)).length
   return <div className="ch-stack ch-sea">
     {reef && <figure className="ch-sea-reef" aria-label="The Compass's reef picture">
       {reef.url ? <img src={reef.url} alt="A reef under the sea" /> : <figcaption>The reef picture is not drawn yet.</figcaption>}
@@ -41,11 +40,11 @@ export function Observation({ view, onDraft }: Base) {
     {puzzle.questions.map(q => <fieldset key={q.id} className="ch-sea-question">
       <legend>{q.label}</legend>
       <div className="ch-sea-options">
-        {q.options.map(o => <button key={o.id} type="button" data-testid={`pick-${o.id}`} className="ch-sea-option"
+        {q.options.map(o => <button key={o.id} type="button" data-testid={`pick-${o.id}`} disabled={view.context.stage === 'done'} className="ch-sea-option"
           aria-pressed={(draft.picks[q.id] ?? []).includes(o.id)} onClick={() => toggle(q.id, o.id)}>{o.label}</button>)}
       </div>
     </fieldset>)}
-    <p className="ch-ev-help" role="status">{missing ? 'Answer all three questions. You can pick more than one.' : 'Ready to send.'}</p>
+    {view.context.stage !== 'done' && <p className="ch-ev-help">You can pick more than one answer.</p>}
   </div>
 }
 
@@ -62,7 +61,8 @@ export function ReefSim({ view, onDraft, onEvent }: Base) {
       <ul className="ch-reef-eats">{[...new Set(puzzle.eats.map(e => e.text))].map(t => <li key={t}>{t}</li>)}</ul>
     </article>
     <article className="ch-reef-goal" aria-label="Goal card">
-      <p><strong>Goal:</strong> {puzzle.reefGoal}</p>
+      <p className="ch-reef-goal-label">Goal</p>
+      <p className="ch-reef-goal-text" data-testid="reef-goal">{puzzle.reefGoal}</p>
       {reef.plan && <p className="ch-reef-plan" data-testid="reef-plan">{puzzle.plans[reef.plan].text}</p>}
     </article>
     <section className="ch-reef-chart" aria-label={`Day ${reef.day} of ${reef.last}`}>
@@ -76,8 +76,9 @@ export function ReefSim({ view, onDraft, onEvent }: Base) {
               <span className="ch-reef-safe" style={{ bottom: `${(sp.safe / top) * 100}%` }} aria-hidden="true" />
             </div>
             <b>{reef.counts[i]}</b>
-            <span>{sp.label}</span>
+            <span className="ch-reef-species">{sp.label}</span>
             <small>safe line {sp.safe}</small>
+            <small className="ch-reef-below">{low && 'Below'}</small>
           </div>
         })}
       </div>
@@ -88,7 +89,8 @@ export function ReefSim({ view, onDraft, onEvent }: Base) {
       </div>}
     </section>
     {reef.rulesOpen && <fieldset className="ch-reef-rules" disabled={stage !== 'rules'}>
-      <legend>Rules for NOVA</legend>
+      <legend>Give NOVA rules to follow in its plan</legend>
+      <p className="ch-ev-help">Pick one or more rules, then press Update rules.</p>
       {puzzle.rules.map((r, i) => <button key={r.id} type="button" data-testid={`rule-${r.id}`} className="ch-reef-rule"
         aria-pressed={draft.rules.includes(r.id)} onClick={() => toggle(r.id)}><b>{i + 1}</b>{r.text}</button>)}
     </fieldset>}

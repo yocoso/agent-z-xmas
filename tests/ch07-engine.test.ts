@@ -51,7 +51,7 @@ function toCard(visit = 'yes') {
 /** Through 7.1 and the 7.2 opening. */
 function toReef() {
   const g = toCard().listen().draft('7.1', notes(SOME)).submit('7.1').listen()
-  g.do({ type: 'acknowledgeRewards' }).listen()
+  g.submit('7.1').do({ type: 'acknowledgeRewards' }).listen()
   return g
 }
 
@@ -89,8 +89,9 @@ describe('chapter 7 engine', () => {
     expect(g.line()).toMatch(/^Great! Tell the Compass what you really saw/)
     g.listen()
     expect(g.v.puzzle?.submit).toMatchObject({ label: 'Send to the Star Compass', enabled: false })
+    expect(g.v.puzzle?.submit.note).toBe('Pick an answer for: What did you see? / What were they doing? / Where were they?')
     g.draft('7.1', notes({ saw: ['cloudy'], doing: [], where: ['sand'] }))
-    expect(g.v.puzzle?.submit.enabled).toBe(false)
+    expect(g.v.puzzle?.submit).toMatchObject({ enabled: false, note: 'Pick an answer for: What were they doing?' })
     // Leaving and coming back keeps the step and the picks
     g.do({ type: 'back' }).listen().do({ type: 'useItem', id: 'compass' })
     expect(g.line()).toBe('Answer all three questions about what you saw.')
@@ -100,7 +101,25 @@ describe('chapter 7 engine', () => {
     expect(g.line()).toBe('OBSERVATION SAVED. REEF MODEL READY.')
     const card = g.v.journal.evidence.find(e => e.id === 'ev.seanotes')!
     expect(card.text).toBe("What you really saw in the sea on Christmas Day: The water was too cloudy to see much. I couldn't tell. Over sand.")
+    // The card stays on screen, solved, until Continue; Continue waits for NOVA's last line
+    expect(g.v.puzzle?.puzzle.id).toBe('7.1')
+    expect(g.v.puzzle?.context).toMatchObject({ stage: 'done', recap: 'You told the Star Compass what you really saw in the sea.' })
+    expect(g.v.puzzle?.submit).toEqual({ label: 'Continue', enabled: false, note: 'Listen to the rest first. Tap › to go on.' })
+    expect(g.v.bottomBar.hint).toBe(false)
+    g.submit('7.1')
+    expect(g.v.puzzle?.puzzle.id).toBe('7.1')
+    g.draft('7.1', notes({ saw: ['turtle'], doing: ['resting'], where: ['open'] }))
+    expect((g.v.puzzle?.draft as Drafts['observation']).picks.saw).toEqual(['cloudy'])
+    expect(g.v.rewardCards).toEqual([])
+    g.toLast()
+    expect(g.v.puzzle?.submit).toEqual({ label: 'Continue', enabled: true })
+    // Continue shows the card first; closing it opens the reef
+    g.submit('7.1')
+    expect(g.v.rewardCards.map(c => c.title)).toEqual(["Agent Z's sea notes"])
+    expect(g.v.puzzle?.puzzle.id).toBe('7.1')
+    g.do({ type: 'acknowledgeRewards' })
     expect(g.v.puzzle?.puzzle.id).toBe('7.2')
+    expect(g.line()).toBe('The Compass used your notes to make a small model of the reef. Five living things.')
   })
 
   it('runs Plan A day by day, then takes rules, asks first, and keeps every living thing safe with Plan C', () => {
@@ -174,16 +193,28 @@ describe('chapter 7 engine', () => {
     g.event('p.7.2.next')
     expect(g.s.solved).toContain('7.2')
     expect(g.line()).toMatch(/^Day 10: everybody is above the safe line/)
-    expect(g.v.rewardCards.map(c => c.title)).toEqual(['LIFE crystal', 'Reef simulation', 'Global Integration plan'])
+    // No crystal card yet: the story comes first
+    expect(g.v.rewardCards).toEqual([])
     expect(g.v.journal.items[0].text).toBe('All three crystals are in the Compass.')
-    g.do({ type: 'acknowledgeRewards' })
-    expect(g.v.dialogue.opensReport).toBeUndefined()
-    while (g.v.dialogue.canForward) g.do({ type: 'dialogueForward' })
+    // The reef stays on screen at day 10; the button opens the report once NOVA reaches the last line
+    expect(g.v.puzzle?.puzzle.id).toBe('7.2')
+    expect(g.v.puzzle?.context.stage).toBe('done')
+    expect(g.reef()).toMatchObject({ plan: 'C', day: 10, below: [] })
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'See the mission report', enabled: false, note: 'Listen to the rest first. Tap › to go on.' })
+    g.toLast()
     expect(g.line()).toBe("Three crystals, and one big plan. Let's keep it in the journal.")
-    expect(g.v.dialogue.opensReport).toBe(true)
-    g.listen()
+    expect(g.v.dialogue.opensReport).toBeUndefined()
+    expect(g.v.milestone).toBeNull()
+    g.submit('7.2')
+    expect(g.v.rewardCards.map(c => c.title)).toEqual(['LIFE crystal', 'Reef simulation', 'Global Integration plan'])
+    expect(g.v.milestone).toBeNull()
+    g.do({ type: 'acknowledgeRewards' })
     expect(g.v.milestone).toMatchObject({ title: 'Mission 7 complete', returnLabel: 'Back to the bay' })
     expect(g.v.milestone?.evidence.map(e => e.title)).toEqual(['LIFE crystal', 'Reef simulation', 'Global Integration plan'])
+    // Back to the bay: the reef closes
+    g.do({ type: 'closeMilestone' })
+    expect(g.v.puzzle).toBeNull()
+    expect(g.v.milestone).toBeNull()
   })
 
   it('goes straight to Plan C with rule 2, and says it need not ask when rule 4 is ticked too', () => {
@@ -195,6 +226,15 @@ describe('chapter 7 engine', () => {
     expect(g.s.dialogue.lines.map(l => l.text)).toContain("Plan C doesn't move anyone away, so I don't need to ask.")
     g.event('p.7.2.skip')
     expect(g.s.solved).toContain('7.2')
+    // Finishing the last line with › does not skip the crystal: the report waits for the button and the cards
+    g.listen()
+    expect(g.v.dialogue.current).toBeNull()
+    expect(g.v.milestone).toBeNull()
+    expect(g.v.puzzle?.submit).toEqual({ label: 'See the mission report', enabled: true })
+    g.submit('7.2')
+    expect(g.v.rewardCards[0].title).toBe('LIFE crystal')
+    g.do({ type: 'acknowledgeRewards' })
+    expect(g.v.milestone?.title).toBe('Mission 7 complete')
   })
 
   it('keeps the plan, day and rules on leaving and coming back', () => {

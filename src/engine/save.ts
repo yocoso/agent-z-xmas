@@ -52,6 +52,12 @@ export interface Save {
   milestone: boolean
   /** The player closed the chapter-end page. */
   milestoneClosed?: boolean
+  /** A puzzle with holdOnSolve that is solved and still on screen until Continue. */
+  holding?: string | null
+  /** The held puzzle's reward cards, shown only when the player presses its button after the story (Chapter 7). */
+  heldCards?: { title: string; text: string; asset?: string }[]
+  /** The held cards are on screen; closing them moves on. */
+  releasing?: boolean
 }
 
 export function emptySave(chapterId: string): Save {

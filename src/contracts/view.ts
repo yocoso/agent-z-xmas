@@ -51,10 +51,13 @@ export interface PuzzleView<T extends Puzzle = Puzzle> {
   /** Extra state the widget needs, e.g. which evidence cards the player owns. */
   context: PuzzleContext
   /** Primary button in the bottom bar. */
-  submit: { label: string; enabled: boolean }
+  /** `note`: why the button cannot be pressed yet, shown next to it (a solved puzzle waiting for NOVA's last line). */
+  submit: { label: string; enabled: boolean; note?: string }
 }
 
 export interface PuzzleContext {
+  /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */
+  recap?: string
   /**
    * 7.2: the reef now. `plan`: NOVA's current plan (null before the goal is sent). `day`: the day shown, 0 to `last`.
    * `counts`: each species on that day (same order as the puzzle's species). `below`: species ids under their safe

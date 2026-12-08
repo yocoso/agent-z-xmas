@@ -81,6 +81,7 @@
      "puzzle": "7.2"
     }
    ],
+   "holdOnSolve": true,
    "hints": [
     "Think about the first thing you noticed in the water.",
     "Was anything moving in a group, or hiding?",
@@ -230,6 +231,7 @@
     ]
    },
    "next": "scene",
+   "holdOnSolve": true,
    "hints": [
     "NOVA did exactly what the goal said. What did the goal forget to say?",
     "Look at the chart. What happened to the seaweed, and why?",
