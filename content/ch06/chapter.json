@@ -337,15 +337,11 @@
    ],
    "decoder": {
     "steps": [
-     "Split each restored year into two pairs of digits.",
-     "For each pair, the first digit is the row.",
-     "The second digit is the column.",
-     "Find the letter at that place.",
+     "Decode the years with this table.",
      "Decode the original opening year first.",
      "Decode the reopening year second.",
      "Put the four letters together, in time order."
-    ],
-    "example": "Example: 46 → row 4, column 6 → Q"
+    ]
    },
    "solution": {
     "report": {

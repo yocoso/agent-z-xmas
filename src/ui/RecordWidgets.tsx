@@ -112,7 +112,7 @@ export function RecordAuth({ view, onDraft, onEvent }: Base) {
     <article className="ch-ra-screen" aria-label="Time decoder">
       <h3>TIME DECODER</h3>
       <ol className="ch-ra-steps">{puzzle.decoder.steps.map(step => <li key={step}>{step}</li>)}</ol>
-      <p className="ch-ra-example">{puzzle.decoder.example}</p>
+      {puzzle.decoder.example && <p className="ch-ra-example">{puzzle.decoder.example}</p>}
     </article>
     <p className="ch-ev-help">Tap a square to mark it. Tap again to clear it.</p>
     <table className="ch-ra-matrix" aria-label="Decoding matrix: rows and columns 0 to 9">

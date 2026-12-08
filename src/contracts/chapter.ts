@@ -424,7 +424,8 @@ export interface RecordAuthPuzzle extends PuzzleBase {
   records: { id: string; label: string; event: string; pattern: string }[]
   /** Decoding matrix: rows and columns numbered 0–9. */
   matrix: string[][]
-  decoder: { steps: string[]; example: string }
+  /** Short instructions above the matrix; the method (row, then column) is left to the hints. */
+  decoder: { steps: string[]; example?: string }
   solution: {
     /** Report field id → year. Record id → year. */
     report: Record<string, string>

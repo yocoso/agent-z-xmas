@@ -144,7 +144,7 @@ describe('chapter 6 content: answers', () => {
     expect(check(p, draft({ digits: { a: '84', b: '29' } }), 'restore')).toEqual({ ok: false, reason: 'restore', vars: { n: 'B' } })
   })
 
-  it('6.1 the matrix turns 1874 and 1992 into the key, in time order, and the example is unrelated', () => {
+  it('6.1 the matrix turns 1874 and 1992 into the key, in time order', () => {
     const p = p61()
     expect(p.matrix).toHaveLength(10)
     p.matrix.forEach(row => expect(row).toHaveLength(10))
@@ -152,11 +152,10 @@ describe('chapter 6 content: answers', () => {
     expect(pairs).toEqual(['18', '74', '19', '92'])
     expect(pairs.map(pair => decodePair(p.matrix, pair)).join('')).toBe(p.solution.key)
     expect(p.solution.key).toBe('DTPY')
-    // The worked example: its pair is none of the key's, and the matrix agrees with it
-    const [, first, second, row, col, letter] = p.decoder.example.match(/(\d)(\d) → row (\d), column (\d) → (\w)/)!
-    expect([first, second]).toEqual([row, col])
-    expect(pairs).not.toContain(`${row}${col}`)
-    expect(p.matrix[Number(row)][Number(col)]).toBe(letter)
+    // The instructions name the table and the order, but not the row/column method (that is in the hints)
+    expect(p.decoder.example).toBeUndefined()
+    expect(p.decoder.steps.join(' ')).not.toMatch(/row|column/i)
+    expect(p.stageHints?.decode.join(' ')).toMatch(/row/)
     // Case does not matter; any other key fails with the same Compass line
     expect(check(p, draft({ key: 'dtpy' }), 'decode')).toEqual({ ok: true })
     for (const key of ['PYDT', 'DTYP', 'TDPY']) expect(check(p, draft({ key }), 'decode')).toEqual({ ok: false, reason: 'auth' })

@@ -203,7 +203,7 @@
 - 现场报告（游戏内文字）：Original opening year / Reopening after restoration / Can the broken record be matched to just one year? / Yes / No: not enough information
 - 备份记录（游戏内文字）：Record A: Original Opening, 1?7? / Record B: Reopening After Restoration, 19??
 - 解码表（行 0–9，每行列 0–9）：0: Q F 7 K M 2 T X 9 B / 1: M 8 R 4 H 6 Y 1 D P / 2: C 5 N 2 W 8 K 4 S J / 3: U 9 G 7 P 3 E 6 L A / 4: B 2 V 8 F 1 Q 5 M T / 5: H 6 D 4 R 9 C 2 K N / 6: W 3 X 1 J 7 S 8 G U / 7: L 4 A 6 T 2 P 9 R V / 8: E 7 K 5 N 4 B 3 Z C / 9: S 1 Y 9 D 8 M 6 F Q
-- 解码步骤（游戏内文字）：1. Split each restored year into two pairs of digits. / 2. For each pair, the first digit is the row. / 3. The second digit is the column. / 4. Find the letter at that place. / 5. Decode the original opening year first. / 6. Decode the reopening year second. / 7. Put the four letters together, in time order. / Example: 46 → row 4, column 6 → Q
+- 解码步骤（游戏内文字）：1. Decode the years with this table. / 2. Decode the original opening year first. / 3. Decode the reopening year second. / 4. Put the four letters together, in time order.
 - 真实情况（出发前请家长核对）：剧院 1874 年首次开幕，最初叫 Teatro Rubio；1943 年改用歌剧演唱家 Ángela Peralta 的名字；1975 年飓风严重损坏；修复后 1992 年重新开幕。现场的说明牌多半是西班牙文，可以由家长翻译或问导游。网上的备用资料：mazatlanvisit.com 的 Ángela Peralta Theatre 页面（游戏里不需要上网）。
 
 ### 答案
