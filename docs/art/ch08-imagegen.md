@@ -1,0 +1,5 @@
+# Chapter 8 illustration source
+
+Built-in ImageGen produced the Day 9 briefing shown on the Chapter 8 report. The 1536 × 1024 WebP is saved at `src/assets/ch09/briefing.webp`. The Day 8 briefing supplied the blueprint style and the Chapter 1 Compass supplied the device geometry.
+
+> Wide landscape 3:2 monochrome mission briefing engineering blueprint for Agent Z, matching input image 1's precise fine cyan ink line rendering and near-black navy blueprint grid. Input image 2 gives the exact canonical handheld Star Compass shape: narrow wrist-strap end, three circular crystal sockets in one perfectly straight line along the body, broad square-screen end, dark side grip, knurled side knob. Render just the whole isolated intact handheld device viewed obliquely, with all three sockets clearly visible and empty, and the screen blank. Use restrained outer drafting guides only, with no labels, dimensions, readable text, markup, circuitry, people, Dr. Orion, DEEP STAR, crystals, or extra story clues.

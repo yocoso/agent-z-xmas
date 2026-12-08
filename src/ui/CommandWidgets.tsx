@@ -42,8 +42,22 @@ export function Negotiation({ view, onEvent }: Base) {
 }
 
 const FACE_CLASS: Record<string, string> = { EARTH: 'earth', TIME: 'time', LIFE: 'life', SUN: 'sun', MOON: 'moon', STAR: 'star' }
+const FACE_ICONS: Record<string, string> = {
+  EARTH: 'M8 2 3 6l1 6 4 2 4-2 1-6-5-4Zm0 0v12M3 6l5 2 5-2',
+  TIME: 'M8 1 4 6v5l4 4 4-4V6L8 1Zm0 0v14M4 6l4 2 4-2',
+  LIFE: 'M10 1 4 4 2 10l4 5 6-3 2-6-4-5Zm0 0L6 15M4 4l8 8',
+  SUN: 'M8 1v2m0 10v2M1 8h2m10 0h2M3 3l1.5 1.5m7 7L13 13m0-10-1.5 1.5m-7 7L3 13m5-9a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
+  MOON: 'M11 2a6 6 0 1 0 3 9 6 6 0 0 1-3-9Z',
+  STAR: 'm8 1 1.8 4.4 4.7.4-3.6 3.1 1.1 4.7L8 11.2l-4 2.4 1.1-4.7-3.6-3.1 4.7-.4L8 1Z',
+}
+
 function Face({ id }: { id: string }) {
-  return <span className={`ch-cube-face ch-face-${FACE_CLASS[id] ?? 'plain'}`}>{id}</span>
+  return <span className={`ch-cube-face ch-face-${FACE_CLASS[id] ?? 'plain'}`}>
+    {FACE_ICONS[id] && <svg className="ch-face-icon" viewBox="0 0 16 16" aria-hidden="true">
+      <path d={FACE_ICONS[id]} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>}
+    <span>{id}</span>
+  </span>
 }
 
 /** A cube seen from above, the front and the right. */

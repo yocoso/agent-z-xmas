@@ -1698,14 +1698,14 @@
 .ch-shell .ch-bottom .ch-submit-note { flex: 1 1 100%; order: -1; margin: 0 0 .3rem; text-align: end; color: #ffd45c; font-weight: 700; line-height: 1.3; }
 
 /* ---------- Chapter 8: the talk with NAVIGATOR (8.1) and the folded key (8.2) ---------- */
-.ch-talk-offer, .ch-talk-board > div { padding: .8rem .95rem; border-radius: .7rem; background: #f6edd6; color: #2a2118; border: 1px solid #c8b48a; }
-.ch-talk-offer h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .45rem; font-size: 1.1rem; color: #2a2118; }
-.ch-talk-offer p { margin: .15rem 0 0; }
+article.ch-talk-offer, .ch-talk-board > div { padding: .8rem .9rem; border-radius: .25rem; background: #f6edd6; color: #2a2118; border-inline-start: 3px solid #a68a54; }
+article.ch-talk-offer h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .45rem; font-size: 1.1rem; color: #2a2118; }
+article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-talk-group h3, .ch-talk-board h3 { margin: 0 0 .4rem; font: 750 .95rem ui-monospace, monospace; letter-spacing: .06em; color: var(--mint); text-transform: uppercase; }
 .ch-talk-board h3 { color: #6b5520; }
 .ch-talk-cards { display: grid; gap: .45rem; }
-.ch-shell .ch-talk button.ch-talk-card { all: unset; box-sizing: border-box; min-height: 48px; padding: .6rem .8rem; border-radius: .55rem;
-  border: 2px solid #c8b48a; background: #fffaf0; color: #2a2118; font-weight: 700; font-size: 1rem; line-height: 1.3; cursor: pointer; }
+.ch-shell .ch-talk button.ch-talk-card { all: unset; box-sizing: border-box; min-width: 44px; min-height: 48px; padding: .6rem .8rem; border-radius: .25rem;
+  border: 1px solid #c8b48a; background: #fffaf0; color: #2a2118; font-weight: 700; font-size: 1rem; line-height: 1.3; cursor: pointer; }
 .ch-shell .ch-talk button.ch-talk-card[aria-pressed="true"] { border-color: #2f6fa8; background: #eef5fb; }
 .ch-shell .ch-talk button.ch-talk-card:disabled { opacity: .55; cursor: default; }
 .ch-shell .ch-talk button.ch-talk-card:focus-visible { outline: 3px solid #2f6fa8; }
@@ -1716,15 +1716,17 @@
 
 .ch-net { display: grid; grid-template-columns: repeat(4, minmax(0, 4.4rem)); gap: 3px; justify-content: center; }
 .ch-net-gap { aspect-ratio: 1; }
-.ch-shell .ch-key button.ch-net-cell { all: unset; box-sizing: border-box; aspect-ratio: 1; display: grid; cursor: pointer; border-radius: .3rem; outline-offset: 2px; }
+.ch-shell .ch-key button.ch-net-cell { all: unset; box-sizing: border-box; aspect-ratio: 1; min-width: 44px; min-height: 44px; display: grid; cursor: pointer; border-radius: .3rem; outline-offset: 2px; }
 .ch-shell .ch-key button.ch-net-cell[aria-pressed="true"] { outline: 4px solid #ffd45c; }
 .ch-shell .ch-key button.ch-net-cell:disabled { cursor: default; }
 .ch-shell .ch-key button.ch-net-paired .ch-cube-face { opacity: .4; }
-.ch-cube-face { display: grid; place-items: center; width: 100%; height: 100%; min-height: 1.6rem; padding: 0 .2rem; box-sizing: border-box; border-radius: .25rem;
+.ch-cube-face { display: grid; place-items: center; align-content: center; gap: .2em; width: 100%; height: 100%; min-height: 1.6rem; padding: 0 .2rem; box-sizing: border-box; border-radius: .25rem;
   font: 800 .78rem ui-monospace, monospace; letter-spacing: .04em; color: #fff; border: 2px solid rgba(0, 0, 0, .25); }
 .ch-key-pairs li .ch-cube-face, .ch-key-target .ch-cube-face { display: inline-grid; width: auto; min-width: 4.2rem; height: 1.9rem; vertical-align: middle; }
-.ch-face-earth { background: #2e8b57; } .ch-face-time { background: #2f6fa8; } .ch-face-life { background: #c2413a; }
-.ch-face-sun { background: #d99a00; } .ch-face-moon { background: #7a8794; } .ch-face-star { background: #7b4fb3; }
+.ch-face-icon { display: block; width: 1.3em; height: 1.3em; }
+.ch-key-pairs li .ch-face-icon, .ch-key-target .ch-face-icon { display: none; }
+.ch-face-earth { background: #237747; } .ch-face-time { background: #2f6fa8; } .ch-face-life { background: #c2413a; }
+.ch-face-sun { background: #e9b63e; color: #221b0d; } .ch-face-moon { background: #a1aebb; color: #17232a; } .ch-face-star { background: #7b4fb3; }
 .ch-key-pairs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
 .ch-key-pairs li { display: flex; align-items: center; gap: .5rem; }
 .ch-shell .ch-key button.ch-key-remove { all: unset; display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: 50%;
@@ -1740,7 +1742,7 @@
 .ch-shell .ch-key .ch-key-moves button:focus-visible, .ch-shell .ch-key button:is(.ch-net-cell, .ch-key-view):focus-visible { outline: 3px solid #2f6fa8; }
 
 /* An isometric cube: front, right and top faces */
-.ch-cube { --s: 4.6rem; width: calc(var(--s) * 1.9); height: calc(var(--s) * 1.9); display: grid; place-items: center; perspective: 40rem; }
+.ch-cube { --s: clamp(3.6rem, 18vw, 4.6rem); width: calc(var(--s) * 1.8); height: calc(var(--s) * 1.8); display: grid; place-items: center; perspective: 40rem; }
 .ch-cube-big { --s: 7.5rem; margin: .4rem auto; }
 .ch-cube-body { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; transform: rotateX(-28deg) rotateY(-38deg); }
 .ch-cube-side { position: absolute; inset: 0; display: grid; backface-visibility: hidden; }
