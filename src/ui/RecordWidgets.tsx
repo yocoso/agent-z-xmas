@@ -30,7 +30,7 @@ export function RecordAuth({ view, onDraft, onEvent }: Base) {
   const draft = view.draft as Draft
   const stage = view.context.stage
 
-  if (stage === 'claim') return <div className="ch-stack ch-ra">
+  if (stage === 'claim') return <div className="ch-stack ch-ra ch-ra-claim">
     <article className="ch-ra-screen" aria-label="Star Compass record">
       <h3>{puzzle.record.title}</h3>
       {puzzle.record.lines.map(line => <p key={line}>{line}</p>)}

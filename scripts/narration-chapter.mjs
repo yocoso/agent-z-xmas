@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -25,8 +25,11 @@ const authoredLines = [
   ...chapter.beats.flatMap(beat => beat.lines),
   ...chapter.nextSteps.map(step => step.line),
   ...(log?.pieces.map(piece => ({ ...piece, id: `log.${piece.id}`, speaker: 'NOVA' })) ?? []),
-  ...chapter.puzzles.flatMap(puzzle => puzzle.hints.map((text, index) =>
-    ({ id: `hint.${puzzle.id}.${index + 1}`, speaker: 'NOVA', text }))),
+  ...chapter.puzzles.flatMap(puzzle => [
+    [puzzle.id, puzzle.hints],
+    ...Object.entries(puzzle.stageHints ?? {}).map(([stage, hints]) => [`${puzzle.id}@${stage}`, hints]),
+  ].flatMap(([key, hints]) => hints.map((text, index) =>
+    ({ id: `hint.${key}.${index + 1}`, speaker: 'NOVA', text })))),
 ]
 // Record the possible spoken variants of each runtime dialogue template.
 const lock = chapter.puzzles.find(puzzle => puzzle.type === 'clue-lock')
@@ -40,14 +43,17 @@ const valuesByVariable = {
   block: repair?.blocks.map((_, index) => index + 1),
   clue: match?.clues.map((_, index) => index + 1),
 }
-const numberedLines = new Map()
+const numberedLines = new Map([
+  ['l.6.1.restore.34', chapter.puzzles.find(p => p.type === 'record-auth' && p.id === '6.1')?.records.map(record => record.label)],
+])
 for (const beat of chapter.beats) {
-  const puzzle = chapter.puzzles.find(p => beat.event === `p.${p.id}.strict` || beat.event === `p.${p.id}.misplaced`)
-  const entries = puzzle?.type === 'history-check' ? puzzle.notes : puzzle?.type === 'sequence' ? puzzle.pieces : undefined
-  if (entries) for (const line of beat.lines) numberedLines.set(line.id, entries.map((_, index) => index + 1))
+  const sequence = chapter.puzzles.find(p => p.type === 'sequence' && beat.event === `p.${p.id}.misplaced`)
+  if (sequence) for (const line of beat.lines) numberedLines.set(line.id, sequence.pieces.map((_, index) => index + 1))
 }
 const variants = {}
 const lines = authoredLines.flatMap(line => {
+  // The player can enter any four-digit year here, so the Compass displays this response as text only.
+  if (line.id === 'l.6.1.nomatch.13') return []
   const variables = [...new Set(Array.from(line.text.matchAll(/\{(\w+)\}/g), match => match[1]))]
   if (!variables.length) return [line]
   if (variables.length !== 1) throw new Error(`Specify narration variants for ${line.id}.`)
@@ -80,6 +86,13 @@ try {
   for (const { id } of lines) copyFileSync(join(temp, `${id}.m4a`), new URL(`${id}.m4a`, output))
   if (Object.keys(variants).length) {
     writeFileSync(new URL('variants.json', output), JSON.stringify(variants, null, 2) + '\n')
+  }
+  const expected = new Set(lines.map(line => `${line.id}.m4a`))
+  if (Object.keys(variants).length) expected.add('variants.json')
+  for (const file of readdirSync(output, { withFileTypes: true })) {
+    if (file.isFile() && (file.name.endsWith('.m4a') || file.name === 'variants.json') && !expected.has(file.name)) {
+      rmSync(new URL(file.name, output))
+    }
   }
   console.log(`Generated ${lines.length} ${chapterId} narration clips.`)
 } finally {

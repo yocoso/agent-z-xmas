@@ -281,7 +281,13 @@ function Sequence(props: Props) {
   const { view, onDraft } = props
   // While dragging, the list reorders live; the draft is sent when the finger lifts
   const [live, setLive] = useState<string[]>()
-  const press = useRef<{ id: string; y: number; moved: boolean }>()
+  const press = useRef<{
+    id: string
+    y: number
+    moved: boolean
+    logSlots?: { top: number; bottoms: number[]; next: string[] }
+  }>()
+  const list = useRef<HTMLOListElement>(null)
   const sound = useSound(props)
   if (view.puzzle.type !== 'sequence') return null
   const puzzle = view.puzzle
@@ -290,34 +296,61 @@ function Sequence(props: Props) {
   // Older saves started with empty slots: show the pieces in their starting order instead
   const order = live ?? (draft.every(Boolean) ? draft as string[] : puzzle.pieces.map(piece => piece.id))
   function move(id: string, x: number, y: number) {
-    const row = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-index]')
-    if (!row) return
-    const to = Number(row.dataset.index)
-    const from = order.indexOf(id)
-    if (to === from) return
-    const next = order.filter(piece => piece !== id)
+    const slots = press.current?.logSlots
+    let to: number
+    if (slots && list.current) {
+      // Keep the drop slots fixed during preview reordering, even when page heights differ.
+      const bounds = list.current.getBoundingClientRect()
+      const offset = y - bounds.top
+      if (x < bounds.left || x > bounds.right || offset < slots.top) return
+      to = slots.bottoms.findIndex(bottom => offset <= bottom)
+      if (to < 0) return
+    } else {
+      const row = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-index]')
+      if (!row) return
+      to = Number(row.dataset.index)
+    }
+    const visibleOrder = slots?.next ?? order
+    if (to === visibleOrder.indexOf(id)) return
+    const next = visibleOrder.filter(piece => piece !== id)
     next.splice(to, 0, id)
+    if (slots) slots.next = next
     setLive(next)
   }
-  return <ol className={projectLog ? "ch-reorder ch-project-log" : "ch-reorder"}
+  return <ol ref={list} className={projectLog ? "ch-reorder ch-project-log" : "ch-reorder"}
     aria-label={projectLog ? "Project log pages, drag to reorder" : "Note pieces, drag to reorder"}>{order.map((id, i) => {
     const piece = puzzle.pieces.find(p => p.id === id)!
     return <li key={id} data-index={i} className={live && press.current?.id === id ? 'ch-reorder-lifted' : undefined}>
       <span className="ch-reorder-num" aria-hidden="true">{i + 1}</span>
       <div data-testid={`piece-${id}`} className="ch-reorder-piece" role="button" tabIndex={0} aria-label={`${i + 1}: ${piece.text}`}
-        onPointerDown={e => { press.current = { id, y: e.clientY, moved: false }; e.currentTarget.setPointerCapture(e.pointerId) }}
+        onPointerDown={e => {
+          const drag: NonNullable<typeof press.current> = { id, y: e.clientY, moved: false }
+          if (projectLog && list.current) {
+            const top = list.current.getBoundingClientRect().top
+            const rows = Array.from(list.current.children, row => row.getBoundingClientRect())
+            drag.logSlots = {
+              top: rows[0].top - top,
+              bottoms: rows.map((row, i) => (row.bottom + (rows[i + 1]?.top ?? row.bottom)) / 2 - top),
+              next: order,
+            }
+          }
+          press.current = drag
+          e.currentTarget.setPointerCapture(e.pointerId)
+        }}
         onPointerMove={e => {
           const p = press.current
           if (!p || p.id !== id) return
           if (!p.moved && Math.abs(e.clientY - p.y) < 6) return
           p.moved = true
           move(id, e.clientX, e.clientY)
-          if (!live) setLive(order)
+          if (!live && !p.logSlots) setLive(order)
         }}
-        onPointerUp={() => {
+        onPointerUp={e => {
           const p = press.current
+          if (p?.moved && p.logSlots) move(id, e.clientX, e.clientY)
           press.current = undefined
-          if (p?.moved && live) onDraft(live)
+          const next = p?.logSlots?.next ?? live
+          if (p?.moved && next) onDraft(next)
           setLive(undefined)
         }}
         onPointerCancel={() => { press.current = undefined; setLive(undefined) }}>

@@ -97,8 +97,10 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const blocked = !!panel || !!milestone || sound || preview || !!review.line || !liveLine
   const advance = !dialogue.browsing && !dialogue.choices.length
 
+  const isTextOnly = (id: string) => chapterId === 'ch06' && id === 'l.6.1.nomatch.13'
+
   function read(narrationLine: { id: string; text: string }, finishLine = false) {
-    if (preview || sound) return
+    if (preview || sound || isTextOnly(narrationLine.id)) return
     window.clearTimeout(timer.current)
     setStatus('')
     const recording = hasChapterNarration ? `${chapterId}:${narrationLine.id}` : narrationLine.id
@@ -167,6 +169,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   }
 
   function playLineButton(narrationLine: { id: string; text: string }, finishLine = false) {
+    if (isTextOnly(narrationLine.id)) return null
     return <button type="button" className="ch-dialogue-play" data-testid="dialogue-replay"
       aria-label="Play this line again" title="Play this line again" disabled={preview || sound}
       onClick={() => read(narrationLine, finishLine)}>▶</button>

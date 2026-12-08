@@ -1615,7 +1615,10 @@
   font: 500 .98rem/1.45 ui-monospace, monospace; }
 .ch-ra-screen h3 { margin: 0 0 .45rem; font: 750 1rem ui-monospace, monospace; letter-spacing: .06em; color: var(--mint); }
 .ch-ra-screen p { margin: .2rem 0 0; }
-.ch-ra-asks { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.ch-ra-claim .ch-ra-screen { border-inline-start: 3px solid #5d9d8d; border-radius: .2rem; }
+.ch-ra-claim .ch-pin-field input { min-height: 44px; }
+.ch-ra-asks { display: grid; gap: .45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ch-ra-asks button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ch-shell .ch-ra button.ch-ra-ask, .ch-shell .ch-ra button.ch-ra-toggle { all: unset; box-sizing: border-box; min-height: 48px; padding: .6rem .8rem;
   display: grid; place-items: center; text-align: center; border-radius: .55rem; border: 2px solid #c8b48a; background: #fffaf0;
   color: #2a2118; font-weight: 700; font-size: 1rem; cursor: pointer; }
@@ -1637,7 +1640,7 @@
 .ch-ra-matrix { border-collapse: separate; border-spacing: 2px; width: 100%; max-width: 30rem; table-layout: fixed; text-align: center; }
 .ch-ra-matrix th { font: 800 .95rem ui-monospace, monospace; color: #ffb454; padding: .15rem 0; }
 .ch-ra-matrix td { padding: 0; }
-.ch-shell .ch-ra .ch-ra-matrix button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 100%; aspect-ratio: 1; min-height: 28px;
-  border-radius: .25rem; background: #fffaf0; color: #2a2118; border: 1px solid #c8b48a; font: 700 1rem ui-monospace, monospace; cursor: pointer; }
+.ch-shell .ch-ra .ch-ra-matrix button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 100%; min-height: 44px;
+  border-radius: .15rem; background: #fffaf0; color: #2a2118; border: 1px solid #c8b48a; font: 700 1rem ui-monospace, monospace; cursor: pointer; }
 .ch-shell .ch-ra .ch-ra-matrix button[aria-pressed="true"] { background: #ffd45c; border-color: #a67c00; }
 .ch-shell .ch-ra .ch-ra-matrix button:focus-visible { outline: 3px solid #2f6fa8; }

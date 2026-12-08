@@ -1,16 +1,14 @@
 {
-  "l.6.1.strict.14": {
-    "Hmm, the sign agrees with note 1. Read it again.": "l.6.1.strict.14--0",
-    "Hmm, the sign agrees with note 2. Read it again.": "l.6.1.strict.14--1",
-    "Hmm, the sign agrees with note 3. Read it again.": "l.6.1.strict.14--2",
-    "Hmm, the sign agrees with note 4. Read it again.": "l.6.1.strict.14--3"
+  "l.6.1.restore.34": {
+    "Record A doesn't match your field report yet. Which event is it about?": "l.6.1.restore.34--0",
+    "Record B doesn't match your field report yet. Which event is it about?": "l.6.1.restore.34--1"
   },
-  "l.6.2.misplaced.21": {
-    "Not quite. Page 1 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.21--0",
-    "Not quite. Page 2 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.21--1",
-    "Not quite. Page 3 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.21--2",
-    "Not quite. Page 4 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.21--3",
-    "Not quite. Page 5 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.21--4",
-    "Not quite. Page 6 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.21--5"
+  "l.6.2.misplaced.45": {
+    "Not quite. Page 1 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.45--0",
+    "Not quite. Page 2 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.45--1",
+    "Not quite. Page 3 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.45--2",
+    "Not quite. Page 4 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.45--3",
+    "Not quite. Page 5 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.45--4",
+    "Not quite. Page 6 is in the wrong place. Read it again: which page does it talk about?": "l.6.2.misplaced.45--5"
   }
 }

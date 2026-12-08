@@ -2,6 +2,12 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · UI → Logic · The Missing Context narration and mobile polish
+
+- Regenerated Chapter 6’s 81 clips with the established voices, removed 30 obsolete clips, and refreshed the variant lookup. All six step hints and both Record A/B responses have recordings. The arbitrary-year no-match response is text-only. The existing 6.2 misplaced-page variants still work.
+- Simplified the claim layout and made the neutral decoder cells 44 px tall. Marking still comes only from player taps. The 6.2 drag preview keeps drop slots stable when pages have different heights.
+- Passed typecheck, 146 unit tests, the production build and offline cache test. The original Chapter 6 Playwright spec passed at 360 px. A separate 360 px Chromium offline run verified playback and replay across all five 6.1 stages, the first hint in both restore and decode via the existing hint action, and drops at the centre of log pages.
+
 ## 2026-12-07 · Logic → UI · Chapter 6: 6.1 replaced by "The Missing Context"
 
 - 6.1 is now type `record-auth` (`RecordAuthPuzzle`): a broken record on the Compass, NOVA says 1874 and NAVIGATOR 1992; then the visit question, a field report (two years and "can it be matched to one year?"), two backup records with missing digits, and a 10 × 10 decoder that gives the key. Stages: `claim`, `visit`, `report`, `restore`, `decode`. See the 6.1 row in [ch06 UI spec](ui/ch06-ui-spec.md).
