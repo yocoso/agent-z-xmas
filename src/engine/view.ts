@@ -13,12 +13,15 @@ const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
   'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check', 'field-check': 'Check',
-  'record-auth': 'Check', observation: 'Send to the Star Compass', 'reef-sim': 'Update rules',
+  'record-auth': 'Check', observation: 'Send to the Star Compass', 'reef-sim': 'Update rules', negotiation: 'End the talk', 'cube-key': 'Check',
 }
 
 /** Why the button cannot be pressed yet, when the reason is not obvious (7.1: which questions still need an answer). */
 function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { note?: string } {
-  if (p.type !== 'observation' || stage !== 'card' || canSubmit(p, draft, stage)) return {}
+  if (canSubmit(p, draft, stage)) return {}
+  if (p.type === 'cube-key' && stage === 'pairs') return { note: 'Pair up all six faces first.' }
+  if (p.type === 'cube-key' && stage === 'views') return { note: 'Pick at least one cube.' }
+  if (p.type !== 'observation' || stage !== 'card') return {}
   const picks = (draft as Drafts['observation']).picks
   const missing = p.questions.filter(q => !(picks[q.id]?.length)).map(q => q.label)
   return { note: `Pick an answer for: ${missing.join(' / ')}` }
@@ -34,6 +37,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'compass-repair') return stage === 'plan' ? 'Choose' : stage === 'diagnose' ? 'This one' : stage === 'ready' ? 'Restore from backup' : 'Check'
   if (p.type === 'graph-route' && p.chargers) return 'Send probe'
   if (p.type === 'reef-sim') return stage === 'goal' ? 'Send to NOVA' : 'Update rules'
+  if (p.type === 'cube-key') return stage === 'pairs' ? 'Check pairs' : stage === 'turn' ? 'Lock the key' : 'Check'
   if (p.type === 'record-auth') return { claim: 'Try this year', report: 'Send report', restore: 'Restore records', decode: 'Unlock TIME crystal' }[stage ?? ''] ?? 'Check'
   return SUBMIT_LABEL[p.type]
 }
@@ -55,6 +59,16 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   if (p.type === 'clue-lock' && c.stage === 'board' && p.board.notBefore && now < new Date(p.board.notBefore)) c.waitUntil = p.board.notBefore
   if (p.type === 'tuner' && s.cues?.[p.id]) c.cue = s.cues[p.id]
   if (p.type === 'text-compare' && c.stage !== 'find') c.changed = [...p.solution.changed]
+  if (p.type === 'negotiation') {
+    const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['negotiation']
+    const learned = p.cards.filter(x => x.learn && s.evidence.includes(x.learn)).map(x => evidenceText(ch, s, x.learn!))
+    c.talk = {
+      played: d.played, learned: learned.map(({ id, title, text }) => ({ id, title, text })),
+      given: [...new Set(p.cards.filter(x => x.give && d.played.includes(x.id)).map(x => x.give!))],
+      answers: Object.fromEntries(p.questions.map(q => [q.id, p.cards.some(x => x.answers === q.id && d.played.includes(x.id)) ? q.answer : null])),
+      asking: Boolean(p.queue && s.flags.includes(p.queue.flag) && !s.flags.includes(`queued:${p.id}`)),
+    }
+  }
   if (p.type === 'reef-sim') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['reef-sim']
     const plan = d.plan ?? p.planIds.first

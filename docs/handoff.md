@@ -2,6 +2,22 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-07 · Logic → UI · Chapter 8 playable (needs narration and the Day 9 briefing)
+
+- Chapter 8 "The Conflicting Commands" plays from the call to Mission 8 complete.
+  - Script: [ch08-script.md](chapters/ch08-script.md).
+  - UI notes: [ch08 UI spec](ui/ch08-ui-spec.md).
+  - Art: [ch08 art brief](art/ch08-art-brief.md). The cabin art is reused; nothing new is needed except the Day 9 briefing blueprint.
+- New puzzle types:
+  - `negotiation` (8.1): the talk with NAVIGATOR. Cards fire events, the board is in `context.talk`, and any ending is right.
+  - `cube-key` (8.2): the folded Compass key, in three steps (pairs, views, turn). The cube is turned by events.
+- New widgets `Negotiation` and `CubeKey` are in `src/ui/CommandWidgets.tsx`, with a "Chapter 8" section in `chapter.css`. The cube is CSS 3D; do not put `filter` on its faces.
+- New `Chapter.carry`: when a Chapter 8 save is created, Chapter 3's "share automatically" switch is read from the Chapter 3 save (it defaults to Yes if Chapter 3 was not played on this device).
+- Needed from UI:
+  - Chapter 8 narration (add `ch08` to `hasChapterNarration`);
+  - the Day 9 briefing blueprint;
+  - a 360 px check.
+
 ## 2026-12-07 · Logic → UI · Chapter 7: solved puzzles wait for Continue
 
 The parent asked for these changes; the logic side made them, partly in UI files.

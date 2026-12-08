@@ -5,7 +5,7 @@
 import type {
   ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, RecordAuthPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
-  RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle, ReefSimPuzzle,
+  RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle, ReefSimPuzzle, CubeSide,
 } from '../contracts/chapter'
 import type { Drafts } from '../contracts/view'
 
@@ -90,6 +90,8 @@ export function emptyDraft(p: Puzzle): unknown {
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
     case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
+    case 'negotiation': return { played: [] } satisfies Drafts['negotiation']
+    case 'cube-key': return { pairs: [], pick: null, views: [], cube: { ...p.start } } satisfies Drafts['cube-key']
     case 'observation': return { visit: null, picks: Object.fromEntries(p.questions.map(q => [q.id, []])) } satisfies Drafts['observation']
     case 'reef-sim': return { rules: [], plan: null, day: 0, asking: false } satisfies Drafts['reef-sim']
     case 'record-auth': return {
@@ -163,6 +165,14 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
       const d = draft as Drafts['field-check']
       return stage === 'label' && Object.values(d.labels).every(Boolean)
     }
+    // 8.1 moves on through card events only
+    case 'negotiation': return false
+    case 'cube-key': {
+      const d = draft as Drafts['cube-key']
+      if (stage === 'pairs') return d.pairs.length === p.solution.opposites.length
+      if (stage === 'views') return d.views.length > 0
+      return stage === 'turn'
+    }
     case 'observation': {
       const d = draft as Drafts['observation']
       return stage === 'card' && p.questions.every(q => (d.picks[q.id]?.length ?? 0) >= p.solution.perQuestion)
@@ -229,6 +239,20 @@ export type Check = { ok: true } | { ok: false; reason?: string; vars?: Record<s
 export function check(p: Puzzle, draft: unknown, stage?: string): Check {
   switch (p.type) {
     case 'observation': return { ok: true }
+    case 'negotiation': return { ok: true }
+    case 'cube-key': {
+      const d = draft as Drafts['cube-key']
+      if (stage === 'pairs') {
+        const key = (a: string, b: string) => [a, b].sort().join('|')
+        const want = new Set(p.solution.opposites.map(([a, b]) => key(a, b)))
+        return d.pairs.length === want.size && d.pairs.every(([a, b]) => want.has(key(a, b))) ? { ok: true } : { ok: false, reason: 'pairs' }
+      }
+      if (stage === 'views') {
+        if (d.views.some(v => !p.solution.views.includes(v))) return { ok: false, reason: 'invalid' }
+        return p.solution.views.every(v => d.views.includes(v)) ? { ok: true } : { ok: false, reason: 'missing' }
+      }
+      return d.cube.top === p.target.top && d.cube.front === p.target.front ? { ok: true } : { ok: false, reason: 'orientation' }
+    }
     case 'reef-sim': {
       if (stage !== 'rules') return { ok: true }
       const decision = reefDecision(p, (draft as Drafts['reef-sim']).rules)
@@ -424,3 +448,17 @@ export function reefBelow(p: ReefSimPuzzle, plan: string, day: number): string[]
 
 /** A plan passes when no species is ever under its safe line. */
 export const reefPasses = (p: ReefSimPuzzle, plan: string) => p.plans[plan].days.every((_, d) => !reefBelow(p, plan, d).length)
+
+// ---------- 8.2 cube key ----------
+
+/** Roll or turn the cube a quarter turn, seen from the front: the face on one side moves to the next. */
+export function turnCube(cube: Record<CubeSide, string>, move: 'up' | 'down' | 'left' | 'right'): Record<CubeSide, string> {
+  const cycle: Record<typeof move, CubeSide[]> = {
+    up: ['front', 'top', 'back', 'bottom'], down: ['top', 'front', 'bottom', 'back'],
+    left: ['front', 'left', 'back', 'right'], right: ['front', 'right', 'back', 'left'],
+  }
+  const c = cycle[move]
+  const next = { ...cube }
+  c.forEach((from, i) => { next[c[(i + 1) % 4]] = cube[from] })
+  return next
+}

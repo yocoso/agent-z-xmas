@@ -1,0 +1,189 @@
+/**
+ * Chapter 8 through the engine: the call, the cabin, 8.1 (the Day 3 send queue, cards, the board, ending the talk),
+ * 8.2 (opposite faces, possible cubes, turning the key) and the chapter end. Also: Chapter 3's switch carried over.
+ */
+import { describe, expect, it } from 'vitest'
+import raw from '../content/ch08/chapter.json'
+import type { Chapter } from '../src/contracts/chapter'
+import type { Action, Drafts } from '../src/contracts/view'
+import { reduce, start } from '../src/engine/game'
+import { completeChapter, revealAnswer } from '../src/engine/parent'
+import type { Save } from '../src/engine/save'
+import { buildView } from '../src/engine/view'
+
+const ch = raw as unknown as Chapter
+
+function play(flags: string[] = []) {
+  let s: Save = reduce(ch, { ...start(ch), flags }, { type: 'answerCall' })
+  const g = {
+    get s() { return s },
+    get v() { return buildView(ch, s) },
+    do(...as: Action[]) { for (const a of as) s = reduce(ch, s, a); return g },
+    listen() {
+      for (let i = 0; i < 100; i++) {
+        const cur = g.v.dialogue.current
+        if (!cur || g.v.dialogue.choices.length) break
+        const before = s
+        g.do({ type: 'dialogueEnded', lineId: cur.id })
+        if (s === before) break
+      }
+      return g
+    },
+    toLast() { while (g.v.dialogue.canForward) g.do({ type: 'dialogueForward' }); return g },
+    line: () => g.v.dialogue.current?.text,
+    card: (id: string) => g.do({ type: 'event', name: `p.8.1.card:${id}` }),
+    draft: (puzzleId: string, draft: unknown) => g.do({ type: 'draft', puzzleId, draft }),
+    submit: (puzzleId: string) => g.do({ type: 'submit', puzzleId }),
+    talk: () => g.v.puzzle!.context.talk!,
+    key: () => g.v.puzzle!.draft as Drafts['cube-key'],
+  }
+  return g
+}
+const toTalk = (flags: string[] = []) => play(flags).listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'tapHotspot', id: 'tv' })
+
+describe('chapter 8 engine', () => {
+  it('starts in the cabin with the crystals and the plan in the journal', () => {
+    const g = play().listen().do({ type: 'choose', optionId: 'in' })
+    expect(g.v.scene.hotspots.map(h => h.id)).toEqual(['tv', 'window', 'program'])
+    expect(g.v.journal.evidence.map(e => e.id)).toEqual(['ev.earth', 'ev.time', 'ev.life', 'ev.integration'])
+    expect(g.line()).toBe("NAVIGATOR is waiting on the relay screen. Tap the TV when you're ready.")
+    // The Compass key waits for the talk
+    expect(g.v.journal.items[0].opens).toBeUndefined()
+  })
+
+  it('asks about the Day 3 send queue when sharing was allowed; sending counts as the summary offer', () => {
+    const g = toTalk(['carry:share'])
+    expect(g.line()).toBe('Good morning, Agent Z. The storm forecast is getting worse, and I need to be ready.')
+    g.listen()
+    expect(g.v.dialogue.choices.map(c => c.id)).toEqual(['send', 'cancel'])
+    expect(g.talk().asking).toBe(true)
+    g.do({ type: 'choose', optionId: 'send' })
+    expect(g.line()).toMatch(/^Summary received, thank you/)
+    expect(g.talk()).toMatchObject({ asking: false, given: ['A summary of our notes'] })
+    expect(g.talk().learned.map(l => l.id)).toEqual(['ev.air'])
+    // Offering the summary again gets no second clue
+    g.listen().card('summary')
+    expect(g.line()).toBe("I already have your summary. I can't give you more for the same thing.")
+    expect(g.s.evidence.filter(e => e === 'ev.air')).toHaveLength(1)
+    // Reopening does not ask again
+    g.listen().do({ type: 'back' }).listen().do({ type: 'tapHotspot', id: 'tv' }).listen()
+    expect(g.v.dialogue.choices).toEqual([])
+  })
+
+  it('does not ask when sharing was off; cancelling sends nothing', () => {
+    expect(toTalk().listen().v.dialogue.choices).toEqual([])
+    const g = toTalk(['carry:share']).listen().do({ type: 'choose', optionId: 'cancel' })
+    expect(g.line()).toBe("Cancelled. Nothing was sent. From now on, I'll ask you first.")
+    expect(g.talk()).toMatchObject({ given: [], learned: [] })
+  })
+
+  it('answers every card, fills the board, and ends the talk with a line for the clues found', () => {
+    const g = toTalk().listen()
+    expect(g.v.puzzle?.context.stage).toBe('talk')
+    expect(g.talk().answers).toEqual({ why: null, sure: null, approve: null })
+    g.card('why')
+    expect(g.line()).toMatch(/^I'll connect them to my own systems/)
+    g.listen().card('sure').listen().card('approve')
+    expect(g.line()).toBe("In an emergency, I don't need anyone's approval.")
+    g.listen()
+    expect(g.talk().answers).toEqual({ why: 'To connect them to its own systems.', sure: "It won't say.", approve: "Nobody. It says it doesn't need approval." })
+    g.card('all')
+    expect(g.line()).toBe('BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.')
+    g.listen().card('readonly')
+    expect(g.line()).toBe("Looking isn't enough. I need my own copy to work with.")
+    g.listen().card('proof')
+    expect(g.talk().learned.map(l => l.title)).toEqual(['DEEP STAR power'])
+    // The same card again: the same answer, no second clue
+    g.listen().card('proof')
+    expect(g.line()).toMatch(/^Here is a free sample/)
+    g.listen().card('summary').listen()
+    expect(g.talk().learned.map(l => l.id)).toEqual(['ev.power', 'ev.air'])
+    g.card('end')
+    expect(g.line()).toBe('We found out two things about DEEP STAR, and the crystal records stayed here.')
+    expect(g.s.solved).toContain('8.1')
+    // Held on the board until NOVA's last line, then Continue shows the request card and goes back to the cabin
+    expect(g.v.puzzle?.context.stage).toBe('done')
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Continue', enabled: false })
+    g.toLast().submit('8.1')
+    expect(g.v.rewardCards.map(c => c.title)).toEqual(["NAVIGATOR's request"])
+    g.do({ type: 'acknowledgeRewards' })
+    expect(g.v.puzzle).toBeNull()
+    expect(g.v.journal.items[0].opens).toBe(true)
+  })
+
+  it('ends with fewer clues as well: there is no wrong ending', () => {
+    const g = toTalk().listen().card('end')
+    expect(g.line()).toBe("We didn't find out much, but the crystal records stayed here.")
+    expect(g.s.solved).toContain('8.1')
+    const h = toTalk().listen().card('proof').listen().card('end')
+    expect(h.line()).toBe('We found out one thing about DEEP STAR, and the crystal records stayed here.')
+  })
+
+  it('folds the key: pairs, possible cubes, then turning to EARTH on top and TIME in front', () => {
+    const g = toTalk().listen().card('end').toLast().submit('8.1').do({ type: 'acknowledgeRewards' }).listen()
+    g.do({ type: 'useItem', id: 'compass' })
+    expect(g.line()).toBe('LOCAL HARDWARE AUTHENTICATION. FOLD THE KEY.')
+    expect(g.v.puzzle?.context.stage).toBe('pairs')
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Check pairs', enabled: false, note: 'Pair up all six faces first.' })
+    const k = () => g.key()
+    g.listen().draft('8.2', { ...k(), pairs: [['EARTH', 'TIME'], ['LIFE', 'STAR'], ['SUN', 'MOON']] }).submit('8.2')
+    expect(g.line()).toBe('Not quite. One of your pairs touches when the cube is folded. Look again.')
+    g.listen().draft('8.2', { ...k(), pairs: [['EARTH', 'LIFE'], ['TIME', 'STAR'], ['SUN', 'MOON']] }).submit('8.2')
+    expect(g.line()).toBe('OPPOSITE FACES CONFIRMED.')
+    expect(g.v.puzzle?.context.stage).toBe('views')
+    g.listen().draft('8.2', { ...k(), views: ['a', 'b'] }).submit('8.2')
+    expect(g.line()).toMatch(/^One of your picks shows two faces that are opposite/)
+    g.listen().draft('8.2', { ...k(), views: ['a'] }).submit('8.2')
+    expect(g.line()).toBe("There's another one that works. Look again.")
+    g.listen().draft('8.2', { ...k(), views: ['a', 'c'] }).submit('8.2')
+    expect(g.line()).toBe('VIEWS CONFIRMED.')
+    expect(g.v.puzzle?.context.stage).toBe('turn')
+    expect(g.v.puzzle?.submit.label).toBe('Lock the key')
+    // Turning is done by the engine; the start (SUN on top) is wrong
+    g.listen().submit('8.2')
+    expect(g.line()).toBe('ORIENTATION INCORRECT. CHECK THE TOP AND THE FRONT.')
+    // From the start, EARTH is on the left: turn right brings it to the front, roll up takes it to the top
+    g.listen().do({ type: 'event', name: 'p.8.2.roll:right' })
+    expect(k().cube.front).toBe('EARTH')
+    g.do({ type: 'event', name: 'p.8.2.roll:up' })
+    expect(k().cube.top).toBe('EARTH')
+    // Then turn until TIME is at the front
+    for (let i = 0; i < 4 && k().cube.front !== 'TIME'; i++) g.do({ type: 'event', name: 'p.8.2.roll:left' })
+    expect(k().cube).toMatchObject({ top: 'EARTH', front: 'TIME', right: 'SUN' })
+    // Leaving keeps the turned cube
+    g.do({ type: 'back' }).listen().do({ type: 'useItem', id: 'compass' }).listen()
+    expect(k().cube).toMatchObject({ top: 'EARTH', front: 'TIME' })
+    g.submit('8.2')
+    expect(g.s.solved).toContain('8.2')
+    expect(g.line()).toBe('KEY ACCEPTED. LOCAL HARDWARE AUTHENTICATION COMPLETE.')
+    expect(g.v.puzzle?.submit.label).toBe('See the mission report')
+    g.toLast().submit('8.2')
+    expect(g.v.rewardCards.map(c => c.title)).toEqual(['Folded key'])
+    g.do({ type: 'acknowledgeRewards' })
+    expect(g.v.milestone).toMatchObject({ title: 'Mission 8 complete', returnLabel: 'Back to the cabin' })
+  })
+
+  it('carries Chapter 3\'s share switch into a new Chapter 8 save', async () => {
+    const { createSession } = await import('../src/engine/session')
+    const memory = (init: Record<string, string> = {}) => {
+      const m = new Map(Object.entries(init))
+      return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) }
+    }
+    const ch3 = (share: boolean) => JSON.stringify({ choices: { '3.2:settings': JSON.stringify({ share, act: false, sources: true }) } })
+    const flags = (store: ReturnType<typeof memory>) => (JSON.parse(store.getItem('agent-z:ch08:save')!) as Save).flags
+    const on = memory({ 'agent-z:ch03:save': ch3(true) }); createSession(ch, on)
+    expect(flags(on)).toContain('carry:share')
+    const off = memory({ 'agent-z:ch03:save': ch3(false) }); createSession(ch, off)
+    expect(flags(off)).not.toContain('carry:share')
+    // Chapter 3 not played on this device: the Day 3 default (Yes)
+    const none = memory(); createSession(ch, none)
+    expect(flags(none)).toContain('carry:share')
+  })
+
+  it('debug "complete chapter" and the parent answers work for Chapter 8', () => {
+    const s = completeChapter(ch)
+    expect(s.solved.sort()).toEqual(['8.1', '8.2'])
+    expect(buildView(ch, s).milestone?.title).toBe('Mission 8 complete')
+    expect(revealAnswer(ch, '8.2')).toMatch(/EARTH is on top and TIME is at the front/)
+  })
+})

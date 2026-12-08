@@ -3,9 +3,9 @@
  * new save. Story reactions (dialogue beats) are found by event name in the chapter data; the engine never
  * contains story text.
  */
-import type { Beat, Chapter, Condition, Hotspot, HotspotState, Item, Puzzle, ReefSimPuzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
+import type { Beat, Chapter, Condition, Hotspot, HotspotState, Item, NegotiationPuzzle, Puzzle, ReefSimPuzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
-import { applyRule, canSubmit, check, emptyDraft, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell } from './puzzles'
+import { applyRule, canSubmit, check, emptyDraft, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, turnCube } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
 
 const FULL_SCREEN_EVENTS = /^(chapter\.start|choice:b\.open:)/
@@ -63,6 +63,8 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
   if (p?.type === 'field-check') return s.flags.includes(`visited:${id}`) ? 'label' : 'visit'
   if (p?.type === 'observation') return s.flags.includes(`visited:${id}`) ? 'card' : 'visit'
+  if (p?.type === 'negotiation') return 'talk'
+  if (p?.type === 'cube-key') return s.flags.includes(`viewed:${id}`) ? 'turn' : s.flags.includes(`paired:${id}`) ? 'views' : 'pairs'
   if (p?.type === 'reef-sim') {
     const d = s.drafts[id] as Drafts['reef-sim'] | undefined
     if (!s.flags.includes(`sent:${id}`)) return 'goal'
@@ -380,6 +382,28 @@ function tunerHears(ch: Chapter, s: Save, p: Extract<Puzzle, { type: 'tuner' }>,
 }
 
 /** Events the UI sends from inside a widget. */
+// ---------- 8.1 negotiation ----------
+
+/** A card's effects: it is played; a clue is learned unless the same offer was already made. Returns whether it repeats an offer. */
+function playCard(s: Save, p: NegotiationPuzzle, cardId: string): { next: Save; again: boolean } {
+  const card = p.cards.find(c => c.id === cardId)!
+  const d = s.drafts[p.id] as Drafts['negotiation']
+  const again = Boolean(card.give) && d.played.includes(card.id)
+  let next: Save = { ...s, drafts: { ...s.drafts, [p.id]: { ...d, played: add(d.played, card.id) } } }
+  if (card.learn && !again) next = { ...next, evidence: add(next.evidence, card.learn) }
+  return { next, again }
+}
+
+/** A card from the board: NAVIGATOR's fixed reply; the end card closes the talk with a line for the clues learned. */
+function talkCard(ch: Chapter, s: Save, p: NegotiationPuzzle, cardId: string): Save {
+  const card = p.cards.find(c => c.id === cardId)
+  if (!card || s.holding === p.id || s.solved.includes(p.id)) return s
+  // Ending the talk solves it; the solved lines start with NOVA's sum-up of the clues found
+  if (card.kind === 'end') return solve(ch, s, p)
+  const { next, again } = playCard(s, p, card.id)
+  return fire(ch, dropUnplayed(next), `p.${p.id}.card:${card.id}${again ? '-again' : ''}`)
+}
+
 // ---------- 7.2 reef ----------
 
 /** NOVA starts a plan on day 0 and says what it is ("plan:C-asked" adds that it does not need to ask). */
@@ -415,6 +439,13 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   const id = s.openPuzzle
   const p = id ? findPuzzle(ch, id) : undefined
   if (p?.type === 'reef-sim' && (name === `p.${p.id}.next` || name === `p.${p.id}.skip`)) return reefStep(ch, s, p, name.endsWith('.skip'))
+  if (p?.type === 'negotiation' && name.startsWith(`p.${p.id}.card:`)) return talkCard(ch, s, p, name.slice(`p.${p.id}.card:`.length))
+  if (p?.type === 'cube-key' && name.startsWith(`p.${p.id}.roll:`)) {
+    const move = name.slice(`p.${p.id}.roll:`.length) as 'up' | 'down' | 'left' | 'right'
+    if (puzzleStage(ch, s, p.id) !== 'turn' || !['up', 'down', 'left', 'right'].includes(move)) return s
+    const d = s.drafts[p.id] as Drafts['cube-key']
+    return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, cube: turnCube(d.cube, move) } } }
+  }
   if (p?.type === 'rule-table') {
     const stage = puzzleStage(ch, s, p.id)
     // NOVA fills the table once the rule is chosen; the Compass ring locks once the key is signed
@@ -688,6 +719,11 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       if (context === 'b.open') next = fire(ch, next, `scene.enter:${currentScene(ch, next).id}`)
       const open = s.openPuzzle ? findPuzzle(ch, s.openPuzzle) : undefined
       if (open?.type === 'reef-sim' && puzzleStage(ch, next, open.id) === 'ask') next = reefAnswered(ch, next, open, a.optionId === 'yes')
+      // 8.1: the Day 3 send queue is answered once; "send" counts as the summary offer
+      if (open?.type === 'negotiation' && open.queue && !next.flags.includes(`queued:${open.id}`) && (a.optionId === 'send' || a.optionId === 'cancel')) {
+        next = { ...next, flags: add(next.flags, `queued:${open.id}`) }
+        if (a.optionId === 'send') next = playCard(next, open, open.queue.card).next
+      }
       return next
     }
     case 'hint': {
@@ -747,6 +783,7 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         'compass-repair:diagnose': ['diagnosed', 'diagnosed'], 'compass-repair:restore': ['found', 'found'],
         'clue-lock:code': ['code', 'code-ok'], 'clue-lock:deck': ['deck', 'deck-ok'], 'signal-map:verify': ['verified', 'verified'],
         'record-auth:report': ['reported', 'reported'], 'record-auth:restore': ['restored', 'restored'],
+        'cube-key:pairs': ['paired', 'paired'], 'cube-key:views': ['viewed', 'viewed'],
       }
       const next = step[`${p.type}:${stage}`]
       // A new step: what the last step still had queued is old news (like a solve)

@@ -441,6 +441,40 @@ export interface RecordAuthPuzzle extends PuzzleBase {
 }
 
 /**
+ * Chapter 8.1: NAVIGATOR's offer and the player's answers. One step, 'talk': each card (event `p.<id>.card:<card>`)
+ * gets a fixed reply (beat `p.<id>.card:<card>`, or `…-again` for an offer already made); asks fill in the board's
+ * questions, offers may give a clue (evidence) for something given. The 'end' card closes the talk and solves the
+ * puzzle (the solved beats can depend on the clues found): there is no wrong ending.
+ */
+export interface NegotiationPuzzle extends PuzzleBase {
+  type: 'negotiation'
+  offer: { wants: string; gives: string }
+  cards: { id: string; label: string; kind: 'ask' | 'offer' | 'end'; learn?: string; give?: string; answers?: string; note?: string }[]
+  questions: { id: string; label: string; answer: string }[]
+  /** Chapter 3's "share automatically": with this flag, opening the talk first asks to send or cancel (dialogue choices), and "send" plays this card. */
+  queue?: { flag: string; card: string }
+  /** Any ending is right; the most clues the talk can give. */
+  solution: { maxClues: number }
+}
+
+/**
+ * Chapter 8.2: the Star Compass key, a cube net. Steps: 'pairs' (pair the three sets of opposite faces), 'views'
+ * (pick every cube picture this net can make), 'turn' (roll the cube with events `p.<id>.roll:up|down|left|right`
+ * until the target faces are on top and in front, then lock).
+ */
+export interface CubeKeyPuzzle extends PuzzleBase {
+  type: 'cube-key'
+  /** Rows of the net as seen from outside the cube; '' is no face. Face ids are the symbols' names. */
+  net: string[][]
+  views: { id: string; top: string; front: string; right: string }[]
+  /** The folded cube at the start of the 'turn' step: the face on each side. */
+  start: Record<CubeSide, string>
+  target: { top: string; front: string }
+  solution: { opposites: [string, string][]; views: string[] }
+}
+export type CubeSide = 'top' | 'bottom' | 'front' | 'back' | 'left' | 'right'
+
+/**
  * Chapter 7.1: what the player really saw in the sea. Steps: 'visit' (as in field-check: been snorkelling yet?), then
  * 'card' (three questions, at least one answer each; any honest answer is right). "We couldn't go" shows a reef
  * picture to record from instead.
@@ -480,6 +514,8 @@ export interface ReefSimPuzzle extends PuzzleBase {
 }
 
 export type Puzzle =
+  | NegotiationPuzzle
+  | CubeKeyPuzzle
   | ObservationPuzzle
   | ReefSimPuzzle
   | RecordAuthPuzzle
@@ -552,6 +588,12 @@ export interface Chapter {
    * from earlier chapters that this chapter's story uses (5: NAVIGATOR's facility list from Chapter 3).
    */
   start?: { items?: string[]; evidence?: string[] }
+  /**
+   * A choice from an earlier chapter, read from that chapter's save when this chapter's save is created: when
+   * `choice` (a JSON object) has `key` true, or no save exists and `fallback` is true, the save starts with `flag`
+   * (8: NOVA's "share automatically" switch from 3.2).
+   */
+  carry?: { from: string; choice: string; key: string; flag: string; fallback: boolean }[]
   /** The chapter opens with an incoming call from this caller; the story starts when the player answers. */
   opening: { caller: string; greeting: string }
   /**

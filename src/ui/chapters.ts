@@ -10,6 +10,7 @@ import ch04 from '../../content/ch04/chapter.json'
 import ch05 from '../../content/ch05/chapter.json'
 import ch06 from '../../content/ch06/chapter.json'
 import ch07 from '../../content/ch07/chapter.json'
+import ch08 from '../../content/ch08/chapter.json'
 import type { Chapter } from '../contracts/chapter'
 
 export const chapterContent: Record<string, Chapter> = {
@@ -20,6 +21,7 @@ export const chapterContent: Record<string, Chapter> = {
   'day-05': ch05 as unknown as Chapter,
   'day-06': ch06 as unknown as Chapter,
   'day-07': ch07 as unknown as Chapter,
+  'day-08': ch08 as unknown as Chapter,
 }
 
 export type CampaignChapter = (typeof campaign.chapters)[number]

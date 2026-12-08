@@ -56,6 +56,11 @@ export interface PuzzleView<T extends Puzzle = Puzzle> {
 }
 
 export interface PuzzleContext {
+  /**
+   * 8.1: the board. `learned`: clue cards found; `given`: what the player handed over; `answers`: question id →
+   * NAVIGATOR's answer, or null if not asked yet; `asking`: the Day 3 send queue is waiting for an answer.
+   */
+  talk?: { played: string[]; learned: { id: string; title: string; text: string }[]; given: string[]; answers: Record<string, string | null>; asking: boolean }
   /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */
   recap?: string
   /**
@@ -221,6 +226,10 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  * and checks it on submit.
  */
 export interface Drafts {
+  /** played: card ids in the order played (the engine sets this on card events). */
+  negotiation: { played: string[] }
+  /** pairs: opposite faces paired so far. pick: the face picked first for the next pair. views: cube picture ids chosen. cube: the face on each side (the engine turns it). */
+  'cube-key': { pairs: [string, string][]; pick: string | null; views: string[]; cube: Record<'top' | 'bottom' | 'front' | 'back' | 'left' | 'right', string> }
   /** visit: as in field-check. picks: question id → the option ids chosen. */
   observation: { visit: string | null; picks: Record<string, string[]> }
   /**

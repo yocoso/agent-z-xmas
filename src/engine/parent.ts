@@ -33,6 +33,10 @@ export function revealAnswer(ch: Chapter, id: string): string {
 
 function answerText(ch: Chapter, p: Puzzle): string {
   switch (p.type) {
+    case 'negotiation':
+      return 'Any ending is fine: play any cards, then End the talk. "Show me…" and the summary offer each give a clue.'
+    case 'cube-key':
+      return `Opposite faces: ${p.solution.opposites.map(([a, b]) => `${a}–${b}`).join(', ')}. Cubes that can be made: ${p.solution.views.map(v => v.toUpperCase()).join(' and ')}. Turn the cube until ${p.target.top} is on top and ${p.target.front} is at the front, then lock.`
     case 'observation':
       return 'Answer the visit question with any option that goes on, then pick at least one answer for each question. Any answers are right.'
     case 'reef-sim': {

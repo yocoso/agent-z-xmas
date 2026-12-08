@@ -15,7 +15,7 @@ import { useDialogueReview } from './dialogueReview'
 import './chapter.css'
 
 const assets = new Map(registry.assets.map(asset => [asset.id, asset]))
-const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../assets/ch04/*.webp', '../assets/ch05/*.webp', '../assets/ch06/*.webp', '../assets/ch07/*.webp', '../office-modern.webp'], {
+const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../assets/ch04/*.webp', '../assets/ch05/*.webp', '../assets/ch06/*.webp', '../assets/ch07/*.webp', '../assets/ch08/*.webp', '../office-modern.webp'], {
   eager: true, query: '?url', import: 'default',
 })
 
@@ -396,6 +396,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           !(puzzle.puzzle.type === 'signal-match' && puzzle.context.stage === 'selftest') &&
           !((puzzle.puzzle.type === 'field-check' || puzzle.puzzle.type === 'record-auth') && puzzle.context.stage === 'visit') &&
           !(puzzle.puzzle.type === 'observation' && puzzle.context.stage === 'visit') &&
+          !(puzzle.puzzle.type === 'negotiation' && puzzle.context.stage === 'talk') &&
           !(puzzle.puzzle.type === 'reef-sim' && (puzzle.context.stage === 'run' || puzzle.context.stage === 'ask')) &&
           <>
             {puzzle.submit.note && <p className="ch-submit-note" role="status" data-testid="submit-note">{puzzle.submit.note}</p>}

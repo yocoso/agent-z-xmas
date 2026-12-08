@@ -58,7 +58,20 @@ export function createSession(ch: Chapter, store: Store): Session {
     try { store.setItem(k, JSON.stringify(s)) } catch { /* storage full or blocked: keep playing in memory */ }
   }
 
-  let save = read(key) ?? start(ch)
+  // A new save: choices carried over from earlier chapters' saves (8: NOVA's Day 3 share switch)
+  const fresh = (): Save => {
+    const s = start(ch)
+    const flags = (ch.carry ?? []).filter(c => {
+      try {
+        const other = JSON.parse(store.getItem(`agent-z:${c.from}:save`) ?? 'null') as Save | null
+        const raw = other?.choices?.[c.choice]
+        if (raw === undefined) return c.fallback
+        return Boolean((JSON.parse(raw) as Record<string, unknown>)[c.key])
+      } catch { return c.fallback }
+    }).map(c => c.flag)
+    return flags.length ? { ...s, flags: [...s.flags, ...flags] } : s
+  }
+  let save = read(key) ?? fresh()
   write(key, save)
 
   const session: Session = {
@@ -78,7 +91,7 @@ export function createSession(ch: Chapter, store: Store): Session {
     },
     restart() {
       write(backupKey, save)
-      save = start(ch)
+      save = fresh()
       write(key, save)
       return buildView(ch, save)
     },
