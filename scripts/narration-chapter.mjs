@@ -16,7 +16,7 @@ const { positionals, values: voices } = parseArgs({
   options: Object.fromEntries(Object.keys(preset).map(role => [role, { type: 'string' }])),
 })
 const [chapterId = 'ch01'] = positionals
-if (positionals.length > 1 || !/^ch\d{2}$/.test(chapterId)) throw new Error('Pass a chapter ID such as ch02.')
+if (positionals.length > 1 || !/^ch\d{2}$/.test(chapterId)) throw new Error('Pass a chapter ID such as ch07.')
 const chapter = JSON.parse(readFileSync(new URL(`../content/${chapterId}/chapter.json`, import.meta.url), 'utf8'))
 const log = chapter.puzzles.find(puzzle => puzzle.type === 'sequence' && puzzle.id === '6.2')
 const authoredLines = [
