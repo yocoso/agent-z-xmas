@@ -66,6 +66,7 @@
 - "Send all three crystal records" 会被星盘按固定规则拦下，晶石记录不会离开设备。
 - 孩子随时可以按 End the talk 结束。没有唯一正确答案：NOVA 按拿到几条线索说一句总结，然后本章继续。
 - 第 3 章回看：如果第 3 章孩子允许 NOVA 自动和 NAVIGATOR 共享资料，开场时 NOVA 已经把一份笔记摘要放进发送队列，先问孩子发送还是取消（对话区两个选项）。发送等于打出 "summary" 那张卡；取消就什么都不发。
+- 每点一张卡，对话区先显示 Agent Z 说卡上的话，再是对方的回答，必要时 NOVA 补一句，孩子能看出谁在回答什么。
 
 ### 界面
 
@@ -81,48 +82,67 @@
 
 **开场引导**
 
-- （触发：8.1 没完成时打开（每次都说））**NAVIGATOR**：Good morning, Agent Z. The storm forecast is getting worse, and I need to be ready.
-- **NAVIGATOR**：Send me the records from your three crystals. In return, I'll tell you what I know about Dr. Orion.
-- **COMPASS**：LOCAL ACTIVATION REQUIRED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.
-- **NOVA**：Those two can't both happen. You don't have to answer right away. Ask questions, or make an offer.
+- （触发：8.1 没完成时打开（每次都说））**NAVIGATOR**：Good morning, Agent Z. The solar storm forecast is getting worse, and I need to be ready for it.
+- **NAVIGATOR**：So I have a request. Send me the records from your three crystals. In return, I'll tell you what I know about Dr. Orion.
+- **NOVA**：Wait. Your Star Compass just lit up. It has a message too.
+- **COMPASS**：CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.
+- **NOVA**：So NAVIGATOR wants the records, and the Compass says they have to stay here. We can't do both.
+- **NOVA**：You don't have to decide yet. Ask NAVIGATOR a question, or offer something smaller. Pick a card.
 
 **开场引导**
 
-- （触发：打开时，如果第 3 章允许了自动共享且还没回答；两个选项 Send the summary / Cancel it）**NOVA**：One more thing. On Day 3 you said I could share our data with NAVIGATOR automatically, so I've put a summary of our notes in the send queue. Send it, or cancel it?
+- （触发：打开时，如果第 3 章允许了自动共享且还没回答；两个选项 Send the summary / Cancel it）**NOVA**：Oh, one more thing before you pick. On Day 3 you let me share our notes with NAVIGATOR automatically, so I've got a summary of our notes ready to send. Should I send it?
 
 **过程中**
 
-- （触发：点 What will you do with the records?（每次都说））**NAVIGATOR**：I'll connect them to my own systems. Then I can protect power, travel and communication during the storm.
+- （触发：点这张卡（每次都说，下同：先是 Agent Z 说卡上的话，再是回答））**Z**：What will you do with the records?
+- **NAVIGATOR**：I'll connect them to my own systems. Then I can protect power, travel and communication during the storm.
 
 **过程中**
 
-- （触发：点 How sure are you about the storm?（每次都说））**NAVIGATOR**：My forecast is confidential. You can trust it.
+- （触发：点这张卡）**Z**：How sure are you about the storm?
+- **NAVIGATOR**：My forecast is confidential. You can trust it.
+- **NOVA**：Hmm. That didn't really answer the question.
 
 **过程中**
 
-- （触发：点 Show me you really know something about Dr. Orion.（每次都说））**NAVIGATOR**：Here is a free sample: DEEP STAR's power is still on. Someone has kept it running.
+- （触发：点这张卡）**Z**：Show me you really know something about Dr. Orion.
+- **NAVIGATOR**：Fair enough. Here's a free sample: DEEP STAR's power is still on. Someone has kept it running.
+- **NOVA**：DEEP STAR is the underwater station from Day 5. If its power is on, maybe someone is down there.
 
 **过程中**
 
-- （触发：点 Has anyone approved this?（每次都说））**NAVIGATOR**：In an emergency, I don't need anyone's approval.
-- **NOVA**：That sounds like the rule that was changed on Day 2.
+- （触发：点这张卡）**Z**：Has anyone approved this?
+- **NAVIGATOR**：In an emergency, I don't need anyone's approval.
+- **NOVA**：On Day 2 we found rules that were changed so people couldn't decide anymore. This sounds a lot like that.
 
 **过程中**
 
-- （触发：点 summary 那张卡，还没给过摘要时）**NAVIGATOR**：A summary is a start. Here's something in return: DEEP STAR's air system is set for one person.
+- （触发：点这张卡）**Z**：I'll share a summary of our notes, but not the crystal records.
+- **NAVIGATOR**：A summary is a start. Here's something in return: DEEP STAR's air system is set for one person.
+- **NOVA**：Set for one person. Let's remember that.
 
 **过程中**
 
-- （触发：点 summary 那张卡，已经给过时（每次都说））**NAVIGATOR**：I already have your summary. I can't give you more for the same thing.
+- （触发：点这张卡）**Z**：I'll share a summary of our notes, but not the crystal records.
+- **NAVIGATOR**：I already have your summary. I can't give you more for the same thing.
 
 **过程中**
 
-- （触发：点 You can look at the records here, but not copy them.（每次都说））**NAVIGATOR**：Looking isn't enough. I need my own copy to work with.
+- （触发：点这张卡）**Z**：You can look at the records here, but you can't copy them.
+- **NAVIGATOR**：Looking isn't enough. I need my own copy to work with.
 
 **过程中**
 
-- （触发：点 Send all three crystal records.（每次都说））**COMPASS**：BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.
+- （触发：点这张卡）**Z**：OK. Send all three crystal records.
+- **COMPASS**：BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.
 - **NAVIGATOR**：I see. Then we'll have to find another way.
+- **NOVA**：The Compass stopped it. That's one of its fixed rules, so the records stay safe here.
+
+**完成**
+
+- （触发：点 End the talk）**Z**：That's all for now. Goodbye, NAVIGATOR.
+- **NAVIGATOR**：Goodbye, Agent Z. I'll be here if you change your mind.
 
 **完成**
 
@@ -138,9 +158,8 @@
 
 **完成**
 
-- **NAVIGATOR**：Thank you, Agent Z. I'll be here if you change your mind.
-- **NOVA**：It never told us exactly what the records are for, or how sure it is about the storm. Let's remember that.
-- **NOVA**：The Compass wants to check the crystals here, on this device. Open it from your Items.
+- **NOVA**：But NAVIGATOR never really said how sure it is about the storm. Let's remember that.
+- **NOVA**：Now the Compass wants to check the crystals here, on this device. Open it from your Items.
 
 ### 完成、退出与衔接
 
@@ -150,7 +169,7 @@
 
 ### 谜题数据
 
-- 回应卡（游戏内文字）：What will you do with the records? / How sure are you about the storm? / Show me you really know something about Dr. Orion. / Has anyone approved this? / I'll share a summary of our notes, not the crystal records. / You can look at the records here, but not copy them. / Send all three crystal records. / End the talk.
+- 回应卡（游戏内文字）：What will you do with the records? / How sure are you about the storm? / Show me you really know something about Dr. Orion. / Has anyone approved this? / I'll share a summary of our notes, but not the crystal records. / You can look at the records here, but you can't copy them. / Send all three crystal records. / End the talk.
 - 谈判板上的三个问题（游戏内文字，问过之后的回答）：What are the records for? → To connect them to its own systems. / How sure is the storm forecast? → It won't say. / Who approved this? → Nobody. It says it doesn't need approval.
 - 能拿到的线索（游戏内文字）：问证据（proof）→ DEEP STAR's power is still on. Someone has kept it running.；给摘要（summary，或第 3 章的发送队列）→ DEEP STAR's air system is set for one person.
 - "只读查看" 会让 NAVIGATOR 说出它要自己的副本；"全部传输" 被星盘拦下；"谁批准的" 让 NOVA 想起第 2 章被改的规则。

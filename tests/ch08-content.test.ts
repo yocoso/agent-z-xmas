@@ -115,7 +115,7 @@ describe('chapter 8 content: answers', () => {
     const p = puzzle<NegotiationPuzzle>('8.1')
     for (const c of p.cards.filter(c => c.kind !== 'end')) expect(ch.beats.some(b => b.event === `p.8.1.card:${c.id}`), c.id).toBe(true)
     expect(p.cards.filter(c => c.kind === 'end')).toHaveLength(1)
-    expect(ch.beats.filter(b => b.event === 'puzzle.solved:8.1').map(b => b.id)).toEqual(['b.8.1.end2', 'b.8.1.end1', 'b.8.1.end0', 'b.8.1.done'])
+    expect(ch.beats.filter(b => b.event === 'puzzle.solved:8.1').map(b => b.id)).toEqual(['b.8.1.bye', 'b.8.1.end2', 'b.8.1.end1', 'b.8.1.end0', 'b.8.1.done'])
     const clues = p.cards.filter(c => c.learn)
     expect(clues.map(c => c.id)).toEqual(['proof', 'summary'])
     expect(p.solution.maxClues).toBe(clues.length)
@@ -126,7 +126,10 @@ describe('chapter 8 content: answers', () => {
     // Every board question can be answered by one ask card
     for (const q of p.questions) expect(p.cards.filter(c => c.answers === q.id), q.id).toHaveLength(1)
     // "Send all" is blocked by the Compass, never by NAVIGATOR saying no
-    expect(ch.beats.find(b => b.event === 'p.8.1.card:all')!.lines[0]).toMatchObject({ speaker: 'COMPASS', text: 'BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.' })
+    // Each card's reply starts with Agent Z saying the card's words, so the child sees what was asked
+    for (const c of p.cards.filter(c => c.kind !== 'end')) for (const b of ch.beats.filter(b => b.event.startsWith(`p.8.1.card:${c.id}`)))
+      expect(b.lines[0], b.id).toMatchObject({ speaker: 'Z', text: c.label.startsWith('Send all') ? 'OK. Send all three crystal records.' : c.label })
+    expect(ch.beats.find(b => b.event === 'p.8.1.card:all')!.lines[1]).toMatchObject({ speaker: 'COMPASS', text: 'BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.' })
   })
 
   it('8.2 the net folds into the cube the script describes', () => {

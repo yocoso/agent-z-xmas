@@ -143,14 +143,14 @@
     },
     {
      "id": "summary",
-     "label": "I'll share a summary of our notes, not the crystal records.",
+     "label": "I'll share a summary of our notes, but not the crystal records.",
      "kind": "offer",
      "learn": "ev.air",
      "give": "A summary of our notes"
     },
     {
      "id": "readonly",
-     "label": "You can look at the records here, but not copy them.",
+     "label": "You can look at the records here, but you can't copy them.",
      "kind": "offer",
      "note": "NAVIGATOR wants its own copy."
     },
@@ -473,22 +473,32 @@
     {
      "id": "l.8.1.open.8",
      "speaker": "NAVIGATOR",
-     "text": "Good morning, Agent Z. The storm forecast is getting worse, and I need to be ready."
+     "text": "Good morning, Agent Z. The solar storm forecast is getting worse, and I need to be ready for it."
     },
     {
      "id": "l.8.1.open.9",
      "speaker": "NAVIGATOR",
-     "text": "Send me the records from your three crystals. In return, I'll tell you what I know about Dr. Orion."
+     "text": "So I have a request. Send me the records from your three crystals. In return, I'll tell you what I know about Dr. Orion."
     },
     {
      "id": "l.8.1.open.10",
-     "speaker": "COMPASS",
-     "text": "LOCAL ACTIVATION REQUIRED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE."
+     "speaker": "NOVA",
+     "text": "Wait. Your Star Compass just lit up. It has a message too."
     },
     {
      "id": "l.8.1.open.11",
+     "speaker": "COMPASS",
+     "text": "CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE."
+    },
+    {
+     "id": "l.8.1.open.12",
      "speaker": "NOVA",
-     "text": "Those two can't both happen. You don't have to answer right away. Ask questions, or make an offer."
+     "text": "So NAVIGATOR wants the records, and the Compass says they have to stay here. We can't do both."
+    },
+    {
+     "id": "l.8.1.open.13",
+     "speaker": "NOVA",
+     "text": "You don't have to decide yet. Ask NAVIGATOR a question, or offer something smaller. Pick a card."
     }
    ]
   },
@@ -509,9 +519,9 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.queue.12",
+     "id": "l.8.1.queue.14",
      "speaker": "NOVA",
-     "text": "One more thing. On Day 3 you said I could share our data with NAVIGATOR automatically, so I've put a summary of our notes in the send queue. Send it, or cancel it?"
+     "text": "Oh, one more thing before you pick. On Day 3 you let me share our notes with NAVIGATOR automatically, so I've got a summary of our notes ready to send. Should I send it?"
     }
    ],
    "choices": [
@@ -531,9 +541,14 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.1.sent.13",
+     "id": "l.8.1.sent.15",
      "speaker": "NAVIGATOR",
      "text": "Summary received, thank you. Here's something in return: DEEP STAR's air system is set for one person."
+    },
+    {
+     "id": "l.8.1.sent.16",
+     "speaker": "NOVA",
+     "text": "Set for one person. Let's remember that."
     }
    ]
   },
@@ -543,9 +558,9 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.1.cancelled.14",
+     "id": "l.8.1.cancelled.17",
      "speaker": "NOVA",
-     "text": "Cancelled. Nothing was sent. From now on, I'll ask you first."
+     "text": "Cancelled. Nothing was sent. From now on, I'll ask you before I share anything."
     }
    ]
   },
@@ -556,7 +571,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.why.15",
+     "id": "l.8.1.why.18",
+     "speaker": "Z",
+     "text": "What will you do with the records?"
+    },
+    {
+     "id": "l.8.1.why.19",
      "speaker": "NAVIGATOR",
      "text": "I'll connect them to my own systems. Then I can protect power, travel and communication during the storm."
     }
@@ -569,9 +589,19 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.sure.16",
+     "id": "l.8.1.sure.20",
+     "speaker": "Z",
+     "text": "How sure are you about the storm?"
+    },
+    {
+     "id": "l.8.1.sure.21",
      "speaker": "NAVIGATOR",
      "text": "My forecast is confidential. You can trust it."
+    },
+    {
+     "id": "l.8.1.sure.22",
+     "speaker": "NOVA",
+     "text": "Hmm. That didn't really answer the question."
     }
    ]
   },
@@ -582,9 +612,19 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.proof.17",
+     "id": "l.8.1.proof.23",
+     "speaker": "Z",
+     "text": "Show me you really know something about Dr. Orion."
+    },
+    {
+     "id": "l.8.1.proof.24",
      "speaker": "NAVIGATOR",
-     "text": "Here is a free sample: DEEP STAR's power is still on. Someone has kept it running."
+     "text": "Fair enough. Here's a free sample: DEEP STAR's power is still on. Someone has kept it running."
+    },
+    {
+     "id": "l.8.1.proof.25",
+     "speaker": "NOVA",
+     "text": "DEEP STAR is the underwater station from Day 5. If its power is on, maybe someone is down there."
     }
    ]
   },
@@ -595,14 +635,19 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.approve.18",
+     "id": "l.8.1.approve.26",
+     "speaker": "Z",
+     "text": "Has anyone approved this?"
+    },
+    {
+     "id": "l.8.1.approve.27",
      "speaker": "NAVIGATOR",
      "text": "In an emergency, I don't need anyone's approval."
     },
     {
-     "id": "l.8.1.approve.19",
+     "id": "l.8.1.approve.28",
      "speaker": "NOVA",
-     "text": "That sounds like the rule that was changed on Day 2."
+     "text": "On Day 2 we found rules that were changed so people couldn't decide anymore. This sounds a lot like that."
     }
    ]
   },
@@ -613,9 +658,19 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.summary.20",
+     "id": "l.8.1.summary.29",
+     "speaker": "Z",
+     "text": "I'll share a summary of our notes, but not the crystal records."
+    },
+    {
+     "id": "l.8.1.summary.30",
      "speaker": "NAVIGATOR",
      "text": "A summary is a start. Here's something in return: DEEP STAR's air system is set for one person."
+    },
+    {
+     "id": "l.8.1.summary.31",
+     "speaker": "NOVA",
+     "text": "Set for one person. Let's remember that."
     }
    ]
   },
@@ -626,7 +681,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.summary.again.21",
+     "id": "l.8.1.summary.again.32",
+     "speaker": "Z",
+     "text": "I'll share a summary of our notes, but not the crystal records."
+    },
+    {
+     "id": "l.8.1.summary.again.33",
      "speaker": "NAVIGATOR",
      "text": "I already have your summary. I can't give you more for the same thing."
     }
@@ -639,7 +699,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.readonly.22",
+     "id": "l.8.1.readonly.34",
+     "speaker": "Z",
+     "text": "You can look at the records here, but you can't copy them."
+    },
+    {
+     "id": "l.8.1.readonly.35",
      "speaker": "NAVIGATOR",
      "text": "Looking isn't enough. I need my own copy to work with."
     }
@@ -652,14 +717,41 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.1.all.23",
+     "id": "l.8.1.all.36",
+     "speaker": "Z",
+     "text": "OK. Send all three crystal records."
+    },
+    {
+     "id": "l.8.1.all.37",
      "speaker": "COMPASS",
      "text": "BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE."
     },
     {
-     "id": "l.8.1.all.24",
+     "id": "l.8.1.all.38",
      "speaker": "NAVIGATOR",
      "text": "I see. Then we'll have to find another way."
+    },
+    {
+     "id": "l.8.1.all.39",
+     "speaker": "NOVA",
+     "text": "The Compass stopped it. That's one of its fixed rules, so the records stay safe here."
+    }
+   ]
+  },
+  {
+   "id": "b.8.1.bye",
+   "event": "puzzle.solved:8.1",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.8.1.bye.40",
+     "speaker": "Z",
+     "text": "That's all for now. Goodbye, NAVIGATOR."
+    },
+    {
+     "id": "l.8.1.bye.41",
+     "speaker": "NAVIGATOR",
+     "text": "Goodbye, Agent Z. I'll be here if you change your mind."
     }
    ]
   },
@@ -679,7 +771,7 @@
    },
    "lines": [
     {
-     "id": "l.8.1.end2.25",
+     "id": "l.8.1.end2.42",
      "speaker": "NOVA",
      "text": "We found out two things about DEEP STAR, and the crystal records stayed here."
     }
@@ -715,7 +807,7 @@
    },
    "lines": [
     {
-     "id": "l.8.1.end1.26",
+     "id": "l.8.1.end1.43",
      "speaker": "NOVA",
      "text": "We found out one thing about DEEP STAR, and the crystal records stayed here."
     }
@@ -737,7 +829,7 @@
    },
    "lines": [
     {
-     "id": "l.8.1.end0.27",
+     "id": "l.8.1.end0.44",
      "speaker": "NOVA",
      "text": "We didn't find out much, but the crystal records stayed here."
     }
@@ -749,19 +841,14 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.1.done.28",
-     "speaker": "NAVIGATOR",
-     "text": "Thank you, Agent Z. I'll be here if you change your mind."
+     "id": "l.8.1.done.45",
+     "speaker": "NOVA",
+     "text": "But NAVIGATOR never really said how sure it is about the storm. Let's remember that."
     },
     {
-     "id": "l.8.1.done.29",
+     "id": "l.8.1.done.46",
      "speaker": "NOVA",
-     "text": "It never told us exactly what the records are for, or how sure it is about the storm. Let's remember that."
-    },
-    {
-     "id": "l.8.1.done.30",
-     "speaker": "NOVA",
-     "text": "The Compass wants to check the crystals here, on this device. Open it from your Items."
+     "text": "Now the Compass wants to check the crystals here, on this device. Open it from your Items."
     }
    ]
   },
@@ -774,17 +861,17 @@
    },
    "lines": [
     {
-     "id": "l.8.2.open.31",
+     "id": "l.8.2.open.47",
      "speaker": "COMPASS",
      "text": "LOCAL HARDWARE AUTHENTICATION. FOLD THE KEY."
     },
     {
-     "id": "l.8.2.open.32",
+     "id": "l.8.2.open.48",
      "speaker": "NOVA",
      "text": "It's a cube, opened out flat. Six faces, six symbols. Three of them are our crystals."
     },
     {
-     "id": "l.8.2.open.33",
+     "id": "l.8.2.open.49",
      "speaker": "NOVA",
      "text": "First: when it's folded, which faces are opposite each other? Pair them up."
     }
@@ -798,7 +885,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.pairs.34",
+     "id": "l.8.2.pairs.50",
      "speaker": "NOVA",
      "text": "Not quite. One of your pairs touches when the cube is folded. Look again."
     }
@@ -810,12 +897,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.paired.35",
+     "id": "l.8.2.paired.51",
      "speaker": "COMPASS",
      "text": "OPPOSITE FACES CONFIRMED."
     },
     {
-     "id": "l.8.2.paired.36",
+     "id": "l.8.2.paired.52",
      "speaker": "NOVA",
      "text": "Which of these cubes could be made from this key? Pick all that can."
     }
@@ -837,7 +924,7 @@
    },
    "lines": [
     {
-     "id": "l.8.2.open.views.37",
+     "id": "l.8.2.open.views.53",
      "speaker": "NOVA",
      "text": "Which of these cubes could be made from this key? Pick all that can."
     }
@@ -851,7 +938,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.invalid.38",
+     "id": "l.8.2.invalid.54",
      "speaker": "NOVA",
      "text": "One of your picks shows two faces that are opposite. They can never be seen at the same time."
     }
@@ -864,7 +951,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.missing.39",
+     "id": "l.8.2.missing.55",
      "speaker": "NOVA",
      "text": "There's another one that works. Look again."
     }
@@ -876,12 +963,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.viewed.40",
+     "id": "l.8.2.viewed.56",
      "speaker": "COMPASS",
      "text": "VIEWS CONFIRMED."
     },
     {
-     "id": "l.8.2.viewed.41",
+     "id": "l.8.2.viewed.57",
      "speaker": "NOVA",
      "text": "Now turn the key so EARTH is on top and TIME is at the front."
     }
@@ -896,7 +983,7 @@
    },
    "lines": [
     {
-     "id": "l.8.2.open.turn.42",
+     "id": "l.8.2.open.turn.58",
      "speaker": "NOVA",
      "text": "Now turn the key so EARTH is on top and TIME is at the front."
     }
@@ -910,7 +997,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.orientation.43",
+     "id": "l.8.2.orientation.59",
      "speaker": "COMPASS",
      "text": "ORIENTATION INCORRECT. CHECK THE TOP AND THE FRONT."
     }
@@ -922,22 +1009,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.done.44",
+     "id": "l.8.2.done.60",
      "speaker": "COMPASS",
      "text": "KEY ACCEPTED. LOCAL HARDWARE AUTHENTICATION COMPLETE."
     },
     {
-     "id": "l.8.2.done.45",
+     "id": "l.8.2.done.61",
      "speaker": "COMPASS",
      "text": "CRYSTALS READY FOR ASSEMBLY."
     },
     {
-     "id": "l.8.2.done.46",
+     "id": "l.8.2.done.62",
      "speaker": "NOVA",
      "text": "I've saved a picture of the key in your journal. We might need it again."
     },
     {
-     "id": "l.8.2.done.47",
+     "id": "l.8.2.done.63",
      "speaker": "NOVA",
      "text": "Tomorrow, we put the three crystals together."
     }
@@ -949,7 +1036,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.8.revisit.48",
+     "id": "l.8.revisit.64",
      "speaker": "NOVA",
      "text": "We already solved this one. Here's what we found."
     }

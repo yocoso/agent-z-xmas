@@ -31,6 +31,8 @@ function play(flags: string[] = []) {
     },
     toLast() { while (g.v.dialogue.canForward) g.do({ type: 'dialogueForward' }); return g },
     line: () => g.v.dialogue.current?.text,
+    /** One line on: a card shows Agent Z's words first, then the reply. */
+    fwd() { g.do({ type: 'dialogueForward' }); return g },
     card: (id: string) => g.do({ type: 'event', name: `p.8.1.card:${id}` }),
     draft: (puzzleId: string, draft: unknown) => g.do({ type: 'draft', puzzleId, draft }),
     submit: (puzzleId: string) => g.do({ type: 'submit', puzzleId }),
@@ -53,7 +55,7 @@ describe('chapter 8 engine', () => {
 
   it('asks about the Day 3 send queue when sharing was allowed; sending counts as the summary offer', () => {
     const g = toTalk(['carry:share'])
-    expect(g.line()).toBe('Good morning, Agent Z. The storm forecast is getting worse, and I need to be ready.')
+    expect(g.line()).toBe('Good morning, Agent Z. The solar storm forecast is getting worse, and I need to be ready for it.')
     g.listen()
     expect(g.v.dialogue.choices.map(c => c.id)).toEqual(['send', 'cancel'])
     expect(g.talk().asking).toBe(true)
@@ -63,7 +65,8 @@ describe('chapter 8 engine', () => {
     expect(g.talk().learned.map(l => l.id)).toEqual(['ev.air'])
     // Offering the summary again gets no second clue
     g.listen().card('summary')
-    expect(g.line()).toBe("I already have your summary. I can't give you more for the same thing.")
+    expect(g.line()).toBe("I'll share a summary of our notes, but not the crystal records.")
+    expect(g.fwd().line()).toBe("I already have your summary. I can't give you more for the same thing.")
     expect(g.s.evidence.filter(e => e === 'ev.air')).toHaveLength(1)
     // Reopening does not ask again
     g.listen().do({ type: 'back' }).listen().do({ type: 'tapHotspot', id: 'tv' }).listen()
@@ -73,7 +76,7 @@ describe('chapter 8 engine', () => {
   it('does not ask when sharing was off; cancelling sends nothing', () => {
     expect(toTalk().listen().v.dialogue.choices).toEqual([])
     const g = toTalk(['carry:share']).listen().do({ type: 'choose', optionId: 'cancel' })
-    expect(g.line()).toBe("Cancelled. Nothing was sent. From now on, I'll ask you first.")
+    expect(g.line()).toBe("Cancelled. Nothing was sent. From now on, I'll ask you before I share anything.")
     expect(g.talk()).toMatchObject({ given: [], learned: [] })
   })
 
@@ -82,24 +85,27 @@ describe('chapter 8 engine', () => {
     expect(g.v.puzzle?.context.stage).toBe('talk')
     expect(g.talk().answers).toEqual({ why: null, sure: null, approve: null })
     g.card('why')
-    expect(g.line()).toMatch(/^I'll connect them to my own systems/)
+    expect(g.line()).toBe('What will you do with the records?')
+    expect(g.fwd().line()).toMatch(/^I'll connect them to my own systems/)
     g.listen().card('sure').listen().card('approve')
-    expect(g.line()).toBe("In an emergency, I don't need anyone's approval.")
+    expect(g.fwd().line()).toBe("In an emergency, I don't need anyone's approval.")
     g.listen()
     expect(g.talk().answers).toEqual({ why: 'To connect them to its own systems.', sure: "It won't say.", approve: "Nobody. It says it doesn't need approval." })
     g.card('all')
-    expect(g.line()).toBe('BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.')
+    expect(g.fwd().line()).toBe('BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.')
     g.listen().card('readonly')
-    expect(g.line()).toBe("Looking isn't enough. I need my own copy to work with.")
+    expect(g.fwd().line()).toBe("Looking isn't enough. I need my own copy to work with.")
     g.listen().card('proof')
     expect(g.talk().learned.map(l => l.title)).toEqual(['DEEP STAR power'])
     // The same card again: the same answer, no second clue
     g.listen().card('proof')
-    expect(g.line()).toMatch(/^Here is a free sample/)
+    expect(g.fwd().line()).toMatch(/^Fair enough\. Here's a free sample/)
     g.listen().card('summary').listen()
     expect(g.talk().learned.map(l => l.id)).toEqual(['ev.power', 'ev.air'])
     g.card('end')
-    expect(g.line()).toBe('We found out two things about DEEP STAR, and the crystal records stayed here.')
+    expect(g.line()).toBe("That's all for now. Goodbye, NAVIGATOR.")
+    expect(g.fwd().line()).toBe("Goodbye, Agent Z. I'll be here if you change your mind.")
+    expect(g.fwd().line()).toBe('We found out two things about DEEP STAR, and the crystal records stayed here.')
     expect(g.s.solved).toContain('8.1')
     // Held on the board until NOVA's last line, then Continue shows the request card and goes back to the cabin
     expect(g.v.puzzle?.context.stage).toBe('done')
@@ -112,10 +118,10 @@ describe('chapter 8 engine', () => {
   })
 
   it('ends with fewer clues as well: there is no wrong ending', () => {
-    const g = toTalk().listen().card('end')
+    const g = toTalk().listen().card('end').fwd().fwd()
     expect(g.line()).toBe("We didn't find out much, but the crystal records stayed here.")
     expect(g.s.solved).toContain('8.1')
-    const h = toTalk().listen().card('proof').listen().card('end')
+    const h = toTalk().listen().card('proof').listen().card('end').fwd().fwd()
     expect(h.line()).toBe('We found out one thing about DEEP STAR, and the crystal records stayed here.')
   })
 

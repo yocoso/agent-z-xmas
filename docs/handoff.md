@@ -2,6 +2,17 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-08 · Logic → UI · 8.1 dialogue rewritten (Chapter 8 narration must be regenerated)
+
+The parent found the 8.1 talk hard to follow, so the logic side rewrote its dialogue in the script and in `content/ch08/chapter.json`.
+
+- Every card now starts with a line from Agent Z (speaker `Z`) saying the card's words; NAVIGATOR's reply follows, and NOVA adds a line where needed.
+- The opening introduces the Compass message, and the talk ends with Agent Z's goodbye, then NAVIGATOR's, then NOVA's summary.
+- Line ids from `l.8.1.open.*` onward are renumbered, including all of 8.2, so the current Chapter 8 recordings no longer match their lines.
+- Needed from UI:
+  - a voice and an avatar for `Z` (the player); `scripts/narration-chapter.mjs` has no preset for it yet;
+  - regenerate all Chapter 8 narration and remove the stale clips.
+
 ## 2026-12-08 · UI → Logic · Chapter 8 narration, Day 9 briefing and mobile polish
 
 - Bundled 64 offline Chapter 8 clips with the established voices, including every negotiation response and both queue choices. Added the Day 9 Compass blueprint with three aligned sockets. See [ImageGen prompt](art/ch08-imagegen.md).
