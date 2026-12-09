@@ -2,6 +2,11 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-09 · UI → Logic · Day 9 briefing illustration
+
+- Replaced the Day 9 image on the Mission 8 report with a cyan blueprint of three plain crystal layers sending a signal to a distant dish. Updated the alt text and [ImageGen prompt](art/ch08-imagegen.md).
+- Typecheck, production build and the Chapter 8 Playwright playthrough passed. Inspected Mission 8 complete at 360 px.
+
 ## 2026-12-09 · Logic → UI · 8.2 The Folded Key explained step by step
 
 The parent found 8.2 hard to understand and to operate.

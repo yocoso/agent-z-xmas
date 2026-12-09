@@ -15,7 +15,7 @@ const blueprints: Record<string, { src: string; alt: string }> = {
   'day-06': { src: theatreBlueprint, alt: 'Blueprint of the Teatro Ángela Peralta façade' },
   'day-07': { src: bayBlueprint, alt: 'Blueprint of Puerto Vallarta Bay' },
   'day-08': { src: dayEightBlueprint, alt: 'Blueprint of a cruise ship at sea' },
-  'day-09': { src: dayNineBlueprint, alt: 'Blueprint of the Star Compass with three sockets' },
+  'day-09': { src: dayNineBlueprint, alt: 'Blueprint of three crystal layers sending a signal' },
 }
 
 export function BriefingArt({ chapterId }: { chapterId: string }) {
