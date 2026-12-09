@@ -86,8 +86,8 @@ export const decodePair = (matrix: string[][], pair: string) => matrix[Number(pa
 export const sameCell = (a: [number, number] | undefined, b: [number, number]) => Boolean(a) && a![0] === b[0] && a![1] === b[1]
 
 /**
- * 8.1: how far the cards are shown. 'ask': only the questions; 'offer': every question has been asked, so the offers
- * appear; 'end': an offer has been made too, so the board and the end card appear. Each step keeps the earlier cards.
+ * 8.1: the step of the talk. 'ask': questions still to ask; 'offer': every question asked, an offer to choose and confirm;
+ * 'end': an offer made (or the Day 3 summary sent), so the talk can end.
  */
 export function talkStep(p: NegotiationPuzzle, played: string[]): 'ask' | 'offer' | 'end' {
   if (!p.cards.filter(c => c.kind === 'ask').every(c => played.includes(c.id))) return 'ask'
@@ -175,7 +175,7 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
       return stage === 'label' && Object.values(d.labels).every(Boolean)
     }
     // 8.1 moves on through card events only
-    case 'negotiation': return false
+    case 'negotiation': return stage === 'offer' && p.cards.some(c => c.kind === 'offer' && c.id === (draft as Drafts['negotiation']).pick)
     case 'cube-key': {
       const d = draft as Drafts['cube-key']
       if (stage === 'pairs') return d.pairs.length === p.solution.opposites.length

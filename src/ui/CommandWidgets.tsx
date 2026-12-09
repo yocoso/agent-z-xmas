@@ -8,37 +8,70 @@ import { Avatar } from './Avatar'
 
 type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] }
 
-export function Negotiation({ view, onEvent }: Base) {
+export function Negotiation({ view, onDraft, onEvent }: Base) {
   const puzzle = view.puzzle as PublicPuzzle<NegotiationPuzzle>
   const talk = view.context.talk!
+  const draft = view.draft as Drafts['negotiation']
   const done = view.context.stage === 'done'
-  const group = (kind: 'ask' | 'offer' | 'end', title: string) => <section className={`ch-talk-group ch-talk-${kind}`}>
-    <h3>{title}</h3>
-    <div className="ch-talk-cards">
-      {puzzle.cards.filter(c => c.kind === kind).map(c => <button key={c.id} type="button" className="ch-talk-card" data-testid={`card-${c.id}`}
-        disabled={done || talk.asking} aria-pressed={talk.played.includes(c.id)} onClick={() => onEvent(`p.${puzzle.id}.card:${c.id}`)}>{c.label}</button>)}
-    </div>
-  </section>
-  const notes = puzzle.cards.filter(c => c.note && talk.played.includes(c.id)).map(c => c.note!)
   if (talk.briefing) return null
-  return <div className="ch-stack ch-talk">
-    <article className="ch-talk-offer" aria-label="NAVIGATOR's offer">
-      <h3><Avatar speaker="NAVIGATOR" /> NAVIGATOR's offer</h3>
-      <p><b>Wants:</b> {puzzle.offer.wants}</p>
-      <p><b>Gives:</b> {puzzle.offer.gives}</p>
-    </article>
+  const cards = (kind: 'ask' | 'offer' | 'end') => puzzle.cards.filter(c => c.kind === kind)
+  const notes = puzzle.cards.filter(c => c.note && talk.played.includes(c.id)).map(c => c.note!)
+  const offer = <article className="ch-talk-offer" aria-label="NAVIGATOR's offer">
+    <h3><Avatar speaker="NAVIGATOR" /> NAVIGATOR's offer</h3>
+    <p><b>Wants:</b> {puzzle.offer.wants}</p>
+    <p><b>Gives:</b> {puzzle.offer.gives}</p>
+  </article>
+
+  // Step 1: the questions
+  if (talk.step === 'ask') return <div className="ch-stack ch-talk">
+    {offer}
     {talk.asking && <p className="ch-ev-help">Answer NOVA's question first.</p>}
-    {group('ask', 'Ask')}
-    {talk.step !== 'ask' && group('offer', 'Offer')}
-    {talk.step === 'end' && group('end', 'Finish')}
-    {talk.step === 'end' && <section className="ch-talk-board" aria-label="Talk board" data-testid="talk-board">
+    <section className="ch-talk-group ch-talk-ask">
+      <h3>Ask</h3>
+      <div className="ch-talk-cards">
+        {cards('ask').map(c => <button key={c.id} type="button" className="ch-talk-card" data-testid={`card-${c.id}`}
+          disabled={talk.asking} aria-pressed={talk.played.includes(c.id)} onClick={() => onEvent(`p.${puzzle.id}.card:${c.id}`)}>{c.label}</button>)}
+      </div>
+    </section>
+  </div>
+
+  // Step 2: what NAVIGATOR said, then pick one offer (Confirm is the bottom button)
+  if (talk.step === 'offer') return <div className="ch-stack ch-talk">
+    {offer}
+    <section className="ch-talk-board" aria-label="What NAVIGATOR told us" data-testid="ask-summary">
+      <div><h3>What NAVIGATOR told us</h3>
+        <ul>{cards('ask').map(c => {
+          const answer = c.answers ? talk.answers[c.answers] : talk.learned.find(l => l.id === c.learn)?.text
+          return <li key={c.id}><b>{c.label}</b><br />{answer ?? <span className="ch-talk-none">No answer</span>}</li>
+        })}</ul></div>
+    </section>
+    <section className="ch-talk-group ch-talk-offer-pick">
+      <h3>Offer</h3>
+      <p className="ch-ev-help">Pick one, then press Confirm offer. You can only offer once.</p>
+      <div className="ch-talk-cards">
+        {cards('offer').map(c => <button key={c.id} type="button" className="ch-talk-card" data-testid={`card-${c.id}`}
+          aria-pressed={draft.pick === c.id} onClick={() => onDraft({ ...draft, pick: c.id })}>{c.label}</button>)}
+      </div>
+    </section>
+  </div>
+
+  // Step 3: the board and the end card
+  return <div className="ch-stack ch-talk">
+    <section className="ch-talk-board" aria-label="Talk board" data-testid="talk-board">
       <div><h3>What we learned</h3>
         {talk.learned.length || notes.length ? <ul>{talk.learned.map(l => <li key={l.id}><b>{l.title}:</b> {l.text}</li>)}{notes.map(n => <li key={n}>{n}</li>)}</ul> : <p className="ch-talk-none">Nothing yet.</p>}</div>
       <div><h3>What we gave</h3>
         {talk.given.length ? <ul>{talk.given.map(g => <li key={g}>{g}</li>)}</ul> : <p className="ch-talk-none">Nothing.</p>}</div>
       <div><h3>Questions</h3>
         <ul>{puzzle.questions.map(q => <li key={q.id}><b>{q.label}</b><br />{talk.answers[q.id] ?? <span className="ch-talk-none">Not asked yet</span>}</li>)}</ul></div>
-    </section>}
+    </section>
+    <section className="ch-talk-group ch-talk-end">
+      <h3>Finish</h3>
+      <div className="ch-talk-cards">
+        {cards('end').map(c => <button key={c.id} type="button" className="ch-talk-card" data-testid={`card-${c.id}`}
+          disabled={done} onClick={() => onEvent(`p.${puzzle.id}.card:${c.id}`)}>{c.label}</button>)}
+      </div>
+    </section>
   </div>
 }
 

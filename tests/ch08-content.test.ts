@@ -119,8 +119,10 @@ describe('chapter 8 content: answers', () => {
     const clues = p.cards.filter(c => c.learn)
     expect(clues.map(c => c.id)).toEqual(['proof', 'summary'])
     expect(p.solution.maxClues).toBe(clues.length)
-    // An offer made twice has its own reply; the queue's "send" is the summary offer
-    for (const c of p.cards.filter(c => c.give)) expect(ch.beats.some(b => b.event === `p.8.1.card:${c.id}-again`), c.id).toBe(true)
+    // NOVA says what comes next after the questions (two versions: summary already sent or not) and after the offer;
+    // the queue's "send" is the summary offer
+    expect(ch.beats.filter(b => b.event === 'p.8.1.asked').map(b => b.id)).toEqual(['b.8.1.asked', 'b.8.1.asked.sent'])
+    expect(ch.beats.filter(b => b.event === 'p.8.1.offered').map(b => b.id)).toEqual(['b.8.1.offered'])
     expect(p.queue).toEqual({ flag: 'carry:share', card: 'summary' })
     expect(ch.carry).toEqual([{ from: 'ch03', choice: '3.2:settings', key: 'share', flag: 'carry:share', fallback: true }])
     // Every board question can be answered by one ask card

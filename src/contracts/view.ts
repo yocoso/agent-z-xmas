@@ -58,9 +58,10 @@ export interface PuzzleView<T extends Puzzle = Puzzle> {
 export interface PuzzleContext {
   /**
    * 8.1: the board. `learned`: clue cards found; `given`: what the player handed over; `answers`: question id →
-   * NAVIGATOR's answer, or null if not asked yet; `asking`: the Day 3 send queue is waiting for an answer. `briefing`: the opening lines are still playing and no card has been played yet; the cards stay hidden until NOVA's last opening line. `step`: which card groups
-   * to show: 'ask' only the questions (with NAVIGATOR's offer); 'offer' adds the offers once every question is asked; 'end' adds
-   * the board and the end card once an offer is made.
+   * NAVIGATOR's answer, or null if not asked yet; `asking`: the Day 3 send queue is waiting for an answer. `briefing`: the opening lines are still playing and no card has been played yet; the cards stay hidden until NOVA's last opening line. `step`: what to show.
+   * 'ask': NAVIGATOR's offer and the question cards. 'offer' (every question asked; puzzle stage 'offer'): a summary of the
+   * answers instead of the question cards, and the offer cards to pick one (draft `pick`) and Confirm with the submit button.
+   * 'end' (an offer made): the board and the end card.
    */
   talk?: { played: string[]; learned: { id: string; title: string; text: string }[]; given: string[]; answers: Record<string, string | null>; asking: boolean; briefing: boolean; step: 'ask' | 'offer' | 'end' }
   /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */
@@ -229,7 +230,8 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  */
 export interface Drafts {
   /** played: card ids in the order played (the engine sets this on card events). */
-  negotiation: { played: string[] }
+  /** 8.1: cards played so far; `pick`: the offer chosen in step 'offer', sent with the Confirm button. */
+  negotiation: { played: string[]; pick?: string | null }
   /** pairs: opposite faces paired so far. pick: the face picked first for the next pair. views: cube picture ids chosen. cube: the face on each side (the engine turns it). */
   'cube-key': { pairs: [string, string][]; pick: string | null; views: string[]; cube: Record<'top' | 'bottom' | 'front' | 'back' | 'left' | 'right', string> }
   /** visit: as in field-check. picks: question id → the option ids chosen. */

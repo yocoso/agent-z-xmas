@@ -2,18 +2,18 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
-## 2026-12-08 · Logic → UI · 8.1 cards appear in three steps
+## 2026-12-08 · Logic → UI · 8.1 in three steps, with Confirm offer
 
-The parent asked for the 8.1 cards to come in order: questions first, then offers, then the board and the end card.
+The parent asked for the 8.1 talk to go in order: questions, then a summary of the answers and one offer to confirm, then the board and the end card.
 
 - New `context.talk.step`:
-  - `ask`: NAVIGATOR's offer card and the Ask group only.
-  - `offer`: every question has been asked, so the Offer group appears.
-  - `end`: an offer has been made too (the Day 3 queue's "send" counts), so the talk board and the Finish group appear.
-- The engine ignores offer and end cards played before their step.
+  - `ask`: NAVIGATOR's offer card and the four question cards.
+  - `offer` (every question asked; puzzle stage `offer`): the question cards are replaced by a summary of NAVIGATOR's answers (`ask-summary`). The player picks one offer card (draft `pick`) and presses the bottom button, **Confirm offer**. Only one offer can be made.
+  - `end` (an offer confirmed, or the Day 3 summary sent from the queue): the talk board and the end card.
+- The engine ignores cards that belong to another step.
+- New NOVA lines after the fourth question (two versions) and after the offer. The no-clue ending and the "summary again" reply are removed, because neither can happen now.
 - `Negotiation` in `src/ui/CommandWidgets.tsx` already follows `step`. Please keep this when you next change the widget.
-- Because all four questions come first, the "Show me…" clue is always found. The no-clue ending ("We didn't find out much…") is removed.
-- Narration: NOVA's last opening line changed (`l.8.1.open.13`: "You don't have to decide yet. Ask NAVIGATOR your questions first. Pick a card."). Line ids after `b.8.1.end1` shift down by one, so regenerate Chapter 8 narration from the current data.
+- Narration: NOVA's last opening line, the hints, three new lines and the removed lines change Chapter 8's line ids. Regenerate Chapter 8 narration from the current data.
 
 ## 2026-12-08 · Logic → UI · 8.1 cards wait for the opening
 

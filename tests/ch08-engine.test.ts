@@ -36,6 +36,8 @@ function play(flags: string[] = []) {
     card: (id: string) => g.do({ type: 'event', name: `p.8.1.card:${id}` }),
     /** The four questions, each listened to the end (offers appear only after them). */
     asks() { for (const id of ['why', 'sure', 'proof', 'approve']) g.card(id).listen(); return g },
+    /** Step 2: pick an offer and press Confirm offer. */
+    offer(id: string) { return g.draft('8.1', { ...(g.v.puzzle!.draft as Drafts['negotiation']), pick: id }).submit('8.1') },
     draft: (puzzleId: string, draft: unknown) => g.do({ type: 'draft', puzzleId, draft }),
     submit: (puzzleId: string) => g.do({ type: 'submit', puzzleId }),
     talk: () => g.v.puzzle!.context.talk!,
@@ -65,14 +67,15 @@ describe('chapter 8 engine', () => {
     expect(g.line()).toMatch(/^Summary received, thank you/)
     expect(g.talk()).toMatchObject({ asking: false, given: ['A summary of our notes'] })
     expect(g.talk().learned.map(l => l.id)).toEqual(['ev.air'])
-    // Offering the summary again gets no second clue (after the questions: offers come second)
+    // The summary counts as the offer: after the questions the talk goes straight to the board and the end card
     expect(g.listen().talk().step).toBe('ask')
-    g.asks()
+    g.card('why').listen().card('sure').listen().card('proof').listen().card('approve').toLast()
+    expect(g.line()).toBe("That's all four questions. We already sent the summary, so you can end the talk when you're ready.")
     expect(g.talk().step).toBe('end')
-    g.card('summary')
-    expect(g.line()).toBe("I'll share a summary of our notes, but not the crystal records.")
-    expect(g.fwd().line()).toBe("I already have your summary. I can't give you more for the same thing.")
-    expect(g.s.evidence.filter(e => e === 'ev.air')).toHaveLength(1)
+    expect(g.v.puzzle?.context.stage).toBe('talk')
+    // Offer cards are not shown any more, so they do nothing
+    const before = g.s
+    expect(g.card('summary').s).toBe(before)
     // Reopening does not ask again
     g.listen().do({ type: 'back' }).listen().do({ type: 'tapHotspot', id: 'tv' }).listen()
     expect(g.v.dialogue.choices).toEqual([])
@@ -103,6 +106,9 @@ describe('chapter 8 engine', () => {
     g.card('why')
     expect(g.line()).toBe('What will you do with the records?')
     expect(g.fwd().line()).toMatch(/^I'll connect them to my own systems/)
+    // A question can be asked again: the same answer
+    g.listen().card('why')
+    expect(g.fwd().line()).toMatch(/^I'll connect them to my own systems/)
     // Offers and the end card are not shown yet, so they do nothing
     const before = g.listen().s
     expect(g.card('all').card('end').s).toBe(before)
@@ -114,17 +120,27 @@ describe('chapter 8 engine', () => {
     g.card('proof')
     expect(g.talk().learned.map(l => l.title)).toEqual(['DEEP STAR power'])
     expect(g.talk().step).toBe('offer')
-    // The same card again: the same answer, no second clue
-    g.listen().card('proof')
-    expect(g.fwd().line()).toMatch(/^Fair enough\. Here's a free sample/)
-    expect(g.listen().card('end').s.solved).not.toContain('8.1')
-    g.card('all')
-    expect(g.fwd().line()).toBe('BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.')
+    g.toLast()
+    expect(g.line()).toBe("That's all four questions. Look at what NAVIGATOR told us, then pick one thing to offer and press Confirm.")
+    // Step 2: questions are put away; an offer is picked, then confirmed with the bottom button
+    const asked = g.s
+    expect(g.card('why').card('end').s).toBe(asked)
+    expect(g.v.puzzle?.context.stage).toBe('offer')
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Confirm offer', enabled: false, note: 'Pick one offer first.' })
+    g.draft('8.1', { ...(g.v.puzzle!.draft as Drafts['negotiation']), pick: 'all' })
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Confirm offer', enabled: true })
+    g.offer('summary')
+    expect(g.line()).toBe("I'll share a summary of our notes, but not the crystal records.")
+    expect(g.fwd().line()).toBe("A summary is a start. Here's something in return: DEEP STAR's air system is set for one person.")
+    g.toLast()
+    expect(g.line()).toBe("That was our offer. Check the board, then end the talk when you're ready.")
     expect(g.talk().step).toBe('end')
-    g.listen().card('readonly')
-    expect(g.fwd().line()).toBe("Looking isn't enough. I need my own copy to work with.")
-    g.listen().card('summary').listen()
+    expect(g.v.puzzle?.context.stage).toBe('talk')
     expect(g.talk().learned.map(l => l.id)).toEqual(['ev.power', 'ev.air'])
+    expect(g.talk().given).toEqual(['A summary of our notes'])
+    // Only one offer
+    const offered = g.s
+    expect(g.card('readonly').s).toBe(offered)
     g.card('end')
     expect(g.line()).toBe("That's all for now. Goodbye, NAVIGATOR.")
     expect(g.fwd().line()).toBe("Goodbye, Agent Z. I'll be here if you change your mind.")
@@ -141,13 +157,18 @@ describe('chapter 8 engine', () => {
   })
 
   it('ends with fewer clues as well: there is no wrong ending', () => {
-    const h = toTalk().listen().asks().card('readonly').listen().card('end').fwd().fwd()
+    const h = toTalk().listen().asks().offer('readonly').listen().card('end').fwd().fwd()
     expect(h.line()).toBe('We found out one thing about DEEP STAR, and the crystal records stayed here.')
     expect(h.s.solved).toContain('8.1')
+    // Sending everything is blocked by the Compass; the talk still goes on to the end card
+    const b = toTalk().listen().asks().offer('all')
+    expect(b.fwd().line()).toBe('BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.')
+    expect(b.listen().talk().step).toBe('end')
+    expect(b.talk().given).toEqual([])
   })
 
   it('folds the key: pairs, possible cubes, then turning to EARTH on top and TIME in front', () => {
-    const g = toTalk().listen().asks().card('readonly').listen().card('end').toLast().submit('8.1').do({ type: 'acknowledgeRewards' }).listen()
+    const g = toTalk().listen().asks().offer('readonly').listen().card('end').toLast().submit('8.1').do({ type: 'acknowledgeRewards' }).listen()
     g.do({ type: 'useItem', id: 'compass' })
     expect(g.line()).toBe('LOCAL HARDWARE AUTHENTICATION. FOLD THE KEY.')
     expect(g.v.puzzle?.context.stage).toBe('pairs')

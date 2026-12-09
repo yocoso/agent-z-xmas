@@ -61,12 +61,12 @@
 
 - Task goal: Talk with NAVIGATOR. Decide what you'll share.
 - 入口：客舱里的电视（中继屏幕）。
-- 谈判桌：上方是 NAVIGATOR 的提议（要三枚晶石的记录，给找到博士的信息）。下方是八张回应卡，分三类：提问（四张）、提议（三张）、结束谈话（一张）。孩子每次点一张，NAVIGATOR 按固定规则回答。卡可以重复点，回答相同。
-- 卡片分三步出现：开场对白结束后先只有 NAVIGATOR 的提议和四张提问卡；四个问题都问过，三张提议卡出现；打出任意一张提议卡后，谈判板和 End the talk 出现。已经出现的卡不会再隐藏。
+- 谈判桌：上方是 NAVIGATOR 的提议（要三枚晶石的记录，给找到博士的信息）。下方是八张回应卡，分三类：提问（四张）、提议（三张）、结束谈话（一张）。提问卡点一下就问，NAVIGATOR 按固定规则回答，可以重复点，回答相同。
+- 分三步进行：(1) 开场对白结束后，只有 NAVIGATOR 的提议和四张提问卡。(2) 四个问题都问过后，提问卡收起，换成提问总结（NAVIGATOR 对每个问题的回答），下方是三张提议卡，选一张后按 Confirm 才算提出（只能提一次）。(3) 提出后，提议卡收起，显示谈判板和 End the talk。
 - 旁边的谈判板实时更新三栏：我们知道了什么（拿到的线索）、我们给了什么、还没回答的问题（三个问题，问过之后显示 NAVIGATOR 的回答）。
 - "Send all three crystal records" 会被星盘按固定规则拦下，晶石记录不会离开设备。
-- End the talk 出现后孩子随时可以结束。没有唯一正确答案：NOVA 按拿到几条线索说一句总结，然后本章继续。
-- 第 3 章回看：如果第 3 章孩子允许 NOVA 自动和 NAVIGATOR 共享资料，开场时 NOVA 已经把一份笔记摘要放进发送队列，先问孩子发送还是取消（对话区两个选项）。发送等于打出 "summary" 那张卡；取消就什么都不发。
+- End the talk 在第 3 步出现，孩子随时可以结束。没有唯一正确答案：NOVA 按拿到几条线索说一句总结，然后本章继续。
+- 第 3 章回看：如果第 3 章孩子允许 NOVA 自动和 NAVIGATOR 共享资料，开场时 NOVA 已经把一份笔记摘要放进发送队列，先问孩子发送还是取消（对话区两个选项）。发送等于提出了 "summary"，问完四个问题后直接进入第 3 步；取消就什么都不发，照常选提议。
 - 每点一张卡，对话区先显示 Agent Z 说卡上的话，再是对方的回答，必要时 NOVA 补一句，孩子能看出谁在回答什么。
 
 ### 界面
@@ -75,8 +75,10 @@
 - 解锁：章节开始
 - 方式：看、听
 - 上方：NAVIGATOR 的提议卡（它要什么、给什么）。
-- 中间：回应卡，按提问 / 提议 / 结束分三组；点一张，NAVIGATOR 在对话区回答。开场对白播到最后一句（NOVA 说 Pick a card）之前，什么都不显示，只有对话。
-- 分步显示：先是提议卡和 Ask 组；四张提问卡都打过后出现 Offer 组；打过任意一张提议卡后出现谈判板和 Finish 组（End the talk）。再次打开时按已打过的卡直接显示到对应的一步。
+- 开场对白播到最后一句（NOVA 说 Pick a card）之前，什么都不显示，只有对话。
+- 第 1 步：提议卡下面是 Ask 组四张卡，点一张，Agent Z 先说卡上的话，NAVIGATOR 在对话区回答。
+- 第 2 步（四个问题都问过）：Ask 组收起，换成提问总结（What NAVIGATOR told us：每个问题和它的回答，问证据那一条显示拿到的线索）；下方 Offer 组三张卡，点选一张（选中状态明显，可以改选），底部按钮 Confirm offer，没选时不可点。
+- 第 3 步（已提出）：Offer 组收起，显示谈判板和 End the talk。再次打开时直接显示到对应的一步。
 - 谈判板三栏：What we learned / What we gave / Questions（三个问题，没问过写 Not asked yet，问过写 NAVIGATOR 的回答）。
 - 第 3 章发送队列的问题用对话区的两个选项按钮。
 
@@ -126,11 +128,6 @@
 
 **过程中**
 
-- （触发：点这张卡）**Z**：I'll share a summary of our notes, but not the crystal records.
-- **NAVIGATOR**：I already have your summary. I can't give you more for the same thing.
-
-**过程中**
-
 - （触发：点这张卡）**Z**：You can look at the records here, but you can't copy them.
 - **NAVIGATOR**：Looking isn't enough. I need my own copy to work with.
 
@@ -140,6 +137,18 @@
 - **COMPASS**：BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.
 - **NAVIGATOR**：I see. Then we'll have to find another way.
 - **NOVA**：The Compass stopped it. That's one of its fixed rules, so the records stay safe here.
+
+**过程中**
+
+- （触发：四个问题都问过后，紧接最后一个回答；还没提出过摘要时）**NOVA**：That's all four questions. Look at what NAVIGATOR told us, then pick one thing to offer and press Confirm.
+
+**过程中**
+
+- （触发：四个问题都问过后，紧接最后一个回答；第 3 章发送队列已经发了摘要时）**NOVA**：That's all four questions. We already sent the summary, so you can end the talk when you're ready.
+
+**过程中**
+
+- （触发：按 Confirm 提出后，紧接 NAVIGATOR 的回答）**NOVA**：That was our offer. Check the board, then end the talk when you're ready.
 
 **完成**
 
@@ -174,13 +183,13 @@
 
 ### 答案
 
-没有唯一答案。结束时 NOVA 按拿到的线索数（1 或 2）各说一句。四个问题都要问过才出现提议卡，所以问证据那一条一定拿到；给摘要再得一条。晶石记录在任何情况下都留在星盘上。
+没有唯一答案。结束时 NOVA 按拿到的线索数（1 或 2）各说一句。四个问题都要问过才出现提议卡，所以问证据那一条一定拿到；提出摘要再得一条。晶石记录在任何情况下都留在星盘上。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
 1. Before you give anything, what do you want to know?
-2. Ask NAVIGATOR every question. Your offers come after that.
-3. Try one offer and read what NAVIGATOR says back. Then look at the board before you end the talk.
+2. Ask NAVIGATOR every question. Then read its answers before you pick an offer.
+3. You can only offer once. Pick the one you are happy to give, then press Confirm.
 
 ### 备注
 

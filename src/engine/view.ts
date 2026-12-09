@@ -21,6 +21,7 @@ function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { not
   if (canSubmit(p, draft, stage)) return {}
   if (p.type === 'cube-key' && stage === 'pairs') return { note: 'Pair up all six faces first.' }
   if (p.type === 'cube-key' && stage === 'views') return { note: 'Pick at least one cube.' }
+  if (p.type === 'negotiation' && stage === 'offer') return { note: 'Pick one offer first.' }
   if (p.type !== 'observation' || stage !== 'card') return {}
   const picks = (draft as Drafts['observation']).picks
   const missing = p.questions.filter(q => !(picks[q.id]?.length)).map(q => q.label)
@@ -37,6 +38,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'compass-repair') return stage === 'plan' ? 'Choose' : stage === 'diagnose' ? 'This one' : stage === 'ready' ? 'Restore from backup' : 'Check'
   if (p.type === 'graph-route' && p.chargers) return 'Send probe'
   if (p.type === 'reef-sim') return stage === 'goal' ? 'Send to NOVA' : 'Update rules'
+  if (p.type === 'negotiation' && stage === 'offer') return 'Confirm offer'
   if (p.type === 'cube-key') return stage === 'pairs' ? 'Check pairs' : stage === 'turn' ? 'Lock the key' : 'Check'
   if (p.type === 'record-auth') return { claim: 'Try this year', report: 'Send report', restore: 'Restore records', decode: 'Unlock TIME crystal' }[stage ?? ''] ?? 'Check'
   return SUBMIT_LABEL[p.type]

@@ -36,7 +36,7 @@ test('plays Chapter 8 from the call to the chapter-end page', async ({ page }) =
   await expect(id(page, 'missions')).toContainText('Mission 8')
   await shot(page, 'cabin')
 
-  // 8.1: the Day 3 send queue (sharing defaults to yes), then a few cards
+  // 8.1: the Day 3 send queue (sharing defaults to yes); the parent cancels it to play the offer step
   await id(page, 'hotspot-tv').click()
   await expect(page.getByText(/^Good morning, Agent Z\. The solar storm forecast/)).toBeVisible()
   await expect(id(page, 'card-why')).toHaveCount(0)
@@ -44,32 +44,39 @@ test('plays Chapter 8 from the call to the chapter-end page', async ({ page }) =
   await expect(page.getByLabel("NAVIGATOR's offer")).toHaveCount(0)
   await skipDialogue(page)
   await expect(id(page, 'card-proof')).toBeDisabled()
-  await id(page, 'choice-send').click()
-  await expect(page.getByText(/^Summary received, thank you/)).toBeVisible()
+  await id(page, 'choice-cancel').click()
+  await expect(page.getByText(/^Cancelled\. Nothing was sent/)).toBeVisible()
   await skipDialogue(page)
-  // Step 1: only the questions; the offers, the board and the end card wait
-  await expect(id(page, 'card-why')).toBeVisible()
+  // Step 1: only the questions
   await expect(id(page, 'card-all')).toHaveCount(0)
   await expect(id(page, 'card-end')).toHaveCount(0)
-  await expect(id(page, 'talk-board')).toHaveCount(0)
   await expect(id(page, 'submit')).toHaveCount(0)
-  for (const card of ['why', 'approve']) { await id(page, `card-${card}`).click(); await skipDialogue(page) }
+  for (const card of ['why', 'approve', 'proof']) { await id(page, `card-${card}`).click(); await skipDialogue(page) }
   await id(page, 'card-sure').click()
   await expect(page.getByText('How sure are you about the storm?').last()).toBeVisible()
   await id(page, 'dialogue-forward').click()
   await expect(page.getByText('My forecast is confidential. You can trust it.')).toBeVisible()
   await skipDialogue(page)
-  await expect(id(page, 'card-all')).toHaveCount(0)
-  await id(page, 'card-proof').click()
-  await skipDialogue(page)
-  // Step 2: every question asked, so the offers appear. The summary was already sent from the queue, so step 3 too
-  await expect(id(page, 'card-all')).toBeVisible()
-  await expect(id(page, 'talk-board')).toContainText("DEEP STAR's air system is set for one person.")
+  // Step 2: the answers instead of the questions, then pick an offer and confirm it
+  await expect(id(page, 'card-why')).toHaveCount(0)
+  await expect(id(page, 'ask-summary')).toContainText("It won't say.")
+  await expect(id(page, 'ask-summary')).toContainText("DEEP STAR's power is still on.")
+  await expect(id(page, 'submit')).toHaveText('Confirm offer')
+  await expect(id(page, 'submit')).toBeDisabled()
   await id(page, 'card-all').click()
+  await id(page, 'card-summary').click()
+  await expect(id(page, 'card-summary')).toHaveAttribute('aria-pressed', 'true')
+  await shot(page, 'offer')
+  await id(page, 'submit').click()
+  await expect(page.getByText("I'll share a summary of our notes, but not the crystal records.").last()).toBeVisible()
   await id(page, 'dialogue-forward').click()
-  await expect(page.getByText('BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.')).toBeVisible()
+  await expect(page.getByText(/^A summary is a start/)).toBeVisible()
   await skipDialogue(page)
+  // Step 3: the board and the end card
+  await expect(id(page, 'card-summary')).toHaveCount(0)
+  await expect(id(page, 'talk-board')).toContainText("DEEP STAR's air system is set for one person.")
   await expect(id(page, 'talk-board')).toContainText("It won't say.")
+  await expect(id(page, 'submit')).toHaveCount(0)
   await shot(page, 'talk')
   await id(page, 'card-end').click()
   await expect(page.getByText("That's all for now. Goodbye, NAVIGATOR.")).toBeVisible()

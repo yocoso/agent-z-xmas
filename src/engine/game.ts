@@ -63,7 +63,7 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'text-compare') return s.flags.includes(`decided:${id}`) ? 'guess' : s.flags.includes(`found:${id}`) ? 'decide' : 'find'
   if (p?.type === 'field-check') return s.flags.includes(`visited:${id}`) ? 'label' : 'visit'
   if (p?.type === 'observation') return s.flags.includes(`visited:${id}`) ? 'card' : 'visit'
-  if (p?.type === 'negotiation') return 'talk'
+  if (p?.type === 'negotiation') return talkStep(p, (s.drafts[id] as Drafts['negotiation'] | undefined)?.played ?? []) === 'offer' ? 'offer' : 'talk'
   if (p?.type === 'cube-key') return s.flags.includes(`viewed:${id}`) ? 'turn' : s.flags.includes(`paired:${id}`) ? 'views' : 'pairs'
   if (p?.type === 'reef-sim') {
     const d = s.drafts[id] as Drafts['reef-sim'] | undefined
@@ -398,13 +398,17 @@ function playCard(s: Save, p: NegotiationPuzzle, cardId: string): { next: Save; 
 function talkCard(ch: Chapter, s: Save, p: NegotiationPuzzle, cardId: string): Save {
   const card = p.cards.find(c => c.id === cardId)
   if (!card || s.holding === p.id || s.solved.includes(p.id)) return s
-  // Cards of a later step are not shown yet (talkStep); ignore them
+  // Each step has its own cards (talkStep); cards of another step are not shown, so ignore them
   const step = talkStep(p, (s.drafts[p.id] as Drafts['negotiation']).played)
-  if (card.kind === 'offer' && step === 'ask' || card.kind === 'end' && step !== 'end') return s
+  if (step !== { ask: 'ask', offer: 'offer', end: 'end' }[card.kind]) return s
   // Ending the talk solves it; the solved lines start with NOVA's sum-up of the clues found
   if (card.kind === 'end') return solve(ch, s, p)
-  const { next, again } = playCard(s, p, card.id)
-  return fire(ch, dropUnplayed(next), `p.${p.id}.card:${card.id}${again ? '-again' : ''}`)
+  const { next } = playCard(s, p, card.id)
+  const after = fire(ch, dropUnplayed(next), `p.${p.id}.card:${card.id}`)
+  // NOVA says what comes next once a step is complete
+  const now = talkStep(p, (after.drafts[p.id] as Drafts['negotiation']).played)
+  if (now === step) return after
+  return fire(ch, after, step === 'ask' ? `p.${p.id}.asked` : `p.${p.id}.offered`)
 }
 
 // ---------- 7.2 reef ----------
@@ -763,6 +767,11 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       if (p.type === 'clue-lock' && stage === 'board' && p.board.notBefore && now < new Date(p.board.notBefore)) return fail(ch, s, p, 'too-early')
       const result = check(p, draft, stage)
       if (!result.ok) return fail(ch, s, p, result.reason, result.vars)
+      // 8.1: Confirm plays the chosen offer
+      if (p.type === 'negotiation') {
+        const d = draft as Drafts['negotiation']
+        return talkCard(ch, { ...s, drafts: { ...s.drafts, [p.id]: { ...d, pick: null } } }, p, d.pick!)
+      }
       if (p.type === 'grid-cipher' && stage === 'word') {
         return fire(ch, { ...s, flags: add(s.flags, `word:${p.id}`) }, `p.${p.id}.word-solved`)
       }
