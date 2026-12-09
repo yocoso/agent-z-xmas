@@ -119,9 +119,8 @@ describe('chapter 8 content: answers', () => {
     const clues = p.cards.filter(c => c.learn)
     expect(clues.map(c => c.id)).toEqual(['proof', 'summary'])
     expect(p.solution.maxClues).toBe(clues.length)
-    // NOVA says what comes next after the questions (two versions: summary already sent or not) and after the offer;
-    // the queue's "send" is the summary offer
-    expect(ch.beats.filter(b => b.event === 'p.8.1.asked').map(b => b.id)).toEqual(['b.8.1.asked', 'b.8.1.asked.sent'])
+    // After the questions NOVA says to pick an offer, or (Day 3 sharing on) explains the summary it has picked; then after the offer
+    expect(ch.beats.filter(b => b.event === 'p.8.1.asked').map(b => b.id)).toEqual(['b.8.1.asked', 'b.8.1.queue'])
     expect(ch.beats.filter(b => b.event === 'p.8.1.offered').map(b => b.id)).toEqual(['b.8.1.offered'])
     expect(p.queue).toEqual({ flag: 'carry:share', card: 'summary' })
     expect(ch.carry).toEqual([{ from: 'ch03', choice: '3.2:settings', key: 'share', flag: 'carry:share', fallback: true }])

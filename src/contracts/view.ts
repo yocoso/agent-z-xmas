@@ -58,12 +58,12 @@ export interface PuzzleView<T extends Puzzle = Puzzle> {
 export interface PuzzleContext {
   /**
    * 8.1: the board. `learned`: clue cards found; `given`: what the player handed over; `answers`: question id →
-   * NAVIGATOR's answer, or null if not asked yet; `asking`: the Day 3 send queue is waiting for an answer. `briefing`: the opening lines are still playing and no card has been played yet; the cards stay hidden until NOVA's last opening line. `step`: what to show.
+   * NAVIGATOR's answer, or null if not asked yet; `briefing`: the opening lines are still playing and no card has been played yet; the cards stay hidden until NOVA's last opening line. `step`: what to show.
    * 'ask': NAVIGATOR's offer and the question cards. 'offer' (every question asked; puzzle stage 'offer'): a summary of the
    * answers instead of the question cards, and the offer cards to pick one (draft `pick`) and Confirm with the submit button.
    * 'end' (an offer made): the board and the end card.
    */
-  talk?: { played: string[]; learned: { id: string; title: string; text: string }[]; given: string[]; answers: Record<string, string | null>; asking: boolean; briefing: boolean; step: 'ask' | 'offer' | 'end' }
+  talk?: { played: string[]; learned: { id: string; title: string; text: string }[]; given: string[]; answers: Record<string, string | null>; briefing: boolean; step: 'ask' | 'offer' | 'end' }
   /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */
   recap?: string
   /**

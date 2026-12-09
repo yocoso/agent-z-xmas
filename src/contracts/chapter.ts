@@ -451,7 +451,7 @@ export interface NegotiationPuzzle extends PuzzleBase {
   offer: { wants: string; gives: string }
   cards: { id: string; label: string; kind: 'ask' | 'offer' | 'end'; learn?: string; give?: string; answers?: string; note?: string }[]
   questions: { id: string; label: string; answer: string }[]
-  /** Chapter 3's "share automatically": with this flag, opening the talk first asks to send or cancel (dialogue choices), and "send" plays this card. */
+  /** Chapter 3's "share automatically": with this flag, this offer card is already picked when the offer step starts. */
   queue?: { flag: string; card: string }
   /** Any ending is right; the most clues the talk can give. */
   solution: { maxClues: number }

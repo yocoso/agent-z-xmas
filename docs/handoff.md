@@ -2,6 +2,14 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-09 · Logic → UI · 8.1: no Send/Cancel question; the Day 3 summary is preselected
+
+The parent found that the Day 3 Send/Cancel question came before the child knew anything, and that "Send" skipped the offer choice.
+
+- The Send/Cancel dialogue choices (`choice-send`, `choice-cancel`) and `context.talk.asking` are removed.
+- With Day 3 sharing on, the offer step starts with the summary card already picked (draft `pick`). NOVA explains what is in it and that it can't be taken back. The child can keep the pick or change it, then presses Confirm offer.
+- Narration: three NOVA lines replace the old queue line; the sent/cancelled lines are removed. Regenerate Chapter 8 narration from the current data.
+
 ## 2026-12-08 · Logic → UI · 8.1 in three steps, with Confirm offer
 
 The parent asked for the 8.1 talk to go in order: questions, then a summary of the answers and one offer to confirm, then the board and the end card.
@@ -9,7 +17,7 @@ The parent asked for the 8.1 talk to go in order: questions, then a summary of t
 - New `context.talk.step`:
   - `ask`: NAVIGATOR's offer card and the four question cards.
   - `offer` (every question asked; puzzle stage `offer`): the question cards are replaced by a summary of NAVIGATOR's answers (`ask-summary`). The player picks one offer card (draft `pick`) and presses the bottom button, **Confirm offer**. Only one offer can be made.
-  - `end` (an offer confirmed, or the Day 3 summary sent from the queue): the talk board and the end card.
+  - `end` (an offer confirmed): the talk board and the end card.
 - The engine ignores cards that belong to another step.
 - New NOVA lines after the fourth question (two versions) and after the offer. The no-clue ending and the "summary again" reply are removed, because neither can happen now.
 - `Negotiation` in `src/ui/CommandWidgets.tsx` already follows `step`. Please keep this when you next change the widget.

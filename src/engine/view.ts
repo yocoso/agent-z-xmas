@@ -77,7 +77,6 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
       played: d.played, learned: learned.map(({ id, title, text }) => ({ id, title, text })),
       given: [...new Set(p.cards.filter(x => x.give && d.played.includes(x.id)).map(x => x.give!))],
       answers: Object.fromEntries(p.questions.map(q => [q.id, p.cards.some(x => x.answers === q.id && d.played.includes(x.id)) ? q.answer : null])),
-      asking: Boolean(p.queue && s.flags.includes(p.queue.flag) && !s.flags.includes(`queued:${p.id}`)),
       briefing: d.played.length === 0 && openingAhead(ch, s, p.id),
       step: talkStep(p, d.played),
     }

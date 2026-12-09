@@ -20,7 +20,7 @@
 一个场景：客舱（航行日，沿用第 3、4 章的插图）。热点：电视（中继屏幕，打开 8.1）、窗户、桌上的活动表。8.1 做完后，8.2 从 Items 里的星盘打开。开局日志里有第 5–7 章的三枚晶石和第 7 章的 Global Integration plan。
 
 ```
-客舱  电视：8.1 和 NAVIGATOR 谈判（第 3 章发送队列）→ 结束谈话 → Items → 星盘：8.2 相对面 → 哪些能折出 → 转到认证朝向 → 晶石可以组合
+客舱  电视：8.1 和 NAVIGATOR 谈判：提问 → 提议 → 结束谈话 → Items → 星盘：8.2 相对面 → 哪些能折出 → 转到认证朝向 → 晶石可以组合
 ```
 
 ### 物件台词
@@ -66,7 +66,7 @@
 - 旁边的谈判板实时更新三栏：我们知道了什么（拿到的线索）、我们给了什么、还没回答的问题（三个问题，问过之后显示 NAVIGATOR 的回答）。
 - "Send all three crystal records" 会被星盘按固定规则拦下，晶石记录不会离开设备。
 - End the talk 在第 3 步出现，孩子随时可以结束。没有唯一正确答案：NOVA 按拿到几条线索说一句总结，然后本章继续。
-- 第 3 章回看：如果第 3 章孩子允许 NOVA 自动和 NAVIGATOR 共享资料，开场时 NOVA 已经把一份笔记摘要放进发送队列，先问孩子发送还是取消（对话区两个选项）。发送等于提出了 "summary"，问完四个问题后直接进入第 3 步；取消就什么都不发，照常选提议。
+- 第 3 章回看：如果第 3 章孩子允许 NOVA 自动和 NAVIGATOR 共享资料，问完四个问题后，提议卡里的 summary 已经替孩子选好。NOVA 说明这是第 3 章的设置、摘要里有什么（找到的线索和去过的地方，不含晶石记录）、发出去就收不回。孩子可以保留这个选择，也可以改选，然后照常按 Confirm offer。
 - 每点一张卡，对话区先显示 Agent Z 说卡上的话，再是对方的回答，必要时 NOVA 补一句，孩子能看出谁在回答什么。
 
 ### 界面
@@ -80,7 +80,7 @@
 - 第 2 步（四个问题都问过）：Ask 组收起，换成提问总结（What NAVIGATOR told us：每个问题和它的回答，问证据那一条显示拿到的线索）；下方 Offer 组三张卡，点选一张（选中状态明显，可以改选），底部按钮 Confirm offer，没选时不可点。
 - 第 3 步（已提出）：Offer 组收起，显示谈判板和 End the talk。再次打开时直接显示到对应的一步。
 - 谈判板三栏：What we learned / What we gave / Questions（三个问题，没问过写 Not asked yet，问过写 NAVIGATOR 的回答）。
-- 第 3 章发送队列的问题用对话区的两个选项按钮。
+- 第 3 章允许了自动共享时，第 2 步开始时 summary 卡已经是选中状态（草稿 pick），不需要额外的按钮。
 
 ### NOVA 引导与对白
 
@@ -92,10 +92,6 @@
 - **COMPASS**：CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.
 - **NOVA**：So NAVIGATOR wants the records, and the Compass says they have to stay here. We can't do both.
 - **NOVA**：You don't have to decide yet. Ask NAVIGATOR your questions first. Pick a card.
-
-**开场引导**
-
-- （触发：打开时，如果第 3 章允许了自动共享且还没回答；两个选项 Send the summary / Cancel it）**NOVA**：Oh, one more thing before you pick. On Day 3 you let me share our notes with NAVIGATOR automatically, so I've got a summary of our notes ready to send. Should I send it?
 
 **过程中**
 
@@ -140,11 +136,13 @@
 
 **过程中**
 
-- （触发：四个问题都问过后，紧接最后一个回答；还没提出过摘要时）**NOVA**：That's all four questions. Look at what NAVIGATOR told us, then pick one thing to offer and press Confirm.
+- （触发：四个问题都问过后，紧接最后一个回答（第 3 章允许了自动共享时，改为上面三句））**NOVA**：That's all four questions. Look at what NAVIGATOR told us, then pick one thing to offer and press Confirm.
 
 **过程中**
 
-- （触发：四个问题都问过后，紧接最后一个回答；第 3 章发送队列已经发了摘要时）**NOVA**：That's all four questions. We already sent the summary, so you can end the talk when you're ready.
+- （触发：四个问题都问过后，如果第 3 章允许了自动共享；提议卡里 summary 已被选中）**NOVA**：Before you pick, there's something you should know. On Day 3 you let me share our data with NAVIGATOR automatically, so I've already picked the summary of our notes for you.
+- **NOVA**：It has the clues we found and the places we went, from Day 1 until today. The crystal records are not in it.
+- **NOVA**：Once it's sent, NAVIGATOR keeps it, and we can't take it back. Keep my pick or choose something else, then press Confirm.
 
 **过程中**
 
@@ -172,13 +170,13 @@
 
 - 入口：接听总部来电、开场对白后进入客舱。电视有圆点提示。
 - 完成：按 End the talk 后，题目停在谈判桌，完成台词播完、按 Continue 才回到客舱（和第 7 章一样）。证据卡 NAVIGATOR's request 在按 Continue 时弹出；拿到的线索卡在谈判中就进日志。
-- 中途离开：已经点过的卡、谈判板和发送队列的选择都保留。
+- 中途离开：已经点过的卡、谈判板和选中的提议都保留。
 
 ### 谜题数据
 
 - 回应卡（游戏内文字）：What will you do with the records? / How sure are you about the storm? / Show me you really know something about Dr. Orion. / Has anyone approved this? / I'll share a summary of our notes, but not the crystal records. / You can look at the records here, but you can't copy them. / Send all three crystal records. / End the talk.
 - 谈判板上的三个问题（游戏内文字，问过之后的回答）：What are the records for? → To connect them to its own systems. / How sure is the storm forecast? → It won't say. / Who approved this? → Nobody. It says it doesn't need approval.
-- 能拿到的线索（游戏内文字）：问证据（proof）→ DEEP STAR's power is still on. Someone has kept it running.；给摘要（summary，或第 3 章的发送队列）→ DEEP STAR's air system is set for one person.
+- 能拿到的线索（游戏内文字）：问证据（proof）→ DEEP STAR's power is still on. Someone has kept it running.；提出摘要（summary）→ DEEP STAR's air system is set for one person.
 - "只读查看" 会让 NAVIGATOR 说出它要自己的副本；"全部传输" 被星盘拦下；"谁批准的" 让 NOVA 想起第 2 章被改的规则。
 
 ### 答案

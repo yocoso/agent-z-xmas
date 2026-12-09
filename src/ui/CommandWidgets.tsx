@@ -25,12 +25,11 @@ export function Negotiation({ view, onDraft, onEvent }: Base) {
   // Step 1: the questions
   if (talk.step === 'ask') return <div className="ch-stack ch-talk">
     {offer}
-    {talk.asking && <p className="ch-ev-help">Answer NOVA's question first.</p>}
     <section className="ch-talk-group ch-talk-ask">
       <h3>Ask</h3>
       <div className="ch-talk-cards">
         {cards('ask').map(c => <button key={c.id} type="button" className="ch-talk-card" data-testid={`card-${c.id}`}
-          disabled={talk.asking} aria-pressed={talk.played.includes(c.id)} onClick={() => onEvent(`p.${puzzle.id}.card:${c.id}`)}>{c.label}</button>)}
+          aria-pressed={talk.played.includes(c.id)} onClick={() => onEvent(`p.${puzzle.id}.card:${c.id}`)}>{c.label}</button>)}
       </div>
     </section>
   </div>

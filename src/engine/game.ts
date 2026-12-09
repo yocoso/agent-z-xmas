@@ -384,6 +384,7 @@ function tunerHears(ch: Chapter, s: Save, p: Extract<Puzzle, { type: 'tuner' }>,
 /** Events the UI sends from inside a widget. */
 // ---------- 8.1 negotiation ----------
 
+
 /** A card's effects: it is played; a clue is learned unless the same offer was already made. Returns whether it repeats an offer. */
 function playCard(s: Save, p: NegotiationPuzzle, cardId: string): { next: Save; again: boolean } {
   const card = p.cards.find(c => c.id === cardId)!
@@ -408,7 +409,11 @@ function talkCard(ch: Chapter, s: Save, p: NegotiationPuzzle, cardId: string): S
   // NOVA says what comes next once a step is complete
   const now = talkStep(p, (after.drafts[p.id] as Drafts['negotiation']).played)
   if (now === step) return after
-  return fire(ch, after, step === 'ask' ? `p.${p.id}.asked` : `p.${p.id}.offered`)
+  if (step !== 'ask') return fire(ch, after, `p.${p.id}.offered`)
+  // Day 3 sharing on: NOVA has already picked the summary offer; the player can keep it or change it
+  const d = after.drafts[p.id] as Drafts['negotiation']
+  const picked = p.queue && after.flags.includes(p.queue.flag) ? { ...after, drafts: { ...after.drafts, [p.id]: { ...d, pick: p.queue.card } } } : after
+  return fire(ch, picked, `p.${p.id}.asked`)
 }
 
 // ---------- 7.2 reef ----------
@@ -726,11 +731,6 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       if (context === 'b.open') next = fire(ch, next, `scene.enter:${currentScene(ch, next).id}`)
       const open = s.openPuzzle ? findPuzzle(ch, s.openPuzzle) : undefined
       if (open?.type === 'reef-sim' && puzzleStage(ch, next, open.id) === 'ask') next = reefAnswered(ch, next, open, a.optionId === 'yes')
-      // 8.1: the Day 3 send queue is answered once; "send" counts as the summary offer
-      if (open?.type === 'negotiation' && open.queue && !next.flags.includes(`queued:${open.id}`) && (a.optionId === 'send' || a.optionId === 'cancel')) {
-        next = { ...next, flags: add(next.flags, `queued:${open.id}`) }
-        if (a.optionId === 'send') next = playCard(next, open, open.queue.card).next
-      }
       return next
     }
     case 'hint': {

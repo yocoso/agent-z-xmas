@@ -57,28 +57,28 @@ describe('chapter 8 engine', () => {
     expect(g.v.journal.items[0].opens).toBeUndefined()
   })
 
-  it('asks about the Day 3 send queue when sharing was allowed; sending counts as the summary offer', () => {
+  it('with Day 3 sharing on, the summary offer is already picked after the questions, and can be changed', () => {
     const g = toTalk(['carry:share'])
     expect(g.line()).toBe('Good morning, Agent Z. The solar storm forecast is getting worse, and I need to be ready for it.')
-    g.listen()
-    expect(g.v.dialogue.choices.map(c => c.id)).toEqual(['send', 'cancel'])
-    expect(g.talk().asking).toBe(true)
-    g.do({ type: 'choose', optionId: 'send' })
-    expect(g.line()).toMatch(/^Summary received, thank you/)
-    expect(g.talk()).toMatchObject({ asking: false, given: ['A summary of our notes'] })
-    expect(g.talk().learned.map(l => l.id)).toEqual(['ev.air'])
-    // The summary counts as the offer: after the questions the talk goes straight to the board and the end card
-    expect(g.listen().talk().step).toBe('ask')
+    // Nothing is asked at the opening
+    expect(g.listen().v.dialogue.choices).toEqual([])
+    expect(g.talk().step).toBe('ask')
     g.card('why').listen().card('sure').listen().card('proof').listen().card('approve').toLast()
-    expect(g.line()).toBe("That's all four questions. We already sent the summary, so you can end the talk when you're ready.")
-    expect(g.talk().step).toBe('end')
-    expect(g.v.puzzle?.context.stage).toBe('talk')
-    // Offer cards are not shown any more, so they do nothing
-    const before = g.s
-    expect(g.card('summary').s).toBe(before)
-    // Reopening does not ask again
-    g.listen().do({ type: 'back' }).listen().do({ type: 'tapHotspot', id: 'tv' }).listen()
+    expect(g.line()).toBe("Once it's sent, NAVIGATOR keeps it, and we can't take it back. Keep my pick or choose something else, then press Confirm.")
+    const said = g.s.dialogue.lines.map(l => l.text)
+    expect(said).toContain("Before you pick, there's something you should know. On Day 3 you let me share our data with NAVIGATOR automatically, so I've already picked the summary of our notes for you.")
+    expect(said).toContain('It has the clues we found and the places we went, from Day 1 until today. The crystal records are not in it.')
+    expect(said).not.toContain("That's all four questions. Look at what NAVIGATOR told us, then pick one thing to offer and press Confirm.")
     expect(g.v.dialogue.choices).toEqual([])
+    // The offer step with the summary picked; nothing is sent yet
+    expect(g.talk()).toMatchObject({ step: 'offer', given: [] })
+    expect((g.v.puzzle!.draft as Drafts['negotiation']).pick).toBe('summary')
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Confirm offer', enabled: true })
+    // Changing the pick is allowed
+    g.offer('readonly')
+    expect(g.line()).toBe("You can look at the records here, but you can't copy them.")
+    expect(g.talk()).toMatchObject({ step: 'end', given: [] })
+    expect(g.s.evidence).not.toContain('ev.air')
   })
 
   it('keeps the cards hidden until the opening reaches its last line, and not again once a card is played', () => {
@@ -92,11 +92,11 @@ describe('chapter 8 engine', () => {
     expect(g.talk().briefing).toBe(false)
   })
 
-  it('does not ask when sharing was off; cancelling sends nothing', () => {
-    expect(toTalk().listen().v.dialogue.choices).toEqual([])
-    const g = toTalk(['carry:share']).listen().do({ type: 'choose', optionId: 'cancel' })
-    expect(g.line()).toBe("Cancelled. Nothing was sent. From now on, I'll ask you before I share anything.")
-    expect(g.talk()).toMatchObject({ given: [], learned: [] })
+  it('with Day 3 sharing off, nothing is picked: NOVA says to pick an offer', () => {
+    const g = toTalk().listen().asks()
+    expect(g.s.dialogue.lines.at(-1)?.text).toBe("That's all four questions. Look at what NAVIGATOR told us, then pick one thing to offer and press Confirm.")
+    expect((g.v.puzzle!.draft as Drafts['negotiation']).pick).toBeUndefined()
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Confirm offer', enabled: false })
   })
 
   it('answers every card, fills the board, and ends the talk with a line for the clues found', () => {

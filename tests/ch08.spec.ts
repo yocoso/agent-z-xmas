@@ -36,17 +36,14 @@ test('plays Chapter 8 from the call to the chapter-end page', async ({ page }) =
   await expect(id(page, 'missions')).toContainText('Mission 8')
   await shot(page, 'cabin')
 
-  // 8.1: the Day 3 send queue (sharing defaults to yes); the parent cancels it to play the offer step
+  // 8.1: questions, then one offer (Day 3 sharing defaults to yes, so the summary is already picked), then the end
   await id(page, 'hotspot-tv').click()
   await expect(page.getByText(/^Good morning, Agent Z\. The solar storm forecast/)).toBeVisible()
   await expect(id(page, 'card-why')).toHaveCount(0)
   await expect(id(page, 'talk-board')).toHaveCount(0)
   await expect(page.getByLabel("NAVIGATOR's offer")).toHaveCount(0)
   await skipDialogue(page)
-  await expect(id(page, 'card-proof')).toBeDisabled()
-  await id(page, 'choice-cancel').click()
-  await expect(page.getByText(/^Cancelled\. Nothing was sent/)).toBeVisible()
-  await skipDialogue(page)
+  await expect(id(page, 'choice-send')).toHaveCount(0)
   // Step 1: only the questions
   await expect(id(page, 'card-all')).toHaveCount(0)
   await expect(id(page, 'card-end')).toHaveCount(0)
@@ -61,9 +58,11 @@ test('plays Chapter 8 from the call to the chapter-end page', async ({ page }) =
   await expect(id(page, 'card-why')).toHaveCount(0)
   await expect(id(page, 'ask-summary')).toContainText("It won't say.")
   await expect(id(page, 'ask-summary')).toContainText("DEEP STAR's power is still on.")
+  await expect(id(page, 'card-summary')).toHaveAttribute('aria-pressed', 'true')
   await expect(id(page, 'submit')).toHaveText('Confirm offer')
-  await expect(id(page, 'submit')).toBeDisabled()
+  await expect(id(page, 'submit')).toBeEnabled()
   await id(page, 'card-all').click()
+  await expect(id(page, 'card-summary')).toHaveAttribute('aria-pressed', 'false')
   await id(page, 'card-summary').click()
   await expect(id(page, 'card-summary')).toHaveAttribute('aria-pressed', 'true')
   await shot(page, 'offer')
