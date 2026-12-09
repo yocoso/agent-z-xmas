@@ -2,6 +2,24 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-09 · Logic → UI · 8.2 The Folded Key explained step by step
+
+The parent found 8.2 hard to understand and to operate.
+
+- New dialogue:
+  - The opening says why the Compass wants the key folded and what a net and opposite faces are.
+  - NOVA works through one example (EARTH–LIFE), then asks for the other two pairs.
+  - Steps 2 and 3 each get one extra NOVA line that explains them.
+  - The Compass no longer says "LOCAL HARDWARE AUTHENTICATION".
+- New puzzle field `example` (`["EARTH","LIFE"]`): this pair is in the draft from the start.
+- `CubeKey` in `src/ui/CommandWidgets.tsx` now shows:
+  - a "Step n of 3" label (`key-step`);
+  - "Your pairs (n of 3)";
+  - the example pair tagged "Example" (`example-pair`), with no × button;
+  - an instruction that changes once a face is picked.
+  New styles are in `src/ui/chapter.css` (`.ch-key-step`, `.ch-key-example`). Please restyle freely, but keep the example pair unremovable.
+- Narration: the 8.2 lines changed. Regenerate Chapter 8 narration after this commit.
+
 ## 2026-12-09 · Logic → UI · 8.1: no Send/Cancel question; the Day 3 summary is preselected
 
 The parent found that the Day 3 Send/Cancel question came before the child knew anything, and that "Send" skipped the offer choice.

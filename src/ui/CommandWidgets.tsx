@@ -122,16 +122,25 @@ export function CubeKey({ view, onDraft, onEvent }: Base) {
       : <span key={`${r}-${c}`} className="ch-net-gap" aria-hidden="true" />))}
   </div>
   const sides = (c: Record<CubeSide, string>) => ({ top: c.top, front: c.front, right: c.right })
+  const isExample = ([a, b]: string[]) => Boolean(puzzle.example?.includes(a) && puzzle.example.includes(b))
+  const step = (n: number, text: string) => <p className="ch-key-step" data-testid="key-step"><b>Step {n} of 3:</b> {text}</p>
+  const needed = puzzle.net.flat().filter(Boolean).length / 2
   return <div className="ch-stack ch-key">
+    {stage === 'pairs' && step(1, 'Find the faces that end up opposite each other.')}
+    {stage === 'views' && step(2, 'Which cubes can this key make?')}
+    {(stage === 'turn' || stage === 'done') && step(3, 'Turn the key the right way.')}
     {net}
     {stage === 'pairs' && <section className="ch-key-pairs" aria-label="Opposite faces">
-      <p className="ch-ev-help">Tap two faces that end up opposite each other.</p>
+      <p className="ch-ev-help">{draft.pick ? <>Now tap the face across from <b>{draft.pick}</b>.</> : 'Tap a face, then tap the face across from it.'}</p>
+      <h3>Your pairs ({draft.pairs.length} of {needed})</h3>
       <ul>{draft.pairs.map(([a, b], i) => <li key={`${a}-${b}`}><Face id={a} /> ↔ <Face id={b} />
-        <button type="button" className="ch-key-remove" data-testid={`unpair-${i}`} aria-label={`Undo ${a} and ${b}`}
-          onClick={() => onDraft({ ...draft, pairs: draft.pairs.filter((_, k) => k !== i) })}>×</button></li>)}</ul>
+        {isExample([a, b])
+          ? <span className="ch-key-example" data-testid="example-pair">Example</span>
+          : <button type="button" className="ch-key-remove" data-testid={`unpair-${i}`} aria-label={`Undo ${a} and ${b}`}
+            onClick={() => onDraft({ ...draft, pairs: draft.pairs.filter((_, k) => k !== i) })}>×</button>}</li>)}</ul>
     </section>}
     {stage === 'views' && <section className="ch-key-views" aria-label="Which cubes can this key make?">
-      <p className="ch-ev-help">Pick every cube this key can make.</p>
+      <p className="ch-ev-help">Each picture shows the top, the front and the right side. Pick every cube this key can make.</p>
       <div className="ch-key-view-grid">
         {puzzle.views.map(v => <button key={v.id} type="button" className="ch-key-view" data-testid={`view-${v.id}`} aria-pressed={draft.views.includes(v.id)}
           onClick={() => onDraft({ ...draft, views: draft.views.includes(v.id) ? draft.views.filter(x => x !== v.id) : [...draft.views, v.id] })}>

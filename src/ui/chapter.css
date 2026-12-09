@@ -1731,6 +1731,10 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-key-pairs li { display: flex; align-items: center; gap: .5rem; }
 .ch-shell .ch-key button.ch-key-remove { all: unset; display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: 50%;
   background: #173840; color: #e8f4f0; font-size: 1.3rem; cursor: pointer; }
+.ch-key-step { margin: 0; padding: .55rem .75rem; border-radius: .4rem; background: #173840; color: #e8f4f0; font-size: 1.02rem; }
+.ch-key-step b { color: #ffd45c; }
+.ch-key-pairs h3 { margin: .2rem 0 .4rem; font: 750 .95rem ui-monospace, monospace; letter-spacing: .06em; color: var(--dim); }
+.ch-key-example { margin-left: auto; padding: .2rem .55rem; border-radius: 999px; border: 1px solid #ffd45c; color: #ffd45c; font: 700 .78rem ui-monospace, monospace; }
 .ch-key-view-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .ch-shell .ch-key button.ch-key-view { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: .3rem; padding: .6rem .4rem 1rem;
   border-radius: .6rem; border: 2px solid #2c5a5f; background: #0f2a33; color: #e8f4f0; cursor: pointer; }

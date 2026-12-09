@@ -142,6 +142,11 @@ describe('chapter 8 content: answers', () => {
     // Opposite faces: exactly the three pairs in the solution
     const pairs = (['top', 'front', 'left'] as CubeSide[]).map(sd => [cube[sd], cube[OPP[sd]]].sort().join('|')).sort()
     expect(pairs).toEqual(p.solution.opposites.map(pr => [...pr].sort().join('|')).sort())
+    // NOVA's worked example is one of the real opposite pairs, and her line names it
+    expect(p.example).toBeDefined()
+    expect(pairs).toContain([...p.example!].sort().join('|'))
+    const said = ch.beats.find(b => b.id === 'b.8.2.open')!.lines.map(l => l.text).join(' ')
+    for (const face of p.example!) expect(said).toContain(face)
     // Every reachable orientation by rolling and turning: 24 of them
     const seen = new Map<string, Record<CubeSide, string>>()
     const queue = [cube]

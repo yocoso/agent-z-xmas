@@ -215,8 +215,8 @@
    "holdOnSolve": true,
    "hints": [
     "Fold it in your head. Which faces can never touch?",
-    "Three faces in a row: the first and the third end up opposite each other.",
-    "Pick one face for the top, then find the face that must be at the bottom."
+    "Imagine TIME at the front of the box. Which faces fold up to be the top and the bottom?",
+    "Top and bottom are opposite, and so are front and back. Find the face that folds round to the back."
    ],
    "stageHints": {
     "views": [
@@ -249,6 +249,10 @@
      "MOON",
      "STAR"
     ]
+   ],
+   "example": [
+    "EARTH",
+    "LIFE"
    ],
    "views": [
     {
@@ -813,17 +817,32 @@
     {
      "id": "l.8.2.open.45",
      "speaker": "COMPASS",
-     "text": "LOCAL HARDWARE AUTHENTICATION. FOLD THE KEY."
+     "text": "CRYSTALS LOCKED. FOLD THE KEY TO UNLOCK THEM."
     },
     {
      "id": "l.8.2.open.46",
      "speaker": "NOVA",
-     "text": "It's a cube, opened out flat. Six faces, six symbols. Three of them are our crystals."
+     "text": "Before the crystals can go together, the Compass wants proof that it's really us holding it."
     },
     {
      "id": "l.8.2.open.47",
      "speaker": "NOVA",
-     "text": "First: when it's folded, which faces are opposite each other? Pair them up."
+     "text": "So it shows us a key. It's a paper box, cut open and laid flat. Fold it up in your head and you get a cube."
+    },
+    {
+     "id": "l.8.2.open.48",
+     "speaker": "NOVA",
+     "text": "When you fold a box, some sides end up across from each other, like the floor and the ceiling. They never touch. Those are opposite faces."
+    },
+    {
+     "id": "l.8.2.open.49",
+     "speaker": "NOVA",
+     "text": "Look at the middle row: EARTH, TIME, LIFE. Fold EARTH and LIFE around TIME, and they end up opposite. I've put that pair in for you."
+    },
+    {
+     "id": "l.8.2.open.50",
+     "speaker": "NOVA",
+     "text": "Now find the other two pairs. Tap a face, then tap the face across from it."
     }
    ],
    "once": false
@@ -835,7 +854,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.pairs.48",
+     "id": "l.8.2.pairs.51",
      "speaker": "NOVA",
      "text": "Not quite. One of your pairs touches when the cube is folded. Look again."
     }
@@ -847,14 +866,19 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.paired.49",
+     "id": "l.8.2.paired.52",
      "speaker": "COMPASS",
      "text": "OPPOSITE FACES CONFIRMED."
     },
     {
-     "id": "l.8.2.paired.50",
+     "id": "l.8.2.paired.53",
      "speaker": "NOVA",
-     "text": "Which of these cubes could be made from this key? Pick all that can."
+     "text": "When you hold a box, you can see three sides at once: the top, the front and one side. Two opposite faces are never seen together."
+    },
+    {
+     "id": "l.8.2.paired.54",
+     "speaker": "NOVA",
+     "text": "Which of these cubes could be made from this key? Pick all that can, then press Check."
     }
    ]
   },
@@ -874,9 +898,14 @@
    },
    "lines": [
     {
-     "id": "l.8.2.open.views.51",
+     "id": "l.8.2.open.views.55",
      "speaker": "NOVA",
-     "text": "Which of these cubes could be made from this key? Pick all that can."
+     "text": "When you hold a box, you can see three sides at once: the top, the front and one side. Two opposite faces are never seen together."
+    },
+    {
+     "id": "l.8.2.open.views.56",
+     "speaker": "NOVA",
+     "text": "Which of these cubes could be made from this key? Pick all that can, then press Check."
     }
    ],
    "once": false
@@ -888,7 +917,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.invalid.52",
+     "id": "l.8.2.invalid.57",
      "speaker": "NOVA",
      "text": "One of your picks shows two faces that are opposite. They can never be seen at the same time."
     }
@@ -901,7 +930,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.missing.53",
+     "id": "l.8.2.missing.58",
      "speaker": "NOVA",
      "text": "There's another one that works. Look again."
     }
@@ -913,14 +942,19 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.viewed.54",
+     "id": "l.8.2.viewed.59",
      "speaker": "COMPASS",
      "text": "VIEWS CONFIRMED."
     },
     {
-     "id": "l.8.2.viewed.55",
+     "id": "l.8.2.viewed.60",
      "speaker": "NOVA",
      "text": "Now turn the key so EARTH is on top and TIME is at the front."
+    },
+    {
+     "id": "l.8.2.viewed.61",
+     "speaker": "NOVA",
+     "text": "Roll up sends the front face to the top. Turn left and Turn right spin the box around. Try a few moves and watch the faces."
     }
    ]
   },
@@ -933,9 +967,14 @@
    },
    "lines": [
     {
-     "id": "l.8.2.open.turn.56",
+     "id": "l.8.2.open.turn.62",
      "speaker": "NOVA",
      "text": "Now turn the key so EARTH is on top and TIME is at the front."
+    },
+    {
+     "id": "l.8.2.open.turn.63",
+     "speaker": "NOVA",
+     "text": "Roll up sends the front face to the top. Turn left and Turn right spin the box around. Try a few moves and watch the faces."
     }
    ],
    "once": false
@@ -947,7 +986,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.orientation.57",
+     "id": "l.8.2.orientation.64",
      "speaker": "COMPASS",
      "text": "ORIENTATION INCORRECT. CHECK THE TOP AND THE FRONT."
     }
@@ -959,22 +998,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.done.58",
+     "id": "l.8.2.done.65",
      "speaker": "COMPASS",
-     "text": "KEY ACCEPTED. LOCAL HARDWARE AUTHENTICATION COMPLETE."
+     "text": "KEY ACCEPTED. CRYSTALS UNLOCKED."
     },
     {
-     "id": "l.8.2.done.59",
+     "id": "l.8.2.done.66",
      "speaker": "COMPASS",
      "text": "CRYSTALS READY FOR ASSEMBLY."
     },
     {
-     "id": "l.8.2.done.60",
+     "id": "l.8.2.done.67",
      "speaker": "NOVA",
      "text": "I've saved a picture of the key in your journal. We might need it again."
     },
     {
-     "id": "l.8.2.done.61",
+     "id": "l.8.2.done.68",
      "speaker": "NOVA",
      "text": "Tomorrow, we put the three crystals together."
     }
@@ -986,7 +1025,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.8.revisit.62",
+     "id": "l.8.revisit.69",
      "speaker": "NOVA",
      "text": "We already solved this one. Here's what we found."
     }

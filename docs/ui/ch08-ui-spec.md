@@ -19,7 +19,7 @@
 | 题目 | 组件 | 阶段（`context.stage`）和控件 |
 |---|---|---|
 | 8.1 | `Negotiation`（类型 `negotiation`） | 阶段 `talk` 不显示底部按钮；阶段 `offer` 显示底部按钮 Confirm offer。<br>上方是 NAVIGATOR 的提议卡。中间是回应卡，按 Ask / Offer / Finish 分三组，`card-<id>`，每张发事件 `p.8.1.card:<id>`。下方谈判板 `talk-board` 的数据在 `context.talk`。<br>第 3 章允许自动共享时，第 2 步开始时 summary 卡已是选中状态（草稿 `pick`），孩子可以改选。<br>开场对白播到最后一句之前（`context.talk.briefing`），提议卡、回应卡和谈判板都隐藏，组件不显示任何内容；打过卡后再打开不再隐藏。<br>之后按 `context.talk.step` 分步显示：`ask` 显示提议卡和 Ask 组；`offer`（四个问题都问过，题目阶段为 `offer`）Ask 组换成提问总结 `ask-summary`，下方 Offer 组点选一张（写入草稿 `pick`），底部按钮 Confirm offer 提出，只能提一次；`end`（已提出）显示谈判板和 Finish 组。 |
-| 8.2 | `CubeKey`（类型 `cube-key`） | `pairs`：点展开图上的两个面（`face-<名字>`）配成一对，已配的对可以用 `unpair-<i>` 取消；底部 Check pairs，没配满三对时按钮上方有提示。<br>`views`：四张立方体小图 `view-<id>`，可多选；底部 Check。<br>`turn`：大立方体和四个按钮 `roll-up` / `roll-down` / `roll-left` / `roll-right`（事件 `p.8.2.roll:<方向>`，由引擎转动，结果在草稿的 `cube` 里）；底部 Lock the key。 |
+| 8.2 | `CubeKey`（类型 `cube-key`） | 每一步上方有 `key-step`（Step n of 3 和这一步要做什么）。<br>`pairs`：草稿一开始就有示范对 `puzzle.example`（EARTH–LIFE），标 Example（`example-pair`），不能删。点展开图上的两个面（`face-<名字>`）配成一对，选了第一个面后提示改为 "Now tap the face across from …"；列表标题 Your pairs (n of 3)；其他对可以用 `unpair-<i>` 取消；底部 Check pairs，没配满三对时按钮上方有提示。<br>`views`：四张立方体小图 `view-<id>`，可多选；底部 Check。<br>`turn`：大立方体和四个按钮 `roll-up` / `roll-down` / `roll-left` / `roll-right`（事件 `p.8.2.roll:<方向>`，由引擎转动，结果在草稿的 `cube` 里）；底部 Lock the key。 |
 
 两道题都用第 7 章的"解开后停留"：解开后停在题目页，台词播完、按 Continue（8.2 是 See the mission report）后才弹出证据卡。
 

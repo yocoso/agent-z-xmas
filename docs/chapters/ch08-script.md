@@ -201,9 +201,10 @@ NAVIGATOR 在本章专业、友好，给的线索是真的；它回避的两个�
 
 - Task goal: Fold the Compass key and turn it the right way.
 - 入口：Items 里的星盘（8.1 完成后）。星盘屏幕上是一张立方体展开图，六个面各有一个符号：EARTH、TIME、LIFE、SUN、MOON、STAR。
-- 第 1 步（相对面）：折成立方体后哪两个面相对？孩子先点一个面、再点另一个面，配成一对，共三对；配错的对可以点掉重配。按 Check pairs。
-- 第 2 步（哪些能折出来）：四张立方体图，每张看得到上、前、右三个面。孩子选出所有能用这张展开图折出来的，按 Check。
-- 第 3 步（转到认证朝向）：一个可以转动的立方体，四个按钮：Roll up、Roll down、Turn left、Turn right，每按一次转 90°。星盘要求 EARTH 在上、TIME 在前。转好后按 Lock the key。
+- 开场先讲清楚：星盘要确认真的是我们拿着它，才让晶石组合；钥匙是一个剪开摊平的纸盒；相对面就像盒子的地板和天花板，永远不挨着。NOVA 用中间一行（EARTH、TIME、LIFE）做示范，EARTH–LIFE 这一对已经填好。
+- 第 1 步（相对面）：孩子找另外两对。先点一个面、再点它对面的面，配成一对；配错的对可以点掉重配（示范那一对不能删）。按 Check pairs。
+- 第 2 步（哪些能折出来）：NOVA 先说明拿着盒子一次能看到三个面，相对的两个面不会同时看到。四张立方体图，每张看得到上、前、右三个面。孩子选出所有能用这张展开图折出来的，按 Check。
+- 第 3 步（转到认证朝向）：一个可以转动的立方体，四个按钮：Roll up、Roll down、Turn left、Turn right，每按一次转 90°；NOVA 先说明 Roll up 把前面转到上面、Turn 左右转。星盘要求 EARTH 在上、TIME 在前。转好后按 Lock the key。
 - 每一步都可以重试，每一步有自己的三级提示。完成后星盘显示晶石可以组合。
 
 ### 界面
@@ -212,7 +213,8 @@ NAVIGATOR 在本章专业、友好，给的线索是真的；它回避的两个�
 - 解锁：8.1 完成
 - 方式：看
 - 上方一直显示展开图，六个面用不同颜色，符号是文字（EARTH 绿、TIME 蓝、LIFE 红，和晶石颜色一致）。
-- 第 1 步：点展开图上的两个面配成一对，配好的对列在下面，点 × 取消；底部 Check pairs。
+- 每一步上方写 Step 1 of 3 / Step 2 of 3 / Step 3 of 3 和这一步要做什么。
+- 第 1 步：点展开图上的两个面配成一对（先点的面高亮）。下面列 Your pairs (n of 3)，示范的 EARTH–LIFE 标 Example、没有 ×，其余点 × 取消；底部 Check pairs。
 - 第 2 步：四张立方体小图（上、前、右三个面），点选，选中状态明显；底部 Check。
 - 第 3 步：一个立方体大图和四个按钮（Roll up / Roll down / Turn left / Turn right）；上方写星盘的要求；底部 Lock the key。
 
@@ -220,9 +222,12 @@ NAVIGATOR 在本章专业、友好，给的线索是真的；它回避的两个�
 
 **开场引导**
 
-- （触发：在第 1 步时打开（每次都说））**COMPASS**：LOCAL HARDWARE AUTHENTICATION. FOLD THE KEY.
-- **NOVA**：It's a cube, opened out flat. Six faces, six symbols. Three of them are our crystals.
-- **NOVA**：First: when it's folded, which faces are opposite each other? Pair them up.
+- （触发：在第 1 步时打开（每次都说））**COMPASS**：CRYSTALS LOCKED. FOLD THE KEY TO UNLOCK THEM.
+- **NOVA**：Before the crystals can go together, the Compass wants proof that it's really us holding it.
+- **NOVA**：So it shows us a key. It's a paper box, cut open and laid flat. Fold it up in your head and you get a cube.
+- **NOVA**：When you fold a box, some sides end up across from each other, like the floor and the ceiling. They never touch. Those are opposite faces.
+- **NOVA**：Look at the middle row: EARTH, TIME, LIFE. Fold EARTH and LIFE around TIME, and they end up opposite. I've put that pair in for you.
+- **NOVA**：Now find the other two pairs. Tap a face, then tap the face across from it.
 
 **过程中**
 
@@ -231,11 +236,13 @@ NAVIGATOR 在本章专业、友好，给的线索是真的；它回避的两个�
 **过程中**
 
 - （触发：相对面正确）**COMPASS**：OPPOSITE FACES CONFIRMED.
-- **NOVA**：Which of these cubes could be made from this key? Pick all that can.
+- **NOVA**：When you hold a box, you can see three sides at once: the top, the front and one side. Two opposite faces are never seen together.
+- **NOVA**：Which of these cubes could be made from this key? Pick all that can, then press Check.
 
 **开场引导**
 
-- **NOVA**：Which of these cubes could be made from this key? Pick all that can.
+- **NOVA**：When you hold a box, you can see three sides at once: the top, the front and one side. Two opposite faces are never seen together.
+- **NOVA**：Which of these cubes could be made from this key? Pick all that can, then press Check.
 
 **过程中**
 
@@ -249,10 +256,12 @@ NAVIGATOR 在本章专业、友好，给的线索是真的；它回避的两个�
 
 - （触发：第 2 步正确）**COMPASS**：VIEWS CONFIRMED.
 - **NOVA**：Now turn the key so EARTH is on top and TIME is at the front.
+- **NOVA**：Roll up sends the front face to the top. Turn left and Turn right spin the box around. Try a few moves and watch the faces.
 
 **开场引导**
 
 - **NOVA**：Now turn the key so EARTH is on top and TIME is at the front.
+- **NOVA**：Roll up sends the front face to the top. Turn left and Turn right spin the box around. Try a few moves and watch the faces.
 
 **过程中**
 
@@ -260,7 +269,7 @@ NAVIGATOR 在本章专业、友好，给的线索是真的；它回避的两个�
 
 **完成**
 
-- **COMPASS**：KEY ACCEPTED. LOCAL HARDWARE AUTHENTICATION COMPLETE.
+- **COMPASS**：KEY ACCEPTED. CRYSTALS UNLOCKED.
 - **COMPASS**：CRYSTALS READY FOR ASSEMBLY.
 - **NOVA**：I've saved a picture of the key in your journal. We might need it again.
 - **NOVA**：Tomorrow, we put the three crystals together.
@@ -286,8 +295,8 @@ NAVIGATOR 在本章专业、友好，给的线索是真的；它回避的两个�
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
 1. Fold it in your head. Which faces can never touch?
-2. Three faces in a row: the first and the third end up opposite each other.
-3. Pick one face for the top, then find the face that must be at the bottom.
+2. Imagine TIME at the front of the box. Which faces fold up to be the top and the bottom?
+3. Top and bottom are opposite, and so are front and back. Find the face that folds round to the back.
 
 ### 备注
 

@@ -100,7 +100,7 @@ export function emptyDraft(p: Puzzle): unknown {
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
     case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
     case 'negotiation': return { played: [] } satisfies Drafts['negotiation']
-    case 'cube-key': return { pairs: [], pick: null, views: [], cube: { ...p.start } } satisfies Drafts['cube-key']
+    case 'cube-key': return { pairs: p.example ? [[...p.example]] : [], pick: null, views: [], cube: { ...p.start } } satisfies Drafts['cube-key']
     case 'observation': return { visit: null, picks: Object.fromEntries(p.questions.map(q => [q.id, []])) } satisfies Drafts['observation']
     case 'reef-sim': return { rules: [], plan: null, day: 0, asking: false } satisfies Drafts['reef-sim']
     case 'record-auth': return {

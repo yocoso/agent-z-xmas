@@ -466,6 +466,8 @@ export interface CubeKeyPuzzle extends PuzzleBase {
   type: 'cube-key'
   /** Rows of the net as seen from outside the cube; '' is no face. Face ids are the symbols' names. */
   net: string[][]
+  /** One opposite pair NOVA shows as the worked example: already in the draft at the start, and not removable. */
+  example?: [string, string]
   views: { id: string; top: string; front: string; right: string }[]
   /** The folded cube at the start of the 'turn' step: the face on each side. */
   start: Record<CubeSide, string>
