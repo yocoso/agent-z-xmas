@@ -18,7 +18,7 @@
 
 | 题目 | 组件 | 阶段（`context.stage`）和控件 |
 |---|---|---|
-| 8.1 | `Negotiation`（类型 `negotiation`） | 只有一个阶段 `talk`，不显示底部按钮。<br>上方是 NAVIGATOR 的提议卡。中间是回应卡，按 Ask / Offer / Finish 分三组，`card-<id>`，每张发事件 `p.8.1.card:<id>`。下方谈判板 `talk-board` 的数据在 `context.talk`。<br>第 3 章发送队列用对话区的选项 `choice-send` / `choice-cancel`；等待回答时回应卡不可点（`context.talk.asking`）。<br>开场对白播到最后一句之前（`context.talk.briefing`），回应卡先隐藏，显示提示 `talk-wait`；打过卡后再打开不再隐藏。 |
+| 8.1 | `Negotiation`（类型 `negotiation`） | 只有一个阶段 `talk`，不显示底部按钮。<br>上方是 NAVIGATOR 的提议卡。中间是回应卡，按 Ask / Offer / Finish 分三组，`card-<id>`，每张发事件 `p.8.1.card:<id>`。下方谈判板 `talk-board` 的数据在 `context.talk`。<br>第 3 章发送队列用对话区的选项 `choice-send` / `choice-cancel`；等待回答时回应卡不可点（`context.talk.asking`）。<br>开场对白播到最后一句之前（`context.talk.briefing`），提议卡、回应卡和谈判板都隐藏，组件不显示任何内容；打过卡后再打开不再隐藏。 |
 | 8.2 | `CubeKey`（类型 `cube-key`） | `pairs`：点展开图上的两个面（`face-<名字>`）配成一对，已配的对可以用 `unpair-<i>` 取消；底部 Check pairs，没配满三对时按钮上方有提示。<br>`views`：四张立方体小图 `view-<id>`，可多选；底部 Check。<br>`turn`：大立方体和四个按钮 `roll-up` / `roll-down` / `roll-left` / `roll-right`（事件 `p.8.2.roll:<方向>`，由引擎转动，结果在草稿的 `cube` 里）；底部 Lock the key。 |
 
 两道题都用第 7 章的"解开后停留"：解开后停在题目页，台词播完、按 Continue（8.2 是 See the mission report）后才弹出证据卡。

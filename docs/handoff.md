@@ -7,7 +7,7 @@ Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivere
 The parent asked for the 8.1 cards to stay hidden until the story reaches them.
 
 - New `context.talk.briefing`: true while the 8.1 opening lines are still ahead and no card has been played.
-- `Negotiation` in `src/ui/CommandWidgets.tsx` hides the three card groups while it is true and shows a note (`talk-wait`). Please keep this when you next change the widget.
+- `Negotiation` in `src/ui/CommandWidgets.tsx` renders nothing while it is true: the offer card, the three card groups and the talk board stay hidden until the last opening line. Please keep this when you next change the widget.
 
 ## 2026-12-08 · Logic → UI · The greeting is said once (re-record seven opening lines)
 

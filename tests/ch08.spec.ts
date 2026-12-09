@@ -39,8 +39,9 @@ test('plays Chapter 8 from the call to the chapter-end page', async ({ page }) =
   // 8.1: the Day 3 send queue (sharing defaults to yes), then a few cards
   await id(page, 'hotspot-tv').click()
   await expect(page.getByText(/^Good morning, Agent Z\. The solar storm forecast/)).toBeVisible()
-  await expect(id(page, 'talk-wait')).toBeVisible()
   await expect(id(page, 'card-why')).toHaveCount(0)
+  await expect(id(page, 'talk-board')).toHaveCount(0)
+  await expect(page.getByLabel("NAVIGATOR's offer")).toHaveCount(0)
   await skipDialogue(page)
   await expect(id(page, 'card-proof')).toBeDisabled()
   await id(page, 'choice-send').click()
