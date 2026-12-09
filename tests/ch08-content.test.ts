@@ -115,7 +115,7 @@ describe('chapter 8 content: answers', () => {
     const p = puzzle<NegotiationPuzzle>('8.1')
     for (const c of p.cards.filter(c => c.kind !== 'end')) expect(ch.beats.some(b => b.event === `p.8.1.card:${c.id}`), c.id).toBe(true)
     expect(p.cards.filter(c => c.kind === 'end')).toHaveLength(1)
-    expect(ch.beats.filter(b => b.event === 'puzzle.solved:8.1').map(b => b.id)).toEqual(['b.8.1.bye', 'b.8.1.end2', 'b.8.1.end1', 'b.8.1.end0', 'b.8.1.done'])
+    expect(ch.beats.filter(b => b.event === 'puzzle.solved:8.1').map(b => b.id)).toEqual(['b.8.1.bye', 'b.8.1.end2', 'b.8.1.end1', 'b.8.1.done'])
     const clues = p.cards.filter(c => c.learn)
     expect(clues.map(c => c.id)).toEqual(['proof', 'summary'])
     expect(p.solution.maxClues).toBe(clues.length)

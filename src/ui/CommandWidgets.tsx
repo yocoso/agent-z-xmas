@@ -29,16 +29,16 @@ export function Negotiation({ view, onEvent }: Base) {
     </article>
     {talk.asking && <p className="ch-ev-help">Answer NOVA's question first.</p>}
     {group('ask', 'Ask')}
-    {group('offer', 'Offer')}
-    {group('end', 'Finish')}
-    <section className="ch-talk-board" aria-label="Talk board" data-testid="talk-board">
+    {talk.step !== 'ask' && group('offer', 'Offer')}
+    {talk.step === 'end' && group('end', 'Finish')}
+    {talk.step === 'end' && <section className="ch-talk-board" aria-label="Talk board" data-testid="talk-board">
       <div><h3>What we learned</h3>
         {talk.learned.length || notes.length ? <ul>{talk.learned.map(l => <li key={l.id}><b>{l.title}:</b> {l.text}</li>)}{notes.map(n => <li key={n}>{n}</li>)}</ul> : <p className="ch-talk-none">Nothing yet.</p>}</div>
       <div><h3>What we gave</h3>
         {talk.given.length ? <ul>{talk.given.map(g => <li key={g}>{g}</li>)}</ul> : <p className="ch-talk-none">Nothing.</p>}</div>
       <div><h3>Questions</h3>
         <ul>{puzzle.questions.map(q => <li key={q.id}><b>{q.label}</b><br />{talk.answers[q.id] ?? <span className="ch-talk-none">Not asked yet</span>}</li>)}</ul></div>
-    </section>
+    </section>}
   </div>
 }
 

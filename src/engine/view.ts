@@ -5,7 +5,7 @@
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
 import { currentScene, findPuzzle, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, reefBelow, routeWalk, sameCell, traceLine } from './puzzles'
+import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, reefBelow, routeWalk, sameCell, talkStep, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
@@ -77,6 +77,7 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
       answers: Object.fromEntries(p.questions.map(q => [q.id, p.cards.some(x => x.answers === q.id && d.played.includes(x.id)) ? q.answer : null])),
       asking: Boolean(p.queue && s.flags.includes(p.queue.flag) && !s.flags.includes(`queued:${p.id}`)),
       briefing: d.played.length === 0 && openingAhead(ch, s, p.id),
+      step: talkStep(p, d.played),
     }
   }
   if (p.type === 'reef-sim') {

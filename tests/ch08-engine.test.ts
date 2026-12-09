@@ -34,6 +34,8 @@ function play(flags: string[] = []) {
     /** One line on: a card shows Agent Z's words first, then the reply. */
     fwd() { g.do({ type: 'dialogueForward' }); return g },
     card: (id: string) => g.do({ type: 'event', name: `p.8.1.card:${id}` }),
+    /** The four questions, each listened to the end (offers appear only after them). */
+    asks() { for (const id of ['why', 'sure', 'proof', 'approve']) g.card(id).listen(); return g },
     draft: (puzzleId: string, draft: unknown) => g.do({ type: 'draft', puzzleId, draft }),
     submit: (puzzleId: string) => g.do({ type: 'submit', puzzleId }),
     talk: () => g.v.puzzle!.context.talk!,
@@ -63,8 +65,11 @@ describe('chapter 8 engine', () => {
     expect(g.line()).toMatch(/^Summary received, thank you/)
     expect(g.talk()).toMatchObject({ asking: false, given: ['A summary of our notes'] })
     expect(g.talk().learned.map(l => l.id)).toEqual(['ev.air'])
-    // Offering the summary again gets no second clue
-    g.listen().card('summary')
+    // Offering the summary again gets no second clue (after the questions: offers come second)
+    expect(g.listen().talk().step).toBe('ask')
+    g.asks()
+    expect(g.talk().step).toBe('end')
+    g.card('summary')
     expect(g.line()).toBe("I'll share a summary of our notes, but not the crystal records.")
     expect(g.fwd().line()).toBe("I already have your summary. I can't give you more for the same thing.")
     expect(g.s.evidence.filter(e => e === 'ev.air')).toHaveLength(1)
@@ -77,7 +82,7 @@ describe('chapter 8 engine', () => {
     const g = toTalk()
     expect(g.talk().briefing).toBe(true)
     g.toLast()
-    expect(g.line()).toBe("You don't have to decide yet. Ask NAVIGATOR a question, or offer something smaller. Pick a card.")
+    expect(g.line()).toBe("You don't have to decide yet. Ask NAVIGATOR your questions first. Pick a card.")
     expect(g.talk().briefing).toBe(false)
     g.card('why').listen().do({ type: 'back' }).listen().do({ type: 'tapHotspot', id: 'tv' })
     expect(g.line()).toBe('Good morning, Agent Z. The solar storm forecast is getting worse, and I need to be ready for it.')
@@ -98,19 +103,26 @@ describe('chapter 8 engine', () => {
     g.card('why')
     expect(g.line()).toBe('What will you do with the records?')
     expect(g.fwd().line()).toMatch(/^I'll connect them to my own systems/)
-    g.listen().card('sure').listen().card('approve')
+    // Offers and the end card are not shown yet, so they do nothing
+    const before = g.listen().s
+    expect(g.card('all').card('end').s).toBe(before)
+    g.card('sure').listen().card('approve')
     expect(g.fwd().line()).toBe("In an emergency, I don't need anyone's approval.")
     g.listen()
     expect(g.talk().answers).toEqual({ why: 'To connect them to its own systems.', sure: "It won't say.", approve: "Nobody. It says it doesn't need approval." })
-    g.card('all')
-    expect(g.fwd().line()).toBe('BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.')
-    g.listen().card('readonly')
-    expect(g.fwd().line()).toBe("Looking isn't enough. I need my own copy to work with.")
-    g.listen().card('proof')
+    expect(g.talk().step).toBe('ask')
+    g.card('proof')
     expect(g.talk().learned.map(l => l.title)).toEqual(['DEEP STAR power'])
+    expect(g.talk().step).toBe('offer')
     // The same card again: the same answer, no second clue
     g.listen().card('proof')
     expect(g.fwd().line()).toMatch(/^Fair enough\. Here's a free sample/)
+    expect(g.listen().card('end').s.solved).not.toContain('8.1')
+    g.card('all')
+    expect(g.fwd().line()).toBe('BLOCKED. CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.')
+    expect(g.talk().step).toBe('end')
+    g.listen().card('readonly')
+    expect(g.fwd().line()).toBe("Looking isn't enough. I need my own copy to work with.")
     g.listen().card('summary').listen()
     expect(g.talk().learned.map(l => l.id)).toEqual(['ev.power', 'ev.air'])
     g.card('end')
@@ -129,15 +141,13 @@ describe('chapter 8 engine', () => {
   })
 
   it('ends with fewer clues as well: there is no wrong ending', () => {
-    const g = toTalk().listen().card('end').fwd().fwd()
-    expect(g.line()).toBe("We didn't find out much, but the crystal records stayed here.")
-    expect(g.s.solved).toContain('8.1')
-    const h = toTalk().listen().card('proof').listen().card('end').fwd().fwd()
+    const h = toTalk().listen().asks().card('readonly').listen().card('end').fwd().fwd()
     expect(h.line()).toBe('We found out one thing about DEEP STAR, and the crystal records stayed here.')
+    expect(h.s.solved).toContain('8.1')
   })
 
   it('folds the key: pairs, possible cubes, then turning to EARTH on top and TIME in front', () => {
-    const g = toTalk().listen().card('end').toLast().submit('8.1').do({ type: 'acknowledgeRewards' }).listen()
+    const g = toTalk().listen().asks().card('readonly').listen().card('end').toLast().submit('8.1').do({ type: 'acknowledgeRewards' }).listen()
     g.do({ type: 'useItem', id: 'compass' })
     expect(g.line()).toBe('LOCAL HARDWARE AUTHENTICATION. FOLD THE KEY.')
     expect(g.v.puzzle?.context.stage).toBe('pairs')

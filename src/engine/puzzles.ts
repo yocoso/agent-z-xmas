@@ -5,7 +5,7 @@
 import type {
   ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, RecordAuthPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
-  RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle, ReefSimPuzzle, CubeSide,
+  RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle, ReefSimPuzzle, CubeSide, NegotiationPuzzle,
 } from '../contracts/chapter'
 import type { Drafts } from '../contracts/view'
 
@@ -84,6 +84,15 @@ export function fillPattern(pattern: string, digits = ''): string {
 export const decodePair = (matrix: string[][], pair: string) => matrix[Number(pair[0])]?.[Number(pair[1])] ?? ''
 
 export const sameCell = (a: [number, number] | undefined, b: [number, number]) => Boolean(a) && a![0] === b[0] && a![1] === b[1]
+
+/**
+ * 8.1: how far the cards are shown. 'ask': only the questions; 'offer': every question has been asked, so the offers
+ * appear; 'end': an offer has been made too, so the board and the end card appear. Each step keeps the earlier cards.
+ */
+export function talkStep(p: NegotiationPuzzle, played: string[]): 'ask' | 'offer' | 'end' {
+  if (!p.cards.filter(c => c.kind === 'ask').every(c => played.includes(c.id))) return 'ask'
+  return p.cards.some(c => c.kind === 'offer' && played.includes(c.id)) ? 'end' : 'offer'
+}
 
 export function emptyDraft(p: Puzzle): unknown {
   switch (p.type) {

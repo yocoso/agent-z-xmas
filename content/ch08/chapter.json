@@ -109,8 +109,8 @@
    "holdOnSolve": true,
    "hints": [
     "Before you give anything, what do you want to know?",
-    "Look at the board. Which questions has NAVIGATOR not really answered?",
-    "You can ask for proof, offer a little, or end the talk. Try one card and read what it says."
+    "Ask NAVIGATOR every question. Your offers come after that.",
+    "Try one offer and read what NAVIGATOR says back. Then look at the board before you end the talk."
    ],
    "offer": {
     "wants": "The records from your three crystals",
@@ -498,7 +498,7 @@
     {
      "id": "l.8.1.open.13",
      "speaker": "NOVA",
-     "text": "You don't have to decide yet. Ask NAVIGATOR a question, or offer something smaller. Pick a card."
+     "text": "You don't have to decide yet. Ask NAVIGATOR your questions first. Pick a card."
     }
    ]
   },
@@ -814,39 +814,17 @@
    ]
   },
   {
-   "id": "b.8.1.end0",
-   "event": "puzzle.solved:8.1",
-   "priority": "trigger",
-   "when": {
-    "all": [
-     {
-      "lacksEvidence": "ev.power"
-     },
-     {
-      "lacksEvidence": "ev.air"
-     }
-    ]
-   },
-   "lines": [
-    {
-     "id": "l.8.1.end0.44",
-     "speaker": "NOVA",
-     "text": "We didn't find out much, but the crystal records stayed here."
-    }
-   ]
-  },
-  {
    "id": "b.8.1.done",
    "event": "puzzle.solved:8.1",
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.1.done.45",
+     "id": "l.8.1.done.44",
      "speaker": "NOVA",
      "text": "But NAVIGATOR never really said how sure it is about the storm. Let's remember that."
     },
     {
-     "id": "l.8.1.done.46",
+     "id": "l.8.1.done.45",
      "speaker": "NOVA",
      "text": "Now the Compass wants to check the crystals here, on this device. Open it from your Items."
     }
@@ -861,17 +839,17 @@
    },
    "lines": [
     {
-     "id": "l.8.2.open.47",
+     "id": "l.8.2.open.46",
      "speaker": "COMPASS",
      "text": "LOCAL HARDWARE AUTHENTICATION. FOLD THE KEY."
     },
     {
-     "id": "l.8.2.open.48",
+     "id": "l.8.2.open.47",
      "speaker": "NOVA",
      "text": "It's a cube, opened out flat. Six faces, six symbols. Three of them are our crystals."
     },
     {
-     "id": "l.8.2.open.49",
+     "id": "l.8.2.open.48",
      "speaker": "NOVA",
      "text": "First: when it's folded, which faces are opposite each other? Pair them up."
     }
@@ -885,7 +863,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.pairs.50",
+     "id": "l.8.2.pairs.49",
      "speaker": "NOVA",
      "text": "Not quite. One of your pairs touches when the cube is folded. Look again."
     }
@@ -897,12 +875,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.paired.51",
+     "id": "l.8.2.paired.50",
      "speaker": "COMPASS",
      "text": "OPPOSITE FACES CONFIRMED."
     },
     {
-     "id": "l.8.2.paired.52",
+     "id": "l.8.2.paired.51",
      "speaker": "NOVA",
      "text": "Which of these cubes could be made from this key? Pick all that can."
     }
@@ -924,7 +902,7 @@
    },
    "lines": [
     {
-     "id": "l.8.2.open.views.53",
+     "id": "l.8.2.open.views.52",
      "speaker": "NOVA",
      "text": "Which of these cubes could be made from this key? Pick all that can."
     }
@@ -938,7 +916,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.invalid.54",
+     "id": "l.8.2.invalid.53",
      "speaker": "NOVA",
      "text": "One of your picks shows two faces that are opposite. They can never be seen at the same time."
     }
@@ -951,7 +929,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.missing.55",
+     "id": "l.8.2.missing.54",
      "speaker": "NOVA",
      "text": "There's another one that works. Look again."
     }
@@ -963,12 +941,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.viewed.56",
+     "id": "l.8.2.viewed.55",
      "speaker": "COMPASS",
      "text": "VIEWS CONFIRMED."
     },
     {
-     "id": "l.8.2.viewed.57",
+     "id": "l.8.2.viewed.56",
      "speaker": "NOVA",
      "text": "Now turn the key so EARTH is on top and TIME is at the front."
     }
@@ -983,7 +961,7 @@
    },
    "lines": [
     {
-     "id": "l.8.2.open.turn.58",
+     "id": "l.8.2.open.turn.57",
      "speaker": "NOVA",
      "text": "Now turn the key so EARTH is on top and TIME is at the front."
     }
@@ -997,7 +975,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.8.2.orientation.59",
+     "id": "l.8.2.orientation.58",
      "speaker": "COMPASS",
      "text": "ORIENTATION INCORRECT. CHECK THE TOP AND THE FRONT."
     }
@@ -1009,22 +987,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.8.2.done.60",
+     "id": "l.8.2.done.59",
      "speaker": "COMPASS",
      "text": "KEY ACCEPTED. LOCAL HARDWARE AUTHENTICATION COMPLETE."
     },
     {
-     "id": "l.8.2.done.61",
+     "id": "l.8.2.done.60",
      "speaker": "COMPASS",
      "text": "CRYSTALS READY FOR ASSEMBLY."
     },
     {
-     "id": "l.8.2.done.62",
+     "id": "l.8.2.done.61",
      "speaker": "NOVA",
      "text": "I've saved a picture of the key in your journal. We might need it again."
     },
     {
-     "id": "l.8.2.done.63",
+     "id": "l.8.2.done.62",
      "speaker": "NOVA",
      "text": "Tomorrow, we put the three crystals together."
     }
@@ -1036,7 +1014,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.8.revisit.64",
+     "id": "l.8.revisit.63",
      "speaker": "NOVA",
      "text": "We already solved this one. Here's what we found."
     }

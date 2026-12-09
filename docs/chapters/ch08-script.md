@@ -62,9 +62,10 @@
 - Task goal: Talk with NAVIGATOR. Decide what you'll share.
 - 入口：客舱里的电视（中继屏幕）。
 - 谈判桌：上方是 NAVIGATOR 的提议（要三枚晶石的记录，给找到博士的信息）。下方是八张回应卡，分三类：提问（四张）、提议（三张）、结束谈话（一张）。孩子每次点一张，NAVIGATOR 按固定规则回答。卡可以重复点，回答相同。
+- 卡片分三步出现：开场对白结束后先只有 NAVIGATOR 的提议和四张提问卡；四个问题都问过，三张提议卡出现；打出任意一张提议卡后，谈判板和 End the talk 出现。已经出现的卡不会再隐藏。
 - 旁边的谈判板实时更新三栏：我们知道了什么（拿到的线索）、我们给了什么、还没回答的问题（三个问题，问过之后显示 NAVIGATOR 的回答）。
 - "Send all three crystal records" 会被星盘按固定规则拦下，晶石记录不会离开设备。
-- 孩子随时可以按 End the talk 结束。没有唯一正确答案：NOVA 按拿到几条线索说一句总结，然后本章继续。
+- End the talk 出现后孩子随时可以结束。没有唯一正确答案：NOVA 按拿到几条线索说一句总结，然后本章继续。
 - 第 3 章回看：如果第 3 章孩子允许 NOVA 自动和 NAVIGATOR 共享资料，开场时 NOVA 已经把一份笔记摘要放进发送队列，先问孩子发送还是取消（对话区两个选项）。发送等于打出 "summary" 那张卡；取消就什么都不发。
 - 每点一张卡，对话区先显示 Agent Z 说卡上的话，再是对方的回答，必要时 NOVA 补一句，孩子能看出谁在回答什么。
 
@@ -74,7 +75,8 @@
 - 解锁：章节开始
 - 方式：看、听
 - 上方：NAVIGATOR 的提议卡（它要什么、给什么）。
-- 中间：八张回应卡，按提问 / 提议 / 结束分三组；点一张，NAVIGATOR 在对话区回答。
+- 中间：回应卡，按提问 / 提议 / 结束分三组；点一张，NAVIGATOR 在对话区回答。开场对白播到最后一句（NOVA 说 Pick a card）之前，什么都不显示，只有对话。
+- 分步显示：先是提议卡和 Ask 组；四张提问卡都打过后出现 Offer 组；打过任意一张提议卡后出现谈判板和 Finish 组（End the talk）。再次打开时按已打过的卡直接显示到对应的一步。
 - 谈判板三栏：What we learned / What we gave / Questions（三个问题，没问过写 Not asked yet，问过写 NAVIGATOR 的回答）。
 - 第 3 章发送队列的问题用对话区的两个选项按钮。
 
@@ -87,7 +89,7 @@
 - **NOVA**：Wait. Your Star Compass just lit up. It has a message too.
 - **COMPASS**：CRYSTAL RECORDS MUST NOT LEAVE THIS DEVICE.
 - **NOVA**：So NAVIGATOR wants the records, and the Compass says they have to stay here. We can't do both.
-- **NOVA**：You don't have to decide yet. Ask NAVIGATOR a question, or offer something smaller. Pick a card.
+- **NOVA**：You don't have to decide yet. Ask NAVIGATOR your questions first. Pick a card.
 
 **开场引导**
 
@@ -154,10 +156,6 @@
 
 **完成**
 
-- （触发：按 End the talk，没有拿到线索）**NOVA**：We didn't find out much, but the crystal records stayed here.
-
-**完成**
-
 - **NOVA**：But NAVIGATOR never really said how sure it is about the storm. Let's remember that.
 - **NOVA**：Now the Compass wants to check the crystals here, on this device. Open it from your Items.
 
@@ -176,13 +174,13 @@
 
 ### 答案
 
-没有唯一答案。结束时 NOVA 按拿到的线索数（0、1、2）各说一句。最多两条线索：问证据得一条，给摘要得一条；晶石记录在任何情况下都留在星盘上。
+没有唯一答案。结束时 NOVA 按拿到的线索数（1 或 2）各说一句。四个问题都要问过才出现提议卡，所以问证据那一条一定拿到；给摘要再得一条。晶石记录在任何情况下都留在星盘上。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
 1. Before you give anything, what do you want to know?
-2. Look at the board. Which questions has NAVIGATOR not really answered?
-3. You can ask for proof, offer a little, or end the talk. Try one card and read what it says.
+2. Ask NAVIGATOR every question. Your offers come after that.
+3. Try one offer and read what NAVIGATOR says back. Then look at the board before you end the talk.
 
 ### 备注
 

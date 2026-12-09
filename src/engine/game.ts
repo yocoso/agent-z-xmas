@@ -5,7 +5,7 @@
  */
 import type { Beat, Chapter, Condition, Hotspot, HotspotState, Item, NegotiationPuzzle, Puzzle, ReefSimPuzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
-import { applyRule, canSubmit, check, emptyDraft, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, turnCube } from './puzzles'
+import { applyRule, canSubmit, check, emptyDraft, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, talkStep, turnCube } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
 
 const FULL_SCREEN_EVENTS = /^(chapter\.start|choice:b\.open:)/
@@ -398,6 +398,9 @@ function playCard(s: Save, p: NegotiationPuzzle, cardId: string): { next: Save; 
 function talkCard(ch: Chapter, s: Save, p: NegotiationPuzzle, cardId: string): Save {
   const card = p.cards.find(c => c.id === cardId)
   if (!card || s.holding === p.id || s.solved.includes(p.id)) return s
+  // Cards of a later step are not shown yet (talkStep); ignore them
+  const step = talkStep(p, (s.drafts[p.id] as Drafts['negotiation']).played)
+  if (card.kind === 'offer' && step === 'ask' || card.kind === 'end' && step !== 'end') return s
   // Ending the talk solves it; the solved lines start with NOVA's sum-up of the clues found
   if (card.kind === 'end') return solve(ch, s, p)
   const { next, again } = playCard(s, p, card.id)
