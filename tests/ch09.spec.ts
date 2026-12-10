@@ -64,7 +64,7 @@ test('plays Chapter 9 from the call to the chapter-end page', async ({ page }) =
   await id(page, 'turn-EARTH').click()
   await expect(page.locator('[data-testid^="miss-"]')).toHaveCount(0)
   await id(page, 'turn-EARTH').click()
-  await id(page, 'turn-TIME').click()
+  await id(page, 'turn-TIME').click(); await id(page, 'turn-TIME').click()
   await id(page, 'submit').click()
   await expect(page.getByText('ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED.')).toBeVisible()
   await expect(id(page, 'checklist')).not.toContainText('✗')

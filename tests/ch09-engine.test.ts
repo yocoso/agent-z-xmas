@@ -50,7 +50,7 @@ function play(flags: string[] = []) {
   return g
 }
 const toCompass = (flags: string[] = []) => play(flags).listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'useItem', id: 'compass' })
-const to92 = (flags: string[] = []) => toCompass(flags).pose('EARTH', 'turn', 'turn').pose('TIME', 'turn').order('LIFE', 'EARTH', 'TIME').onward('9.1')
+const to92 = (flags: string[] = []) => toCompass(flags).pose('EARTH', 'turn', 'turn').pose('TIME', 'turn', 'turn').order('LIFE', 'EARTH', 'TIME').onward('9.1')
 
 describe('chapter 9 engine', () => {
   it('starts in the cabin with the safe card and the folded key in the journal', () => {
@@ -97,7 +97,7 @@ describe('chapter 9 engine', () => {
     expect(g.stack()).toMatchObject({ misses: null, checklist: null })
     g.pose('EARTH', 'turn').submit('9.1')
     expect(g.line()).toBe("Not yet. The red squares don't match the dotted line. Turn the layers and try again.")
-    g.pose('TIME', 'turn').submit('9.1')
+    g.pose('TIME', 'turn', 'turn').submit('9.1')
     expect(g.line()).toBe('ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED.')
     expect(g.v.puzzle?.context).toMatchObject({ stage: 'done', recap: p91.recap })
     expect(g.stack()).toMatchObject({ movable: [], misses: [], checklist: [{ id: 'match', text: p91.miss!.ok, count: null }] })
@@ -115,7 +115,7 @@ describe('chapter 9 engine', () => {
   })
 
   it('9.1: the whole stack turned as one also works', () => {
-    const g = toCompass().pose('LIFE', 'turn').pose('EARTH', 'turn', 'turn', 'turn').pose('TIME', 'turn', 'turn').order('LIFE', 'EARTH', 'TIME')
+    const g = toCompass().pose('LIFE', 'turn').pose('EARTH', 'turn', 'turn', 'turn').pose('TIME', 'turn', 'turn', 'turn').order('LIFE', 'EARTH', 'TIME')
     expect(g.line()).toBe('ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED.')
   })
 
@@ -238,7 +238,7 @@ describe('chapter 9 engine', () => {
     expect(done.evidence).toEqual(expect.arrayContaining(['ev.order', 'ev.verified', 'ev.audit', 'ev.plan']))
     expect(buildView(ch, done).milestone?.title).toBe('Mission 9 complete')
     expect(done.dialogue.lines.some(l => l.beat === 'b.9.end')).toBe(false)
-    expect(revealAnswer(ch, '9.1')).toBe('Order, top first: LIFE, EARTH, TIME. Then from the start: LIFE turn 0 time(s); EARTH turn 2 time(s); TIME turn 1 time(s). Turning the whole stack the same way also works.')
+    expect(revealAnswer(ch, '9.1')).toBe('Order, top first: LIFE, EARTH, TIME. Then from the start: LIFE turn 0 time(s); EARTH turn 2 time(s); TIME turn 2 time(s). Turning the whole stack the same way also works.')
     expect(revealAnswer(ch, '9.2')).toBe('Ask any 2 questions, then ask the Compass for a new challenge. Turn the key: MOON on top and LIFE at the front shows TIME on the right. Pick TIME and Caller 2.')
   })
 })

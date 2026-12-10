@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-10 · Logic → UI · 9.1 layers re-split (no false finish)
+
+The parent kept getting a square with one corner missing. The old split had a near answer two squares off. New split: LIFE is the left and top sides (a big L), EARTH the top-right corner, TIME the bottom-right corner; the answer is EARTH and TIME two turns each. Every wrong turn now leaves at least 3 red squares, and two blocks on one square are marked red as well. No UI change needed.
+
 ## 2026-12-10 · Logic → UI · 9.1 is one page
 
 At the parent's request 9.1 is now a single page (puzzle field `oneStep`, stage `build`): Dr. Orion's card, the rules, the stacked preview with the dotted square, three layer cards each with its own Turn button, the three slots, and one Check. Check tests the order first (reason `order`), then the dotted square (reason `loop`). Any layer can turn at any time; moving a layer or a slot clears the red marks. The step 2 and 3 screens and beats are gone from Chapter 9 (the engine keeps them for content without `oneStep`).

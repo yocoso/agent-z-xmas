@@ -637,15 +637,19 @@ export function stackTarget(p: LayerStackPuzzle, topPose: LayerPose): Record<str
 /**
  * Squares that do not match the dotted loop. With the top `count` layers short of the full stack, a square is off when
  * it shows a line the loop does not have (the missing parts belong to the layers still to come); with the full stack,
- * when its lines differ from the loop in any way.
+ * when its lines differ from the loop in any way. A square with two blocks on it is off as well.
  */
 export function stackMisses(p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number, order = p.solution.order): string[] {
   const loop = stackTarget(p, poses[p.solution.order[0]] ?? { turn: 0, flip: false })
   if (!loop) return []
-  const shown = stackLines(posedLayers(p, poses, count, order), p.size)
+  const layers = posedLayers(p, poses, count, order)
+  const shown = stackLines(layers, p.size)
   const full = count >= p.solution.order.length
   const keys = full ? new Set([...Object.keys(shown), ...Object.keys(loop)]) : new Set(Object.keys(shown))
-  return [...keys].filter(k => full ? shown[k] !== loop[k] : [...shown[k]].some(e => !loop[k]?.includes(e))).sort()
+  const off = [...keys].filter(k => full ? shown[k] !== loop[k] : [...shown[k]].some(e => !loop[k]?.includes(e)))
+  // Two blocks on one square are wrong too, even where no line should be
+  const stacked = Object.keys(Object.assign({}, ...layers)).filter(k => layers.filter(l => l[k] === 'X').length > 1)
+  return [...new Set([...off, ...stacked])].sort()
 }
 
 /** The checks on each step: the top two layers need the first three; the full stack needs all five. */

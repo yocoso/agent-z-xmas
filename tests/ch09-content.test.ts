@@ -157,9 +157,9 @@ describe('chapter 9 content: 9.1 crystal layers', () => {
     expect(Object.keys(BORDER)).toHaveLength(12)
     expect(stackPicture(layers, p.size)).toEqual({ overlaps: 0, branches: 0, blocked: 0, loose: 0, pieces: 1 })
     expect(stackTarget(p, none)).toEqual(BORDER)
-    // The script's moves from the start: EARTH Turn twice; TIME Turn once
+    // The script's moves from the start: EARTH Turn twice; TIME Turn twice
     expect(movePose(movePose(none, 'turn'), 'turn')).toEqual(p.solution.poses.EARTH)
-    expect(movePose(none, 'turn')).toEqual(p.solution.poses.TIME)
+    expect(movePose(movePose(none, 'turn'), 'turn')).toEqual(p.solution.poses.TIME)
   })
 
   it("only Dr. Orion's order can make the square, even turning and flipping every layer any way", () => {
@@ -182,10 +182,16 @@ describe('chapter 9 content: 9.1 crystal layers', () => {
       expect(clean, JSON.stringify(poses)).toBe(square(stack(order, [a, b, c])))
       if (clean) wins.push([a, b, c].map(x => x.turn).join())
     }
-    // The answer (LIFE 0, EARTH 2, TIME 1) and the same stack turned once, twice and three times more
-    expect(wins.sort()).toEqual(['0,2,1', '1,3,2', '2,0,3', '3,1,0'])
-    // The start is wrong
-    expect(stackMisses(p, { LIFE: none, EARTH: none, TIME: none }, 3).length).toBeGreaterThan(0)
+    // The answer (LIFE 0, EARTH 2, TIME 2) and the same stack turned once, twice and three times more
+    expect(wins.sort()).toEqual(['0,2,2', '1,3,3', '2,0,0', '3,1,1'])
+  })
+
+  it('no false finish: every wrong turn leaves at least 3 red squares, and the start leaves 8', () => {
+    for (const a of TURNS) for (const b of TURNS) for (const c of TURNS) {
+      const n = stackMisses(p, { LIFE: a, EARTH: b, TIME: c }, 3).length
+      if (n) expect(n, JSON.stringify([a.turn, b.turn, c.turn])).toBeGreaterThanOrEqual(3)
+    }
+    expect(stackMisses(p, { LIFE: none, EARTH: none, TIME: none }, 3)).toHaveLength(8)
   })
 })
 
