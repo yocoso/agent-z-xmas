@@ -14,7 +14,7 @@ const LAYER_COLOR: Record<string, string> = { EARTH: '#3f9b55', TIME: '#3b7dd8',
 const EDGE: Record<string, [number, number]> = { N: [0, -0.5], S: [0, 0.5], E: [0.5, 0], W: [-0.5, 0] }
 
 /** Layers drawn on one grid, top first in `ids`: the bottom is drawn first, so blocks hide what is under them. */
-function LayerPicture({ ids, cells, size, label }: { ids: string[]; cells: Record<string, Record<string, string>>; size: number; label: string }) {
+function LayerPicture({ ids, cells, size, label, target }: { ids: string[]; cells: Record<string, Record<string, string>>; size: number; label: string; target?: Record<string, string> | null }) {
   const c = 28, pad = 4, w = size * c + pad * 2
   return <svg className="ch-layers-pic" viewBox={`0 0 ${w} ${w}`} role="img" aria-label={label}>
     <rect x="0" y="0" width={w} height={w} rx="6" fill="#0f1c2e" />
@@ -22,6 +22,12 @@ function LayerPicture({ ids, cells, size, label }: { ids: string[]; cells: Recor
       <line x1={pad} y1={pad + i * c} x2={pad + size * c} y2={pad + i * c} />
       <line x1={pad + i * c} y1={pad} x2={pad + i * c} y2={pad + size * c} />
     </g>)}
+    {target && <g className="ch-layers-target" stroke="#f4e7a1" strokeWidth="3" strokeDasharray="3 4" strokeLinecap="round" opacity="0.75" data-testid="layers-target">
+      {Object.entries(target).map(([k, v]) => {
+        const cx = pad + Number(k[1]) * c + c / 2, cy = pad + Number(k[0]) * c + c / 2
+        return [...v].map(e => <line key={k + e} x1={cx} y1={cy} x2={cx + EDGE[e][0] * c} y2={cy + EDGE[e][1] * c} />)
+      })}
+    </g>}
     {[...ids].reverse().map(id => <g key={id} data-layer={id}>
       {Object.entries(cells[id] ?? {}).map(([k, v]) => {
         const r = Number(k[0]), col = Number(k[1])
@@ -77,7 +83,8 @@ export function LayerStack({ view, onDraft, onEvent }: Base) {
   return <div className="ch-stack ch-layers">
     {stage === 'pair' ? step(2, 'Line up the top two layers.') : step(3, 'Put TIME underneath and make one loop.')}
     {rules}
-    <LayerPicture ids={ids} cells={stack.cells} size={puzzle.size} label={`Stack: ${ids.join(', ')}, top first`} />
+    <LayerPicture ids={ids} cells={stack.cells} size={puzzle.size} label={`Stack: ${ids.join(', ')}, top first`} target={stack.target} />
+    {stack.target && <p className="ch-ev-help ch-layers-legend"><span aria-hidden="true">┄</span> The dotted line is the loop the light has to make.</p>}
     <div className="ch-layers-controls" role="group" aria-label="Turn and flip the layers">
       {ids.map((id, i) => {
         const locked = !stack.movable.includes(id) || stage === 'done'

@@ -94,7 +94,7 @@ describe('chapter 9 engine', () => {
     g.pose('TIME', 'turn')
     expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.TIME).toEqual({ turn: 0, flip: false })
     g.submit('9.1')
-    expect(g.line()).toBe("Not yet. Look at the Compass's checklist.")
+    expect(g.line()).toBe("Not yet. Some lines are off the dotted line. The Compass's checklist shows what's wrong.")
     const list = g.stack().checklist!
     expect(list.map(c => c.id)).toEqual(['overlaps', 'branches', 'blocked'])
     expect(list.some(c => c.count !== null)).toBe(true)
@@ -104,13 +104,13 @@ describe('chapter 9 engine', () => {
     expect(g.stack().checklist).toEqual(list)
     g.pose('EARTH', 'turn', 'turn').submit('9.1')
     expect(g.line()).toBe('TOP LAYERS ALIGNED.')
-    expect(g.listen().last()).toBe('Now TIME goes underneath. Make one loop with no loose ends.')
+    expect(g.listen().last()).toBe('Now TIME goes underneath. Turn or flip TIME to fill in the rest of the dotted line.')
     expect(g.stack()).toMatchObject({ movable: ['TIME'], checklist: null })
     // The top two are locked now
     g.pose('EARTH', 'turn').pose('LIFE', 'flip')
     expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses).toMatchObject({ EARTH: p91.solution.poses.EARTH, LIFE: { turn: 0, flip: false } })
     g.pose('TIME', 'flip').submit('9.1')
-    expect(g.line()).toBe("Still not a loop. Look at the Compass's checklist.")
+    expect(g.line()).toBe("Still not a loop. Compare with the dotted line, and look at the Compass's checklist.")
     expect(g.stack().checklist!.map(c => c.id)).toEqual(['overlaps', 'branches', 'blocked', 'loose', 'pieces'])
     expect(g.stack().checklist!.find(c => c.id === 'loose')!.text).toBe('Loose ends')
     g.pose('TIME', 'flip', 'turn').submit('9.1')
@@ -138,7 +138,7 @@ describe('chapter 9 engine', () => {
 
   it('9.1 reopened on a later step says that step again, and keeps the poses', () => {
     const g = toCompass().order('LIFE', 'EARTH', 'TIME').pose('EARTH', 'flip').do({ type: 'back' }).listen().do({ type: 'useItem', id: 'compass' })
-    expect(g.line()).toBe('Now just the top two. Turn or flip LIFE and EARTH, then press Check.')
+    expect(g.line()).toBe('Now just the top two. The dotted line shows the loop. Turn or flip EARTH until its lines sit on the dotted line, then press Check.')
     expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.EARTH).toEqual({ turn: 0, flip: true })
   })
 

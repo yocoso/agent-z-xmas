@@ -64,6 +64,7 @@
 - 入口：Items 里的星盘（Open）。星盘上有三片透明图层，每枚晶石一片，颜色和晶石一致（EARTH 绿、TIME 蓝、LIFE 红）。每片是 4 × 4 的格子，格子里有线段（直线、拐角，或只画到格子中心的半段线）和实心块。
 - 星盘上写着两条规则（游戏内文字）："Blocks hide anything under them." / "Lines on top of a block still show."
 - 第 1 步，定叠放顺序：孩子把三片图层分别放进 Top / Middle / Bottom 三个位置，按 Check order。依据是第 1 章保险箱里博士的卡片 "When all three are home, the third goes before the first. The other two keep their order."：收集顺序是 EARTH、TIME、LIFE，把第三个放到最前，得到 LIFE、EARTH、TIME（数值 3、8、7）。
+- 第 2、3 步的板子上用淡黄色虚线画出目标回路（叠好后光走的路线），图层画在虚线上面。孩子的任务是转、翻图层，让彩色线段盖住虚线。整摞一起转或翻时，虚线跟着最上面的 LIFE 一起转，始终对得上。虚线下方有一句说明 "The dotted line is the loop the light has to make."
 - 第 2 步，先对齐上面两片：只显示 LIFE 和 EARTH 叠在一起，每片有 Turn ↻（顺时针转 90°）和 Flip ⇋（左右翻面）两个按钮，每片共 8 种摆法。按 Check，星盘检查三条：没有两个实心块在同一格、没有线交叉或分岔、没有线通到实心块或板子外面。
 - 第 3 步，放上 TIME：上面两片锁定，TIME 放在最下面，可以转和翻。按 Check，星盘检查五条：第 2 步的三条，加上没有断头、只有一个回路。
 - 检查清单只在按 Check 时更新：满足的条件打勾，不满足的写出数目（例如 "Loose ends: 2"），不提示怎么转。每一步可以重试，各有三级提示。
@@ -75,7 +76,7 @@
 - 解锁：章节开始
 - 方式：看
 - 第 1 步：三片图层并排，下面是 Top / Middle / Bottom 三个位置；先点一片，再点一个位置；底部 Check order。
-- 第 2、3 步：图层叠在一起显示（下层先画，实心块不透明，会盖住下面的线）。每片图层旁边有 Turn ↻ 和 Flip ⇋；锁定的图层按钮变灰。
+- 第 2、3 步：板子上先画淡黄色虚线的目标回路，图层叠在虚线上面显示（下层先画，实心块不透明，会盖住下面的线），板子下方一句 "The dotted line is the loop the light has to make."。每片图层旁边有 Turn ↻ 和 Flip ⇋；锁定的图层按钮变灰。
 - 旁边是星盘的检查清单：第 2 步三条，第 3 步五条；按 Check 后更新，每条显示 ✓，或 ✗ 加数目。底部按钮 Check。
 - 半段线画到格子中心，中心有一个小圆点，让孩子看出这里断开。
 
@@ -95,28 +96,28 @@
 **过程中**
 
 - （触发：顺序正确）**COMPASS**：ORDER ACCEPTED: LIFE, EARTH, TIME.
-- **NOVA**：Now just the top two. Turn or flip LIFE and EARTH, then press Check.
+- **NOVA**：Now just the top two. The dotted line shows the loop. Turn or flip EARTH until its lines sit on the dotted line, then press Check.
 
 **开场引导**
 
-- （触发：在第 2 步时重新打开）**NOVA**：Now just the top two. Turn or flip LIFE and EARTH, then press Check.
+- （触发：在第 2 步时重新打开）**NOVA**：Now just the top two. The dotted line shows the loop. Turn or flip EARTH until its lines sit on the dotted line, then press Check.
 
 **过程中**
 
-- （触发：第 2 步检查没通过（每次都说））**NOVA**：Not yet. Look at the Compass's checklist.
+- （触发：第 2 步检查没通过（每次都说））**NOVA**：Not yet. Some lines are off the dotted line. The Compass's checklist shows what's wrong.
 
 **过程中**
 
 - （触发：第 2 步通过）**COMPASS**：TOP LAYERS ALIGNED.
-- **NOVA**：Now TIME goes underneath. Make one loop with no loose ends.
+- **NOVA**：Now TIME goes underneath. Turn or flip TIME to fill in the rest of the dotted line.
 
 **开场引导**
 
-- （触发：在第 3 步时重新打开）**NOVA**：Now TIME goes underneath. Make one loop with no loose ends.
+- （触发：在第 3 步时重新打开）**NOVA**：Now TIME goes underneath. Turn or flip TIME to fill in the rest of the dotted line.
 
 **过程中**
 
-- （触发：第 3 步检查没通过（每次都说））**NOVA**：Still not a loop. Look at the Compass's checklist.
+- （触发：第 3 步检查没通过（每次都说））**NOVA**：Still not a loop. Compare with the dotted line, and look at the Compass's checklist.
 
 **完成**
 
@@ -150,7 +151,7 @@
 
 ### 备注
 
-回收第 1 章的卡片，387 由此得出，10.7 的最终授权 134387 不受影响。星盘只检查几何条件，不给建议，NOVA 可以提醒卡片在日志里。图层和唯一性都用程序穷举验证过，做进游戏时转成正式测试。家长觉得原来"三个图像"太简单，所以每片改成 4 × 4、加上翻面和"上层盖住下层"，第 2 步还要先对齐上面两片。
+回收第 1 章的卡片，387 由此得出，10.7 的最终授权 134387 不受影响。星盘只检查几何条件，不给建议，NOVA 可以提醒卡片在日志里。图层和唯一性都用程序穷举验证过，做进游戏时转成正式测试。家长觉得原来"三个图像"太简单，所以每片改成 4 × 4、加上翻面和"上层盖住下层"，第 2 步还要先对齐上面两片。试玩后家长反馈不知道回路长什么样、无从下手，所以第 2、3 步加上目标回路的虚线，题目变成"照着虚线转图层"，答案不变。
 
 ## 9.2 Who Is the Real Orion?
 

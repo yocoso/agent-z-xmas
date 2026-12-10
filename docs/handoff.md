@@ -2,6 +2,14 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-09 · Logic → UI · 9.1 dotted target loop
+
+The parent found 9.1 too hard: the child could not tell what the loop should look like. Steps 2 and 3 now show the target loop as a dotted line under the layers.
+
+- New `context.stack.target`: the solved loop's lines (cell to sides, same format as a layer's lines), turned and flipped with the top layer so it always lines up. Null on step 1.
+- `CrystalWidgets.tsx` draws it as pale yellow dashes under the layers, with the note "The dotted line is the loop the light has to make." Restyle freely; keep it visible under the layers.
+- NOVA's step 2 and 3 lines and the step hints now refer to the dotted line (ch09 narration is not recorded yet, so nothing to re-record).
+
 ## 2026-12-09 · Logic → UI · Chapter 9 built (engine, data, tests, first-pass UI)
 
 Chapter 9 "The Scientist Returns" is playable from the debug menu (Start / Complete) and from the mission list on Dec 27. Script: `docs/chapters/ch09-script.md`; data: `content/ch09/chapter.json`.

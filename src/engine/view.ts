@@ -5,7 +5,7 @@
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
 import { currentScene, findPuzzle, hasEnding, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, poseCells, reefBelow, routeWalk, sameCell, stackChecks, stackProblems, talkStep, traceLine } from './puzzles'
+import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, poseCells, reefBelow, routeWalk, sameCell, stackChecks, stackProblems, stackTarget, talkStep, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
@@ -98,7 +98,8 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
       const problems = stackProblems(id, { overlaps: 0, branches: 0, blocked: 0, loose: 0, pieces: 1, ...d.checked })
       return { id, text: problems ? def.bad : def.ok, count: problems || null }
     }) : null
-    c.stack = { slots, movable, cells, checklist }
+    const target = c.stage === 'pair' || c.stage === 'time' || c.stage === 'done' ? stackTarget(p, d.poses[p.solution.order[0]]) : null
+    c.stack = { slots, movable, cells, checklist, target }
   }
   if (p.type === 'caller-check') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['caller-check']

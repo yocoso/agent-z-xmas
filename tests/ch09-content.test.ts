@@ -11,7 +11,7 @@ import ch02 from '../content/ch02/chapter.json'
 import ch08 from '../content/ch08/chapter.json'
 import registry from '../content/assets.json'
 import type { CallerCheckPuzzle, Chapter, Condition, CubeKeyPuzzle, CubeSide, LayerPose, LayerStackPuzzle, Puzzle, TextComparePuzzle } from '../src/contracts/chapter'
-import { movePose, poseCells, stackPasses, stackPicture, turnCube } from '../src/engine/puzzles'
+import { movePose, poseCells, stackPasses, stackPicture, stackTarget, turnCube } from '../src/engine/puzzles'
 
 const ch = raw as unknown as Chapter
 const puzzle = <T extends Puzzle>(id: string) => ch.puzzles.find(p => p.id === id) as T
@@ -180,6 +180,50 @@ describe('chapter 9 content: 9.1 crystal layers', () => {
     for (const a of POSES) for (const b of POSES) {
       if (!stackPasses(picture(['LIFE', 'EARTH'], [a, b]), true)) continue
       expect(POSES.filter(c => stackPasses(picture(['LIFE', 'EARTH', 'TIME'], [a, b, c]), false)), JSON.stringify([a, b])).toHaveLength(1)
+    }
+  })
+})
+
+describe('chapter 9 content: 9.1 dotted loop', () => {
+  const p = puzzle<LayerStackPuzzle>('9.1')
+  const cells = (id: string, pose: LayerPose) => poseCells(p.layers.find(l => l.id === id)!.cells, pose, p.size)
+  /** Visible lines of a stack, top first: what the player sees, blocks hiding what is under them. */
+  const lines = (order: string[], poses: LayerPose[]) => {
+    const layers = order.map((id, i) => cells(id, poses[i]))
+    const out: Record<string, string> = {}
+    for (let r = 0; r < p.size; r++) for (let c = 0; c < p.size; c++) {
+      const k = `${r}${c}`
+      let edges = ''
+      for (const l of layers) { if (l[k] === 'X') break; edges += l[k] ?? '' }
+      if (edges) out[k] = 'NESW'.split('').filter(e => edges.includes(e)).join('')
+    }
+    return out
+  }
+  const onLoop = (shown: Record<string, string>, loop: Record<string, string>) => Object.entries(shown).every(([k, v]) => [...v].every(e => loop[k]?.includes(e)))
+
+  it('every picture that passes step 3 draws exactly the dotted loop, which turns with LIFE', () => {
+    let wins = 0
+    for (const a of POSES) for (const b of POSES) for (const c of POSES) {
+      if (!stackPasses(stackPicture(p.solution.order.map((id, i) => cells(id, [a, b, c][i])), p.size), false)) continue
+      wins++
+      expect(lines(p.solution.order, [a, b, c])).toEqual(stackTarget(p, a))
+    }
+    expect(wins).toBe(8)
+    // The loop is ten squares, each with two sides
+    const loop = stackTarget(p, { turn: 0, flip: false })!
+    expect(Object.keys(loop)).toHaveLength(10)
+    for (const v of Object.values(loop)) expect(v).toHaveLength(2)
+  })
+
+  it('the dotted loop picks out the same answers: one EARTH pose on step 2, one TIME pose on step 3', () => {
+    for (const a of POSES) {
+      const loop = stackTarget(p, a)!
+      const earth = POSES.filter(b => onLoop(lines(['LIFE', 'EARTH'], [a, b]), loop))
+      expect(earth, JSON.stringify(a)).toHaveLength(1)
+      expect(stackPasses(stackPicture([cells('LIFE', a), cells('EARTH', earth[0])], p.size), true)).toBe(true)
+      const key = (x: Record<string, string>) => JSON.stringify(Object.entries(x).sort())
+      const time = POSES.filter(c => key(lines(p.solution.order, [a, earth[0], c])) === key(loop))
+      expect(time).toHaveLength(1)
     }
   })
 })

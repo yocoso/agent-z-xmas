@@ -60,7 +60,7 @@ test('plays Chapter 9 from the call to the chapter-end page', async ({ page }) =
   await expect(id(page, 'layers-step')).toHaveText('Step 2 of 3: Line up the top two layers.')
   await expect(id(page, 'turn-TIME')).toHaveCount(0)
   await id(page, 'submit').click()
-  await expect(page.getByText("Not yet. Look at the Compass's checklist.")).toBeVisible()
+  await expect(page.getByText("Not yet. Some lines are off the dotted line. The Compass's checklist shows what's wrong.")).toBeVisible()
   await expect(id(page, 'checklist')).toContainText('✗')
   await shot(page, 'pair-wrong')
   await id(page, 'flip-EARTH').click(); await id(page, 'turn-EARTH').click(); await id(page, 'turn-EARTH').click()

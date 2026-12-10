@@ -126,14 +126,14 @@
    ],
    "stageHints": {
     "pair": [
-     "Check one rule at a time. Start with the lines that run off the edge.",
-     "A line can run off the edge only if a LIFE block hides it. Where are the LIFE blocks?",
-     "Turn and flip EARTH until both of its edge lines sit under the LIFE blocks, then press Check."
+     "Compare EARTH's green lines with the dotted line. Which ones are off it?",
+     "Pick one green line and find a part of the dotted line with the same shape. Turn EARTH until it sits there.",
+     "Turn EARTH one step at a time. If no turn puts every green line on the dotted line, flip it once and turn again."
     ],
     "time": [
-     "Find the loose ends on the top two layers. TIME has to finish them.",
-     "Look at the empty squares next to each loose end. TIME needs a line there.",
-     "Turn TIME one step at a time and press Check each time. Fewer loose ends means you are closer."
+     "Which parts of the dotted line are still empty? TIME has to fill them.",
+     "Find a blue line with the same shape as one empty part. Turn TIME until it sits there.",
+     "Turn TIME one step at a time. If no turn fills the dotted line, flip it once and turn again."
     ]
    },
    "size": 4,
@@ -576,7 +576,7 @@
     {
      "id": "l.9.1.ordered.15",
      "speaker": "NOVA",
-     "text": "Now just the top two. Turn or flip LIFE and EARTH, then press Check."
+     "text": "Now just the top two. The dotted line shows the loop. Turn or flip EARTH until its lines sit on the dotted line, then press Check."
     }
    ]
   },
@@ -598,7 +598,7 @@
     {
      "id": "l.9.1.open.pair.16",
      "speaker": "NOVA",
-     "text": "Now just the top two. Turn or flip LIFE and EARTH, then press Check."
+     "text": "Now just the top two. The dotted line shows the loop. Turn or flip EARTH until its lines sit on the dotted line, then press Check."
     }
    ],
    "once": false
@@ -612,7 +612,7 @@
     {
      "id": "l.9.1.pair.17",
      "speaker": "NOVA",
-     "text": "Not yet. Look at the Compass's checklist."
+     "text": "Not yet. Some lines are off the dotted line. The Compass's checklist shows what's wrong."
     }
    ]
   },
@@ -629,7 +629,7 @@
     {
      "id": "l.9.1.paired.19",
      "speaker": "NOVA",
-     "text": "Now TIME goes underneath. Make one loop with no loose ends."
+     "text": "Now TIME goes underneath. Turn or flip TIME to fill in the rest of the dotted line."
     }
    ]
   },
@@ -644,7 +644,7 @@
     {
      "id": "l.9.1.open.time.20",
      "speaker": "NOVA",
-     "text": "Now TIME goes underneath. Make one loop with no loose ends."
+     "text": "Now TIME goes underneath. Turn or flip TIME to fill in the rest of the dotted line."
     }
    ],
    "once": false
@@ -658,7 +658,7 @@
     {
      "id": "l.9.1.loop.21",
      "speaker": "NOVA",
-     "text": "Still not a loop. Look at the Compass's checklist."
+     "text": "Still not a loop. Compare with the dotted line, and look at the Compass's checklist."
     }
    ]
   },

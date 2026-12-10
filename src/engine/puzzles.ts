@@ -589,6 +589,41 @@ export function stackCounts(p: LayerStackPuzzle, poses: Record<string, LayerPose
   return stackPicture(layers, p.size)
 }
 
+/** The lines the light makes when the stack is solved: every visible line of the solution, one closed loop. */
+function solvedLoop(p: LayerStackPuzzle): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (let r = 0; r < p.size; r++) for (let c = 0; c < p.size; c++) {
+    const k = `${r}${c}`
+    // Lines from every layer show until a block hides the rest, as in stackPicture
+    let edges = ''
+    for (const id of p.solution.order) {
+      const v = poseCells(p.layers.find(l => l.id === id)!.cells, p.solution.poses[id], p.size)[k]
+      if (v === 'X') break
+      if (v) edges += v
+    }
+    if (edges) out[k] = sides(edges)
+  }
+  return out
+}
+
+const sameCells = (a: Record<string, Cell>, b: Record<string, Cell>) =>
+  Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([k, v]) => b[k] === v)
+
+/**
+ * The loop the Compass draws as a dotted guide, turned and flipped the way the top layer now sits, so it lines up with
+ * whatever the player has done to the whole stack. Null while the top layer's pose matches no turn of the solution.
+ */
+export function stackTarget(p: LayerStackPuzzle, topPose: LayerPose): Record<string, string> | null {
+  const top = p.solution.order[0]
+  const cells = p.layers.find(l => l.id === top)!.cells
+  const solved = poseCells(cells, p.solution.poses[top], p.size)
+  const now = poseCells(cells, topPose, p.size)
+  for (let turn = 0; turn < 4; turn++) for (const flip of [false, true]) {
+    if (sameCells(poseCells(solved, { turn, flip }, p.size), now)) return poseCells(solvedLoop(p), { turn, flip }, p.size)
+  }
+  return null
+}
+
 /** The checks on each step: the top two layers need the first three; the full stack needs all five. */
 export const stackChecks = (pair: boolean): StackCheckId[] => pair ? ['overlaps', 'branches', 'blocked'] : ['overlaps', 'branches', 'blocked', 'loose', 'pieces']
 /** A check fails with this many problems (one loop is one piece, so "pieces" counts only when there is more than one). */

@@ -74,6 +74,8 @@ export interface PuzzleContext {
   stack?: {
     slots: (string | null)[]; movable: string[]; cells: Record<string, Record<string, string>>
     checklist: { id: string; text: string; count: number | null }[] | null
+    /** Steps 2 and 3: the loop the light has to make, drawn dotted under the layers (cell -> sides, like a layer's lines). */
+    target: Record<string, string> | null
   }
   /**
    * 9.2: `asked`: question ids in the order asked. `canChallenge`: the challenge card can be played. `challenged`: the
