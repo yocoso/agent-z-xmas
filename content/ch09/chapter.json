@@ -127,13 +127,13 @@
    "stageHints": {
     "pair": [
      "Compare EARTH's green lines with the dotted line. Which ones are off it?",
-     "Pick one green line and find a part of the dotted line with the same shape. Turn EARTH until it sits there.",
-     "Turn EARTH one step at a time. If no turn puts every green line on the dotted line, flip it once and turn again."
+     "Find a green line with the same shape as part of the dotted line. Turn EARTH until it sits there.",
+     "Press Turn once, then Check. Fewer red squares means you are closer. There are only four ways to turn it."
     ],
     "time": [
      "Which parts of the dotted line are still empty? TIME has to fill them.",
      "Find a blue line with the same shape as one empty part. Turn TIME until it sits there.",
-     "Turn TIME one step at a time. If no turn fills the dotted line, flip it once and turn again."
+     "Press Turn once, then Check. Fewer red squares means you are closer. There are only four ways to turn it."
     ]
    },
    "size": 4,
@@ -142,13 +142,13 @@
      "id": "EARTH",
      "label": "EARTH",
      "cells": {
-      "03": "EW",
-      "12": "NW",
-      "20": "NS",
-      "22": "X",
-      "23": "X",
-      "30": "N",
-      "33": "EW"
+      "00": "EW",
+      "11": "NE",
+      "20": "X",
+      "21": "X",
+      "23": "NS",
+      "30": "EW",
+      "33": "N"
      }
     },
     {
@@ -227,13 +227,19 @@
      },
      "EARTH": {
       "turn": 2,
-      "flip": true
+      "flip": false
      },
      "TIME": {
       "turn": 1,
       "flip": false
      }
     }
+   },
+   "flip": false,
+   "topFixed": true,
+   "miss": {
+    "ok": "Every square matches the dotted line",
+    "bad": "Squares off the dotted line"
    }
   },
   {
@@ -576,7 +582,7 @@
     {
      "id": "l.9.1.ordered.15",
      "speaker": "NOVA",
-     "text": "Now just the top two. The dotted line shows the loop. Turn or flip EARTH until its lines sit on the dotted line, then press Check."
+     "text": "Now just the top two. The dotted line shows the loop. Turn EARTH until its green lines sit on the dotted line, then press Check."
     }
    ]
   },
@@ -598,7 +604,7 @@
     {
      "id": "l.9.1.open.pair.16",
      "speaker": "NOVA",
-     "text": "Now just the top two. The dotted line shows the loop. Turn or flip EARTH until its lines sit on the dotted line, then press Check."
+     "text": "Now just the top two. The dotted line shows the loop. Turn EARTH until its green lines sit on the dotted line, then press Check."
     }
    ],
    "once": false
@@ -612,7 +618,7 @@
     {
      "id": "l.9.1.pair.17",
      "speaker": "NOVA",
-     "text": "Not yet. Some lines are off the dotted line. The Compass's checklist shows what's wrong."
+     "text": "Not yet. The red squares don't match the dotted line. Turn EARTH and try again."
     }
    ]
   },
@@ -629,7 +635,7 @@
     {
      "id": "l.9.1.paired.19",
      "speaker": "NOVA",
-     "text": "Now TIME goes underneath. Turn or flip TIME to fill in the rest of the dotted line."
+     "text": "Now TIME goes underneath. Turn TIME until its blue lines fill in the rest of the dotted line."
     }
    ]
   },
@@ -644,7 +650,7 @@
     {
      "id": "l.9.1.open.time.20",
      "speaker": "NOVA",
-     "text": "Now TIME goes underneath. Turn or flip TIME to fill in the rest of the dotted line."
+     "text": "Now TIME goes underneath. Turn TIME until its blue lines fill in the rest of the dotted line."
     }
    ],
    "once": false
@@ -658,7 +664,7 @@
     {
      "id": "l.9.1.loop.21",
      "speaker": "NOVA",
-     "text": "Still not a loop. Compare with the dotted line, and look at the Compass's checklist."
+     "text": "Still not a loop. The red squares don't match the dotted line. Turn TIME and try again."
     }
    ]
   },

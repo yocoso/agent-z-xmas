@@ -470,9 +470,11 @@ function reefAnswered(ch: Chapter, s: Save, p: ReefSimPuzzle, yes: boolean): Sav
 function moveLayer(ch: Chapter, s: Save, p: LayerStackPuzzle, move: 'turn' | 'flip', layer: string): Save {
   const stage = puzzleStage(ch, s, p.id)
   const at = p.solution.order.indexOf(layer)
-  if (at < 0 || (stage === 'pair' ? at > 1 : stage === 'time' ? at !== 2 : true)) return s
+  if (at < 0 || (stage === 'pair' ? at > 1 || (p.topFixed && at === 0) : stage === 'time' ? at !== 2 : true)) return s
+  if (move === 'flip' && p.flip === false) return s
   const d = s.drafts[p.id] as Drafts['layer-stack']
-  return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, poses: { ...d.poses, [layer]: movePose(d.poses[layer], move) } } } }
+  // A move clears the last Check's result, so its marks never point at a picture that has changed
+  return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, poses: { ...d.poses, [layer]: movePose(d.poses[layer], move) }, checked: null } } }
 }
 
 /** A question card: Agent Z asks, both callers answer; NOVA comments on the first, second and third new question. */

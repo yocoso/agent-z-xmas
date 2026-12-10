@@ -39,7 +39,7 @@ function play(flags: string[] = []) {
     draft: (puzzleId: string, draft: unknown) => g.do({ type: 'draft', puzzleId, draft }),
     submit: (puzzleId: string) => g.do({ type: 'submit', puzzleId }),
     order: (...order: (string | null)[]) => g.draft('9.1', { ...(g.v.puzzle!.draft as Drafts['layer-stack']), order }).submit('9.1'),
-    /** Press Turn / Flip on a layer: e.g. pose('EARTH', 'flip', 'turn', 'turn'). */
+    /** Press Turn / Flip on a layer: e.g. pose('EARTH', 'turn', 'turn'). */
     pose(layer: string, ...moves: ('turn' | 'flip')[]) { for (const m of moves) g.ev(`p.9.1.${m}:${layer}`); return g },
     stack: () => g.v.puzzle!.context.stack!,
     calls: () => g.v.puzzle!.context.calls!,
@@ -50,7 +50,7 @@ function play(flags: string[] = []) {
   return g
 }
 const toCompass = (flags: string[] = []) => play(flags).listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'useItem', id: 'compass' })
-const to92 = (flags: string[] = []) => toCompass(flags).order('LIFE', 'EARTH', 'TIME').pose('EARTH', 'flip', 'turn', 'turn').submit('9.1').pose('TIME', 'turn').submit('9.1').onward('9.1')
+const to92 = (flags: string[] = []) => toCompass(flags).order('LIFE', 'EARTH', 'TIME').pose('EARTH', 'turn', 'turn').submit('9.1').pose('TIME', 'turn').submit('9.1').onward('9.1')
 
 describe('chapter 9 engine', () => {
   it('starts in the cabin with the safe card and the folded key in the journal', () => {
@@ -83,40 +83,43 @@ describe('chapter 9 engine', () => {
     g.order('LIFE', 'EARTH', 'TIME')
     expect(g.line()).toBe('ORDER ACCEPTED: LIFE, EARTH, TIME.')
     expect(g.v.puzzle?.context.stage).toBe('pair')
-    expect(g.stack()).toMatchObject({ slots: ['LIFE', 'EARTH', 'TIME'], movable: ['LIFE', 'EARTH'], checklist: null })
+    expect(g.stack()).toMatchObject({ slots: ['LIFE', 'EARTH', 'TIME'], movable: ['EARTH'], checklist: null })
     // The order cannot be changed once accepted
     g.draft('9.1', { order: ['TIME', 'LIFE', 'EARTH'], pick: null, poses: {}, checked: null })
     expect(g.stack().slots).toEqual(['LIFE', 'EARTH', 'TIME'])
   })
 
-  it('9.1 step 2 and 3: the checklist counts what is wrong, only on Check; only the step\'s layers move', () => {
+  it('9.1 step 2 and 3: Check marks the squares off the dotted line; only EARTH, then only TIME, turns', () => {
     const g = toCompass().order('LIFE', 'EARTH', 'TIME')
-    g.pose('TIME', 'turn')
-    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.TIME).toEqual({ turn: 0, flip: false })
+    const loop = g.stack().target!
+    expect(Object.keys(loop)).toHaveLength(10)
+    expect(g.stack()).toMatchObject({ canFlip: false, misses: null, checklist: null })
+    // LIFE stays put, nothing flips, and TIME waits for step 3
+    g.pose('LIFE', 'turn').pose('EARTH', 'flip').pose('TIME', 'turn')
+    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses).toEqual({ LIFE: { turn: 0, flip: false }, EARTH: { turn: 0, flip: false }, TIME: { turn: 0, flip: false } })
     g.submit('9.1')
-    expect(g.line()).toBe("Not yet. Some lines are off the dotted line. The Compass's checklist shows what's wrong.")
-    const list = g.stack().checklist!
-    expect(list.map(c => c.id)).toEqual(['overlaps', 'branches', 'blocked'])
-    expect(list.some(c => c.count !== null)).toBe(true)
-    for (const c of list) expect(c.text).toBe(p91.checks.find(x => x.id === c.id)![c.count === null ? 'ok' : 'bad'])
-    // Moving a layer keeps the old checklist until the next Check
-    g.pose('EARTH', 'flip')
-    expect(g.stack().checklist).toEqual(list)
-    g.pose('EARTH', 'turn', 'turn').submit('9.1')
+    expect(g.line()).toBe("Not yet. The red squares don't match the dotted line. Turn EARTH and try again.")
+    const misses = g.stack().misses!
+    expect(misses.length).toBeGreaterThan(0)
+    expect(g.stack().checklist).toEqual([{ id: 'match', text: p91.miss!.bad, count: misses.length }])
+    // A turn clears the marks until the next Check
+    g.pose('EARTH', 'turn')
+    expect(g.stack()).toMatchObject({ misses: null, checklist: null })
+    g.pose('EARTH', 'turn').submit('9.1')
     expect(g.line()).toBe('TOP LAYERS ALIGNED.')
-    expect(g.listen().last()).toBe('Now TIME goes underneath. Turn or flip TIME to fill in the rest of the dotted line.')
-    expect(g.stack()).toMatchObject({ movable: ['TIME'], checklist: null })
+    expect(g.listen().last()).toBe('Now TIME goes underneath. Turn TIME until its blue lines fill in the rest of the dotted line.')
+    expect(g.stack()).toMatchObject({ movable: ['TIME'], checklist: null, misses: null })
+    expect(g.stack().target).toEqual(loop)
     // The top two are locked now
-    g.pose('EARTH', 'turn').pose('LIFE', 'flip')
+    g.pose('EARTH', 'turn').pose('LIFE', 'turn')
     expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses).toMatchObject({ EARTH: p91.solution.poses.EARTH, LIFE: { turn: 0, flip: false } })
-    g.pose('TIME', 'flip').submit('9.1')
-    expect(g.line()).toBe("Still not a loop. Compare with the dotted line, and look at the Compass's checklist.")
-    expect(g.stack().checklist!.map(c => c.id)).toEqual(['overlaps', 'branches', 'blocked', 'loose', 'pieces'])
-    expect(g.stack().checklist!.find(c => c.id === 'loose')!.text).toBe('Loose ends')
-    g.pose('TIME', 'flip', 'turn').submit('9.1')
+    g.submit('9.1')
+    expect(g.line()).toBe("Still not a loop. The red squares don't match the dotted line. Turn TIME and try again.")
+    expect(g.stack().misses!.length).toBeGreaterThan(0)
+    g.pose('TIME', 'turn').submit('9.1')
     expect(g.line()).toBe('ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED.')
     expect(g.v.puzzle?.context).toMatchObject({ stage: 'done', recap: p91.recap })
-    expect(g.stack().checklist!.every(c => c.count === null)).toBe(true)
+    expect(g.stack()).toMatchObject({ misses: [], checklist: [{ id: 'match', text: p91.miss!.ok, count: null }] })
     // Continue, the card, then straight into the private channel
     g.listen()
     expect(g.last()).toBe('Wait. Two calls are coming in on the private channel. At the same time.')
@@ -127,19 +130,13 @@ describe('chapter 9 engine', () => {
     expect(g.line()).toBe('Two callers, and both say they are Dr. Orion.')
   })
 
-  it('9.1: the whole stack turned as one also works', () => {
-    const g = toCompass().order('LIFE', 'EARTH', 'TIME')
-    // Every layer turned a quarter more than in the script's answer (a flipped layer needs three more presses)
-    g.pose('LIFE', 'turn').pose('EARTH', 'flip', 'turn', 'turn', 'turn').submit('9.1')
-    expect(g.line()).toBe('TOP LAYERS ALIGNED.')
-    g.pose('TIME', 'turn', 'turn').submit('9.1')
-    expect(g.line()).toBe('ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED.')
-  })
-
-  it('9.1 reopened on a later step says that step again, and keeps the poses', () => {
-    const g = toCompass().order('LIFE', 'EARTH', 'TIME').pose('EARTH', 'flip').do({ type: 'back' }).listen().do({ type: 'useItem', id: 'compass' })
-    expect(g.line()).toBe('Now just the top two. The dotted line shows the loop. Turn or flip EARTH until its lines sit on the dotted line, then press Check.')
-    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.EARTH).toEqual({ turn: 0, flip: true })
+  it('9.1 reopened on a later step says that step again, and keeps the poses and the marks', () => {
+    const g = toCompass().order('LIFE', 'EARTH', 'TIME').pose('EARTH', 'turn').submit('9.1')
+    const misses = g.stack().misses
+    g.do({ type: 'back' }).listen().do({ type: 'useItem', id: 'compass' })
+    expect(g.line()).toBe('Now just the top two. The dotted line shows the loop. Turn EARTH until its green lines sit on the dotted line, then press Check.')
+    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.EARTH).toEqual({ turn: 1, flip: false })
+    expect(g.stack().misses).toEqual(misses)
   })
 
   it('9.2: questions, the challenge after two, wrong symbol and wrong caller, then Caller 2', () => {
@@ -252,7 +249,7 @@ describe('chapter 9 engine', () => {
     expect(done.evidence).toEqual(expect.arrayContaining(['ev.order', 'ev.verified', 'ev.audit', 'ev.plan']))
     expect(buildView(ch, done).milestone?.title).toBe('Mission 9 complete')
     expect(done.dialogue.lines.some(l => l.beat === 'b.9.end')).toBe(false)
-    expect(revealAnswer(ch, '9.1')).toBe('Order, top first: LIFE, EARTH, TIME. Then from the start: LIFE turn 0 time(s); EARTH flip once and turn 2 time(s); TIME turn 1 time(s). Turning or flipping the whole stack the same way also works.')
+    expect(revealAnswer(ch, '9.1')).toBe('Order, top first: LIFE, EARTH, TIME. Then from the start: LIFE turn 0 time(s); EARTH turn 2 time(s); TIME turn 1 time(s).')
     expect(revealAnswer(ch, '9.2')).toBe('Ask any 2 questions, then ask the Compass for a new challenge. Turn the key: MOON on top and LIFE at the front shows TIME on the right. Pick TIME and Caller 2.')
   })
 })

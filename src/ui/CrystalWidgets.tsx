@@ -14,7 +14,7 @@ const LAYER_COLOR: Record<string, string> = { EARTH: '#3f9b55', TIME: '#3b7dd8',
 const EDGE: Record<string, [number, number]> = { N: [0, -0.5], S: [0, 0.5], E: [0.5, 0], W: [-0.5, 0] }
 
 /** Layers drawn on one grid, top first in `ids`: the bottom is drawn first, so blocks hide what is under them. */
-function LayerPicture({ ids, cells, size, label, target }: { ids: string[]; cells: Record<string, Record<string, string>>; size: number; label: string; target?: Record<string, string> | null }) {
+function LayerPicture({ ids, cells, size, label, target, misses }: { ids: string[]; cells: Record<string, Record<string, string>>; size: number; label: string; target?: Record<string, string> | null; misses?: string[] | null }) {
   const c = 28, pad = 4, w = size * c + pad * 2
   return <svg className="ch-layers-pic" viewBox={`0 0 ${w} ${w}`} role="img" aria-label={label}>
     <rect x="0" y="0" width={w} height={w} rx="6" fill="#0f1c2e" />
@@ -40,6 +40,8 @@ function LayerPicture({ ids, cells, size, label, target }: { ids: string[]; cell
         </g>
       })}
     </g>)}
+    {misses?.map(k => <rect key={`miss-${k}`} data-testid={`miss-${k}`} x={pad + Number(k[1]) * c + 1.5} y={pad + Number(k[0]) * c + 1.5} width={c - 3} height={c - 3} rx="4"
+      fill="none" stroke="#ff5a4f" strokeWidth="2.5" />)}
   </svg>
 }
 
@@ -82,8 +84,7 @@ export function LayerStack({ view, onDraft, onEvent }: Base) {
   const ids = shown.filter((x): x is string => Boolean(x))
   return <div className="ch-stack ch-layers">
     {stage === 'pair' ? step(2, 'Line up the top two layers.') : step(3, 'Put TIME underneath and make one loop.')}
-    {rules}
-    <LayerPicture ids={ids} cells={stack.cells} size={puzzle.size} label={`Stack: ${ids.join(', ')}, top first`} target={stack.target} />
+    <LayerPicture ids={ids} cells={stack.cells} size={puzzle.size} label={`Stack: ${ids.join(', ')}, top first`} target={stack.target} misses={stack.misses} />
     {stack.target && <p className="ch-ev-help ch-layers-legend"><span aria-hidden="true">┄</span> The dotted line is the loop the light has to make.</p>}
     <div className="ch-layers-controls" role="group" aria-label="Turn and flip the layers">
       {ids.map((id, i) => {
@@ -91,7 +92,7 @@ export function LayerStack({ view, onDraft, onEvent }: Base) {
         return <div key={id} className="ch-layers-control" data-layer={id}>
           <span className="ch-layers-name" style={{ borderColor: LAYER_COLOR[id] }}>{puzzle.slots[i]}: <b>{id}</b>{locked && <small> (locked)</small>}</span>
           <button type="button" data-testid={`turn-${id}`} disabled={locked} onClick={() => onEvent(`p.${puzzle.id}.turn:${id}`)}>Turn ↻</button>
-          <button type="button" data-testid={`flip-${id}`} disabled={locked} onClick={() => onEvent(`p.${puzzle.id}.flip:${id}`)}>Flip ⇋</button>
+          {stack.canFlip && <button type="button" data-testid={`flip-${id}`} disabled={locked} onClick={() => onEvent(`p.${puzzle.id}.flip:${id}`)}>Flip ⇋</button>}
         </div>
       })}
     </div>

@@ -507,6 +507,15 @@ export interface LayerStackPuzzle extends PuzzleBase {
   checks: { id: StackCheckId; ok: string; bad: string }[]
   /** `order`: layer ids, top first. `poses`: one pose per layer that makes the loop (for tests and the parent panel). */
   solution: { order: string[]; poses: Record<string, LayerPose> }
+  /** False: layers only turn (no Flip button, flip events are ignored). Default true. */
+  flip?: boolean
+  /** True: the top layer never moves after the order is set, so the dotted loop stays put. */
+  topFixed?: boolean
+  /**
+   * When set, Check compares the stack with the dotted loop instead of showing the five checks: `ok` when every square
+   * matches, `bad` with the number of squares that do not ("Squares off the dotted line: 2").
+   */
+  miss?: { ok: string; bad: string }
 }
 
 /**

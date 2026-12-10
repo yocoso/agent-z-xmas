@@ -5,7 +5,7 @@
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
 import { currentScene, findPuzzle, hasEnding, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, poseCells, reefBelow, routeWalk, sameCell, stackChecks, stackProblems, stackTarget, talkStep, traceLine } from './puzzles'
+import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, poseCells, reefBelow, routeWalk, sameCell, stackChecks, stackMisses, stackProblems, stackTarget, talkStep, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
@@ -88,18 +88,20 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['layer-stack']
     const fixed = c.stage !== 'order' && c.stage !== undefined
     const slots: (string | null)[] = fixed ? [...p.solution.order] : [...d.order]
-    const movable = (c.stage === 'pair' ? slots.slice(0, 2) : c.stage === 'time' ? slots.slice(2) : []).filter((x): x is string => Boolean(x))
+    const movable = (c.stage === 'pair' ? slots.slice(p.topFixed ? 1 : 0, 2) : c.stage === 'time' ? slots.slice(2) : []).filter((x): x is string => Boolean(x))
     // Layers not yet in a slot are listed after the stack, in the puzzle's order, so every layer can be drawn
     const shown = [...slots.filter((x): x is string => Boolean(x)), ...p.layers.map(l => l.id).filter(id => !slots.includes(id))]
     const cells = Object.fromEntries(shown.map(id => [id, poseCells(p.layers.find(l => l.id === id)!.cells, d.poses[id], p.size)]))
     const checks = c.stage === 'pair' || c.stage === 'time' || c.stage === 'done' ? stackChecks(c.stage === 'pair') : []
-    const checklist = d.checked && checks.length ? checks.map(id => {
+    const count = c.stage === 'pair' ? 2 : 3
+    const misses = d.checked && checks.length ? stackMisses(p, d.poses, count) : null
+    const checklist = p.miss ? (misses ? [{ id: 'match', text: misses.length ? p.miss.bad : p.miss.ok, count: misses.length || null }] : null) : d.checked && checks.length ? checks.map(id => {
       const def = p.checks.find(x => x.id === id)!
       const problems = stackProblems(id, { overlaps: 0, branches: 0, blocked: 0, loose: 0, pieces: 1, ...d.checked })
       return { id, text: problems ? def.bad : def.ok, count: problems || null }
     }) : null
     const target = c.stage === 'pair' || c.stage === 'time' || c.stage === 'done' ? stackTarget(p, d.poses[p.solution.order[0]]) : null
-    c.stack = { slots, movable, cells, checklist, target }
+    c.stack = { slots, movable, cells, checklist, target, misses: p.miss ? misses : null, canFlip: p.flip !== false }
   }
   if (p.type === 'caller-check') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['caller-check']

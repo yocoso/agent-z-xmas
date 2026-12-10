@@ -11,7 +11,7 @@ import ch02 from '../content/ch02/chapter.json'
 import ch08 from '../content/ch08/chapter.json'
 import registry from '../content/assets.json'
 import type { CallerCheckPuzzle, Chapter, Condition, CubeKeyPuzzle, CubeSide, LayerPose, LayerStackPuzzle, Puzzle, TextComparePuzzle } from '../src/contracts/chapter'
-import { movePose, poseCells, stackPasses, stackPicture, stackTarget, turnCube } from '../src/engine/puzzles'
+import { movePose, poseCells, stackMisses, stackPasses, stackPicture, stackTarget, turnCube } from '../src/engine/puzzles'
 
 const ch = raw as unknown as Chapter
 const puzzle = <T extends Puzzle>(id: string) => ch.puzzles.find(p => p.id === id) as T
@@ -162,8 +162,8 @@ describe('chapter 9 content: 9.1 crystal layers', () => {
       return false
     })
     expect(visible).toHaveLength(10)
-    // The script's moves from the start: EARTH Flip once, then Turn twice; TIME Turn once
-    expect(movePose(movePose(movePose({ turn: 0, flip: false }, 'flip'), 'turn'), 'turn')).toEqual(p.solution.poses.EARTH)
+    // The script's moves from the start: EARTH Turn twice; TIME Turn once
+    expect(movePose(movePose({ turn: 0, flip: false }, 'turn'), 'turn')).toEqual(p.solution.poses.EARTH)
     expect(movePose({ turn: 0, flip: false }, 'turn')).toEqual(p.solution.poses.TIME)
     const none = { turn: 0, flip: false }
     expect(stackPasses(picture(order.slice(0, 2), [none, none]), true)).toBe(false)
@@ -224,6 +224,37 @@ describe('chapter 9 content: 9.1 dotted loop', () => {
       const key = (x: Record<string, string>) => JSON.stringify(Object.entries(x).sort())
       const time = POSES.filter(c => key(lines(p.solution.order, [a, earth[0], c])) === key(loop))
       expect(time).toHaveLength(1)
+    }
+  })
+})
+
+describe('chapter 9 content: 9.1 as played (turn only, LIFE fixed)', () => {
+  const p = puzzle<LayerStackPuzzle>('9.1')
+  const none: LayerPose = { turn: 0, flip: false }
+  const TURNS: LayerPose[] = [0, 1, 2, 3].map(turn => ({ turn, flip: false }))
+
+  it('has no Flip, a fixed top layer and the dotted-line result text', () => {
+    expect(p).toMatchObject({ flip: false, topFixed: true, miss: { ok: 'Every square matches the dotted line', bad: 'Squares off the dotted line' } })
+    for (const id of p.solution.order) expect(p.solution.poses[id].flip, id).toBe(false)
+    expect(p.solution.poses.LIFE).toEqual(none)
+  })
+
+  it('step 2: of EARTH\'s four turns, one passes, and it is the only one with no red squares', () => {
+    for (const b of TURNS) {
+      const poses = { LIFE: none, EARTH: b, TIME: none }
+      const passes = stackPasses(stackPicture([poseCells(p.layers.find(l => l.id === 'LIFE')!.cells, none, 4), poseCells(p.layers.find(l => l.id === 'EARTH')!.cells, b, 4)], 4), true)
+      expect(passes, JSON.stringify(b)).toBe(JSON.stringify(b) === JSON.stringify(p.solution.poses.EARTH))
+      expect(stackMisses(p, poses, 2).length === 0, JSON.stringify(b)).toBe(passes)
+    }
+  })
+
+  it('step 3: of TIME\'s four turns, one passes, and it is the only one with no red squares', () => {
+    for (const c of TURNS) {
+      const poses = { LIFE: none, EARTH: p.solution.poses.EARTH, TIME: c }
+      const cells = p.solution.order.map(id => poseCells(p.layers.find(l => l.id === id)!.cells, poses[id as keyof typeof poses], 4))
+      const passes = stackPasses(stackPicture(cells, 4), false)
+      expect(passes, JSON.stringify(c)).toBe(c.turn === p.solution.poses.TIME.turn)
+      expect(stackMisses(p, poses, 3).length === 0, JSON.stringify(c)).toBe(passes)
     }
   })
 })

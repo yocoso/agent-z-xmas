@@ -2,6 +2,13 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-10 · Logic → UI · 9.1 made simpler
+
+The parent still found 9.1 too hard. Now layers only turn, LIFE stays fixed, and Check marks the squares that do not match the dotted loop instead of the five-line checklist.
+
+- New puzzle fields `flip: false`, `topFixed: true` and `miss` (result text). New `context.stack.canFlip` (draw no Flip buttons) and `context.stack.misses` (squares "rc" to mark red after a Check; cleared by the next turn). `checklist` now has one line: "Squares off the dotted line: n" or "Every square matches the dotted line".
+- `CrystalWidgets.tsx`: Flip buttons hidden, red frames on `misses`, the two rules shown on step 1 only. Restyle freely.
+
 ## 2026-12-09 · Logic → UI · 9.1 dotted target loop
 
 The parent found 9.1 too hard: the child could not tell what the loop should look like. Steps 2 and 3 now show the target loop as a dotted line under the layers.

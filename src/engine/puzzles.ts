@@ -585,19 +585,17 @@ export function stackPicture(layers: Record<string, Cell>[], n: number): Record<
 
 /** The counts for the solution order's top `count` layers in the given poses. */
 export function stackCounts(p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number): Record<StackCheckId, number> {
-  const layers = p.solution.order.slice(0, count).map(id => poseCells(p.layers.find(l => l.id === id)!.cells, poses[id] ?? { turn: 0, flip: false }, p.size))
-  return stackPicture(layers, p.size)
+  return stackPicture(posedLayers(p, poses, count), p.size)
 }
 
-/** The lines the light makes when the stack is solved: every visible line of the solution, one closed loop. */
-function solvedLoop(p: LayerStackPuzzle): Record<string, string> {
+/** The lines a stack shows (layers top first): lines from every layer show until a block hides the rest, as in stackPicture. */
+export function stackLines(layers: Record<string, Cell>[], n: number): Record<string, string> {
   const out: Record<string, string> = {}
-  for (let r = 0; r < p.size; r++) for (let c = 0; c < p.size; c++) {
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
     const k = `${r}${c}`
-    // Lines from every layer show until a block hides the rest, as in stackPicture
     let edges = ''
-    for (const id of p.solution.order) {
-      const v = poseCells(p.layers.find(l => l.id === id)!.cells, p.solution.poses[id], p.size)[k]
+    for (const layer of layers) {
+      const v = layer[k]
       if (v === 'X') break
       if (v) edges += v
     }
@@ -605,6 +603,12 @@ function solvedLoop(p: LayerStackPuzzle): Record<string, string> {
   }
   return out
 }
+
+const posedLayers = (p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number) =>
+  p.solution.order.slice(0, count).map(id => poseCells(p.layers.find(l => l.id === id)!.cells, poses[id] ?? { turn: 0, flip: false }, p.size))
+
+/** The lines the light makes when the stack is solved: every visible line of the solution, one closed loop. */
+const solvedLoop = (p: LayerStackPuzzle) => stackLines(posedLayers(p, p.solution.poses, p.solution.order.length), p.size)
 
 const sameCells = (a: Record<string, Cell>, b: Record<string, Cell>) =>
   Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([k, v]) => b[k] === v)
@@ -622,6 +626,20 @@ export function stackTarget(p: LayerStackPuzzle, topPose: LayerPose): Record<str
     if (sameCells(poseCells(solved, { turn, flip }, p.size), now)) return poseCells(solvedLoop(p), { turn, flip }, p.size)
   }
   return null
+}
+
+/**
+ * Squares that do not match the dotted loop. With the top `count` layers short of the full stack, a square is off when
+ * it shows a line the loop does not have (the missing parts belong to the layers still to come); with the full stack,
+ * when its lines differ from the loop in any way.
+ */
+export function stackMisses(p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number): string[] {
+  const loop = stackTarget(p, poses[p.solution.order[0]] ?? { turn: 0, flip: false })
+  if (!loop) return []
+  const shown = stackLines(posedLayers(p, poses, count), p.size)
+  const full = count >= p.solution.order.length
+  const keys = full ? new Set([...Object.keys(shown), ...Object.keys(loop)]) : new Set(Object.keys(shown))
+  return [...keys].filter(k => full ? shown[k] !== loop[k] : [...shown[k]].some(e => !loop[k]?.includes(e))).sort()
 }
 
 /** The checks on each step: the top two layers need the first three; the full stack needs all five. */

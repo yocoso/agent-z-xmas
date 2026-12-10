@@ -76,6 +76,10 @@ export interface PuzzleContext {
     checklist: { id: string; text: string; count: number | null }[] | null
     /** Steps 2 and 3: the loop the light has to make, drawn dotted under the layers (cell -> sides, like a layer's lines). */
     target: Record<string, string> | null
+    /** After a Check (until the next move): squares ("rc") whose lines do not match the dotted loop, to mark. */
+    misses: string[] | null
+    /** False: draw no Flip buttons. */
+    canFlip: boolean
   }
   /**
    * 9.2: `asked`: question ids in the order asked. `canChallenge`: the challenge card can be played. `challenged`: the
