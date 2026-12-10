@@ -516,6 +516,8 @@ export interface LayerStackPuzzle extends PuzzleBase {
    * matches, `bad` with the number of squares that do not ("Squares off the dotted line: 2").
    */
   miss?: { ok: string; bad: string }
+  /** Step 1: show this evidence card (Dr. Orion's order card) and the order the crystals were found in, next to the slots. */
+  orderClue?: { evidence: string; found: string[] }
 }
 
 /**

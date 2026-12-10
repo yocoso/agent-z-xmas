@@ -63,6 +63,7 @@
 - Task goal: Line up the three crystal layers so the light makes one loop.
 - 入口：Items 里的星盘（Open）。星盘上有三片透明图层，每枚晶石一片，颜色和晶石一致（EARTH 绿、TIME 蓝、LIFE 红）。每片是 4 × 4 的格子，格子里有线段（直线、拐角，或只画到格子中心的半段线）和实心块。
 - 星盘上写着两条规则（游戏内文字）："Blocks hide anything under them." / "Lines on top of a block still show."
+- 第 1 步的屏幕上直接显示第 1 章保险箱里博士的卡片（标题 Dr. Orion's card、卡片原文），下面一行 "You found the crystals in this order: EARTH → TIME → LIFE"，孩子不用去日志里找。
 - 第 1 步，定叠放顺序：孩子把三片图层分别放进 Top / Middle / Bottom 三个位置，按 Check order。依据是第 1 章保险箱里博士的卡片 "When all three are home, the third goes before the first. The other two keep their order."：收集顺序是 EARTH、TIME、LIFE，把第三个放到最前，得到 LIFE、EARTH、TIME（数值 3、8、7）。
 - 第 2、3 步的板子上用淡黄色虚线画出目标回路（叠好后光走的路线），图层画在虚线上面。孩子的任务是转动图层，让彩色线段盖住虚线。虚线下方有一句说明 "The dotted line is the loop the light has to make."
 - 图层只能转，不能翻面：每片只有一个 Turn ↻ 按钮（顺时针转 90°），每片只有 4 种朝向。最上面的 LIFE 定好顺序后就固定不动，所以虚线的位置也不变。
@@ -75,7 +76,7 @@
 - 入口：Items → 星盘（Open）
 - 解锁：章节开始
 - 方式：看
-- 第 1 步：三片图层并排，下面是 Top / Middle / Bottom 三个位置；先点一片，再点一个位置；底部 Check order。
+- 第 1 步：最上面是博士卡片（博士头像、卡片原文、找到晶石的顺序 EARTH → TIME → LIFE），下面两条规则；三片图层并排，下面是 Top / Middle / Bottom 三个位置；先点一片，再点一个位置；底部 Check order。
 - 第 2、3 步：板子上先画淡黄色虚线的目标回路，图层叠在虚线上面显示（下层先画，实心块不透明，会盖住下面的线），板子下方一句 "The dotted line is the loop the light has to make."。两条规则只在第 1 步显示。每片图层旁边只有 Turn ↻；锁定的图层按钮变灰。
 - 按 Check 后，对不上的格子画红框，下面一行显示结果（✓，或 ✗ 加红框数目）。底部按钮 Check。
 - 半段线画到格子中心，中心有一个小圆点，让孩子看出这里断开。
@@ -87,11 +88,12 @@
 - （触发：在第 1 步时打开（每次都说））**COMPASS**：THREE CRYSTALS DETECTED. ALIGN THE LAYERS.
 - **NOVA**：Each crystal has a see-through layer. When they line up, the light should run in one closed loop.
 - **NOVA**：Blocks hide anything under them. So first: which layer goes on top?
+- **NOVA**：Dr. Orion's card tells us the order. Read it, then put the layers in the slots.
 
 **过程中**
 
 - （触发：顺序错（每次都说））**COMPASS**：ORDER INCORRECT.
-- **NOVA**：Dr. Orion left us a note about the order. It might be in your journal.
+- **NOVA**：Read Dr. Orion's card again. Which crystal did you find third? Where does the card say it goes?
 
 **过程中**
 
@@ -144,13 +146,13 @@
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
-1. Your journal has a card from Dr. Orion's safe. What does it say about three things?
-2. Write the crystals in the order you found them. The card tells you which one moves.
+1. Read Dr. Orion's card on the Compass. What does it say about the third one?
+2. Start with the order you found them: EARTH, TIME, LIFE. The card tells you which one moves.
 3. List them in the order you found them, then move only the third one to the front. The first in your new list goes on top.
 
 ### 备注
 
-回收第 1 章的卡片，387 由此得出，10.7 的最终授权 134387 不受影响。星盘只检查几何条件，不给建议，NOVA 可以提醒卡片在日志里。图层和唯一性都用程序穷举验证过，做进游戏时转成正式测试。家长觉得原来"三个图像"太简单，所以每片改成 4 × 4、加上翻面和"上层盖住下层"，第 2 步还要先对齐上面两片。试玩后家长反馈不知道回路长什么样、无从下手，所以第 2、3 步加上目标回路的虚线，题目变成"照着虚线转图层"；之后家长仍觉得太难、看不懂，所以再去掉翻面（EARTH 开始时就是翻好的一面）、固定 LIFE、把五条检查清单换成红框标出对不上的格子。
+回收第 1 章的卡片，387 由此得出，10.7 的最终授权 134387 不受影响。星盘只检查几何条件，不给建议，NOVA 可以提醒卡片在日志里。图层和唯一性都用程序穷举验证过，做进游戏时转成正式测试。家长觉得原来"三个图像"太简单，所以每片改成 4 × 4、加上翻面和"上层盖住下层"，第 2 步还要先对齐上面两片。试玩后家长反馈不知道回路长什么样、无从下手，所以第 2、3 步加上目标回路的虚线，题目变成"照着虚线转图层"；之后家长仍觉得太难、看不懂，所以再去掉翻面（EARTH 开始时就是翻好的一面）、固定 LIFE、把五条检查清单换成红框标出对不上的格子，并在第 1 步直接显示博士的卡片和找到晶石的顺序。
 
 ## 9.2 Who Is the Real Orion?
 

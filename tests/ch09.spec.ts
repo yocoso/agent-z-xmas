@@ -47,6 +47,8 @@ test('plays Chapter 9 from the call to the chapter-end page', async ({ page }) =
   await expect(id(page, 'layers-step')).toHaveText('Step 1 of 3: Which layer goes on top?')
   await expect(id(page, 'submit-note')).toHaveText('Put a layer in every slot first.')
   await place(page, 'EARTH', 0); await place(page, 'TIME', 1); await place(page, 'LIFE', 2)
+  await expect(id(page, 'layers-clue')).toContainText('the third goes before the first')
+  await expect(id(page, 'layers-clue')).toContainText('EARTH → TIME → LIFE')
   await shot(page, 'order')
   await id(page, 'submit').click()
   await expect(page.getByText('ORDER INCORRECT.')).toBeVisible()

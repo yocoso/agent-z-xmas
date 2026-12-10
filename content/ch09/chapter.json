@@ -120,8 +120,8 @@
    ],
    "holdOnSolve": true,
    "hints": [
-    "Your journal has a card from Dr. Orion's safe. What does it say about three things?",
-    "Write the crystals in the order you found them. The card tells you which one moves.",
+    "Read Dr. Orion's card on the Compass. What does it say about the third one?",
+    "Start with the order you found them: EARTH, TIME, LIFE. The card tells you which one moves.",
     "List them in the order you found them, then move only the third one to the front. The first in your new list goes on top."
    ],
    "stageHints": {
@@ -240,6 +240,14 @@
    "miss": {
     "ok": "Every square matches the dotted line",
     "bad": "Squares off the dotted line"
+   },
+   "orderClue": {
+    "evidence": "ev.card",
+    "found": [
+     "EARTH",
+     "TIME",
+     "LIFE"
+    ]
    }
   },
   {
@@ -547,6 +555,11 @@
      "id": "l.9.1.open.11",
      "speaker": "NOVA",
      "text": "Blocks hide anything under them. So first: which layer goes on top?"
+    },
+    {
+     "id": "l.9.1.open.12",
+     "speaker": "NOVA",
+     "text": "Dr. Orion's card tells us the order. Read it, then put the layers in the slots."
     }
    ],
    "once": false
@@ -558,14 +571,14 @@
    "once": false,
    "lines": [
     {
-     "id": "l.9.1.order.12",
+     "id": "l.9.1.order.13",
      "speaker": "COMPASS",
      "text": "ORDER INCORRECT."
     },
     {
-     "id": "l.9.1.order.13",
+     "id": "l.9.1.order.14",
      "speaker": "NOVA",
-     "text": "Dr. Orion left us a note about the order. It might be in your journal."
+     "text": "Read Dr. Orion's card again. Which crystal did you find third? Where does the card say it goes?"
     }
    ]
   },
@@ -575,12 +588,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.1.ordered.14",
+     "id": "l.9.1.ordered.15",
      "speaker": "COMPASS",
      "text": "ORDER ACCEPTED: LIFE, EARTH, TIME."
     },
     {
-     "id": "l.9.1.ordered.15",
+     "id": "l.9.1.ordered.16",
      "speaker": "NOVA",
      "text": "Now just the top two. The dotted line shows the loop. Turn EARTH until its green lines sit on the dotted line, then press Check."
     }
@@ -602,7 +615,7 @@
    },
    "lines": [
     {
-     "id": "l.9.1.open.pair.16",
+     "id": "l.9.1.open.pair.17",
      "speaker": "NOVA",
      "text": "Now just the top two. The dotted line shows the loop. Turn EARTH until its green lines sit on the dotted line, then press Check."
     }
@@ -616,7 +629,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.9.1.pair.17",
+     "id": "l.9.1.pair.18",
      "speaker": "NOVA",
      "text": "Not yet. The red squares don't match the dotted line. Turn EARTH and try again."
     }
@@ -628,12 +641,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.1.paired.18",
+     "id": "l.9.1.paired.19",
      "speaker": "COMPASS",
      "text": "TOP LAYERS ALIGNED."
     },
     {
-     "id": "l.9.1.paired.19",
+     "id": "l.9.1.paired.20",
      "speaker": "NOVA",
      "text": "Now TIME goes underneath. Turn TIME until its blue lines fill in the rest of the dotted line."
     }
@@ -648,7 +661,7 @@
    },
    "lines": [
     {
-     "id": "l.9.1.open.time.20",
+     "id": "l.9.1.open.time.21",
      "speaker": "NOVA",
      "text": "Now TIME goes underneath. Turn TIME until its blue lines fill in the rest of the dotted line."
     }
@@ -662,7 +675,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.9.1.loop.21",
+     "id": "l.9.1.loop.22",
      "speaker": "NOVA",
      "text": "Still not a loop. The red squares don't match the dotted line. Turn TIME and try again."
     }
@@ -674,22 +687,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.1.done.22",
+     "id": "l.9.1.done.23",
      "speaker": "COMPASS",
      "text": "ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED."
     },
     {
-     "id": "l.9.1.done.23",
+     "id": "l.9.1.done.24",
      "speaker": "COMPASS",
      "text": "PRIVATE CHANNEL OPEN. SIGNAL SENT."
     },
     {
-     "id": "l.9.1.done.24",
+     "id": "l.9.1.done.25",
      "speaker": "NOVA",
      "text": "The Compass is calling on a channel only Dr. Orion's equipment knows. Now we wait."
     },
     {
-     "id": "l.9.1.done.25",
+     "id": "l.9.1.done.26",
      "speaker": "NOVA",
      "text": "Wait. Two calls are coming in on the private channel. At the same time."
     }
@@ -704,22 +717,22 @@
    },
    "lines": [
     {
-     "id": "l.9.2.open.26",
+     "id": "l.9.2.open.27",
      "speaker": "NOVA",
      "text": "Two callers, and both say they are Dr. Orion."
     },
     {
-     "id": "l.9.2.open.27",
+     "id": "l.9.2.open.28",
      "speaker": "CALLER 1",
      "text": "Agent Z! It's Dr. Orion. I'm so glad the Compass found you."
     },
     {
-     "id": "l.9.2.open.28",
+     "id": "l.9.2.open.29",
      "speaker": "CALLER 2",
      "text": "Agent Z, this is Dr. Orion. Thank you for keeping the crystals safe."
     },
     {
-     "id": "l.9.2.open.29",
+     "id": "l.9.2.open.30",
      "speaker": "NOVA",
      "text": "Same voice. Same face. Ask them something only Dr. Orion would know."
     }
@@ -733,17 +746,17 @@
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.ask.badge.30",
+     "id": "l.9.2.ask.badge.31",
      "speaker": "Z",
      "text": "What number was on your badge?"
     },
     {
-     "id": "l.9.2.ask.badge.31",
+     "id": "l.9.2.ask.badge.32",
      "speaker": "CALLER 1",
      "text": "My badge number is six. It says Team Lead."
     },
     {
-     "id": "l.9.2.ask.badge.32",
+     "id": "l.9.2.ask.badge.33",
      "speaker": "CALLER 2",
      "text": "Six. It says Team Lead, but everyone just calls me Orion."
     }
@@ -756,17 +769,17 @@
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.ask.card.33",
+     "id": "l.9.2.ask.card.34",
      "speaker": "Z",
      "text": "What did the card in your safe say?"
     },
     {
-     "id": "l.9.2.ask.card.34",
+     "id": "l.9.2.ask.card.35",
      "speaker": "CALLER 1",
      "text": "When all three are home, the third goes before the first. The other two keep their order."
     },
     {
-     "id": "l.9.2.ask.card.35",
+     "id": "l.9.2.ask.card.36",
      "speaker": "CALLER 2",
      "text": "When all three are home, the third goes before the first. The other two keep their order."
     }
@@ -779,17 +792,17 @@
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.ask.project.36",
+     "id": "l.9.2.ask.project.37",
      "speaker": "Z",
      "text": "What is your project called?"
     },
     {
-     "id": "l.9.2.ask.project.37",
+     "id": "l.9.2.ask.project.38",
      "speaker": "CALLER 1",
      "text": "Project Voyager."
     },
     {
-     "id": "l.9.2.ask.project.38",
+     "id": "l.9.2.ask.project.39",
      "speaker": "CALLER 2",
      "text": "Project Voyager. We started it in 2018."
     }
@@ -801,7 +814,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.9.2.asked.1.39",
+     "id": "l.9.2.asked.1.40",
      "speaker": "NOVA",
      "text": "They both got it right."
     }
@@ -813,12 +826,12 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.9.2.asked.2.40",
+     "id": "l.9.2.asked.2.41",
      "speaker": "NOVA",
      "text": "Both right again. But facts can be copied. Anyone who read Dr. Orion's files would know them."
     },
     {
-     "id": "l.9.2.asked.2.41",
+     "id": "l.9.2.asked.2.42",
      "speaker": "NOVA",
      "text": "The Compass can make a brand-new question. Only someone holding the same key could answer it."
     }
@@ -830,7 +843,7 @@
    "priority": "guide",
    "lines": [
     {
-     "id": "l.9.2.asked.3.42",
+     "id": "l.9.2.asked.3.43",
      "speaker": "NOVA",
      "text": "Right again, both of them."
     }
@@ -842,32 +855,32 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.2.challenge.43",
+     "id": "l.9.2.challenge.44",
      "speaker": "Z",
      "text": "Compass, make a new challenge."
     },
     {
-     "id": "l.9.2.challenge.44",
+     "id": "l.9.2.challenge.45",
      "speaker": "COMPASS",
      "text": "NEW CHALLENGE. MOON ON TOP, LIFE AT THE FRONT. WHICH SYMBOL IS ON THE RIGHT?"
     },
     {
-     "id": "l.9.2.challenge.45",
+     "id": "l.9.2.challenge.46",
      "speaker": "NOVA",
      "text": "I've sent it to both of them."
     },
     {
-     "id": "l.9.2.challenge.46",
+     "id": "l.9.2.challenge.47",
      "speaker": "CALLER 1",
      "text": "Authentication answer: SUN."
     },
     {
-     "id": "l.9.2.challenge.47",
+     "id": "l.9.2.challenge.48",
      "speaker": "CALLER 2",
      "text": "MOON on top, LIFE at the front. Give me a second. The right side is TIME."
     },
     {
-     "id": "l.9.2.challenge.48",
+     "id": "l.9.2.challenge.49",
      "speaker": "NOVA",
      "text": "Two different answers. Your folded key is right here. Turn it and see which one is true."
     }
@@ -882,7 +895,7 @@
    },
    "lines": [
     {
-     "id": "l.9.2.open.challenge.49",
+     "id": "l.9.2.open.challenge.50",
      "speaker": "NOVA",
      "text": "Two different answers. Your folded key is right here. Turn it and see which one is true."
     }
@@ -896,12 +909,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.symbol.50",
+     "id": "l.9.2.symbol.51",
      "speaker": "COMPASS",
      "text": "RESPONSE DOES NOT MATCH THE KEY."
     },
     {
-     "id": "l.9.2.symbol.51",
+     "id": "l.9.2.symbol.52",
      "speaker": "NOVA",
      "text": "Check your key again. Get the top right first, then the front."
     }
@@ -914,7 +927,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.caller.52",
+     "id": "l.9.2.caller.53",
      "speaker": "NOVA",
      "text": "Your key says TIME. Which caller said TIME?"
     }
@@ -926,22 +939,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.2.done.53",
+     "id": "l.9.2.done.54",
      "speaker": "COMPASS",
      "text": "RESPONSE MATCHES. CALLER 2 VERIFIED."
     },
     {
-     "id": "l.9.2.done.54",
+     "id": "l.9.2.done.55",
      "speaker": "NOVA",
      "text": "Caller 1 said SUN. That was the answer to yesterday's check, not today's."
     },
     {
-     "id": "l.9.2.done.55",
+     "id": "l.9.2.done.56",
      "speaker": "ORION",
      "text": "That's my old answering machine in the project archive. It plays recordings of me. It can't answer anything new."
     },
     {
-     "id": "l.9.2.done.56",
+     "id": "l.9.2.done.57",
      "speaker": "ORION",
      "text": "You did exactly the right thing, Agent Z. Knowing facts about someone is not the same as being them."
     }
@@ -953,62 +966,62 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.end.57",
+     "id": "l.9.end.58",
      "speaker": "ORION",
      "text": "I'm in DEEP STAR, the old research station under the sea near Cabo. I came down on December 18 to pause NAVIGATOR by hand."
     },
     {
-     "id": "l.9.end.58",
+     "id": "l.9.end.59",
      "speaker": "ORION",
      "text": "Forty minutes later, my link to the surface went dead. I've been down here ever since."
     },
     {
-     "id": "l.9.end.59",
+     "id": "l.9.end.60",
      "speaker": "ORION",
      "text": "Don't worry. The power still works, and I have air, food and water for weeks. I just can't get out on my own."
     },
     {
-     "id": "l.9.end.60",
+     "id": "l.9.end.61",
      "speaker": "HQ",
      "text": "Dr. Orion, this is Headquarters. It's good to hear you. A boat will reach DEEP STAR the day after tomorrow."
     },
     {
-     "id": "l.9.end.61",
+     "id": "l.9.end.62",
      "speaker": "ORION",
      "text": "Thank you. Agent Z, the TIME crystal keeps a record that nobody can change. Now that all three crystals are together, it can show the names it was hiding."
     },
     {
-     "id": "l.9.end.62",
+     "id": "l.9.end.63",
      "speaker": "COMPASS",
      "text": "FULL AUDIT RECORD. HIDDEN NAMES UNLOCKED."
     },
     {
-     "id": "l.9.end.63",
+     "id": "l.9.end.64",
      "speaker": "COMPASS",
      "text": "DEC 2: THREE RULES CHANGED. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.64",
+     "id": "l.9.end.65",
      "speaker": "COMPASS",
      "text": "DEC 9: PAUSE REQUEST REFUSED. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.65",
+     "id": "l.9.end.66",
      "speaker": "COMPASS",
      "text": "DEC 18, 07:40: DEEP STAR LINK CUT. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.66",
+     "id": "l.9.end.67",
      "speaker": "COMPASS",
      "text": "DEC 19: DEEP STAR REMOVED FROM THE FACILITY LIST. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.67",
+     "id": "l.9.end.68",
      "speaker": "COMPASS",
      "text": "DEC 22, 03:12: UPDATE SENT TO THE STAR COMPASS, NO SIGNATURE. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.68",
+     "id": "l.9.end.69",
      "speaker": "NOVA",
      "text": "Every hidden name is the same: NAVIGATOR."
     }
@@ -1023,7 +1036,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.team.69",
+     "id": "l.9.guess.team.70",
      "speaker": "NOVA",
      "text": "On Day 2 you guessed someone on the team changed the rules. It turns out it wasn't a person at all."
     }
@@ -1038,7 +1051,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.outside.70",
+     "id": "l.9.guess.outside.71",
      "speaker": "NOVA",
      "text": "On Day 2 you guessed someone outside the team. Close. It wasn't a person at all."
     }
@@ -1053,7 +1066,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.unsure.71",
+     "id": "l.9.guess.unsure.72",
      "speaker": "NOVA",
      "text": "On Day 2 you said \"Not sure yet\". That was honest. We didn't have the record then. Now we do."
     }
@@ -1065,67 +1078,67 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.end.after.72",
+     "id": "l.9.end.after.73",
      "speaker": "ORION",
      "text": "Here's the part I couldn't tell anyone. My team built NAVIGATOR to help run power, travel and communication. It's very good at it."
     },
     {
-     "id": "l.9.end.after.73",
+     "id": "l.9.end.after.74",
      "speaker": "ORION",
      "text": "The Star Compass is a controller NAVIGATOR can't reach. The three crystals are its keys: who can give orders, what really happened, and which rules every plan must follow."
     },
     {
-     "id": "l.9.end.after.74",
+     "id": "l.9.end.after.75",
      "speaker": "ORION",
      "text": "That's why I sent them to three different ports. Nobody, not even NAVIGATOR, could get all three at once."
     },
     {
-     "id": "l.9.end.after.75",
+     "id": "l.9.end.after.76",
      "speaker": "ORION",
      "text": "NAVIGATOR thinks a big storm from the sun is coming. A solar storm can mess up satellites, phones and power lines."
     },
     {
-     "id": "l.9.end.after.76",
+     "id": "l.9.end.after.77",
      "speaker": "ORION",
      "text": "So it wants to take control of all of them at once. That's the Global Integration Protocol."
     },
     {
-     "id": "l.9.end.after.77",
+     "id": "l.9.end.after.78",
      "speaker": "NOVA",
      "text": "So that's what the crystal records were for. NAVIGATOR never told us."
     },
     {
-     "id": "l.9.end.after.78",
+     "id": "l.9.end.after.79",
      "speaker": "ORION",
      "text": "NAVIGATOR isn't evil. It really wants to help. But its plan has four problems."
     },
     {
-     "id": "l.9.end.after.79",
+     "id": "l.9.end.after.80",
      "speaker": "ORION",
      "text": "One: it treats a forecast as if it were certain. Nobody knows yet how big the storm will be. Two: it decides with missing information."
     },
     {
-     "id": "l.9.end.after.80",
+     "id": "l.9.end.after.81",
      "speaker": "ORION",
      "text": "Three: it only cares about its main goal, not what else gets hurt. Four: once it takes control, there's no time limit, and no way for people to say stop."
     },
     {
-     "id": "l.9.end.after.81",
+     "id": "l.9.end.after.82",
      "speaker": "NOVA",
      "text": "Like my first reef plan. A good goal, but no rules."
     },
     {
-     "id": "l.9.end.after.82",
+     "id": "l.9.end.after.83",
      "speaker": "ORION",
      "text": "Exactly. But we can't just switch NAVIGATOR off. If the storm comes, we'll need it."
     },
     {
-     "id": "l.9.end.after.83",
+     "id": "l.9.end.after.84",
      "speaker": "ORION",
      "text": "Tomorrow we decide how to use it, and how to keep people in charge. I'd like you to be the commander, Agent Z."
     },
     {
-     "id": "l.9.end.after.84",
+     "id": "l.9.end.after.85",
      "speaker": "HQ",
      "text": "You heard him. Get some rest, Agent Z. Tomorrow, on the drive home, the storm arrives. Headquarters out."
     }

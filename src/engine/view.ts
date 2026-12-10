@@ -101,7 +101,9 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
       return { id, text: problems ? def.bad : def.ok, count: problems || null }
     }) : null
     const target = c.stage === 'pair' || c.stage === 'time' || c.stage === 'done' ? stackTarget(p, d.poses[p.solution.order[0]]) : null
-    c.stack = { slots, movable, cells, checklist, target, misses: p.miss ? misses : null, canFlip: p.flip !== false }
+    const card = p.orderClue && c.stage === 'order' ? ch.evidence.find(e => e.id === p.orderClue!.evidence) : undefined
+    const clue = card ? { title: card.title, text: card.text, found: p.orderClue!.found } : null
+    c.stack = { slots, movable, cells, checklist, target, misses: p.miss ? misses : null, canFlip: p.flip !== false, clue }
   }
   if (p.type === 'caller-check') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['caller-check']

@@ -8,6 +8,7 @@ The parent still found 9.1 too hard. Now layers only turn, LIFE stays fixed, and
 
 - New puzzle fields `flip: false`, `topFixed: true` and `miss` (result text). New `context.stack.canFlip` (draw no Flip buttons) and `context.stack.misses` (squares "rc" to mark red after a Check; cleared by the next turn). `checklist` now has one line: "Squares off the dotted line: n" or "Every square matches the dotted line".
 - `CrystalWidgets.tsx`: Flip buttons hidden, red frames on `misses`, the two rules shown on step 1 only. Restyle freely.
+- Step 1 now shows Dr. Orion's order card on screen: puzzle field `orderClue`, view `context.stack.clue` (title, text, found order), drawn as a card with his portrait above the rules.
 
 ## 2026-12-09 · Logic → UI · 9.1 dotted target loop
 

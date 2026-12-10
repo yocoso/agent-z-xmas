@@ -71,19 +71,22 @@ describe('chapter 9 engine', () => {
     // The stack draws every layer, and nothing can be turned yet
     expect(Object.keys(g.stack().cells).sort()).toEqual(['EARTH', 'LIFE', 'TIME'])
     expect(g.stack().movable).toEqual([])
+    // Dr. Orion's card is on the screen, with the order the crystals were found in
+    expect(g.stack().clue).toEqual({ title: "Dr. Orion's card", text: 'When all three are home, the third goes before the first. The other two keep their order.', found: ['EARTH', 'TIME', 'LIFE'] })
     g.pose('LIFE', 'turn')
     expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.LIFE).toEqual({ turn: 0, flip: false })
     for (const wrong of [['EARTH', 'TIME', 'LIFE'], ['TIME', 'EARTH', 'LIFE']]) {
       g.order(...wrong)
       expect(g.line()).toBe('ORDER INCORRECT.')
       // A wrong order answers at once (the rest of the opening follows)
-      expect(g.listen().said()).toContain('Dr. Orion left us a note about the order. It might be in your journal.')
+      expect(g.listen().said()).toContain("Read Dr. Orion's card again. Which crystal did you find third? Where does the card say it goes?")
       expect(g.v.puzzle?.context.rejected).toBe(true)
     }
     g.order('LIFE', 'EARTH', 'TIME')
     expect(g.line()).toBe('ORDER ACCEPTED: LIFE, EARTH, TIME.')
     expect(g.v.puzzle?.context.stage).toBe('pair')
     expect(g.stack()).toMatchObject({ slots: ['LIFE', 'EARTH', 'TIME'], movable: ['EARTH'], checklist: null })
+    expect(g.stack().clue).toBeNull()
     // The order cannot be changed once accepted
     g.draft('9.1', { order: ['TIME', 'LIFE', 'EARTH'], pick: null, poses: {}, checked: null })
     expect(g.stack().slots).toEqual(['LIFE', 'EARTH', 'TIME'])

@@ -1791,3 +1791,9 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-calls-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
 .ch-shell .ch-talk .ch-calls-picks button.ch-talk-card { text-align: center; }
 .ch-shell .ch-talk button.ch-calls-challenge { border-color: #a67c00; background: #ffd45c; }
+
+/* 9.1 step 1: Dr. Orion's order card */
+.ch-layers-clue { border: 2px solid #f4e7a1; border-radius: 10px; padding: 10px 14px; background: rgba(244, 231, 161, 0.08); }
+.ch-layers-clue h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1rem; }
+.ch-layers-clue blockquote { margin: 0 0 6px; font-size: 1.05rem; font-style: italic; }
+.ch-layers-clue p { margin: 0; }

@@ -64,6 +64,11 @@ export function LayerStack({ view, onDraft, onEvent }: Base) {
     }
     return <div className="ch-stack ch-layers">
       {step(1, 'Which layer goes on top?')}
+      {stack.clue && <article className="ch-layers-clue" data-testid="layers-clue" aria-label={stack.clue.title}>
+        <h3><Avatar speaker="ORION" /> {stack.clue.title}</h3>
+        <blockquote>“{stack.clue.text}”</blockquote>
+        <p>You found the crystals in this order: <b>{stack.clue.found.join(' → ')}</b></p>
+      </article>}
       {rules}
       <p className="ch-ev-help">{draft.pick ? <>Now tap a slot for <b>{draft.pick}</b>.</> : 'Tap a layer, then tap a slot.'}</p>
       <div className="ch-layers-row" role="group" aria-label="Crystal layers">

@@ -80,6 +80,8 @@ export interface PuzzleContext {
     misses: string[] | null
     /** False: draw no Flip buttons. */
     canFlip: boolean
+    /** Step 1 only: the card that gives the order (title and text from the journal) and the order the crystals were found in. */
+    clue: { title: string; text: string; found: string[] } | null
   }
   /**
    * 9.2: `asked`: question ids in the order asked. `canChallenge`: the challenge card can be played. `challenged`: the
