@@ -39,7 +39,7 @@ function answerText(ch: Chapter, p: Puzzle): string {
         // Flip first, then each Turn takes a flipped layer one quarter back (movePose), so k turns reach (4 - k) % 4
         return `${pose.flip ? 'flip once and ' : ''}turn ${pose.flip ? (4 - pose.turn) % 4 : pose.turn} time(s)`
       }
-      const stays = p.topFixed ? '' : ' Turning or flipping the whole stack the same way also works.'
+      const stays = p.oneStep ? ' Turning the whole stack the same way also works.' : p.topFixed ? '' : ' Turning or flipping the whole stack the same way also works.'
       return `Order, top first: ${p.solution.order.join(', ')}. Then from the start: ${p.solution.order.map(id => `${id} ${moves(id)}`).join('; ')}.${stays}`
     }
     case 'caller-check':

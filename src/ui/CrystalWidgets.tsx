@@ -55,22 +55,60 @@ export function LayerStack({ view, onDraft, onEvent }: Base) {
   const rules = <ul className="ch-layers-rules" aria-label="Rules on the Compass">{puzzle.rules.map(r => <li key={r}>{r}</li>)}</ul>
   const step = (n: number, text: string) => <p className="ch-key-step" data-testid="layers-step"><b>Step {n} of 3:</b> {text}</p>
 
+  const place = (slot: number) => {
+    const order = [...draft.order]
+    if (!draft.pick) { order[slot] = null; return onDraft({ ...draft, order }) }
+    const from = order.indexOf(draft.pick)
+    if (from >= 0) order[from] = order[slot]
+    order[slot] = draft.pick
+    onDraft({ ...draft, order, pick: null })
+  }
+  const clue = stack.clue && <article className="ch-layers-clue" data-testid="layers-clue" aria-label={stack.clue.title}>
+    <h3><Avatar speaker="ORION" /> {stack.clue.title}</h3>
+    <blockquote>“{stack.clue.text}”</blockquote>
+    <p>You found the crystals in this order: <b>{stack.clue.found.join(' → ')}</b></p>
+  </article>
+  const checklist = <section className="ch-layers-checklist" aria-label="The Compass's checklist" data-testid="checklist">
+    <h3>Compass checklist</h3>
+    {stack.checklist
+      ? <ul>{stack.checklist.map(c => <li key={c.id} data-ok={c.count === null}>{c.count === null ? '✓' : '✗'} {c.text}{c.count !== null && `: ${c.count}`}</li>)}</ul>
+      : <p className="ch-ev-help">Press Check and the Compass will test the stack.</p>}
+  </section>
+
+  // One page: the stack and the dotted loop on top, then the layers (each with Turn) and the slots
+  if (puzzle.oneStep) {
+    const stacked = stack.slots.filter((x): x is string => Boolean(x))
+    const open = stage !== 'done'
+    return <div className="ch-stack ch-layers">
+      <p className="ch-key-step" data-testid="layers-step">Stack the three layers in the right order, and turn them until the lines make the dotted square.</p>
+      {clue}
+      {rules}
+      <LayerPicture ids={stacked} cells={stack.cells} size={puzzle.size} label={`Stack: ${stacked.join(', ') || 'empty'}, top first`} target={stack.target} misses={stack.misses} />
+      {stack.target && <p className="ch-ev-help ch-layers-legend"><span aria-hidden="true">┄</span> The dotted line is the loop the light has to make.</p>}
+      {open && <p className="ch-ev-help">{draft.pick ? <>Now tap a slot for <b>{draft.pick}</b>.</> : 'Tap a layer, then tap a slot. Tap Turn to turn a layer.'}</p>}
+      <div className="ch-layers-row" role="group" aria-label="Crystal layers">
+        {puzzle.layers.map(l => <div key={l.id} className="ch-layers-pick">
+          <button type="button" className="ch-layers-card" data-testid={`layer-${l.id}`} aria-pressed={draft.pick === l.id} disabled={!open}
+            onClick={() => onDraft({ ...draft, pick: draft.pick === l.id ? null : l.id })}>
+            <LayerPicture ids={[l.id]} cells={stack.cells} size={puzzle.size} label={`${l.label} layer`} />
+            <b>{l.label}</b>{draft.order.includes(l.id) && <small>{puzzle.slots[draft.order.indexOf(l.id)]}</small>}
+          </button>
+          <button type="button" className="ch-layers-turn" data-testid={`turn-${l.id}`} disabled={!stack.movable.includes(l.id)}
+            onClick={() => onEvent(`p.${puzzle.id}.turn:${l.id}`)}>Turn ↻</button>
+        </div>)}
+      </div>
+      <ol className="ch-layers-slots" aria-label="Stack, top first">
+        {puzzle.slots.map((name, i) => <li key={name}><button type="button" data-testid={`slot-${i}`} disabled={!open} onClick={() => place(i)}>
+          <span>{name}</span><b>{draft.order[i] ?? '—'}</b></button></li>)}
+      </ol>
+      {checklist}
+    </div>
+  }
+
   if (stage === 'order') {
-    const place = (slot: number) => {
-      const order = [...draft.order]
-      if (!draft.pick) { order[slot] = null; return onDraft({ ...draft, order }) }
-      const from = order.indexOf(draft.pick)
-      if (from >= 0) order[from] = order[slot]
-      order[slot] = draft.pick
-      onDraft({ ...draft, order, pick: null })
-    }
     return <div className="ch-stack ch-layers">
       {step(1, 'Which layer goes on top?')}
-      {stack.clue && <article className="ch-layers-clue" data-testid="layers-clue" aria-label={stack.clue.title}>
-        <h3><Avatar speaker="ORION" /> {stack.clue.title}</h3>
-        <blockquote>“{stack.clue.text}”</blockquote>
-        <p>You found the crystals in this order: <b>{stack.clue.found.join(' → ')}</b></p>
-      </article>}
+      {clue}
       {rules}
       <p className="ch-ev-help">{draft.pick ? <>Now tap a slot for <b>{draft.pick}</b>.</> : 'Tap a layer, then tap a slot.'}</p>
       <div className="ch-layers-row" role="group" aria-label="Crystal layers">
@@ -103,12 +141,7 @@ export function LayerStack({ view, onDraft, onEvent }: Base) {
         </div>
       })}
     </div>
-    <section className="ch-layers-checklist" aria-label="The Compass's checklist" data-testid="checklist">
-      <h3>Compass checklist</h3>
-      {stack.checklist
-        ? <ul>{stack.checklist.map(c => <li key={c.id} data-ok={c.count === null}>{c.count === null ? '✓' : '✗'} {c.text}{c.count !== null && `: ${c.count}`}</li>)}</ul>
-        : <p className="ch-ev-help">Press Check and the Compass will test the stack.</p>}
-    </section>
+    {checklist}
   </div>
 }
 

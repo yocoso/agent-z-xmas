@@ -517,6 +517,12 @@ export interface LayerStackPuzzle extends PuzzleBase {
    * matches, `bad` with the number of squares that do not ("Squares off the dotted line: 2").
    */
   miss?: { ok: string; bad: string }
+  /**
+   * One page instead of three steps (stage 'build'): the player puts the layers in the slots and turns any of them, with
+   * the stack and the dotted loop drawn above, and one Check tests the order (reason 'order') and then the loop
+   * (reason 'loop'). Any turn of the whole stack that draws the loop passes.
+   */
+  oneStep?: boolean
   /** Step 1: show this evidence card (Dr. Orion's order card) and the order the crystals were found in, next to the slots. */
   orderClue?: { evidence: string; found: string[] }
 }

@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-10 · Logic → UI · 9.1 is one page
+
+At the parent's request 9.1 is now a single page (puzzle field `oneStep`, stage `build`): Dr. Orion's card, the rules, the stacked preview with the dotted square, three layer cards each with its own Turn button, the three slots, and one Check. Check tests the order first (reason `order`), then the dotted square (reason `loop`). Any layer can turn at any time; moving a layer or a slot clears the red marks. The step 2 and 3 screens and beats are gone from Chapter 9 (the engine keeps them for content without `oneStep`).
+
 ## 2026-12-10 · Logic → UI · 9.1 made simpler
 
 The parent still found 9.1 too hard. Now layers only turn, LIFE stays fixed, and Check marks the squares that do not match the dotted loop instead of the five-line checklist.

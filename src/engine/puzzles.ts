@@ -181,7 +181,7 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
     }
     case 'layer-stack': {
       const d = draft as Drafts['layer-stack']
-      return stage === 'order' ? d.order.every(Boolean) && new Set(d.order).size === d.order.length : stage === 'pair' || stage === 'time'
+      return stage === 'order' || stage === 'build' ? d.order.every(Boolean) && new Set(d.order).size === d.order.length : stage === 'pair' || stage === 'time'
     }
     case 'caller-check': {
       const d = draft as Drafts['caller-check']
@@ -265,6 +265,10 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
     case 'layer-stack': {
       const d = draft as Drafts['layer-stack']
       if (stage === 'order') return d.order.join() === p.solution.order.join() ? { ok: true } : { ok: false, reason: 'order' }
+      if (stage === 'build') {
+        if (d.order.join() !== p.solution.order.join()) return { ok: false, reason: 'order' }
+        return stackMisses(p, d.poses, p.layers.length).length ? { ok: false, reason: 'loop' } : { ok: true }
+      }
       const count = stage === 'pair' ? 2 : 3
       // With the dotted loop on screen, Check passes exactly when no square is off it
       const ok = p.miss ? stackMisses(p, d.poses, count).length === 0 : stackPasses(stackCounts(p, d.poses, count), stage === 'pair')
@@ -606,8 +610,8 @@ export function stackLines(layers: Record<string, Cell>[], n: number): Record<st
   return out
 }
 
-const posedLayers = (p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number) =>
-  p.solution.order.slice(0, count).map(id => poseCells(p.layers.find(l => l.id === id)!.cells, poses[id] ?? { turn: 0, flip: false }, p.size))
+const posedLayers = (p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number, order = p.solution.order) =>
+  order.slice(0, count).map(id => poseCells(p.layers.find(l => l.id === id)!.cells, poses[id] ?? { turn: 0, flip: false }, p.size))
 
 /** The lines the light makes when the stack is solved: every visible line of the solution, one closed loop. */
 const solvedLoop = (p: LayerStackPuzzle) => stackLines(posedLayers(p, p.solution.poses, p.solution.order.length), p.size)
@@ -635,10 +639,10 @@ export function stackTarget(p: LayerStackPuzzle, topPose: LayerPose): Record<str
  * it shows a line the loop does not have (the missing parts belong to the layers still to come); with the full stack,
  * when its lines differ from the loop in any way.
  */
-export function stackMisses(p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number): string[] {
+export function stackMisses(p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number, order = p.solution.order): string[] {
   const loop = stackTarget(p, poses[p.solution.order[0]] ?? { turn: 0, flip: false })
   if (!loop) return []
-  const shown = stackLines(posedLayers(p, poses, count), p.size)
+  const shown = stackLines(posedLayers(p, poses, count, order), p.size)
   const full = count >= p.solution.order.length
   const keys = full ? new Set([...Object.keys(shown), ...Object.keys(loop)]) : new Set(Object.keys(shown))
   return [...keys].filter(k => full ? shown[k] !== loop[k] : [...shown[k]].some(e => !loop[k]?.includes(e))).sort()

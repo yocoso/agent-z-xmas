@@ -1797,3 +1797,9 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-layers-clue h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1rem; }
 .ch-layers-clue blockquote { margin: 0 0 6px; font-size: 1.05rem; font-style: italic; }
 .ch-layers-clue p { margin: 0; }
+
+/* 9.1 one page: each layer card has its own Turn button underneath */
+.ch-layers-pick { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-width: 0; }
+.ch-layers-pick .ch-layers-card { width: 100%; }
+.ch-layers-turn { min-height: 44px; border-radius: 10px; border: 2px solid #c9b27a; background: #fdf6e3; color: #2a2118; font-weight: 700; font-size: 1rem; }
+.ch-layers-turn:disabled { opacity: .5; }

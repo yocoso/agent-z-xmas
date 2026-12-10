@@ -22,7 +22,7 @@ function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { not
   if (p.type === 'cube-key' && stage === 'pairs') return { note: 'Pair up all six faces first.' }
   if (p.type === 'cube-key' && stage === 'views') return { note: 'Pick at least one cube.' }
   if (p.type === 'negotiation' && stage === 'offer') return { note: 'Pick one offer first.' }
-  if (p.type === 'layer-stack' && stage === 'order') return { note: 'Put a layer in every slot first.' }
+  if (p.type === 'layer-stack' && (stage === 'order' || stage === 'build')) return { note: 'Put a layer in every slot first.' }
   if (p.type === 'caller-check' && stage === 'challenge') return { note: 'Pick a symbol and a caller.' }
   if (p.type !== 'observation' || stage !== 'card') return {}
   const picks = (draft as Drafts['observation']).picks
@@ -86,22 +86,26 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   }
   if (p.type === 'layer-stack') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['layer-stack']
-    const fixed = c.stage !== 'order' && c.stage !== undefined
+    const one = Boolean(p.oneStep)
+    const fixed = !one && c.stage !== 'order' && c.stage !== undefined
     const slots: (string | null)[] = fixed ? [...p.solution.order] : [...d.order]
-    const movable = (c.stage === 'pair' ? slots.slice(p.topFixed ? 1 : 0, 2) : c.stage === 'time' ? slots.slice(2) : []).filter((x): x is string => Boolean(x))
+    const stacked = slots.filter((x): x is string => Boolean(x))
+    const movable = one ? (c.stage === 'done' ? [] : p.layers.map(l => l.id)) : (c.stage === 'pair' ? slots.slice(p.topFixed ? 1 : 0, 2) : c.stage === 'time' ? slots.slice(2) : []).filter((x): x is string => Boolean(x))
     // Layers not yet in a slot are listed after the stack, in the puzzle's order, so every layer can be drawn
     const shown = [...slots.filter((x): x is string => Boolean(x)), ...p.layers.map(l => l.id).filter(id => !slots.includes(id))]
     const cells = Object.fromEntries(shown.map(id => [id, poseCells(p.layers.find(l => l.id === id)!.cells, d.poses[id], p.size)]))
     const checks = c.stage === 'pair' || c.stage === 'time' || c.stage === 'done' ? stackChecks(c.stage === 'pair') : []
     const count = c.stage === 'pair' ? 2 : 3
-    const misses = d.checked && checks.length ? stackMisses(p, d.poses, count) : null
+    const misses = !d.checked ? null
+      : one ? (stacked.length === p.layers.length ? stackMisses(p, d.poses, stacked.length, stacked) : null)
+      : checks.length ? stackMisses(p, d.poses, count) : null
     const checklist = p.miss ? (misses ? [{ id: 'match', text: misses.length ? p.miss.bad : p.miss.ok, count: misses.length || null }] : null) : d.checked && checks.length ? checks.map(id => {
       const def = p.checks.find(x => x.id === id)!
       const problems = stackProblems(id, { overlaps: 0, branches: 0, blocked: 0, loose: 0, pieces: 1, ...d.checked })
       return { id, text: problems ? def.bad : def.ok, count: problems || null }
     }) : null
-    const target = c.stage === 'pair' || c.stage === 'time' || c.stage === 'done' ? stackTarget(p, d.poses[p.solution.order[0]]) : null
-    const card = p.orderClue && c.stage === 'order' ? ch.evidence.find(e => e.id === p.orderClue!.evidence) : undefined
+    const target = one || c.stage === 'pair' || c.stage === 'time' || c.stage === 'done' ? stackTarget(p, d.poses[p.solution.order[0]]) : null
+    const card = p.orderClue && (c.stage === 'order' || c.stage === 'build') ? ch.evidence.find(e => e.id === p.orderClue!.evidence) : undefined
     const clue = card ? { title: card.title, text: card.text, found: p.orderClue!.found } : null
     c.stack = { slots, movable, cells, checklist, target, misses: p.miss ? misses : null, canFlip: p.flip !== false, clue }
   }

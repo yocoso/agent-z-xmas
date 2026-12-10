@@ -50,7 +50,7 @@ describe('chapter 9 content: references', () => {
       expect(ch.beats.some(b => b.event === `puzzle.solved:${p.id}`), p.id).toBe(true)
     }
     // Each step's hints match a step the engine has
-    expect(Object.keys(puzzle('9.1').stageHints!)).toEqual(['pair', 'time'])
+    expect(puzzle('9.1').stageHints).toBeUndefined()
     expect(Object.keys(puzzle('9.2').stageHints!)).toEqual(['challenge'])
   })
 
@@ -86,7 +86,7 @@ describe('chapter 9 content: references', () => {
 
   it('makes every wrong answer answer back every time', () => {
     for (const b of ch.beats.filter(x => x.priority === 'feedback')) expect(b.once, b.id).toBe(false)
-    for (const reason of ['order', 'pair', 'loop']) expect(ch.beats.find(b => b.event === `p.9.1.${reason}`)?.priority, reason).toBe('feedback')
+    for (const reason of ['order', 'loop']) expect(ch.beats.find(b => b.event === `p.9.1.${reason}`)?.priority, reason).toBe('feedback')
     for (const reason of ['symbol', 'caller']) expect(ch.beats.find(b => b.event === `p.9.2.${reason}`)?.priority, reason).toBe('feedback')
   })
 
@@ -123,7 +123,7 @@ describe('chapter 9 content: 9.1 crystal layers', () => {
   /** The stack shows exactly the square, with no two blocks on one square. */
   const square = (layers: Record<string, string>[]) => stackPicture(layers, p.size).overlaps === 0 && key(stackLines(layers, p.size)) === key(BORDER)
 
-  it('has three 4 × 4 layers of straight lines, corners and blocks; turn only, LIFE fixed, the card on step 1', () => {
+  it('has three 4 × 4 layers of straight lines, corners and blocks; one page, turn only, the card on screen', () => {
     expect(p.size).toBe(4)
     expect(ids(p.layers)).toEqual(['EARTH', 'TIME', 'LIFE'])
     expect(p.solution.order).toEqual(['LIFE', 'EARTH', 'TIME'])
@@ -133,7 +133,7 @@ describe('chapter 9 content: 9.1 crystal layers', () => {
       // No half lines: every line crosses its square or turns a corner
       expect(v, l.id).toMatch(/^(X|NE|NS|NW|ES|EW|SW)$/)
     }
-    expect(p).toMatchObject({ flip: false, topFixed: true, miss: { ok: 'Every square matches the dotted line', bad: 'Squares off the dotted line' } })
+    expect(p).toMatchObject({ flip: false, oneStep: true, miss: { ok: 'Every square matches the dotted line', bad: 'Squares off the dotted line' } })
     expect(p.orderClue).toEqual({ evidence: 'ev.card', found: ['EARTH', 'TIME', 'LIFE'] })
     for (const id of p.solution.order) expect(p.solution.poses[id].flip, id).toBe(false)
     expect(p.solution.poses.LIFE).toEqual(none)
@@ -173,14 +173,19 @@ describe('chapter 9 content: 9.1 crystal layers', () => {
     for (const order of orders.slice(1)) expect(wins[order.join()], order.join()).toBe(0)
   })
 
-  it('step 2: of EARTH\'s four turns only one has no red squares; step 3: of TIME\'s only one', () => {
-    const misses2 = TURNS.map(b => stackMisses(p, { LIFE: none, EARTH: b, TIME: none }, 2).length)
-    expect(misses2.map(n => n === 0)).toEqual(TURNS.map(t => t.turn === p.solution.poses.EARTH.turn))
-    const misses3 = TURNS.map(c => stackMisses(p, { LIFE: none, EARTH: p.solution.poses.EARTH, TIME: c }, 3).length)
-    expect(misses3.map(n => n === 0)).toEqual(TURNS.map(t => t.turn === p.solution.poses.TIME.turn))
-    // The start is wrong on both steps
-    expect(misses2[0]).toBeGreaterThan(0)
-    expect(misses3[0]).toBeGreaterThan(0)
+  it('as played (turns only): no red squares exactly when the whole stack is the answer turned as one', () => {
+    const order = p.solution.order
+    const wins: string[] = []
+    for (const a of TURNS) for (const b of TURNS) for (const c of TURNS) {
+      const poses = { LIFE: a, EARTH: b, TIME: c }
+      const clean = stackMisses(p, poses, 3).length === 0
+      expect(clean, JSON.stringify(poses)).toBe(square(stack(order, [a, b, c])))
+      if (clean) wins.push([a, b, c].map(x => x.turn).join())
+    }
+    // The answer (LIFE 0, EARTH 2, TIME 1) and the same stack turned once, twice and three times more
+    expect(wins.sort()).toEqual(['0,2,1', '1,3,2', '2,0,3', '3,1,0'])
+    // The start is wrong
+    expect(stackMisses(p, { LIFE: none, EARTH: none, TIME: none }, 3).length).toBeGreaterThan(0)
   })
 })
 

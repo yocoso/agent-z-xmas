@@ -63,22 +63,20 @@
 - Task goal: Line up the three crystal layers so the light makes one loop.
 - 入口：Items 里的星盘（Open）。星盘上有三片透明图层，每枚晶石一片，颜色和晶石一致（EARTH 绿、TIME 蓝、LIFE 红）。每片是 4 × 4 的格子，格子里有线段（直线和拐角）和实心块。
 - 星盘上写着两条规则（游戏内文字）："Blocks hide anything under them." / "Lines on top of a block still show."
-- 第 1 步的屏幕上直接显示第 1 章保险箱里博士的卡片（标题 Dr. Orion's card、卡片原文），下面一行 "You found the crystals in this order: EARTH → TIME → LIFE"，孩子不用去日志里找。
-- 第 1 步，定叠放顺序：孩子把三片图层分别放进 Top / Middle / Bottom 三个位置，按 Check order。依据是第 1 章保险箱里博士的卡片 "When all three are home, the third goes before the first. The other two keep their order."：收集顺序是 EARTH、TIME、LIFE，把第三个放到最前，得到 LIFE、EARTH、TIME（数值 3、8、7）。
-- 第 2、3 步的板子上用淡黄色虚线画出目标回路（叠好后光走的路线），图层画在虚线上面。孩子的任务是转动图层，让彩色线段盖住虚线。虚线下方有一句说明 "The dotted line is the loop the light has to make."
-- 图层只能转，不能翻面：每片只有一个 Turn ↻ 按钮（顺时针转 90°），每片只有 4 种朝向。最上面的 LIFE 定好顺序后就固定不动，所以虚线的位置也不变。
-- 第 2 步，先对齐上面两片：只显示 LIFE 和 EARTH 叠在一起，只有 EARTH 能转。按 Check，星盘把显示了虚线上没有的线的格子用红框标出来。
-- 第 3 步，放上 TIME：上面两片锁定，TIME 放在最下面，可以转。按 Check，星盘把和虚线不一致的格子（多了线，或者虚线上还空着）用红框标出来。
-- 按 Check 后，板子下方显示一行结果（游戏内文字）："Squares off the dotted line: n"，全部对上时显示 "Every square matches the dotted line"。转一下图层，红框和结果就清掉，等下次 Check。每一步可以重试，各有三级提示。
+- 整道题在一页里完成。页面最上面是第 1 章保险箱里博士的卡片（标题 Dr. Orion's card、卡片原文 "When all three are home, the third goes before the first. The other two keep their order."），下面一行 "You found the crystals in this order: EARTH → TIME → LIFE"。
+- 卡片下面是叠好的预览：板子上用淡黄色虚线画出目标回路（沿板子边缘一圈的正方形），已经放进位置的图层按 Top / Middle / Bottom 叠在虚线上面。虚线下方一句说明 "The dotted line is the loop the light has to make."
+- 再下面是三片图层（按找到的顺序 EARTH、TIME、LIFE 排列），每片下面有一个 Turn ↻（顺时针转 90°），不能翻面；然后是 Top / Middle / Bottom 三个位置，先点图层再点位置。转动和换位置时，预览马上跟着变。
+- 按一次 Check，先查顺序：顺序要按卡片得出 LIFE、EARTH、TIME（收集顺序 EARTH、TIME、LIFE，把第三个放到最前；数值 3、8、7）。顺序错，星盘说 ORDER INCORRECT。顺序对，再看线有没有全部落在虚线上。
+- 按 Check 后，预览里和虚线对不上的格子画红框，下面一行显示 "Squares off the dotted line: n"，全部对上时显示 "Every square matches the dotted line"。转动图层或换位置后，红框和结果清掉，等下次 Check。
 
 ### 界面
 
 - 入口：Items → 星盘（Open）
 - 解锁：章节开始
 - 方式：看
-- 第 1 步：最上面是博士卡片（博士头像、卡片原文、找到晶石的顺序 EARTH → TIME → LIFE），下面两条规则；三片图层并排，下面是 Top / Middle / Bottom 三个位置；先点一片，再点一个位置；底部 Check order。
-- 第 2、3 步：板子上先画淡黄色虚线的目标回路，图层叠在虚线上面显示（下层先画，实心块不透明，会盖住下面的线），板子下方一句 "The dotted line is the loop the light has to make."。两条规则只在第 1 步显示。每片图层旁边只有 Turn ↻；锁定的图层按钮变灰。
-- 按 Check 后，对不上的格子画红框，下面一行显示结果（✓，或 ✗ 加红框数目）。底部按钮 Check。
+- 一页完成，从上到下：一句任务说明；博士卡片（博士头像、卡片原文、找到晶石的顺序 EARTH → TIME → LIFE）；两条规则；叠好的预览（淡黄色虚线正方形，已放进位置的图层叠在上面，下层先画，实心块不透明，被盖住的线不画）；虚线说明。
+- 预览下面：三片图层卡片并排，每张卡片下面一个 Turn ↻；再下面 Top / Middle / Bottom 三个位置，先点一片，再点一个位置。
+- 按 Check 后，预览里对不上的格子画红框，下面一行显示结果（✓，或 ✗ 加红框数目）。底部按钮 Check（三个位置没放满时不能按）。
 - 图层上只有直线和拐角，没有半段线。
 
 ### NOVA 引导与对白
@@ -86,9 +84,8 @@
 **开场引导**
 
 - （触发：在第 1 步时打开（每次都说））**COMPASS**：THREE CRYSTALS DETECTED. ALIGN THE LAYERS.
-- **NOVA**：Each crystal has a see-through layer. When they line up, the light should run in one closed loop.
-- **NOVA**：Blocks hide anything under them. So first: which layer goes on top?
-- **NOVA**：Dr. Orion's card tells us the order. Read it, then put the layers in the slots.
+- **NOVA**：Each crystal has a see-through layer. When they line up, the light makes one loop: the dotted square.
+- **NOVA**：Dr. Orion's card tells us which layer goes on top. Put the layers in the slots, then turn them until their lines sit on the dotted square.
 
 **过程中**
 
@@ -97,29 +94,7 @@
 
 **过程中**
 
-- （触发：顺序正确）**COMPASS**：ORDER ACCEPTED: LIFE, EARTH, TIME.
-- **NOVA**：Now just the top two. The dotted line shows the loop. Turn EARTH until its green lines sit on the dotted line, then press Check.
-
-**开场引导**
-
-- （触发：在第 2 步时重新打开）**NOVA**：Now just the top two. The dotted line shows the loop. Turn EARTH until its green lines sit on the dotted line, then press Check.
-
-**过程中**
-
-- （触发：第 2 步检查没通过（每次都说））**NOVA**：Not yet. The red squares don't match the dotted line. Turn EARTH and try again.
-
-**过程中**
-
-- （触发：第 2 步通过）**COMPASS**：TOP LAYERS ALIGNED.
-- **NOVA**：Now TIME goes underneath. Turn TIME until its blue lines fill in the rest of the dotted line.
-
-**开场引导**
-
-- （触发：在第 3 步时重新打开）**NOVA**：Now TIME goes underneath. Turn TIME until its blue lines fill in the rest of the dotted line.
-
-**过程中**
-
-- （触发：第 3 步检查没通过（每次都说））**NOVA**：Still not a loop. The red squares don't match the dotted line. Turn TIME and try again.
+- （触发：顺序对但线没有全部落在虚线上（每次都说））**NOVA**：Not yet. The red squares don't match the dotted line. Turn the layers and try again.
 
 **完成**
 
@@ -131,28 +106,28 @@
 ### 完成、退出与衔接
 
 - 入口：接听总部来电、开场对白后进入客舱。Items 里的星盘有红点和 Open 按钮。
-- 完成：第 3 步通过后，题目停在星盘页，台词播完、按 Continue 后弹出证据卡 Crystal order，关掉后直接进入 9.2。
-- 中途离开：叠放顺序、每片图层的朝向和已经通过的步骤都保留；上次 Check 的红框也保留，转动图层后清掉。
+- 完成：Check 通过后，题目停在星盘页，台词播完、按 Continue 后弹出证据卡 Crystal order，关掉后直接进入 9.2。
+- 中途离开：叠放顺序和每片图层的朝向都保留；上次 Check 的红框也保留，转动图层或换位置后清掉。
 
 ### 谜题数据
 
 - 开始时的三片图层和叠好后的样子（红 LIFE、绿 EARTH、蓝 TIME；半段线画到中心的小圆点）：<br><span style="display:inline-block;text-align:center;font-size:13px"><svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="LIFE start" style="background:#0f1c2e;border-radius:6px;margin:4px 8px 4px 0"><line x1="4" y1="4" x2="108" y2="4" stroke="#2c3e57"/><line x1="4" y1="4" x2="4" y2="108" stroke="#2c3e57"/><line x1="4" y1="30" x2="108" y2="30" stroke="#2c3e57"/><line x1="30" y1="4" x2="30" y2="108" stroke="#2c3e57"/><line x1="4" y1="56" x2="108" y2="56" stroke="#2c3e57"/><line x1="56" y1="4" x2="56" y2="108" stroke="#2c3e57"/><line x1="4" y1="82" x2="108" y2="82" stroke="#2c3e57"/><line x1="82" y1="4" x2="82" y2="108" stroke="#2c3e57"/><line x1="4" y1="108" x2="108" y2="108" stroke="#2c3e57"/><line x1="108" y1="4" x2="108" y2="108" stroke="#2c3e57"/><line x1="17.0" y1="17.0" x2="30" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="17.0" x2="17.0" y2="30" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="17.0" x2="56" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="17.0" x2="30" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="17.0" x2="82" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="17.0" x2="56" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="17.0" x2="95.0" y2="30" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="17.0" x2="82" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><rect x="32" y="32" width="22" height="22" rx="3" fill="#d9534f"/></svg><br>LIFE</span><span style="display:inline-block;text-align:center;font-size:13px"><svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="EARTH start" style="background:#0f1c2e;border-radius:6px;margin:4px 8px 4px 0"><line x1="4" y1="4" x2="108" y2="4" stroke="#2c3e57"/><line x1="4" y1="4" x2="4" y2="108" stroke="#2c3e57"/><line x1="4" y1="30" x2="108" y2="30" stroke="#2c3e57"/><line x1="30" y1="4" x2="30" y2="108" stroke="#2c3e57"/><line x1="4" y1="56" x2="108" y2="56" stroke="#2c3e57"/><line x1="56" y1="4" x2="56" y2="108" stroke="#2c3e57"/><line x1="4" y1="82" x2="108" y2="82" stroke="#2c3e57"/><line x1="82" y1="4" x2="82" y2="108" stroke="#2c3e57"/><line x1="4" y1="108" x2="108" y2="108" stroke="#2c3e57"/><line x1="108" y1="4" x2="108" y2="108" stroke="#2c3e57"/><line x1="17.0" y1="17.0" x2="30" y2="17.0" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="17.0" x2="17.0" y2="30" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="43.0" x2="17.0" y2="30" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="43.0" x2="17.0" y2="56" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><rect x="32" y="32" width="22" height="22" rx="3" fill="#3f9b55"/><rect x="58" y="32" width="22" height="22" rx="3" fill="#3f9b55"/><line x1="17.0" y1="69.0" x2="17.0" y2="56" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="69.0" x2="17.0" y2="82" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="69.0" x2="82" y2="69.0" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="69.0" x2="56" y2="69.0" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/></svg><br>EARTH</span><span style="display:inline-block;text-align:center;font-size:13px"><svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="TIME start" style="background:#0f1c2e;border-radius:6px;margin:4px 8px 4px 0"><line x1="4" y1="4" x2="108" y2="4" stroke="#2c3e57"/><line x1="4" y1="4" x2="4" y2="108" stroke="#2c3e57"/><line x1="4" y1="30" x2="108" y2="30" stroke="#2c3e57"/><line x1="30" y1="4" x2="30" y2="108" stroke="#2c3e57"/><line x1="4" y1="56" x2="108" y2="56" stroke="#2c3e57"/><line x1="56" y1="4" x2="56" y2="108" stroke="#2c3e57"/><line x1="4" y1="82" x2="108" y2="82" stroke="#2c3e57"/><line x1="82" y1="4" x2="82" y2="108" stroke="#2c3e57"/><line x1="4" y1="108" x2="108" y2="108" stroke="#2c3e57"/><line x1="108" y1="4" x2="108" y2="108" stroke="#2c3e57"/><line x1="69.0" y1="43.0" x2="69.0" y2="30" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="43.0" x2="69.0" y2="56" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="43.0" x2="95.0" y2="30" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="43.0" x2="95.0" y2="56" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="69.0" x2="69.0" y2="56" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="69.0" x2="69.0" y2="82" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="69.0" x2="95.0" y2="56" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="69.0" x2="95.0" y2="82" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="95.0" x2="56" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="95.0" x2="30" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="95.0" x2="82" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="95.0" x2="56" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="95.0" x2="95.0" y2="82" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="95.0" x2="82" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/></svg><br>TIME</span><span style="display:inline-block;text-align:center;font-size:13px"><svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Solved stack" style="background:#0f1c2e;border-radius:6px;margin:4px 8px 4px 0"><line x1="4" y1="4" x2="108" y2="4" stroke="#2c3e57"/><line x1="4" y1="4" x2="4" y2="108" stroke="#2c3e57"/><line x1="4" y1="30" x2="108" y2="30" stroke="#2c3e57"/><line x1="30" y1="4" x2="30" y2="108" stroke="#2c3e57"/><line x1="4" y1="56" x2="108" y2="56" stroke="#2c3e57"/><line x1="56" y1="4" x2="56" y2="108" stroke="#2c3e57"/><line x1="4" y1="82" x2="108" y2="82" stroke="#2c3e57"/><line x1="82" y1="4" x2="82" y2="108" stroke="#2c3e57"/><line x1="4" y1="108" x2="108" y2="108" stroke="#2c3e57"/><line x1="108" y1="4" x2="108" y2="108" stroke="#2c3e57"/><line x1="17.0" y1="43.0" x2="17.0" y2="30" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="43.0" x2="17.0" y2="56" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="69.0" x2="17.0" y2="56" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="69.0" x2="17.0" y2="82" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="69.0" x2="56" y2="69.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="69.0" x2="30" y2="69.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="69.0" x2="82" y2="69.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="69.0" x2="56" y2="69.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="95.0" x2="17.0" y2="82" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="95.0" x2="30" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="95.0" x2="56" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="95.0" x2="30" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="95.0" x2="82" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="95.0" x2="56" y2="95.0" stroke="#3b7dd8" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="43.0" x2="56" y2="43.0" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="43.0" x2="30" y2="43.0" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="43.0" x2="95.0" y2="30" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="43.0" x2="95.0" y2="56" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><rect x="32" y="58" width="22" height="22" rx="3" fill="#3f9b55"/><rect x="58" y="58" width="22" height="22" rx="3" fill="#3f9b55"/><line x1="95.0" y1="69.0" x2="95.0" y2="56" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="69.0" x2="95.0" y2="82" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="95.0" x2="95.0" y2="82" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="95.0" x2="82" y2="95.0" stroke="#3f9b55" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="17.0" x2="30" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="17.0" y1="17.0" x2="17.0" y2="30" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="17.0" x2="56" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="43.0" y1="17.0" x2="30" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="17.0" x2="82" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="69.0" y1="17.0" x2="56" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="17.0" x2="95.0" y2="30" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><line x1="95.0" y1="17.0" x2="82" y2="17.0" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/><rect x="32" y="32" width="22" height="22" rx="3" fill="#d9534f"/></svg><br>叠好后</span>
-- 目标回路是沿板子边缘走一圈的正方形（12 格）。每片图层负责正方形的一部分：LIFE 是上边，EARTH 是右边，TIME 是左边和下边。程序验证：即使允许每片任意转和翻（8 × 8 × 8 = 512 种摆法，乘以 6 种叠放顺序），也只有 LIFE、EARTH、TIME 这个顺序能叠出这个正方形，其他 5 种顺序一种都不成立。游戏里 LIFE 固定、只能转：第 2 步 EARTH 的 4 种朝向里只有 1 种让所有线都落在虚线上；第 3 步 TIME 的 4 种朝向里只有 1 种正好补全虚线。
+- 目标回路是沿板子边缘走一圈的正方形（12 格）。每片图层负责正方形的一部分：LIFE 是上边，EARTH 是右边，TIME 是左边和下边。程序验证：即使允许每片任意转和翻（8 × 8 × 8 = 512 种摆法，乘以 6 种叠放顺序），也只有 LIFE、EARTH、TIME 这个顺序能叠出这个正方形，其他 5 种顺序一种都不成立。游戏里只能转：三片各 4 种朝向共 64 种，按正确顺序只有 4 种叠出正方形，它们是同一张图整摞一起转，画出来是同一个正方形，都算对。
 - 错的顺序为什么不行：LIFE 的实心块下面藏着 EARTH 中间的一小段线，EARTH 的两格实心块下面藏着 TIME 中间的两小段线；顺序一换，这些线露在正方形里面，就不是一个干净的回路了。
 
 ### 答案
 
-第 1 步：LIFE 在上、EARTH 在中、TIME 在下。第 2 步：EARTH 从开始的位置 Turn 两次。第 3 步：TIME 从开始的位置 Turn 一次。叠好后是沿板子边缘一圈的正方形回路（见上图），和虚线完全重合。
+LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位置 Turn 两次，TIME Turn 一次。整摞一起多转几下（例如三片各再转一次）也算对。叠好后是沿板子边缘一圈的正方形回路（见上图），和虚线完全重合。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
 1. Read Dr. Orion's card on the Compass. What does it say about the third one?
-2. Start with the order you found them: EARTH, TIME, LIFE. The card tells you which one moves.
-3. List them in the order you found them, then move only the third one to the front. The first in your new list goes on top.
+2. Start with the order you found them: EARTH, TIME, LIFE. The card tells you which one moves. Then turn each layer so its lines sit on the dotted square.
+3. List them in the order you found them, then move only the third one to the front. The first in your new list goes on top. Then turn one layer at a time and press Check: fewer red squares means you are closer.
 
 ### 备注
 
-回收第 1 章的卡片，387 由此得出，10.7 的最终授权 134387 不受影响。星盘只检查几何条件，不给建议，NOVA 可以提醒卡片在日志里。图层和唯一性都用程序穷举验证过，做进游戏时转成正式测试。家长觉得原来"三个图像"太简单，所以每片改成 4 × 4、加上翻面和"上层盖住下层"，第 2 步还要先对齐上面两片。试玩后家长反馈不知道回路长什么样、无从下手，所以第 2、3 步加上目标回路的虚线，题目变成"照着虚线转图层"；之后家长仍觉得太难、看不懂，所以再去掉翻面（EARTH 开始时就是翻好的一面）、固定 LIFE、把五条检查清单换成红框标出对不上的格子，并在第 1 步直接显示博士的卡片和找到晶石的顺序。家长又觉得图形太复杂，所以目标回路改成沿板子边缘的正方形，每片只有几段直线和拐角。
+回收第 1 章的卡片，387 由此得出，10.7 的最终授权 134387 不受影响。星盘只检查几何条件，不给建议，NOVA 可以提醒卡片在日志里。图层和唯一性都用程序穷举验证过，并写成了正式测试。按家长的要求，这道题保持简单：一页完成，只能转不能翻，目标是虚线画出的正方形，按 Check 后对不上的格子标红框。
 
 ## 9.2 Who Is the Real Orion?
 

@@ -65,7 +65,7 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'field-check') return s.flags.includes(`visited:${id}`) ? 'label' : 'visit'
   if (p?.type === 'observation') return s.flags.includes(`visited:${id}`) ? 'card' : 'visit'
   if (p?.type === 'negotiation') return talkStep(p, (s.drafts[id] as Drafts['negotiation'] | undefined)?.played ?? []) === 'offer' ? 'offer' : 'talk'
-  if (p?.type === 'layer-stack') return s.flags.includes(`paired:${id}`) ? 'time' : s.flags.includes(`ordered:${id}`) ? 'pair' : 'order'
+  if (p?.type === 'layer-stack') return p.oneStep ? 'build' : s.flags.includes(`paired:${id}`) ? 'time' : s.flags.includes(`ordered:${id}`) ? 'pair' : 'order'
   if (p?.type === 'caller-check') return s.flags.includes(`challenged:${id}`) ? 'challenge' : 'ask'
   if (p?.type === 'cube-key') return s.flags.includes(`viewed:${id}`) ? 'turn' : s.flags.includes(`paired:${id}`) ? 'views' : 'pairs'
   if (p?.type === 'reef-sim') {
@@ -470,7 +470,8 @@ function reefAnswered(ch: Chapter, s: Save, p: ReefSimPuzzle, yes: boolean): Sav
 function moveLayer(ch: Chapter, s: Save, p: LayerStackPuzzle, move: 'turn' | 'flip', layer: string): Save {
   const stage = puzzleStage(ch, s, p.id)
   const at = p.solution.order.indexOf(layer)
-  if (at < 0 || (stage === 'pair' ? at > 1 || (p.topFixed && at === 0) : stage === 'time' ? at !== 2 : true)) return s
+  if (stage === 'build') { if (!p.layers.some(l => l.id === layer)) return s }
+  else if (at < 0 || (stage === 'pair' ? at > 1 || (p.topFixed && at === 0) : stage === 'time' ? at !== 2 : true)) return s
   if (move === 'flip' && p.flip === false) return s
   const d = s.drafts[p.id] as Drafts['layer-stack']
   // A move clears the last Check's result, so its marks never point at a picture that has changed
@@ -813,8 +814,11 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       // 9.1 and 9.2: the widget sets only its own fields; poses, checks, questions and the key are the engine's
       if (p.type === 'layer-stack') {
         const d = s.drafts[p.id] as Drafts['layer-stack'], w = a.draft as Drafts['layer-stack']
-        if (puzzleStage(ch, s, p.id) !== 'order') return s
-        return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, order: [...w.order], pick: w.pick } } }
+        const stage = puzzleStage(ch, s, p.id)
+        if (stage !== 'order' && stage !== 'build') return s
+        // A new order clears the last Check's marks
+        const moved = w.order.join() !== d.order.join()
+        return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, order: [...w.order], pick: w.pick, checked: moved ? null : d.checked } } }
       }
       if (p.type === 'caller-check') {
         const d = s.drafts[p.id] as Drafts['caller-check'], w = a.draft as Drafts['caller-check']

@@ -50,7 +50,7 @@ function play(flags: string[] = []) {
   return g
 }
 const toCompass = (flags: string[] = []) => play(flags).listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'useItem', id: 'compass' })
-const to92 = (flags: string[] = []) => toCompass(flags).order('LIFE', 'EARTH', 'TIME').pose('EARTH', 'turn', 'turn').submit('9.1').pose('TIME', 'turn').submit('9.1').onward('9.1')
+const to92 = (flags: string[] = []) => toCompass(flags).pose('EARTH', 'turn', 'turn').pose('TIME', 'turn').order('LIFE', 'EARTH', 'TIME').onward('9.1')
 
 describe('chapter 9 engine', () => {
   it('starts in the cabin with the safe card and the folded key in the journal', () => {
@@ -63,45 +63,32 @@ describe('chapter 9 engine', () => {
     expect(g.line()).toBe('Good morning, Agent Z. Have you changed your mind about the records?')
   })
 
-  it('9.1 step 1: the order, with a line for every wrong order', () => {
+  it('9.1 is one page: the card, the dotted square, every layer turns, and one Check tests the order first', () => {
     const g = toCompass()
-    expect(g.v.puzzle?.context.stage).toBe('order')
+    expect(g.v.puzzle?.context.stage).toBe('build')
     expect(g.line()).toBe('THREE CRYSTALS DETECTED. ALIGN THE LAYERS.')
-    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Check order', enabled: false, note: 'Put a layer in every slot first.' })
-    // The stack draws every layer, and nothing can be turned yet
-    expect(Object.keys(g.stack().cells).sort()).toEqual(['EARTH', 'LIFE', 'TIME'])
-    expect(g.stack().movable).toEqual([])
-    // Dr. Orion's card is on the screen, with the order the crystals were found in
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Check', enabled: false, note: 'Put a layer in every slot first.' })
     expect(g.stack().clue).toEqual({ title: "Dr. Orion's card", text: 'When all three are home, the third goes before the first. The other two keep their order.', found: ['EARTH', 'TIME', 'LIFE'] })
-    g.pose('LIFE', 'turn')
-    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.LIFE).toEqual({ turn: 0, flip: false })
+    expect(Object.keys(g.stack().target!)).toHaveLength(12)
+    expect(g.stack()).toMatchObject({ movable: ['EARTH', 'TIME', 'LIFE'], canFlip: false, misses: null, checklist: null })
+    // Every layer turns, before or after it is placed; nothing flips
+    g.pose('LIFE', 'turn').pose('EARTH', 'flip')
+    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses).toMatchObject({ LIFE: { turn: 1, flip: false }, EARTH: { turn: 0, flip: false } })
+    g.pose('LIFE', 'turn', 'turn', 'turn')
+    // A wrong order: the order line, every time, with red squares on the stack as placed
     for (const wrong of [['EARTH', 'TIME', 'LIFE'], ['TIME', 'EARTH', 'LIFE']]) {
       g.order(...wrong)
       expect(g.line()).toBe('ORDER INCORRECT.')
-      // A wrong order answers at once (the rest of the opening follows)
       expect(g.listen().said()).toContain("Read Dr. Orion's card again. Which crystal did you find third? Where does the card say it goes?")
       expect(g.v.puzzle?.context.rejected).toBe(true)
+      expect(g.stack().misses!.length).toBeGreaterThan(0)
     }
-    g.order('LIFE', 'EARTH', 'TIME')
-    expect(g.line()).toBe('ORDER ACCEPTED: LIFE, EARTH, TIME.')
-    expect(g.v.puzzle?.context.stage).toBe('pair')
-    expect(g.stack()).toMatchObject({ slots: ['LIFE', 'EARTH', 'TIME'], movable: ['EARTH'], checklist: null })
-    expect(g.stack().clue).toBeNull()
-    // The order cannot be changed once accepted
-    g.draft('9.1', { order: ['TIME', 'LIFE', 'EARTH'], pick: null, poses: {}, checked: null })
-    expect(g.stack().slots).toEqual(['LIFE', 'EARTH', 'TIME'])
-  })
-
-  it('9.1 step 2 and 3: Check marks the squares off the dotted line; only EARTH, then only TIME, turns', () => {
-    const g = toCompass().order('LIFE', 'EARTH', 'TIME')
-    const loop = g.stack().target!
-    expect(Object.keys(loop)).toHaveLength(12)
-    expect(g.stack()).toMatchObject({ canFlip: false, misses: null, checklist: null })
-    // LIFE stays put, nothing flips, and TIME waits for step 3
-    g.pose('LIFE', 'turn').pose('EARTH', 'flip').pose('TIME', 'turn')
-    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses).toEqual({ LIFE: { turn: 0, flip: false }, EARTH: { turn: 0, flip: false }, TIME: { turn: 0, flip: false } })
+    // Moving a layer to another slot clears the marks
+    g.draft('9.1', { ...(g.v.puzzle!.draft as Drafts['layer-stack']), order: ['LIFE', 'EARTH', 'TIME'] })
+    expect(g.stack()).toMatchObject({ misses: null, checklist: null })
+    // Right order, layers not turned yet: the loop line, every time
     g.submit('9.1')
-    expect(g.line()).toBe("Not yet. The red squares don't match the dotted line. Turn EARTH and try again.")
+    expect(g.line()).toBe("Not yet. The red squares don't match the dotted line. Turn the layers and try again.")
     const misses = g.stack().misses!
     expect(misses.length).toBeGreaterThan(0)
     expect(g.stack().checklist).toEqual([{ id: 'match', text: p91.miss!.bad, count: misses.length }])
@@ -109,20 +96,14 @@ describe('chapter 9 engine', () => {
     g.pose('EARTH', 'turn')
     expect(g.stack()).toMatchObject({ misses: null, checklist: null })
     g.pose('EARTH', 'turn').submit('9.1')
-    expect(g.line()).toBe('TOP LAYERS ALIGNED.')
-    expect(g.listen().last()).toBe('Now TIME goes underneath. Turn TIME until its blue lines fill in the rest of the dotted line.')
-    expect(g.stack()).toMatchObject({ movable: ['TIME'], checklist: null, misses: null })
-    expect(g.stack().target).toEqual(loop)
-    // The top two are locked now
-    g.pose('EARTH', 'turn').pose('LIFE', 'turn')
-    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses).toMatchObject({ EARTH: p91.solution.poses.EARTH, LIFE: { turn: 0, flip: false } })
-    g.submit('9.1')
-    expect(g.line()).toBe("Still not a loop. The red squares don't match the dotted line. Turn TIME and try again.")
-    expect(g.stack().misses!.length).toBeGreaterThan(0)
+    expect(g.line()).toBe("Not yet. The red squares don't match the dotted line. Turn the layers and try again.")
     g.pose('TIME', 'turn').submit('9.1')
     expect(g.line()).toBe('ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED.')
     expect(g.v.puzzle?.context).toMatchObject({ stage: 'done', recap: p91.recap })
-    expect(g.stack()).toMatchObject({ misses: [], checklist: [{ id: 'match', text: p91.miss!.ok, count: null }] })
+    expect(g.stack()).toMatchObject({ movable: [], misses: [], checklist: [{ id: 'match', text: p91.miss!.ok, count: null }] })
+    // Nothing moves once solved
+    g.pose('TIME', 'turn')
+    expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.TIME).toEqual(p91.solution.poses.TIME)
     // Continue, the card, then straight into the private channel
     g.listen()
     expect(g.last()).toBe('Wait. Two calls are coming in on the private channel. At the same time.')
@@ -133,11 +114,16 @@ describe('chapter 9 engine', () => {
     expect(g.line()).toBe('Two callers, and both say they are Dr. Orion.')
   })
 
-  it('9.1 reopened on a later step says that step again, and keeps the poses and the marks', () => {
-    const g = toCompass().order('LIFE', 'EARTH', 'TIME').pose('EARTH', 'turn').submit('9.1')
+  it('9.1: the whole stack turned as one also works', () => {
+    const g = toCompass().pose('LIFE', 'turn').pose('EARTH', 'turn', 'turn', 'turn').pose('TIME', 'turn', 'turn').order('LIFE', 'EARTH', 'TIME')
+    expect(g.line()).toBe('ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED.')
+  })
+
+  it('9.1 left and reopened keeps the order, the turns and the marks', () => {
+    const g = toCompass().pose('EARTH', 'turn').order('LIFE', 'EARTH', 'TIME')
     const misses = g.stack().misses
     g.do({ type: 'back' }).listen().do({ type: 'useItem', id: 'compass' })
-    expect(g.line()).toBe('Now just the top two. The dotted line shows the loop. Turn EARTH until its green lines sit on the dotted line, then press Check.')
+    expect(g.stack().slots).toEqual(['LIFE', 'EARTH', 'TIME'])
     expect((g.v.puzzle!.draft as Drafts['layer-stack']).poses.EARTH).toEqual({ turn: 1, flip: false })
     expect(g.stack().misses).toEqual(misses)
   })
@@ -252,7 +238,7 @@ describe('chapter 9 engine', () => {
     expect(done.evidence).toEqual(expect.arrayContaining(['ev.order', 'ev.verified', 'ev.audit', 'ev.plan']))
     expect(buildView(ch, done).milestone?.title).toBe('Mission 9 complete')
     expect(done.dialogue.lines.some(l => l.beat === 'b.9.end')).toBe(false)
-    expect(revealAnswer(ch, '9.1')).toBe('Order, top first: LIFE, EARTH, TIME. Then from the start: LIFE turn 0 time(s); EARTH turn 2 time(s); TIME turn 1 time(s).')
+    expect(revealAnswer(ch, '9.1')).toBe('Order, top first: LIFE, EARTH, TIME. Then from the start: LIFE turn 0 time(s); EARTH turn 2 time(s); TIME turn 1 time(s). Turning the whole stack the same way also works.')
     expect(revealAnswer(ch, '9.2')).toBe('Ask any 2 questions, then ask the Compass for a new challenge. Turn the key: MOON on top and LIFE at the front shows TIME on the right. Pick TIME and Caller 2.')
   })
 })
