@@ -265,8 +265,10 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
     case 'layer-stack': {
       const d = draft as Drafts['layer-stack']
       if (stage === 'order') return d.order.join() === p.solution.order.join() ? { ok: true } : { ok: false, reason: 'order' }
-      const counts = stackCounts(p, d.poses, stage === 'pair' ? 2 : 3)
-      return stackPasses(counts, stage === 'pair') ? { ok: true } : { ok: false, reason: stage === 'pair' ? 'pair' : 'loop' }
+      const count = stage === 'pair' ? 2 : 3
+      // With the dotted loop on screen, Check passes exactly when no square is off it
+      const ok = p.miss ? stackMisses(p, d.poses, count).length === 0 : stackPasses(stackCounts(p, d.poses, count), stage === 'pair')
+      return ok ? { ok: true } : { ok: false, reason: stage === 'pair' ? 'pair' : 'loop' }
     }
     case 'caller-check': {
       const d = draft as Drafts['caller-check']

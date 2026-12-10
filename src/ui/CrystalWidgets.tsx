@@ -16,6 +16,8 @@ const EDGE: Record<string, [number, number]> = { N: [0, -0.5], S: [0, 0.5], E: [
 /** Layers drawn on one grid, top first in `ids`: the bottom is drawn first, so blocks hide what is under them. */
 function LayerPicture({ ids, cells, size, label, target, misses }: { ids: string[]; cells: Record<string, Record<string, string>>; size: number; label: string; target?: Record<string, string> | null; misses?: string[] | null }) {
   const c = 28, pad = 4, w = size * c + pad * 2
+  // A block hides everything under it, so a line under a block is not drawn at all (its ends would show round the block)
+  const hidden = (id: string, k: string) => ids.slice(0, ids.indexOf(id)).some(above => cells[above]?.[k] === 'X')
   return <svg className="ch-layers-pic" viewBox={`0 0 ${w} ${w}`} role="img" aria-label={label}>
     <rect x="0" y="0" width={w} height={w} rx="6" fill="#0f1c2e" />
     {Array.from({ length: size + 1 }, (_, i) => <g key={i} stroke="#2c3e57">
@@ -29,7 +31,7 @@ function LayerPicture({ ids, cells, size, label, target, misses }: { ids: string
       })}
     </g>}
     {[...ids].reverse().map(id => <g key={id} data-layer={id}>
-      {Object.entries(cells[id] ?? {}).map(([k, v]) => {
+      {Object.entries(cells[id] ?? {}).filter(([k]) => !hidden(id, k)).map(([k, v]) => {
         const r = Number(k[0]), col = Number(k[1])
         const x = pad + col * c, y = pad + r * c, cx = x + c / 2, cy = y + c / 2
         const color = LAYER_COLOR[id] ?? '#ccc'

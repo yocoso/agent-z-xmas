@@ -512,7 +512,8 @@ export interface LayerStackPuzzle extends PuzzleBase {
   /** True: the top layer never moves after the order is set, so the dotted loop stays put. */
   topFixed?: boolean
   /**
-   * When set, Check compares the stack with the dotted loop instead of showing the five checks: `ok` when every square
+   * When set, Check compares the stack with the dotted loop instead of the five checks (it passes when no square is off
+   * the loop) and shows one result line: `ok` when every square
    * matches, `bad` with the number of squares that do not ("Squares off the dotted line: 2").
    */
   miss?: { ok: string; bad: string }

@@ -11,7 +11,7 @@ import ch02 from '../content/ch02/chapter.json'
 import ch08 from '../content/ch08/chapter.json'
 import registry from '../content/assets.json'
 import type { CallerCheckPuzzle, Chapter, Condition, CubeKeyPuzzle, CubeSide, LayerPose, LayerStackPuzzle, Puzzle, TextComparePuzzle } from '../src/contracts/chapter'
-import { movePose, poseCells, stackMisses, stackPasses, stackPicture, stackTarget, turnCube } from '../src/engine/puzzles'
+import { movePose, poseCells, stackLines, stackMisses, stackPicture, stackTarget, turnCube } from '../src/engine/puzzles'
 
 const ch = raw as unknown as Chapter
 const puzzle = <T extends Puzzle>(id: string) => ch.puzzles.find(p => p.id === id) as T
@@ -109,153 +109,78 @@ const POSES: LayerPose[] = [0, 1, 2, 3].flatMap(turn => [false, true].map(flip =
 
 describe('chapter 9 content: 9.1 crystal layers', () => {
   const p = puzzle<LayerStackPuzzle>('9.1')
+  const none: LayerPose = { turn: 0, flip: false }
+  const TURNS: LayerPose[] = [0, 1, 2, 3].map(turn => ({ turn, flip: false }))
   const cells = (id: string, pose: LayerPose) => poseCells(p.layers.find(l => l.id === id)!.cells, pose, p.size)
-  const picture = (order: string[], poses: LayerPose[]) => stackPicture(order.map((id, i) => cells(id, poses[i])), p.size)
+  const stack = (order: string[], poses: LayerPose[]) => order.map((id, i) => cells(id, poses[i]))
+  /** The board's border, every square with its two sides: the square loop the dotted line shows. */
+  const BORDER: Record<string, string> = {}
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    if (r > 0 && r < 3 && c > 0 && c < 3) continue
+    BORDER[`${r}${c}`] = [r > 0 && (c === 0 || c === 3) && 'N', c < 3 && (r === 0 || r === 3) && 'E', r < 3 && (c === 0 || c === 3) && 'S', c > 0 && (r === 0 || r === 3) && 'W'].filter(Boolean).join('')
+  }
+  const key = (x: Record<string, string>) => JSON.stringify(Object.entries(x).sort())
+  /** The stack shows exactly the square, with no two blocks on one square. */
+  const square = (layers: Record<string, string>[]) => stackPicture(layers, p.size).overlaps === 0 && key(stackLines(layers, p.size)) === key(BORDER)
 
-  it('has three 4 × 4 layers, two rules and five checks', () => {
+  it('has three 4 × 4 layers of straight lines, corners and blocks; turn only, LIFE fixed, the card on step 1', () => {
     expect(p.size).toBe(4)
     expect(ids(p.layers)).toEqual(['EARTH', 'TIME', 'LIFE'])
     expect(p.solution.order).toEqual(['LIFE', 'EARTH', 'TIME'])
     expect(p.rules).toEqual(['Blocks hide anything under them.', 'Lines on top of a block still show.'])
-    expect(ids(p.checks)).toEqual(['overlaps', 'branches', 'blocked', 'loose', 'pieces'])
     for (const l of p.layers) for (const [k, v] of Object.entries(l.cells)) {
       expect(k, l.id).toMatch(/^[0-3][0-3]$/)
-      expect(v, l.id).toMatch(/^(X|N?E?S?W?)$/)
+      // No half lines: every line crosses its square or turns a corner
+      expect(v, l.id).toMatch(/^(X|NE|NS|NW|ES|EW|SW)$/)
     }
-  })
-
-  it('Turn and Flip reach all eight poses, and pressing them matches turning and flipping the picture', () => {
-    const start = p.layers[0].cells
-    const reached = new Set<string>()
-    let pose: LayerPose = { turn: 0, flip: false }
-    let shown = start
-    for (const move of ['turn', 'turn', 'turn', 'turn', 'flip', 'turn', 'turn', 'turn', 'flip', 'turn'] as const) {
-      pose = movePose(pose, move)
-      // Pressing a button changes the picture on screen: turn it a quarter clockwise, or mirror it left to right
-      shown = move === 'turn' ? poseCells(shown, { turn: 1, flip: false }, 4) : poseCells(shown, { turn: 0, flip: true }, 4)
-      expect(poseCells(start, pose, 4)).toEqual(shown)
-      reached.add(JSON.stringify(pose))
-    }
-    expect(reached.size).toBe(8)
-  })
-
-  it("only Dr. Orion's order works, and then only one picture (8 poses of the whole stack)", () => {
-    const orders = [['LIFE', 'EARTH', 'TIME'], ['LIFE', 'TIME', 'EARTH'], ['EARTH', 'LIFE', 'TIME'], ['EARTH', 'TIME', 'LIFE'], ['TIME', 'LIFE', 'EARTH'], ['TIME', 'EARTH', 'LIFE']]
-    const wins: Record<string, number> = {}
-    for (const order of orders) {
-      wins[order.join()] = 0
-      for (const a of POSES) for (const b of POSES) for (const c of POSES) {
-        if (stackPasses(picture(order, [a, b, c]), false)) wins[order.join()]++
-      }
-    }
-    // 8 = the one picture, turned or flipped as a whole (every layer in the same pose change)
-    expect(wins).toEqual({ 'LIFE,EARTH,TIME': 8, 'LIFE,TIME,EARTH': 0, 'EARTH,LIFE,TIME': 0, 'EARTH,TIME,LIFE': 0, 'TIME,LIFE,EARTH': 0, 'TIME,EARTH,LIFE': 0 })
-  })
-
-  it('the solution poses make one loop of ten squares, and the start does not pass', () => {
-    const order = p.solution.order
-    const poses = order.map(id => p.solution.poses[id])
-    expect(picture(order, poses)).toEqual({ overlaps: 0, branches: 0, blocked: 0, loose: 0, pieces: 1 })
-    const layers = order.map((id, i) => cells(id, poses[i]))
-    const visible = [0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => `${r}${c}`)).filter(k => {
-      for (const l of layers) { if (l[k] === 'X') return false; if (l[k]) return true }
-      return false
-    })
-    expect(visible).toHaveLength(10)
-    // The script's moves from the start: EARTH Turn twice; TIME Turn once
-    expect(movePose(movePose({ turn: 0, flip: false }, 'turn'), 'turn')).toEqual(p.solution.poses.EARTH)
-    expect(movePose({ turn: 0, flip: false }, 'turn')).toEqual(p.solution.poses.TIME)
-    const none = { turn: 0, flip: false }
-    expect(stackPasses(picture(order.slice(0, 2), [none, none]), true)).toBe(false)
-    expect(stackPasses(picture(order, [none, none, none]), false)).toBe(false)
-  })
-
-  it('step 2: with LIFE as it starts, one EARTH pose passes; step 3: one TIME pose passes', () => {
-    const none = { turn: 0, flip: false }
-    const earth = POSES.filter(b => stackPasses(picture(['LIFE', 'EARTH'], [none, b]), true))
-    expect(earth).toEqual([p.solution.poses.EARTH])
-    const time = POSES.filter(c => stackPasses(picture(['LIFE', 'EARTH', 'TIME'], [none, p.solution.poses.EARTH, c]), false))
-    expect(time).toEqual([p.solution.poses.TIME])
-    // Any pose of the top two that passes step 2 leaves exactly one TIME pose for step 3
-    for (const a of POSES) for (const b of POSES) {
-      if (!stackPasses(picture(['LIFE', 'EARTH'], [a, b]), true)) continue
-      expect(POSES.filter(c => stackPasses(picture(['LIFE', 'EARTH', 'TIME'], [a, b, c]), false)), JSON.stringify([a, b])).toHaveLength(1)
-    }
-  })
-})
-
-describe('chapter 9 content: 9.1 dotted loop', () => {
-  const p = puzzle<LayerStackPuzzle>('9.1')
-  const cells = (id: string, pose: LayerPose) => poseCells(p.layers.find(l => l.id === id)!.cells, pose, p.size)
-  /** Visible lines of a stack, top first: what the player sees, blocks hiding what is under them. */
-  const lines = (order: string[], poses: LayerPose[]) => {
-    const layers = order.map((id, i) => cells(id, poses[i]))
-    const out: Record<string, string> = {}
-    for (let r = 0; r < p.size; r++) for (let c = 0; c < p.size; c++) {
-      const k = `${r}${c}`
-      let edges = ''
-      for (const l of layers) { if (l[k] === 'X') break; edges += l[k] ?? '' }
-      if (edges) out[k] = 'NESW'.split('').filter(e => edges.includes(e)).join('')
-    }
-    return out
-  }
-  const onLoop = (shown: Record<string, string>, loop: Record<string, string>) => Object.entries(shown).every(([k, v]) => [...v].every(e => loop[k]?.includes(e)))
-
-  it('every picture that passes step 3 draws exactly the dotted loop, which turns with LIFE', () => {
-    let wins = 0
-    for (const a of POSES) for (const b of POSES) for (const c of POSES) {
-      if (!stackPasses(stackPicture(p.solution.order.map((id, i) => cells(id, [a, b, c][i])), p.size), false)) continue
-      wins++
-      expect(lines(p.solution.order, [a, b, c])).toEqual(stackTarget(p, a))
-    }
-    expect(wins).toBe(8)
-    // The loop is ten squares, each with two sides
-    const loop = stackTarget(p, { turn: 0, flip: false })!
-    expect(Object.keys(loop)).toHaveLength(10)
-    for (const v of Object.values(loop)) expect(v).toHaveLength(2)
-  })
-
-  it('the dotted loop picks out the same answers: one EARTH pose on step 2, one TIME pose on step 3', () => {
-    for (const a of POSES) {
-      const loop = stackTarget(p, a)!
-      const earth = POSES.filter(b => onLoop(lines(['LIFE', 'EARTH'], [a, b]), loop))
-      expect(earth, JSON.stringify(a)).toHaveLength(1)
-      expect(stackPasses(stackPicture([cells('LIFE', a), cells('EARTH', earth[0])], p.size), true)).toBe(true)
-      const key = (x: Record<string, string>) => JSON.stringify(Object.entries(x).sort())
-      const time = POSES.filter(c => key(lines(p.solution.order, [a, earth[0], c])) === key(loop))
-      expect(time).toHaveLength(1)
-    }
-  })
-})
-
-describe('chapter 9 content: 9.1 as played (turn only, LIFE fixed)', () => {
-  const p = puzzle<LayerStackPuzzle>('9.1')
-  const none: LayerPose = { turn: 0, flip: false }
-  const TURNS: LayerPose[] = [0, 1, 2, 3].map(turn => ({ turn, flip: false }))
-
-  it('has no Flip, a fixed top layer and the dotted-line result text', () => {
     expect(p).toMatchObject({ flip: false, topFixed: true, miss: { ok: 'Every square matches the dotted line', bad: 'Squares off the dotted line' } })
+    expect(p.orderClue).toEqual({ evidence: 'ev.card', found: ['EARTH', 'TIME', 'LIFE'] })
     for (const id of p.solution.order) expect(p.solution.poses[id].flip, id).toBe(false)
     expect(p.solution.poses.LIFE).toEqual(none)
   })
 
-  it('step 2: of EARTH\'s four turns, one passes, and it is the only one with no red squares', () => {
-    for (const b of TURNS) {
-      const poses = { LIFE: none, EARTH: b, TIME: none }
-      const passes = stackPasses(stackPicture([poseCells(p.layers.find(l => l.id === 'LIFE')!.cells, none, 4), poseCells(p.layers.find(l => l.id === 'EARTH')!.cells, b, 4)], 4), true)
-      expect(passes, JSON.stringify(b)).toBe(JSON.stringify(b) === JSON.stringify(p.solution.poses.EARTH))
-      expect(stackMisses(p, poses, 2).length === 0, JSON.stringify(b)).toBe(passes)
+  it('Turn moves the picture a quarter clockwise, four times round', () => {
+    const start = p.layers[0].cells
+    let pose = none, shown = start
+    for (let i = 0; i < 4; i++) {
+      pose = movePose(pose, 'turn')
+      shown = poseCells(shown, { turn: 1, flip: false }, 4)
+      expect(poseCells(start, pose, 4)).toEqual(shown)
     }
+    expect(pose).toEqual(none)
   })
 
-  it('step 3: of TIME\'s four turns, one passes, and it is the only one with no red squares', () => {
-    for (const c of TURNS) {
-      const poses = { LIFE: none, EARTH: p.solution.poses.EARTH, TIME: c }
-      const cells = p.solution.order.map(id => poseCells(p.layers.find(l => l.id === id)!.cells, poses[id as keyof typeof poses], 4))
-      const passes = stackPasses(stackPicture(cells, 4), false)
-      expect(passes, JSON.stringify(c)).toBe(c.turn === p.solution.poses.TIME.turn)
-      expect(stackMisses(p, poses, 3).length === 0, JSON.stringify(c)).toBe(passes)
-    }
+  it('the answer makes the square loop round the edge of the board, and the dotted line is that square', () => {
+    const order = p.solution.order
+    const layers = stack(order, order.map(id => p.solution.poses[id]))
+    expect(square(layers)).toBe(true)
+    expect(Object.keys(BORDER)).toHaveLength(12)
+    expect(stackPicture(layers, p.size)).toEqual({ overlaps: 0, branches: 0, blocked: 0, loose: 0, pieces: 1 })
+    expect(stackTarget(p, none)).toEqual(BORDER)
+    // The script's moves from the start: EARTH Turn twice; TIME Turn once
+    expect(movePose(movePose(none, 'turn'), 'turn')).toEqual(p.solution.poses.EARTH)
+    expect(movePose(none, 'turn')).toEqual(p.solution.poses.TIME)
+  })
+
+  it("only Dr. Orion's order can make the square, even turning and flipping every layer any way", () => {
+    const orders = [['LIFE', 'EARTH', 'TIME'], ['LIFE', 'TIME', 'EARTH'], ['EARTH', 'LIFE', 'TIME'], ['EARTH', 'TIME', 'LIFE'], ['TIME', 'LIFE', 'EARTH'], ['TIME', 'EARTH', 'LIFE']]
+    const wins = Object.fromEntries(orders.map(order => {
+      let n = 0
+      for (const a of POSES) for (const b of POSES) for (const c of POSES) if (square(stack(order, [a, b, c]))) n++
+      return [order.join(), n]
+    }))
+    expect(wins['LIFE,EARTH,TIME']).toBeGreaterThan(0)
+    for (const order of orders.slice(1)) expect(wins[order.join()], order.join()).toBe(0)
+  })
+
+  it('step 2: of EARTH\'s four turns only one has no red squares; step 3: of TIME\'s only one', () => {
+    const misses2 = TURNS.map(b => stackMisses(p, { LIFE: none, EARTH: b, TIME: none }, 2).length)
+    expect(misses2.map(n => n === 0)).toEqual(TURNS.map(t => t.turn === p.solution.poses.EARTH.turn))
+    const misses3 = TURNS.map(c => stackMisses(p, { LIFE: none, EARTH: p.solution.poses.EARTH, TIME: c }, 3).length)
+    expect(misses3.map(n => n === 0)).toEqual(TURNS.map(t => t.turn === p.solution.poses.TIME.turn))
+    // The start is wrong on both steps
+    expect(misses2[0]).toBeGreaterThan(0)
+    expect(misses3[0]).toBeGreaterThan(0)
   })
 })
 

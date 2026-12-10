@@ -95,7 +95,7 @@ describe('chapter 9 engine', () => {
   it('9.1 step 2 and 3: Check marks the squares off the dotted line; only EARTH, then only TIME, turns', () => {
     const g = toCompass().order('LIFE', 'EARTH', 'TIME')
     const loop = g.stack().target!
-    expect(Object.keys(loop)).toHaveLength(10)
+    expect(Object.keys(loop)).toHaveLength(12)
     expect(g.stack()).toMatchObject({ canFlip: false, misses: null, checklist: null })
     // LIFE stays put, nothing flips, and TIME waits for step 3
     g.pose('LIFE', 'turn').pose('EARTH', 'flip').pose('TIME', 'turn')
