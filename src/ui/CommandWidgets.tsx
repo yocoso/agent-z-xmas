@@ -84,7 +84,7 @@ const FACE_ICONS: Record<string, string> = {
   STAR: 'm8 1 1.8 4.4 4.7.4-3.6 3.1 1.1 4.7L8 11.2l-4 2.4 1.1-4.7-3.6-3.1 4.7-.4L8 1Z',
 }
 
-function Face({ id }: { id: string }) {
+export function Face({ id }: { id: string }) {
   return <span className={`ch-cube-face ch-face-${FACE_CLASS[id] ?? 'plain'}`}>
     {FACE_ICONS[id] && <svg className="ch-face-icon" viewBox="0 0 16 16" aria-hidden="true">
       <path d={FACE_ICONS[id]} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -94,7 +94,7 @@ function Face({ id }: { id: string }) {
 }
 
 /** A cube seen from above, the front and the right. */
-function Cube({ top, front, right, big = false }: { top: string; front: string; right: string; big?: boolean }) {
+export function Cube({ top, front, right, big = false }: { top: string; front: string; right: string; big?: boolean }) {
   return <div className={big ? 'ch-cube ch-cube-big' : 'ch-cube'} role="img" aria-label={`Cube: ${top} on top, ${front} in front, ${right} on the right`}>
     <div className="ch-cube-body">
       <div className="ch-cube-side ch-cube-front"><Face id={front} /></div>

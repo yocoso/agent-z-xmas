@@ -39,8 +39,11 @@ const faces: Record<string, ReactNode> = {
   </>,
 }
 
+/** 9.2: both callers look exactly like Dr. Orion. */
+const SAME_FACE: Record<string, string> = { 'CALLER 1': 'ORION', 'CALLER 2': 'ORION' }
+
 export function Avatar({ speaker, size = 'small' }: { speaker: string; size?: 'small' | 'large' }) {
-  const face = faces[speaker]
+  const face = faces[SAME_FACE[speaker] ?? speaker]
   return <span className={`ch-avatar ch-avatar-${size}`} data-speaker={speaker} aria-hidden="true">
     {face
       ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{face}</svg>

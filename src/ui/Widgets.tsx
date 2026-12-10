@@ -5,6 +5,7 @@ import { playNarration, stopAudio } from '../audio'
 import { ClueLock, SignalMap } from './ShipWidgets'
 import { RepairBench, SignalMatch } from './CompassWidgets'
 import { CubeKey, Negotiation } from './CommandWidgets'
+import { CallerCheck, LayerStack } from './CrystalWidgets'
 import { Observation, ReefSim } from './SeaWidgets'
 import { RecordAuth } from './RecordWidgets'
 import { FieldCheck, ProbeRoute } from './FieldWidgets'
@@ -550,6 +551,7 @@ function Grid({ view, onDraft }: Props) {
 }
 
 const widgets = {
+  'layer-stack': LayerStack, 'caller-check': CallerCheck,
   negotiation: Negotiation, 'cube-key': CubeKey,
   observation: Observation, 'reef-sim': ReefSim,
   'clue-lock': ClueLock, 'signal-map': SignalMap, 'compass-repair': RepairBench, 'signal-match': SignalMatch, 'field-check': FieldCheck, 'record-auth': RecordAuth,

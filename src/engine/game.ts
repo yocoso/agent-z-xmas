@@ -3,12 +3,13 @@
  * new save. Story reactions (dialogue beats) are found by event name in the chapter data; the engine never
  * contains story text.
  */
-import type { Beat, Chapter, Condition, Hotspot, HotspotState, Item, NegotiationPuzzle, Puzzle, ReefSimPuzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
+import type { Beat, CallerCheckPuzzle, Chapter, Condition, Hotspot, HotspotState, Item, LayerStackPuzzle, NegotiationPuzzle, Puzzle, ReefSimPuzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
-import { applyRule, canSubmit, check, emptyDraft, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, talkStep, turnCube } from './puzzles'
+import { applyRule, canSubmit, check, emptyDraft, movePose, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, stackChecks, stackCounts, talkStep, turnCube } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
 
-const FULL_SCREEN_EVENTS = /^(chapter\.start|choice:b\.open:)/
+/** The opening call and the ending call (Chapter.ending: `chapter.end`) use the full-screen call layout. */
+const FULL_SCREEN_EVENTS = /^(chapter\.start|chapter\.end$|choice:b\.open:)/
 /** Coming into a screen: these beats play on every visit, like the first time (Beat.once does not apply). */
 const ENTRY_EVENTS = /^(hotspot\.tap|closeup\.open|puzzle\.open|puzzle\.idle):/
 
@@ -64,6 +65,8 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'field-check') return s.flags.includes(`visited:${id}`) ? 'label' : 'visit'
   if (p?.type === 'observation') return s.flags.includes(`visited:${id}`) ? 'card' : 'visit'
   if (p?.type === 'negotiation') return talkStep(p, (s.drafts[id] as Drafts['negotiation'] | undefined)?.played ?? []) === 'offer' ? 'offer' : 'talk'
+  if (p?.type === 'layer-stack') return s.flags.includes(`paired:${id}`) ? 'time' : s.flags.includes(`ordered:${id}`) ? 'pair' : 'order'
+  if (p?.type === 'caller-check') return s.flags.includes(`challenged:${id}`) ? 'challenge' : 'ask'
   if (p?.type === 'cube-key') return s.flags.includes(`viewed:${id}`) ? 'turn' : s.flags.includes(`paired:${id}`) ? 'views' : 'pairs'
   if (p?.type === 'reef-sim') {
     const d = s.drafts[id] as Drafts['reef-sim'] | undefined
@@ -263,7 +266,21 @@ function solve(ch: Chapter, s: Save, p: Puzzle): Save {
 
 /** A held puzzle lets go: at the chapter's end the report opens (it shows once the dialogue has ended), else move on. */
 function release(ch: Chapter, s: Save, p: Puzzle): Save {
-  return s.milestone && !s.milestoneClosed ? s : announceUnlocks(ch, moveOn(ch, s, p))
+  // With an ending call, the last puzzle closes and the call plays in the scene (see endingDue)
+  return s.milestone && !s.milestoneClosed && !hasEnding(ch) ? s : announceUnlocks(ch, moveOn(ch, s, p))
+}
+
+/** The chapter has an ending call: beats on `chapter.end` (9: Dr. Orion explains everything). */
+export const hasEnding = (ch: Chapter) => ch.beats.some(b => b.event === 'chapter.end')
+
+/** Every puzzle is solved, the last one has been left and its cards closed, and the ending call has not played yet. */
+const endingDue = (ch: Chapter, s: Save) =>
+  hasEnding(ch) && s.milestone && !s.milestoneClosed && !s.openPuzzle && !s.holding && !s.rewardCards.length && !s.heldCards?.length &&
+  !s.firedEvents.includes('chapter.end')
+
+/** The ending call: its evidence goes into the journal (the chapter-end page shows it), then its lines play. */
+function playEnding(ch: Chapter, s: Save): Save {
+  return fire(ch, grant(ch, { ...leaveScreen(s), review: null, closeup: null }, ch.ending.reward, false), 'chapter.end')
 }
 
 /** After a solve (or Continue on a held puzzle): the next puzzle in the same screen, a hotspot, or back to the scene. */
@@ -447,9 +464,48 @@ function reefAnswered(ch: Chapter, s: Save, p: ReefSimPuzzle, yes: boolean): Sav
   return fail(ch, { ...s, drafts: { ...s.drafts, [p.id]: { ...d, asking: false } } }, p, 'refused')
 }
 
+// ---------- 9.1 layer stack, 9.2 caller check ----------
+
+/** Turn ↻ or Flip ⇋ on one layer: only the layers this step lets the player move (the top two, then the bottom one). */
+function moveLayer(ch: Chapter, s: Save, p: LayerStackPuzzle, move: 'turn' | 'flip', layer: string): Save {
+  const stage = puzzleStage(ch, s, p.id)
+  const at = p.solution.order.indexOf(layer)
+  if (at < 0 || (stage === 'pair' ? at > 1 : stage === 'time' ? at !== 2 : true)) return s
+  const d = s.drafts[p.id] as Drafts['layer-stack']
+  return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, poses: { ...d.poses, [layer]: movePose(d.poses[layer], move) } } } }
+}
+
+/** A question card: Agent Z asks, both callers answer; NOVA comments on the first, second and third new question. */
+function askCaller(ch: Chapter, s: Save, p: CallerCheckPuzzle, question: string): Save {
+  if (puzzleStage(ch, s, p.id) !== 'ask' || !p.questions.some(q => q.id === question)) return s
+  const d = s.drafts[p.id] as Drafts['caller-check']
+  const fresh = !d.asked.includes(question)
+  const asked: Save = { ...s, drafts: { ...s.drafts, [p.id]: { ...d, asked: add(d.asked, question) } } }
+  const next = fire(ch, dropUnplayed(asked), `p.${p.id}.ask:${question}`)
+  return fresh ? fire(ch, next, `p.${p.id}.asked:${d.asked.length + 1}`) : next
+}
+
 function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   const id = s.openPuzzle
   const p = id ? findPuzzle(ch, id) : undefined
+  if (p?.type === 'layer-stack' && /^p\..+\.(turn|flip):/.test(name) && name.startsWith(`p.${p.id}.`)) {
+    const [move, layer] = name.slice(`p.${p.id}.`.length).split(':') as ['turn' | 'flip', string]
+    return moveLayer(ch, s, p, move, layer)
+  }
+  if (p?.type === 'caller-check') {
+    if (name.startsWith(`p.${p.id}.ask:`)) return askCaller(ch, s, p, name.slice(`p.${p.id}.ask:`.length))
+    const d = s.drafts[p.id] as Drafts['caller-check']
+    if (name === `p.${p.id}.challenge`) {
+      // The Compass's challenge once enough questions have shown that facts can be copied
+      if (puzzleStage(ch, s, p.id) !== 'ask' || d.asked.length < p.challenge.after) return s
+      return fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `challenged:${p.id}`) }), name)
+    }
+    if (name.startsWith(`p.${p.id}.roll:`)) {
+      const move = name.slice(`p.${p.id}.roll:`.length) as 'up' | 'down' | 'left' | 'right'
+      if (puzzleStage(ch, s, p.id) !== 'challenge' || !['up', 'down', 'left', 'right'].includes(move)) return s
+      return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, cube: turnCube(d.cube, move) } } }
+    }
+  }
   if (p?.type === 'reef-sim' && (name === `p.${p.id}.next` || name === `p.${p.id}.skip`)) return reefStep(ch, s, p, name.endsWith('.skip'))
   if (p?.type === 'negotiation' && name.startsWith(`p.${p.id}.card:`)) return talkCard(ch, s, p, name.slice(`p.${p.id}.card:`.length))
   if (p?.type === 'cube-key' && name.startsWith(`p.${p.id}.roll:`)) {
@@ -554,7 +610,11 @@ function parentSkip(ch: Chapter, s: Save, id: string): Save {
   if (next.openPuzzle && next.solved.includes(next.openPuzzle)) next = { ...next, openPuzzle: null }
   next = announceUnlocks(ch, next)
   // A parent who skips to the end goes straight to the chapter-end page
-  if (ch.puzzles.every(x => next.solved.includes(x.id))) next = { ...next, milestone: true, dialogue: { ...next.dialogue, ended: true, browsing: false } }
+  if (ch.puzzles.every(x => next.solved.includes(x.id))) {
+    // The ending call is skipped too; its evidence still goes into the journal
+    next = { ...next, milestone: true, dialogue: { ...next.dialogue, ended: true, browsing: false } }
+    if (hasEnding(ch) && !next.firedEvents.includes('chapter.end')) next = grant(ch, { ...next, firedEvents: add(next.firedEvents, 'chapter.end') }, ch.ending.reward, false)
+  }
   return next
 }
 
@@ -639,6 +699,7 @@ export function reduce(ch: Chapter, s: Save, a: Action, now = new Date()): Save 
   // A new scene (3: the cabin once 3.1 is solved) says hello, after whatever the action itself said
   const was = currentScene(ch, s).id, is = currentScene(ch, next).id
   if (was !== is && !ringing(next)) next = fire(ch, next, `scene.enter:${is}`)
+  if (endingDue(ch, next)) next = playEnding(ch, next)
   return { ...next, updatedAt: now.toISOString() }
 }
 
@@ -747,6 +808,16 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
     case 'draft': {
       const p = findPuzzle(ch, a.puzzleId)
       if (!p || s.openPuzzle !== p.id || s.holding === p.id) return s
+      // 9.1 and 9.2: the widget sets only its own fields; poses, checks, questions and the key are the engine's
+      if (p.type === 'layer-stack') {
+        const d = s.drafts[p.id] as Drafts['layer-stack'], w = a.draft as Drafts['layer-stack']
+        if (puzzleStage(ch, s, p.id) !== 'order') return s
+        return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, order: [...w.order], pick: w.pick } } }
+      }
+      if (p.type === 'caller-check') {
+        const d = s.drafts[p.id] as Drafts['caller-check'], w = a.draft as Drafts['caller-check']
+        return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, symbol: w.symbol, caller: w.caller } } }
+      }
       return draftEvents(ch, { ...s, drafts: { ...s.drafts, [p.id]: a.draft } }, p, a.draft, s.drafts[p.id])
     }
     case 'submit': {
@@ -761,8 +832,15 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         return release(ch, ended, p)
       }
       const stage = puzzleStage(ch, s, p.id)
-      const draft = s.drafts[p.id]
+      let draft = s.drafts[p.id]
       if (!canSubmit(p, draft, stage)) return s
+      if (p.type === 'layer-stack' && stage !== 'order') {
+        // The checklist shows what this Check found, until the next Check
+        const d = draft as Drafts['layer-stack']
+        const counts = stackCounts(p, d.poses, stage === 'pair' ? 2 : 3)
+        draft = { ...d, checked: Object.fromEntries(stackChecks(stage === 'pair').map(k => [k, counts[k]])) }
+        s = { ...s, drafts: { ...s.drafts, [p.id]: draft } }
+      }
       // 3.1: the cabin button stays locked until boarding time
       if (p.type === 'clue-lock' && stage === 'board' && p.board.notBefore && now < new Date(p.board.notBefore)) return fail(ch, s, p, 'too-early')
       const result = check(p, draft, stage)
@@ -796,8 +874,11 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         'clue-lock:code': ['code', 'code-ok'], 'clue-lock:deck': ['deck', 'deck-ok'], 'signal-map:verify': ['verified', 'verified'],
         'record-auth:report': ['reported', 'reported'], 'record-auth:restore': ['restored', 'restored'],
         'cube-key:pairs': ['paired', 'paired'], 'cube-key:views': ['viewed', 'viewed'],
+        'layer-stack:order': ['ordered', 'ordered'], 'layer-stack:pair': ['paired', 'paired'],
       }
       const next = step[`${p.type}:${stage}`]
+      // 9.1: the next step starts with an empty checklist
+      if (next && p.type === 'layer-stack') s = { ...s, drafts: { ...s.drafts, [p.id]: { ...(draft as Drafts['layer-stack']), checked: null } } }
       // A new step: what the last step still had queued is old news (like a solve)
       if (next) return fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `${next[0]}:${p.id}`) }), `p.${p.id}.${next[1]}`)
       if (p.type === 'compass-repair' && stage === 'plan') {

@@ -64,6 +64,22 @@ export interface PuzzleContext {
    * 'end' (an offer made): the board and the end card.
    */
   talk?: { played: string[]; learned: { id: string; title: string; text: string }[]; given: string[]; answers: Record<string, string | null>; briefing: boolean; step: 'ask' | 'offer' | 'end' }
+  /**
+   * 9.1: the stack as drawn now. `slots`: layer id per slot, top first (null when empty), from the draft until the order
+   * is accepted, then fixed. `movable`: layers whose Turn and Flip buttons work on this step. `cells`: each layer's
+   * cells in its current pose (same format as StackLayer.cells), top first; draw the bottom first, blocks are opaque.
+   * `checklist`: the step's checks after the last Check (null before the first Check on this step): `count` is null
+   * when the check passed.
+   */
+  stack?: {
+    slots: (string | null)[]; movable: string[]; cells: Record<string, Record<string, string>>
+    checklist: { id: string; text: string; count: number | null }[] | null
+  }
+  /**
+   * 9.2: `asked`: question ids in the order asked. `canChallenge`: the challenge card can be played. `challenged`: the
+   * Compass's challenge is out, so the key, the two pick rows and Check are shown.
+   */
+  calls?: { asked: string[]; canChallenge: boolean; challenged: boolean }
   /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */
   recap?: string
   /**
@@ -229,6 +245,14 @@ export interface PuzzleWidgetProps<T extends Puzzle = Puzzle> {
  * and checks it on submit.
  */
 export interface Drafts {
+  /**
+   * 9.1. order: layer id per slot, top first (the widget changes it on the 'order' step only). pick: the layer tapped
+   * before a slot. poses and checked are the engine's: the layers' poses (turn/flip events), and the counts from the
+   * last Check on this step (check id → count).
+   */
+  'layer-stack': { order: (string | null)[]; pick: string | null; poses: Record<string, { turn: number; flip: boolean }>; checked: Record<string, number> | null }
+  /** 9.2. asked and cube are the engine's (ask and roll events). symbol / caller: the two picks for Check. */
+  'caller-check': { asked: string[]; cube: Record<'top' | 'bottom' | 'front' | 'back' | 'left' | 'right', string>; symbol: string | null; caller: string | null }
   /** played: card ids in the order played (the engine sets this on card events). */
   /** 8.1: cards played so far; `pick`: the offer chosen in step 'offer', sent with the Confirm button. */
   negotiation: { played: string[]; pick?: string | null }

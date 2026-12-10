@@ -33,6 +33,16 @@ export function revealAnswer(ch: Chapter, id: string): string {
 
 function answerText(ch: Chapter, p: Puzzle): string {
   switch (p.type) {
+    case 'layer-stack': {
+      const moves = (id: string) => {
+        const pose = p.solution.poses[id]
+        // Flip first, then each Turn takes a flipped layer one quarter back (movePose), so k turns reach (4 - k) % 4
+        return `${pose.flip ? 'flip once and ' : ''}turn ${pose.flip ? (4 - pose.turn) % 4 : pose.turn} time(s)`
+      }
+      return `Order, top first: ${p.solution.order.join(', ')}. Then from the start: ${p.solution.order.map(id => `${id} ${moves(id)}`).join('; ')}. Turning or flipping the whole stack the same way also works.`
+    }
+    case 'caller-check':
+      return `Ask any ${p.challenge.after} questions, then ask the Compass for a new challenge. Turn the key: ${p.challenge.top} on top and ${p.challenge.front} at the front shows ${p.solution.symbol} on the right. Pick ${p.solution.symbol} and ${p.callers.find(c => c.id === p.solution.caller)?.label}.`
     case 'negotiation':
       return 'Any ending is fine: ask all four questions, confirm one offer, then End the talk. "Show me…" and the summary offer each give a clue.'
     case 'cube-key':

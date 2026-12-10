@@ -6,6 +6,7 @@ import type {
   ClueLockPuzzle, ClueTest, CompassRepairPuzzle, FieldCheckPuzzle, RecordAuthPuzzle, MapSignal, MatchTest, SignalMapPuzzle, SignalMatchPuzzle,
   CodeEntryPuzzle, DialLockPuzzle, EvidenceFilterPuzzle, GridCipherPuzzle, LookupFillPuzzle, PinPuzzle, Puzzle,
   RoutePuzzle, RuleId, RuleTablePuzzle, SequencePuzzle, SortPuzzle, TextComparePuzzle, TunerPuzzle, ReefSimPuzzle, CubeSide, NegotiationPuzzle,
+  LayerPose, LayerStackPuzzle, StackCheckId,
 } from '../contracts/chapter'
 import type { Drafts } from '../contracts/view'
 
@@ -96,6 +97,10 @@ export function talkStep(p: NegotiationPuzzle, played: string[]): 'ask' | 'offer
 
 export function emptyDraft(p: Puzzle): unknown {
   switch (p.type) {
+    case 'layer-stack': return {
+      order: p.slots.map(() => null), pick: null, poses: Object.fromEntries(p.layers.map(l => [l.id, { turn: 0, flip: false }])), checked: null,
+    } satisfies Drafts['layer-stack']
+    case 'caller-check': return { asked: [], cube: { ...p.start }, symbol: null, caller: null } satisfies Drafts['caller-check']
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
     case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
@@ -174,6 +179,14 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
       const d = draft as Drafts['field-check']
       return stage === 'label' && Object.values(d.labels).every(Boolean)
     }
+    case 'layer-stack': {
+      const d = draft as Drafts['layer-stack']
+      return stage === 'order' ? d.order.every(Boolean) && new Set(d.order).size === d.order.length : stage === 'pair' || stage === 'time'
+    }
+    case 'caller-check': {
+      const d = draft as Drafts['caller-check']
+      return stage === 'challenge' && Boolean(d.symbol) && Boolean(d.caller)
+    }
     // 8.1 moves on through card events only
     case 'negotiation': return stage === 'offer' && p.cards.some(c => c.kind === 'offer' && c.id === (draft as Drafts['negotiation']).pick)
     case 'cube-key': {
@@ -249,6 +262,17 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
   switch (p.type) {
     case 'observation': return { ok: true }
     case 'negotiation': return { ok: true }
+    case 'layer-stack': {
+      const d = draft as Drafts['layer-stack']
+      if (stage === 'order') return d.order.join() === p.solution.order.join() ? { ok: true } : { ok: false, reason: 'order' }
+      const counts = stackCounts(p, d.poses, stage === 'pair' ? 2 : 3)
+      return stackPasses(counts, stage === 'pair') ? { ok: true } : { ok: false, reason: stage === 'pair' ? 'pair' : 'loop' }
+    }
+    case 'caller-check': {
+      const d = draft as Drafts['caller-check']
+      if (d.symbol !== p.solution.symbol) return { ok: false, reason: 'symbol' }
+      return d.caller === p.solution.caller ? { ok: true } : { ok: false, reason: 'caller' }
+    }
     case 'cube-key': {
       const d = draft as Drafts['cube-key']
       if (stage === 'pairs') {
@@ -471,3 +495,103 @@ export function turnCube(cube: Record<CubeSide, string>, move: 'up' | 'down' | '
   c.forEach((from, i) => { next[c[(i + 1) % 4]] = cube[from] })
   return next
 }
+
+// ---------- 9.1 layer stack ----------
+
+type Cell = 'X' | string
+const STEP: Record<string, [number, number]> = { N: [-1, 0], E: [0, 1], S: [1, 0], W: [0, -1] }
+const OPPOSITE: Record<string, string> = { N: 'S', S: 'N', E: 'W', W: 'E' }
+const sides = (edges: string) => 'NESW'.split('').filter(e => edges.includes(e)).join('')
+
+/** One quarter turn clockwise: the cell at (r, c) moves to (c, n-1-r) and its lines turn with it. */
+function rotateCells(cells: Record<string, Cell>, n: number): Record<string, Cell> {
+  const turn: Record<string, string> = { N: 'E', E: 'S', S: 'W', W: 'N' }
+  return Object.fromEntries(Object.entries(cells).map(([k, v]) => [`${k[1]}${n - 1 - Number(k[0])}`, v === 'X' ? v : sides([...v].map(e => turn[e]).join(''))]))
+}
+/** Left-right flip: the cell at (r, c) moves to (r, n-1-c); east and west swap. */
+function flipCells(cells: Record<string, Cell>, n: number): Record<string, Cell> {
+  const mirror: Record<string, string> = { N: 'N', S: 'S', E: 'W', W: 'E' }
+  return Object.fromEntries(Object.entries(cells).map(([k, v]) => [`${k[0]}${n - 1 - Number(k[1])}`, v === 'X' ? v : sides([...v].map(e => mirror[e]).join(''))]))
+}
+
+/** A layer's cells in a pose: `turn` quarter turns clockwise, then a flip. */
+export function poseCells(cells: Record<string, Cell>, pose: LayerPose, n: number): Record<string, Cell> {
+  let out = cells
+  for (let i = 0; i < ((pose.turn % 4) + 4) % 4; i++) out = rotateCells(out, n)
+  return pose.flip ? flipCells(out, n) : out
+}
+
+/** The pose after pressing Turn ↻ (a quarter turn clockwise of what is shown) or Flip ⇋. */
+export function movePose(pose: LayerPose, move: 'turn' | 'flip'): LayerPose {
+  if (move === 'flip') return { turn: pose.turn, flip: !pose.flip }
+  // Turning a flipped picture clockwise is the same as flipping a picture turned the other way
+  return { turn: (pose.turn + (pose.flip ? 3 : 1)) % 4, flip: pose.flip }
+}
+
+/**
+ * What the Compass counts for a stack (layers top first): solid blocks on the same square, squares where lines cross
+ * or split (three or four sides), line ends that run off the board or into a block, loose ends, and separate pieces.
+ */
+export function stackPicture(layers: Record<string, Cell>[], n: number): Record<StackCheckId, number> {
+  const visible = new Map<string, Set<string>>()
+  const covered = new Set<string>()
+  let overlaps = 0
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const k = `${r}${c}`
+    const edges = new Set<string>()
+    let solids = 0
+    for (const layer of layers) {
+      const v = layer[k]
+      if (v === 'X') solids++
+      else if (v && solids === 0) for (const e of v) edges.add(e)
+    }
+    if (solids) covered.add(k)
+    if (solids > 1) overlaps++
+    if (edges.size) visible.set(k, edges)
+  }
+  let branches = 0, blocked = 0, loose = 0
+  const next = (k: string, e: string) => [Number(k[0]) + STEP[e][0], Number(k[1]) + STEP[e][1]] as const
+  for (const [k, edges] of visible) {
+    if (edges.size > 2) branches++
+    // A half line stops at the centre of its square: that is a loose end too
+    if (edges.size === 1) loose++
+    for (const e of edges) {
+      const [r, c] = next(k, e)
+      if (r < 0 || c < 0 || r >= n || c >= n) { blocked++; continue }
+      const there = `${r}${c}`
+      if (visible.get(there)?.has(OPPOSITE[e])) continue
+      if (covered.has(there)) blocked++
+      else loose++
+    }
+  }
+  let pieces = 0
+  const seen = new Set<string>()
+  for (const k of visible.keys()) {
+    if (seen.has(k)) continue
+    pieces++
+    const todo = [k]
+    seen.add(k)
+    while (todo.length) {
+      const at = todo.pop()!
+      for (const e of visible.get(at)!) {
+        const [r, c] = next(at, e)
+        const there = `${r}${c}`
+        if (visible.get(there)?.has(OPPOSITE[e]) && !seen.has(there)) { seen.add(there); todo.push(there) }
+      }
+    }
+  }
+  return { overlaps, branches, blocked, loose, pieces }
+}
+
+/** The counts for the solution order's top `count` layers in the given poses. */
+export function stackCounts(p: LayerStackPuzzle, poses: Record<string, LayerPose>, count: number): Record<StackCheckId, number> {
+  const layers = p.solution.order.slice(0, count).map(id => poseCells(p.layers.find(l => l.id === id)!.cells, poses[id] ?? { turn: 0, flip: false }, p.size))
+  return stackPicture(layers, p.size)
+}
+
+/** The checks on each step: the top two layers need the first three; the full stack needs all five. */
+export const stackChecks = (pair: boolean): StackCheckId[] => pair ? ['overlaps', 'branches', 'blocked'] : ['overlaps', 'branches', 'blocked', 'loose', 'pieces']
+/** A check fails with this many problems (one loop is one piece, so "pieces" counts only when there is more than one). */
+export const stackProblems = (id: StackCheckId, counts: Record<StackCheckId, number>) => id === 'pieces' ? (counts.pieces > 1 ? counts.pieces : 0) : counts[id]
+export const stackPasses = (counts: Record<StackCheckId, number>, pair: boolean) =>
+  stackChecks(pair).every(id => stackProblems(id, counts) === 0) && (pair || counts.pieces === 1)

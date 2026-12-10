@@ -7,7 +7,8 @@
  * reaches the UI (see PublicPuzzle in view.ts).
  */
 
-export type Speaker = 'HQ' | 'NOVA' | 'NAVIGATOR' | 'ORION' | 'COMPASS' | 'RADIO' | 'Z'
+/** 'CALLER 1' and 'CALLER 2': the two callers in 9.2 who both say they are Dr. Orion (same voice, same face). */
+export type Speaker = 'HQ' | 'NOVA' | 'NAVIGATOR' | 'ORION' | 'COMPASS' | 'RADIO' | 'Z' | 'CALLER 1' | 'CALLER 2'
 export type PlayMode = 'listen' | 'look'
 /** hidden: not drawn; locked: grey, tap plays a line; available: glows; done: check mark. */
 export type HotspotStatus = 'hidden' | 'locked' | 'available' | 'done'
@@ -477,6 +478,56 @@ export interface CubeKeyPuzzle extends PuzzleBase {
 export type CubeSide = 'top' | 'bottom' | 'front' | 'back' | 'left' | 'right'
 
 /**
+ * One see-through layer of 9.1, drawn on a `size` × `size` grid. `cells` maps "rc" (row, column, from the top left)
+ * to 'X' (a solid block) or the sides a line runs to from the cell's centre ("NS" a straight line, "NE" a corner,
+ * "N" a half line ending at the centre). The cells are the layer as it starts.
+ */
+export interface StackLayer { id: string; label: string; cells: Record<string, string> }
+/** A layer's pose: quarter turns clockwise (0–3), then a left-right flip. Turn ↻ and Flip ⇋ change it (see puzzles.ts). */
+export interface LayerPose { turn: number; flip: boolean }
+/** The Compass's checks in 9.1. The engine counts each one; the 'pair' step uses the first three. */
+export type StackCheckId = 'overlaps' | 'branches' | 'blocked' | 'loose' | 'pieces'
+
+/**
+ * Chapter 9.1: stack the three crystal layers. Steps: 'order' (put each layer in a slot, top first, and Check order),
+ * 'pair' (turn and flip the top two layers until the first three checks pass), 'time' (the top two are locked; turn
+ * and flip the bottom layer until all five checks pass). Blocks hide anything under them; lines on top of a block
+ * still show. Turns and flips are events `p.<id>.turn:<layer>` / `p.<id>.flip:<layer>`. The checks are worked out by
+ * the engine from the picture, so any pose of the whole stack that makes one loop is right.
+ */
+export interface LayerStackPuzzle extends PuzzleBase {
+  type: 'layer-stack'
+  size: number
+  layers: StackLayer[]
+  /** Slot names, top first (Top, Middle, Bottom). */
+  slots: string[]
+  /** The rules written on the Compass. */
+  rules: string[]
+  /** The checklist: `ok` when the check passes, `bad` with the count when it fails ("Loose ends: 2"). */
+  checks: { id: StackCheckId; ok: string; bad: string }[]
+  /** `order`: layer ids, top first. `poses`: one pose per layer that makes the loop (for tests and the parent panel). */
+  solution: { order: string[]; poses: Record<string, LayerPose> }
+}
+
+/**
+ * Chapter 9.2: two callers both say they are Dr. Orion. Steps: 'ask' (question cards, events `p.<id>.ask:<question>`;
+ * both callers answer right; after `challenge.after` questions the challenge card can be played, event
+ * `p.<id>.challenge`), then 'challenge' (the Compass asks which face is on the right when `top` and `front` are
+ * set; each caller answers; the player turns the 8.2 key with `p.<id>.roll:up|down|left|right`, picks a symbol and a
+ * caller, and Checks).
+ */
+export interface CallerCheckPuzzle extends PuzzleBase {
+  type: 'caller-check'
+  callers: { id: string; label: string }[]
+  questions: { id: string; label: string; replies: Record<string, string> }[]
+  challenge: { label: string; after: number; top: string; front: string; replies: Record<string, string> }
+  /** The six symbols to choose from, and the folded key as it starts (8.2's locked orientation). */
+  faces: string[]
+  start: Record<CubeSide, string>
+  solution: { symbol: string; caller: string }
+}
+
+/**
  * Chapter 7.1: what the player really saw in the sea. Steps: 'visit' (as in field-check: been snorkelling yet?), then
  * 'card' (three questions, at least one answer each; any honest answer is right). "We couldn't go" shows a reef
  * picture to record from instead.
@@ -516,6 +567,8 @@ export interface ReefSimPuzzle extends PuzzleBase {
 }
 
 export type Puzzle =
+  | LayerStackPuzzle
+  | CallerCheckPuzzle
   | NegotiationPuzzle
   | CubeKeyPuzzle
   | ObservationPuzzle
@@ -591,11 +644,12 @@ export interface Chapter {
    */
   start?: { items?: string[]; evidence?: string[] }
   /**
-   * A choice from an earlier chapter, read from that chapter's save when this chapter's save is created: when
-   * `choice` (a JSON object) has `key` true, or no save exists and `fallback` is true, the save starts with `flag`
-   * (8: NOVA's "share automatically" switch from 3.2).
+   * A choice from an earlier chapter, read from that chapter's save when this chapter's save is created. The save
+   * starts with `flag` when `choice` (a JSON object) has `key` true, or when `choice` (a plain option id) is `equals`,
+   * or when no such choice is saved and `fallback` is true (8: NOVA's "share automatically" switch from 3.2; 9: the
+   * 2.2 guess).
    */
-  carry?: { from: string; choice: string; key: string; flag: string; fallback: boolean }[]
+  carry?: { from: string; choice: string; key?: string; equals?: string; flag: string; fallback: boolean }[]
   /** The chapter opens with an incoming call from this caller; the story starts when the player answers. */
   opening: { caller: string; greeting: string }
   /**
@@ -605,5 +659,10 @@ export interface Chapter {
   nextSteps: { when?: Condition; line: Line }[]
   /** Milestone card shown when the chapter ends. */
   /** `returnLabel`: the button that closes the chapter-end page and goes back to the scene. Default "Back to the office". */
-  ending: { milestone: string; summary: string; keyEvidence: string[]; nextMission: string; returnLabel?: string }
+  /**
+   * `reward`: given (without cards) when the last puzzle's story is over and the ending plays: beats on the event
+   * `chapter.end`, played in the scene in the full-screen call layout once the last puzzle is left (9: Dr. Orion's
+   * call). The chapter-end page opens after them.
+   */
+  ending: { milestone: string; summary: string; keyEvidence: string[]; nextMission: string; returnLabel?: string; reward?: Reward }
 }

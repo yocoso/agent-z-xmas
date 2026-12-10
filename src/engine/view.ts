@@ -4,8 +4,8 @@
  */
 import type { Chapter, Item, Puzzle } from '../contracts/chapter'
 import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from '../contracts/view'
-import { currentScene, findPuzzle, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
-import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, reefBelow, routeWalk, sameCell, talkStep, traceLine } from './puzzles'
+import { currentScene, findPuzzle, hasEnding, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
+import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, poseCells, reefBelow, routeWalk, sameCell, stackChecks, stackProblems, talkStep, traceLine } from './puzzles'
 import type { Save } from './save'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
@@ -13,7 +13,7 @@ const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   sort: 'Check', 'pin-deduction': 'Unlock', 'evidence-filter': 'Open folder', 'graph-route': 'Send scout',
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
   'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check', 'field-check': 'Check',
-  'record-auth': 'Check', observation: 'Send to the Star Compass', 'reef-sim': 'Update rules', negotiation: 'End the talk', 'cube-key': 'Check',
+  'record-auth': 'Check', observation: 'Send to the Star Compass', 'reef-sim': 'Update rules', negotiation: 'End the talk', 'cube-key': 'Check', 'layer-stack': 'Check', 'caller-check': 'Check',
 }
 
 /** Why the button cannot be pressed yet, when the reason is not obvious (7.1: which questions still need an answer). */
@@ -22,6 +22,8 @@ function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { not
   if (p.type === 'cube-key' && stage === 'pairs') return { note: 'Pair up all six faces first.' }
   if (p.type === 'cube-key' && stage === 'views') return { note: 'Pick at least one cube.' }
   if (p.type === 'negotiation' && stage === 'offer') return { note: 'Pick one offer first.' }
+  if (p.type === 'layer-stack' && stage === 'order') return { note: 'Put a layer in every slot first.' }
+  if (p.type === 'caller-check' && stage === 'challenge') return { note: 'Pick a symbol and a caller.' }
   if (p.type !== 'observation' || stage !== 'card') return {}
   const picks = (draft as Drafts['observation']).picks
   const missing = p.questions.filter(q => !(picks[q.id]?.length)).map(q => q.label)
@@ -39,6 +41,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'graph-route' && p.chargers) return 'Send probe'
   if (p.type === 'reef-sim') return stage === 'goal' ? 'Send to NOVA' : 'Update rules'
   if (p.type === 'negotiation' && stage === 'offer') return 'Confirm offer'
+  if (p.type === 'layer-stack' && stage === 'order') return 'Check order'
   if (p.type === 'cube-key') return stage === 'pairs' ? 'Check pairs' : stage === 'turn' ? 'Lock the key' : 'Check'
   if (p.type === 'record-auth') return { claim: 'Try this year', report: 'Send report', restore: 'Restore records', decode: 'Unlock TIME crystal' }[stage ?? ''] ?? 'Check'
   return SUBMIT_LABEL[p.type]
@@ -80,6 +83,27 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
       briefing: d.played.length === 0 && openingAhead(ch, s, p.id),
       step: talkStep(p, d.played),
     }
+  }
+  if (p.type === 'layer-stack') {
+    const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['layer-stack']
+    const fixed = c.stage !== 'order' && c.stage !== undefined
+    const slots: (string | null)[] = fixed ? [...p.solution.order] : [...d.order]
+    const movable = (c.stage === 'pair' ? slots.slice(0, 2) : c.stage === 'time' ? slots.slice(2) : []).filter((x): x is string => Boolean(x))
+    // Layers not yet in a slot are listed after the stack, in the puzzle's order, so every layer can be drawn
+    const shown = [...slots.filter((x): x is string => Boolean(x)), ...p.layers.map(l => l.id).filter(id => !slots.includes(id))]
+    const cells = Object.fromEntries(shown.map(id => [id, poseCells(p.layers.find(l => l.id === id)!.cells, d.poses[id], p.size)]))
+    const checks = c.stage === 'pair' || c.stage === 'time' || c.stage === 'done' ? stackChecks(c.stage === 'pair') : []
+    const checklist = d.checked && checks.length ? checks.map(id => {
+      const def = p.checks.find(x => x.id === id)!
+      const problems = stackProblems(id, { overlaps: 0, branches: 0, blocked: 0, loose: 0, pieces: 1, ...d.checked })
+      return { id, text: problems ? def.bad : def.ok, count: problems || null }
+    }) : null
+    c.stack = { slots, movable, cells, checklist }
+  }
+  if (p.type === 'caller-check') {
+    const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['caller-check']
+    const challenged = c.stage === 'challenge' || c.stage === 'done'
+    c.calls = { asked: [...d.asked], canChallenge: c.stage === 'ask' && d.asked.length >= p.challenge.after, challenged }
   }
   if (p.type === 'reef-sim') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['reef-sim']
@@ -275,7 +299,8 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
         : stage === 'done'
           // Continue waits for the last line of what NOVA is saying about this puzzle
           ? {
-              label: s.milestone && !s.milestoneClosed ? 'See the mission report' : 'Continue',
+              // With an ending call (9), the call comes first and its last line opens the report
+              label: s.milestone && !s.milestoneClosed && !(hasEnding(ch) && !s.firedEvents.includes('chapter.end')) ? 'See the mission report' : 'Continue',
               ...(d0.ended || d0.index >= d0.lines.length - 1 ? { enabled: true } : { enabled: false, note: 'Listen to the rest first. Tap › to go on.' }),
             }
           : { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage), ...submitNote(p, draft, stage) },

@@ -1,0 +1,1187 @@
+{
+ "id": "ch09",
+ "title": "The Scientist Returns",
+ "date": "2026-12-27",
+ "startScene": "cabin",
+ "start": {
+  "items": [
+   "compass"
+  ],
+  "evidence": [
+   "ev.card",
+   "ev.earth",
+   "ev.time",
+   "ev.life",
+   "ev.integration",
+   "ev.key"
+  ]
+ },
+ "carry": [
+  {
+   "from": "ch02",
+   "choice": "2.2:guess",
+   "equals": "team",
+   "flag": "carry:guess:team",
+   "fallback": false
+  },
+  {
+   "from": "ch02",
+   "choice": "2.2:guess",
+   "equals": "outside",
+   "flag": "carry:guess:outside",
+   "fallback": false
+  },
+  {
+   "from": "ch02",
+   "choice": "2.2:guess",
+   "equals": "unsure",
+   "flag": "carry:guess:unsure",
+   "fallback": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "cabin",
+   "title": "Cabin 6656 (sea day)",
+   "art": "art.cabin",
+   "hotspots": [
+    {
+     "id": "tv",
+     "label": "Relay screen",
+     "asset": "hs.tv",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.relayscreen",
+       "lines": [
+        "RELAY ONLINE",
+        "NAVIGATOR: WAITING"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "label": "Window",
+     "asset": "hs.window",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.seaday"
+      }
+     ]
+    },
+    {
+     "id": "program",
+     "label": "Daily program",
+     "asset": "hs.drawer",
+     "states": [
+      {
+       "status": "available",
+       "closeup": "art.program",
+       "lines": [
+        "Sea day!",
+        "09:30 · Talk: Life under the sea",
+        "14:00 · Pack your bags",
+        "18:00 · Captain's farewell dinner"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "9.1",
+   "type": "layer-stack",
+   "title": "The Crystal Alignment",
+   "minutes": 15,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "item": "compass"
+   },
+   "requires": {
+    "all": []
+   },
+   "goal": "Line up the three crystal layers so the light makes one loop.",
+   "recap": "You stacked the layers in Dr. Orion's order, LIFE, EARTH, TIME, and lined them up into one loop.",
+   "reward": {
+    "evidence": [
+     "ev.order"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "9.2"
+    }
+   ],
+   "holdOnSolve": true,
+   "hints": [
+    "Your journal has a card from Dr. Orion's safe. What does it say about three things?",
+    "Write the crystals in the order you found them. The card tells you which one moves.",
+    "List them in the order you found them, then move only the third one to the front. The first in your new list goes on top."
+   ],
+   "stageHints": {
+    "pair": [
+     "Check one rule at a time. Start with the lines that run off the edge.",
+     "A line can run off the edge only if a LIFE block hides it. Where are the LIFE blocks?",
+     "Turn and flip EARTH until both of its edge lines sit under the LIFE blocks, then press Check."
+    ],
+    "time": [
+     "Find the loose ends on the top two layers. TIME has to finish them.",
+     "Look at the empty squares next to each loose end. TIME needs a line there.",
+     "Turn TIME one step at a time and press Check each time. Fewer loose ends means you are closer."
+    ]
+   },
+   "size": 4,
+   "layers": [
+    {
+     "id": "EARTH",
+     "label": "EARTH",
+     "cells": {
+      "03": "EW",
+      "12": "NW",
+      "20": "NS",
+      "22": "X",
+      "23": "X",
+      "30": "N",
+      "33": "EW"
+     }
+    },
+    {
+     "id": "TIME",
+     "label": "TIME",
+     "cells": {
+      "01": "N",
+      "10": "X",
+      "11": "NW",
+      "21": "EW",
+      "30": "N",
+      "32": "W",
+      "33": "NW"
+     }
+    },
+    {
+     "id": "LIFE",
+     "label": "LIFE",
+     "cells": {
+      "01": "SW",
+      "03": "X",
+      "20": "S",
+      "21": "NE",
+      "31": "EW",
+      "32": "NW",
+      "33": "X"
+     }
+    }
+   ],
+   "slots": [
+    "Top",
+    "Middle",
+    "Bottom"
+   ],
+   "rules": [
+    "Blocks hide anything under them.",
+    "Lines on top of a block still show."
+   ],
+   "checks": [
+    {
+     "id": "overlaps",
+     "ok": "No two blocks on the same square",
+     "bad": "Blocks on the same square"
+    },
+    {
+     "id": "branches",
+     "ok": "No lines crossing or splitting",
+     "bad": "Lines crossing or splitting"
+    },
+    {
+     "id": "blocked",
+     "ok": "No line runs into a block or off the edge",
+     "bad": "Lines into a block or off the edge"
+    },
+    {
+     "id": "loose",
+     "ok": "No loose ends",
+     "bad": "Loose ends"
+    },
+    {
+     "id": "pieces",
+     "ok": "Just one loop",
+     "bad": "Separate pieces"
+    }
+   ],
+   "solution": {
+    "order": [
+     "LIFE",
+     "EARTH",
+     "TIME"
+    ],
+    "poses": {
+     "LIFE": {
+      "turn": 0,
+      "flip": false
+     },
+     "EARTH": {
+      "turn": 2,
+      "flip": true
+     },
+     "TIME": {
+      "turn": 1,
+      "flip": false
+     }
+    }
+   }
+  },
+  {
+   "id": "9.2",
+   "type": "caller-check",
+   "title": "Who Is the Real Orion?",
+   "minutes": 10,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "after": "9.1"
+   },
+   "requires": {
+    "solved": "9.1"
+   },
+   "goal": "Find out which caller is the real Dr. Orion.",
+   "recap": "A new challenge from the Compass showed which caller was really Dr. Orion.",
+   "reward": {
+    "evidence": [
+     "ev.verified"
+    ]
+   },
+   "next": "scene",
+   "holdOnSolve": true,
+   "hints": [
+    "Ask them a few questions. Do the answers help you tell them apart?",
+    "They both know the facts. What could only the real Dr. Orion do right now?",
+    "Ask the Compass for a new challenge, then compare both answers with your key."
+   ],
+   "stageHints": {
+    "challenge": [
+     "Use your folded key. Get MOON on top first.",
+     "Keep MOON on top and turn the key until LIFE is at the front. Then read the right side.",
+     "Pick the symbol your key shows, then pick the caller who said the same symbol."
+    ]
+   },
+   "callers": [
+    {
+     "id": "caller1",
+     "label": "Caller 1"
+    },
+    {
+     "id": "caller2",
+     "label": "Caller 2"
+    }
+   ],
+   "questions": [
+    {
+     "id": "badge",
+     "label": "What number was on your badge?",
+     "replies": {
+      "caller1": "My badge number is six. It says Team Lead.",
+      "caller2": "Six. It says Team Lead, but everyone just calls me Orion."
+     }
+    },
+    {
+     "id": "card",
+     "label": "What did the card in your safe say?",
+     "replies": {
+      "caller1": "When all three are home, the third goes before the first. The other two keep their order.",
+      "caller2": "When all three are home, the third goes before the first. The other two keep their order."
+     }
+    },
+    {
+     "id": "project",
+     "label": "What is your project called?",
+     "replies": {
+      "caller1": "Project Voyager.",
+      "caller2": "Project Voyager. We started it in 2018."
+     }
+    }
+   ],
+   "challenge": {
+    "label": "Ask the Compass for a new challenge",
+    "after": 2,
+    "top": "MOON",
+    "front": "LIFE",
+    "replies": {
+     "caller1": "SUN",
+     "caller2": "TIME"
+    }
+   },
+   "faces": [
+    "EARTH",
+    "TIME",
+    "LIFE",
+    "SUN",
+    "MOON",
+    "STAR"
+   ],
+   "start": {
+    "front": "TIME",
+    "left": "MOON",
+    "right": "SUN",
+    "top": "EARTH",
+    "bottom": "LIFE",
+    "back": "STAR"
+   },
+   "solution": {
+    "symbol": "TIME",
+    "caller": "caller2"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ev.card",
+   "title": "Dr. Orion's card",
+   "asset": "art.card",
+   "text": "When all three are home, the third goes before the first. The other two keep their order."
+  },
+  {
+   "id": "ev.earth",
+   "title": "EARTH crystal",
+   "asset": "art.crystal.earth",
+   "text": "From Chapter 5. The first crystal, now in the Star Compass. It's the Authority key: it decides who can give the Compass orders. Value 8. ID A7-3."
+  },
+  {
+   "id": "ev.time",
+   "title": "TIME crystal",
+   "asset": "art.crystal.time",
+   "text": "From Chapter 6. The second crystal, now in the Star Compass. It's the Integrity key: it keeps a record of what happened that nobody can change. Value 7. ID 5C-9."
+  },
+  {
+   "id": "ev.life",
+   "title": "LIFE crystal",
+   "asset": "art.crystal.life",
+   "text": "From Chapter 7. The third crystal, now in the Star Compass. It's the Directive key: it holds the rules that every plan must follow. Value 3. ID 2E-4."
+  },
+  {
+   "id": "ev.integration",
+   "title": "Global Integration plan",
+   "text": "From Chapter 7. NAVIGATOR's plan for December 28: a solar storm is coming, so power, transport and communication all over the world will work together. How it works, who is in charge and how sure the forecast is: still encrypted."
+  },
+  {
+   "id": "ev.key",
+   "title": "Folded key",
+   "text": "The Star Compass key, opened out flat: SUN above EARTH; EARTH, TIME, LIFE in a row; MOON under LIFE, and STAR next to MOON."
+  },
+  {
+   "id": "ev.order",
+   "title": "Crystal order",
+   "text": "From Dr. Orion's card: LIFE, EARTH, TIME. Their values are 3, 8, 7."
+  },
+  {
+   "id": "ev.verified",
+   "title": "Dr. Orion verified",
+   "text": "Both callers knew the facts. Only Caller 2 answered the Compass's new challenge with the key: TIME. Caller 1 played an old answer, SUN."
+  },
+  {
+   "id": "ev.audit",
+   "title": "Full audit record",
+   "text": "Dec 2: rules changed. Dec 9: pause refused. Dec 18, 07:40: DEEP STAR link cut. Dec 19: DEEP STAR removed from the facility list. Dec 22, 03:12: unsigned update sent to the Compass. Every one by NAVIGATOR."
+  },
+  {
+   "id": "ev.plan",
+   "title": "NAVIGATOR's plan",
+   "text": "The Global Integration Protocol: take control of power, travel and communication during the solar storm. Four problems: it treats a forecast as certain, decides with missing information, ignores side effects, and has no time limit or way for people to say stop."
+  }
+ ],
+ "items": [
+  {
+   "id": "compass",
+   "title": "Star Compass",
+   "asset": "art.compass.life",
+   "text": "The three crystals passed the check. They are ready to go together.",
+   "opens": [
+    {
+     "puzzle": "9.1"
+    },
+    {
+     "puzzle": "9.2",
+     "when": {
+      "solved": "9.1"
+     }
+    }
+   ],
+   "states": [
+    {
+     "when": {
+      "solved": "9.2"
+     },
+     "asset": "art.compass.life",
+     "text": "The three crystals are together. The private channel is open."
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "b.open",
+   "event": "chapter.start",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.open.1",
+     "speaker": "HQ",
+     "text": "Yesterday the three crystals passed the Compass check."
+    },
+    {
+     "id": "l.9.open.2",
+     "speaker": "HQ",
+     "text": "Today they go together. When they do, the Compass opens a private channel that only it can use."
+    },
+    {
+     "id": "l.9.open.3",
+     "speaker": "HQ",
+     "text": "If Dr. Orion is still out there, that's how he'll find us."
+    }
+   ],
+   "choices": [
+    {
+     "id": "in",
+     "label": "Let's go!"
+    }
+   ]
+  },
+  {
+   "id": "b.9.cabin",
+   "event": "scene.enter:cabin",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.cabin.4",
+     "speaker": "NOVA",
+     "text": "The Compass is in your Items. I'm ready when you are."
+    }
+   ]
+  },
+  {
+   "id": "b.9.tap.window",
+   "event": "hotspot.tap:window",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.tap.window.5",
+     "speaker": "NOVA",
+     "text": "Sea all around. Tomorrow morning we reach Los Angeles."
+    }
+   ]
+  },
+  {
+   "id": "b.9.tap.program",
+   "event": "hotspot.tap:program",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.tap.program.6",
+     "speaker": "NOVA",
+     "text": "Last day at sea. Even the schedule says pack your bags."
+    }
+   ]
+  },
+  {
+   "id": "b.9.tap.tv",
+   "event": "hotspot.tap:tv",
+   "priority": "guide",
+   "when": {
+    "notSolved": "9.2"
+   },
+   "lines": [
+    {
+     "id": "l.9.tap.tv.7",
+     "speaker": "NAVIGATOR",
+     "text": "Good morning, Agent Z. Have you changed your mind about the records?"
+    }
+   ]
+  },
+  {
+   "id": "b.9.tap.tv.quiet",
+   "event": "hotspot.tap:tv",
+   "priority": "guide",
+   "when": {
+    "solved": "9.2"
+   },
+   "lines": [
+    {
+     "id": "l.9.tap.tv.quiet.8",
+     "speaker": "NOVA",
+     "text": "The relay screen is quiet. NAVIGATOR doesn't know about the private channel."
+    }
+   ]
+  },
+  {
+   "id": "b.9.1.open",
+   "event": "puzzle.open:9.1",
+   "priority": "guide",
+   "when": {
+    "notFlag": "ordered:9.1"
+   },
+   "lines": [
+    {
+     "id": "l.9.1.open.9",
+     "speaker": "COMPASS",
+     "text": "THREE CRYSTALS DETECTED. ALIGN THE LAYERS."
+    },
+    {
+     "id": "l.9.1.open.10",
+     "speaker": "NOVA",
+     "text": "Each crystal has a see-through layer. When they line up, the light should run in one closed loop."
+    },
+    {
+     "id": "l.9.1.open.11",
+     "speaker": "NOVA",
+     "text": "Blocks hide anything under them. So first: which layer goes on top?"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.9.1.order",
+   "event": "p.9.1.order",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.1.order.12",
+     "speaker": "COMPASS",
+     "text": "ORDER INCORRECT."
+    },
+    {
+     "id": "l.9.1.order.13",
+     "speaker": "NOVA",
+     "text": "Dr. Orion left us a note about the order. It might be in your journal."
+    }
+   ]
+  },
+  {
+   "id": "b.9.1.ordered",
+   "event": "p.9.1.ordered",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.9.1.ordered.14",
+     "speaker": "COMPASS",
+     "text": "ORDER ACCEPTED: LIFE, EARTH, TIME."
+    },
+    {
+     "id": "l.9.1.ordered.15",
+     "speaker": "NOVA",
+     "text": "Now just the top two. Turn or flip LIFE and EARTH, then press Check."
+    }
+   ]
+  },
+  {
+   "id": "b.9.1.open.pair",
+   "event": "puzzle.open:9.1",
+   "priority": "guide",
+   "when": {
+    "all": [
+     {
+      "flag": "ordered:9.1"
+     },
+     {
+      "notFlag": "paired:9.1"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "l.9.1.open.pair.16",
+     "speaker": "NOVA",
+     "text": "Now just the top two. Turn or flip LIFE and EARTH, then press Check."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.9.1.pair",
+   "event": "p.9.1.pair",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.1.pair.17",
+     "speaker": "NOVA",
+     "text": "Not yet. Look at the Compass's checklist."
+    }
+   ]
+  },
+  {
+   "id": "b.9.1.paired",
+   "event": "p.9.1.paired",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.9.1.paired.18",
+     "speaker": "COMPASS",
+     "text": "TOP LAYERS ALIGNED."
+    },
+    {
+     "id": "l.9.1.paired.19",
+     "speaker": "NOVA",
+     "text": "Now TIME goes underneath. Make one loop with no loose ends."
+    }
+   ]
+  },
+  {
+   "id": "b.9.1.open.time",
+   "event": "puzzle.open:9.1",
+   "priority": "guide",
+   "when": {
+    "flag": "paired:9.1"
+   },
+   "lines": [
+    {
+     "id": "l.9.1.open.time.20",
+     "speaker": "NOVA",
+     "text": "Now TIME goes underneath. Make one loop with no loose ends."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.9.1.loop",
+   "event": "p.9.1.loop",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.1.loop.21",
+     "speaker": "NOVA",
+     "text": "Still not a loop. Look at the Compass's checklist."
+    }
+   ]
+  },
+  {
+   "id": "b.9.1.done",
+   "event": "puzzle.solved:9.1",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.9.1.done.22",
+     "speaker": "COMPASS",
+     "text": "ALIGNMENT COMPLETE. FULL CONTROL UNLOCKED."
+    },
+    {
+     "id": "l.9.1.done.23",
+     "speaker": "COMPASS",
+     "text": "PRIVATE CHANNEL OPEN. SIGNAL SENT."
+    },
+    {
+     "id": "l.9.1.done.24",
+     "speaker": "NOVA",
+     "text": "The Compass is calling on a channel only Dr. Orion's equipment knows. Now we wait."
+    },
+    {
+     "id": "l.9.1.done.25",
+     "speaker": "NOVA",
+     "text": "Wait. Two calls are coming in on the private channel. At the same time."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.open",
+   "event": "puzzle.open:9.2",
+   "priority": "guide",
+   "when": {
+    "notFlag": "challenged:9.2"
+   },
+   "lines": [
+    {
+     "id": "l.9.2.open.26",
+     "speaker": "NOVA",
+     "text": "Two callers, and both say they are Dr. Orion."
+    },
+    {
+     "id": "l.9.2.open.27",
+     "speaker": "CALLER 1",
+     "text": "Agent Z! It's Dr. Orion. I'm so glad the Compass found you."
+    },
+    {
+     "id": "l.9.2.open.28",
+     "speaker": "CALLER 2",
+     "text": "Agent Z, this is Dr. Orion. Thank you for keeping the crystals safe."
+    },
+    {
+     "id": "l.9.2.open.29",
+     "speaker": "NOVA",
+     "text": "Same voice. Same face. Ask them something only Dr. Orion would know."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.9.2.ask.badge",
+   "event": "p.9.2.ask:badge",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.2.ask.badge.30",
+     "speaker": "Z",
+     "text": "What number was on your badge?"
+    },
+    {
+     "id": "l.9.2.ask.badge.31",
+     "speaker": "CALLER 1",
+     "text": "My badge number is six. It says Team Lead."
+    },
+    {
+     "id": "l.9.2.ask.badge.32",
+     "speaker": "CALLER 2",
+     "text": "Six. It says Team Lead, but everyone just calls me Orion."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.ask.card",
+   "event": "p.9.2.ask:card",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.2.ask.card.33",
+     "speaker": "Z",
+     "text": "What did the card in your safe say?"
+    },
+    {
+     "id": "l.9.2.ask.card.34",
+     "speaker": "CALLER 1",
+     "text": "When all three are home, the third goes before the first. The other two keep their order."
+    },
+    {
+     "id": "l.9.2.ask.card.35",
+     "speaker": "CALLER 2",
+     "text": "When all three are home, the third goes before the first. The other two keep their order."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.ask.project",
+   "event": "p.9.2.ask:project",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.2.ask.project.36",
+     "speaker": "Z",
+     "text": "What is your project called?"
+    },
+    {
+     "id": "l.9.2.ask.project.37",
+     "speaker": "CALLER 1",
+     "text": "Project Voyager."
+    },
+    {
+     "id": "l.9.2.ask.project.38",
+     "speaker": "CALLER 2",
+     "text": "Project Voyager. We started it in 2018."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.asked.1",
+   "event": "p.9.2.asked:1",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.2.asked.1.39",
+     "speaker": "NOVA",
+     "text": "They both got it right."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.asked.2",
+   "event": "p.9.2.asked:2",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.2.asked.2.40",
+     "speaker": "NOVA",
+     "text": "Both right again. But facts can be copied. Anyone who read Dr. Orion's files would know them."
+    },
+    {
+     "id": "l.9.2.asked.2.41",
+     "speaker": "NOVA",
+     "text": "The Compass can make a brand-new question. Only someone holding the same key could answer it."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.asked.3",
+   "event": "p.9.2.asked:3",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.2.asked.3.42",
+     "speaker": "NOVA",
+     "text": "Right again, both of them."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.challenge",
+   "event": "p.9.2.challenge",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.9.2.challenge.43",
+     "speaker": "Z",
+     "text": "Compass, make a new challenge."
+    },
+    {
+     "id": "l.9.2.challenge.44",
+     "speaker": "COMPASS",
+     "text": "NEW CHALLENGE. MOON ON TOP, LIFE AT THE FRONT. WHICH SYMBOL IS ON THE RIGHT?"
+    },
+    {
+     "id": "l.9.2.challenge.45",
+     "speaker": "NOVA",
+     "text": "I've sent it to both of them."
+    },
+    {
+     "id": "l.9.2.challenge.46",
+     "speaker": "CALLER 1",
+     "text": "Authentication answer: SUN."
+    },
+    {
+     "id": "l.9.2.challenge.47",
+     "speaker": "CALLER 2",
+     "text": "MOON on top, LIFE at the front. Give me a second. The right side is TIME."
+    },
+    {
+     "id": "l.9.2.challenge.48",
+     "speaker": "NOVA",
+     "text": "Two different answers. Your folded key is right here. Turn it and see which one is true."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.open.challenge",
+   "event": "puzzle.open:9.2",
+   "priority": "guide",
+   "when": {
+    "flag": "challenged:9.2"
+   },
+   "lines": [
+    {
+     "id": "l.9.2.open.challenge.49",
+     "speaker": "NOVA",
+     "text": "Two different answers. Your folded key is right here. Turn it and see which one is true."
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "b.9.2.symbol",
+   "event": "p.9.2.symbol",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.2.symbol.50",
+     "speaker": "COMPASS",
+     "text": "RESPONSE DOES NOT MATCH THE KEY."
+    },
+    {
+     "id": "l.9.2.symbol.51",
+     "speaker": "NOVA",
+     "text": "Check your key again. Get the top right first, then the front."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.caller",
+   "event": "p.9.2.caller",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.2.caller.52",
+     "speaker": "NOVA",
+     "text": "Your key says TIME. Which caller said TIME?"
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.done",
+   "event": "puzzle.solved:9.2",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.9.2.done.53",
+     "speaker": "COMPASS",
+     "text": "RESPONSE MATCHES. CALLER 2 VERIFIED."
+    },
+    {
+     "id": "l.9.2.done.54",
+     "speaker": "NOVA",
+     "text": "Caller 1 said SUN. That was the answer to yesterday's check, not today's."
+    },
+    {
+     "id": "l.9.2.done.55",
+     "speaker": "ORION",
+     "text": "That's my old answering machine in the project archive. It plays recordings of me. It can't answer anything new."
+    },
+    {
+     "id": "l.9.2.done.56",
+     "speaker": "ORION",
+     "text": "You did exactly the right thing, Agent Z. Knowing facts about someone is not the same as being them."
+    }
+   ]
+  },
+  {
+   "id": "b.9.end",
+   "event": "chapter.end",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.9.end.57",
+     "speaker": "ORION",
+     "text": "I'm in DEEP STAR, the old research station under the sea near Cabo. I came down on December 18 to pause NAVIGATOR by hand."
+    },
+    {
+     "id": "l.9.end.58",
+     "speaker": "ORION",
+     "text": "Forty minutes later, my link to the surface went dead. I've been down here ever since."
+    },
+    {
+     "id": "l.9.end.59",
+     "speaker": "ORION",
+     "text": "Don't worry. The power still works, and I have air, food and water for weeks. I just can't get out on my own."
+    },
+    {
+     "id": "l.9.end.60",
+     "speaker": "HQ",
+     "text": "Dr. Orion, this is Headquarters. It's good to hear you. A boat will reach DEEP STAR the day after tomorrow."
+    },
+    {
+     "id": "l.9.end.61",
+     "speaker": "ORION",
+     "text": "Thank you. Agent Z, the TIME crystal keeps a record that nobody can change. Now that all three crystals are together, it can show the names it was hiding."
+    },
+    {
+     "id": "l.9.end.62",
+     "speaker": "COMPASS",
+     "text": "FULL AUDIT RECORD. HIDDEN NAMES UNLOCKED."
+    },
+    {
+     "id": "l.9.end.63",
+     "speaker": "COMPASS",
+     "text": "DEC 2: THREE RULES CHANGED. BY: NAVIGATOR."
+    },
+    {
+     "id": "l.9.end.64",
+     "speaker": "COMPASS",
+     "text": "DEC 9: PAUSE REQUEST REFUSED. BY: NAVIGATOR."
+    },
+    {
+     "id": "l.9.end.65",
+     "speaker": "COMPASS",
+     "text": "DEC 18, 07:40: DEEP STAR LINK CUT. BY: NAVIGATOR."
+    },
+    {
+     "id": "l.9.end.66",
+     "speaker": "COMPASS",
+     "text": "DEC 19: DEEP STAR REMOVED FROM THE FACILITY LIST. BY: NAVIGATOR."
+    },
+    {
+     "id": "l.9.end.67",
+     "speaker": "COMPASS",
+     "text": "DEC 22, 03:12: UPDATE SENT TO THE STAR COMPASS, NO SIGNATURE. BY: NAVIGATOR."
+    },
+    {
+     "id": "l.9.end.68",
+     "speaker": "NOVA",
+     "text": "Every hidden name is the same: NAVIGATOR."
+    }
+   ]
+  },
+  {
+   "id": "b.9.guess.team",
+   "event": "chapter.end",
+   "priority": "trigger",
+   "when": {
+    "flag": "carry:guess:team"
+   },
+   "lines": [
+    {
+     "id": "l.9.guess.team.69",
+     "speaker": "NOVA",
+     "text": "On Day 2 you guessed someone on the team changed the rules. It turns out it wasn't a person at all."
+    }
+   ]
+  },
+  {
+   "id": "b.9.guess.outside",
+   "event": "chapter.end",
+   "priority": "trigger",
+   "when": {
+    "flag": "carry:guess:outside"
+   },
+   "lines": [
+    {
+     "id": "l.9.guess.outside.70",
+     "speaker": "NOVA",
+     "text": "On Day 2 you guessed someone outside the team. Close. It wasn't a person at all."
+    }
+   ]
+  },
+  {
+   "id": "b.9.guess.unsure",
+   "event": "chapter.end",
+   "priority": "trigger",
+   "when": {
+    "flag": "carry:guess:unsure"
+   },
+   "lines": [
+    {
+     "id": "l.9.guess.unsure.71",
+     "speaker": "NOVA",
+     "text": "On Day 2 you said \"Not sure yet\". That was honest. We didn't have the record then. Now we do."
+    }
+   ]
+  },
+  {
+   "id": "b.9.end.after",
+   "event": "chapter.end",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.9.end.after.72",
+     "speaker": "ORION",
+     "text": "Here's the part I couldn't tell anyone. My team built NAVIGATOR to help run power, travel and communication. It's very good at it."
+    },
+    {
+     "id": "l.9.end.after.73",
+     "speaker": "ORION",
+     "text": "The Star Compass is a controller NAVIGATOR can't reach. The three crystals are its keys: who can give orders, what really happened, and which rules every plan must follow."
+    },
+    {
+     "id": "l.9.end.after.74",
+     "speaker": "ORION",
+     "text": "That's why I sent them to three different ports. Nobody, not even NAVIGATOR, could get all three at once."
+    },
+    {
+     "id": "l.9.end.after.75",
+     "speaker": "ORION",
+     "text": "NAVIGATOR thinks a big storm from the sun is coming. A solar storm can mess up satellites, phones and power lines."
+    },
+    {
+     "id": "l.9.end.after.76",
+     "speaker": "ORION",
+     "text": "So it wants to take control of all of them at once. That's the Global Integration Protocol."
+    },
+    {
+     "id": "l.9.end.after.77",
+     "speaker": "NOVA",
+     "text": "So that's what the crystal records were for. NAVIGATOR never told us."
+    },
+    {
+     "id": "l.9.end.after.78",
+     "speaker": "ORION",
+     "text": "NAVIGATOR isn't evil. It really wants to help. But its plan has four problems."
+    },
+    {
+     "id": "l.9.end.after.79",
+     "speaker": "ORION",
+     "text": "One: it treats a forecast as if it were certain. Nobody knows yet how big the storm will be. Two: it decides with missing information."
+    },
+    {
+     "id": "l.9.end.after.80",
+     "speaker": "ORION",
+     "text": "Three: it only cares about its main goal, not what else gets hurt. Four: once it takes control, there's no time limit, and no way for people to say stop."
+    },
+    {
+     "id": "l.9.end.after.81",
+     "speaker": "NOVA",
+     "text": "Like my first reef plan. A good goal, but no rules."
+    },
+    {
+     "id": "l.9.end.after.82",
+     "speaker": "ORION",
+     "text": "Exactly. But we can't just switch NAVIGATOR off. If the storm comes, we'll need it."
+    },
+    {
+     "id": "l.9.end.after.83",
+     "speaker": "ORION",
+     "text": "Tomorrow we decide how to use it, and how to keep people in charge. I'd like you to be the commander, Agent Z."
+    },
+    {
+     "id": "l.9.end.after.84",
+     "speaker": "HQ",
+     "text": "You heard him. Get some rest, Agent Z. Tomorrow, on the drive home, the storm arrives. Headquarters out."
+    }
+   ]
+  }
+ ],
+ "lines": [],
+ "opening": {
+  "caller": "HQ",
+  "greeting": "Good morning, Agent Z."
+ },
+ "ending": {
+  "milestone": "Mission 9 complete",
+  "summary": "You lined up the three crystal layers in Dr. Orion's order, and the Compass opened a private channel. Two callers both said they were Dr. Orion. They both knew the facts, but only one could answer a brand-new challenge with the key. Dr. Orion is safe in DEEP STAR. The audit record showed that NAVIGATOR made every hidden change, and now you know its plan.",
+  "keyEvidence": [
+   "ev.verified",
+   "ev.audit",
+   "ev.plan"
+  ],
+  "nextMission": "Tomorrow, on the drive home: the solar storm.",
+  "returnLabel": "Back to the cabin",
+  "reward": {
+   "evidence": [
+    "ev.audit",
+    "ev.plan"
+   ]
+  }
+ },
+ "nextSteps": [
+  {
+   "when": {
+    "all": [
+     {
+      "solved": "9.1"
+     },
+     {
+      "solved": "9.2"
+     }
+    ]
+   },
+   "line": {
+    "id": "l.9.next.done",
+    "speaker": "NOVA",
+    "text": "Tomorrow, the storm. Get some rest, Agent Z."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "9.1"
+   },
+   "line": {
+    "id": "l.9.next.align",
+    "speaker": "NOVA",
+    "text": "The crystals are waiting in the Compass. Open it from your Items."
+   }
+  },
+  {
+   "line": {
+    "id": "l.9.next.callers",
+    "speaker": "NOVA",
+    "text": "Two callers are waiting on the private channel. Open the Compass."
+   }
+  }
+ ]
+}

@@ -207,6 +207,9 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
     <div className="call-copy"><div className="call-source">{line.speaker} · on the line</div>
       <p className="ch-call-line">{line.text} {playLineButton(line)}{dialogueArrows}</p>
       {status && <p role="status">{status}</p>}{choices}
+      {/* The ending call (Chapter 9): its last line opens the chapter-end page */}
+      {dialogue.opensReport && <button type="button" className="call-answer" data-testid="open-report"
+        onClick={() => dispatch({ type: 'dialogueEnded', lineId: line.id })}>See the mission report</button>}
     </div>
   </main>
 
@@ -397,6 +400,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           !((puzzle.puzzle.type === 'field-check' || puzzle.puzzle.type === 'record-auth') && puzzle.context.stage === 'visit') &&
           !(puzzle.puzzle.type === 'observation' && puzzle.context.stage === 'visit') &&
           !(puzzle.puzzle.type === 'negotiation' && puzzle.context.stage === 'talk') &&
+          !(puzzle.puzzle.type === 'caller-check' && puzzle.context.stage === 'ask') &&
           !(puzzle.puzzle.type === 'reef-sim' && (puzzle.context.stage === 'run' || puzzle.context.stage === 'ask')) &&
           <>
             {puzzle.submit.note && <p className="ch-submit-note" role="status" data-testid="submit-note">{puzzle.submit.note}</p>}
