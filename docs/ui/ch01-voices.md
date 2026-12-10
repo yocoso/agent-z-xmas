@@ -9,6 +9,7 @@ Chapters 1–8 use bundled AAC narration. Fresh dialogue plays automatically whe
 | COMPASS | Reed (English (UK)) |
 | RADIO | Karen |
 | NAVIGATOR | Fred |
+| Agent Z (`Z`) | Junior |
 
 Run `node scripts/narration-chapter.mjs ch01` on macOS after editing dialogue. It reads the authored opening call, dialogue beats, next-step lines and hint text, then writes the clips to the selected chapter’s `src/assets/<chapter>/voice/` folder. Pass the corresponding ID, from `ch02` through `ch08`, for the other chapters. Chapters 3, 4 and 6 record variants for dynamic dialogue, including cabin lock feedback, signal times, memory block numbers, clue numbers, and note or log-page positions. Chapter 6 also bundles the six log-page readings. The spoken words match the displayed values offline. It uses installed system voices and needs no network. Each speaker can use a different installed voice. Use `say -v '?'` to list options, then pass the speaker’s choice, for example `node scripts/narration-chapter.mjs ch01 --NOVA 'Shelley (English (US))'`. Voice selection happens when building the recordings.
 

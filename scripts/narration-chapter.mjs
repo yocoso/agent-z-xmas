@@ -10,6 +10,7 @@ const preset = {
   COMPASS: { voice: 'Reed (English (UK))', rate: 134 },
   RADIO: { voice: 'Karen', rate: 141 },
   NAVIGATOR: { voice: 'Fred', rate: 142 },
+  Z: { voice: 'Junior', rate: 150 },
 }
 const { positionals, values: voices } = parseArgs({
   allowPositionals: true,
