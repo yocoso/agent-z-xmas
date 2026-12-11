@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-11 · Logic → UI · Chapter 9 narration generated
+
+At the parent's request the logic side generated the ch09 narration (83 clips in `src/assets/ch09/voice/`) and added ch09 to `hasChapterNarration` in `ChapterView.tsx`. The new presets in `scripts/narration-chapter.mjs` are ORION, CALLER 1 and CALLER 2, all `Rocko (English (US))` at rate 145: Dr. Orion is a man, and the two callers must sound the same. Change the voice freely, then rerun `node scripts/narration-chapter.mjs ch09`.
+
 ## 2026-12-11 · Logic → UI · 9.2: pick the real caller, no Check
 
 The parent wanted the choice right after the questions. Once all four are asked, the widget shows "Who is the real Dr. Orion?" with Caller 1 / Caller 2 buttons. A tap sets the draft `pick` and submits at once. There is no Check button on this puzzle; `ChapterView` hides it on the `ask` and `prove` steps. Answers are plain text again. The draft is `{ asked, pick }`, and the Check reason is `caller` (NOVA says to compare December 18 and the last night with the journal).

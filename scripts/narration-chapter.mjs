@@ -11,6 +11,10 @@ const preset = {
   RADIO: { voice: 'Karen', rate: 141 },
   NAVIGATOR: { voice: 'Fred', rate: 142 },
   Z: { voice: 'Junior', rate: 150 },
+  // Dr. Orion, a man; both 9.2 callers sound exactly like him
+  ORION: { voice: 'Rocko (English (US))', rate: 145 },
+  'CALLER 1': { voice: 'Rocko (English (US))', rate: 145 },
+  'CALLER 2': { voice: 'Rocko (English (US))', rate: 145 },
 }
 const { positionals, values: voices } = parseArgs({
   allowPositionals: true,
