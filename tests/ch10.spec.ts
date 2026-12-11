@@ -1,0 +1,144 @@
+/**
+ * Chapter 10 end to end in a phone-sized browser: the call, all eight puzzles from the Crisis board (one wrong answer
+ * on several), the storm night with a problem fixed later, the debrief, the ending call and the chapter-end page.
+ */
+import { expect, test, type Page } from '@playwright/test'
+
+const id = (page: Page, testId: string) => page.getByTestId(testId)
+const shots = process.env.SHOTS
+
+async function skipDialogue(page: Page) {
+  for (let i = 0; i < 40; i++) {
+    if (await page.locator('[data-testid^="choice-"]').count()) return
+    const forward = id(page, 'dialogue-forward')
+    if (!(await forward.count()) || !(await forward.isEnabled())) return
+    await forward.click()
+  }
+}
+async function toLastLine(page: Page) {
+  while (await id(page, 'submit').isDisabled()) await id(page, 'dialogue-forward').click()
+}
+async function shot(page: Page, name: string) {
+  if (shots) await page.screenshot({ path: `${shots}/ch10-${name}.png`, fullPage: true })
+}
+/** Check, then Continue and close the evidence card. */
+async function solve(page: Page, line: string) {
+  await id(page, 'submit').click()
+  await expect(page.getByText(line).first()).toBeVisible()
+  await toLastLine(page)
+  await id(page, 'submit').click()
+  await id(page, 'rewards-ok').click()
+  await skipDialogue(page)
+}
+async function check(page: Page, line: string) {
+  await id(page, 'submit').click()
+  await expect(page.getByText(line).first()).toBeVisible()
+  await skipDialogue(page)
+}
+
+test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.goto('/?debug')
+  await id(page, 'debug-menu').click()
+  await id(page, 'debug-start-10').click()
+  await expect(page.getByRole('heading', { name: 'Agent Z, the storm is coming.' })).toBeVisible()
+  await id(page, 'answer-call').click()
+  await skipDialogue(page)
+  await id(page, 'choice-in').click()
+  await skipDialogue(page)
+  await page.getByRole('button', { name: /Crisis board/ }).first().click()
+
+  // 10.1
+  await expect(page.getByText(/^Lots of people are talking about the storm/)).toBeVisible()
+  await skipDialogue(page)
+  const sort = { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'assumption', strength: 'unknown' }
+  for (const [card, bucket] of Object.entries(sort)) await id(page, `sort-${card}-${bucket}`).click()
+  await shot(page, 'sort')
+  await check(page, "Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.")
+  for (const a of ['warn', 'battery', 'off']) await id(page, `act-${a}`).click()
+  await check(page, "One of these can't be taken back. Do we need it if the storm turns out weak?")
+  await id(page, 'act-off').click(); await id(page, 'act-generators').click(); await id(page, 'act-sats').click()
+  await shot(page, 'prepare')
+  await solve(page, "Ready for a weak storm and a strong one, and nothing we can't take back. That's how you plan when nobody knows.")
+
+  // 10.2
+  await id(page, 'missed-harbor').click(); await id(page, 'missed-water').click()
+  await check(page, 'Harbor Field opened on December 26, so it was never on the old list. And the hospital needs the water plant, or it has no water.')
+  await id(page, 'on-mall').click(); await id(page, 'on-harbor').click(); await id(page, 'on-water').click()
+  await expect(id(page, 'grid-meter')).toHaveText('Used 10 of 10 · Spare 0')
+  await shot(page, 'grid')
+  await solve(page, 'Every place that has to stay on, stays on. Anything left over is our spare. It could save us tonight.')
+
+  // 10.3: ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL
+  const plates: [string, number, string][] = [['I', 1, '00'], ['T1', 3, '01'], ['J', 3, '02'], ['T2', 3, '13'], ['S', 0, '31'], ['L', 3, '34']]
+  for (const [plate, turns, cell] of plates) {
+    await id(page, `piece-${plate}`).click()
+    for (let i = 0; i < turns; i++) await id(page, 'turn-piece').click()
+    await id(page, `cell-${cell}`).click()
+  }
+  await shot(page, 'tiles')
+  await solve(page, 'SHIELD FITTED. CONTROL BOX PROTECTED.')
+
+  // 10.4: the new job clashes with the branches until they come off
+  await id(page, 'job-harbor-gen').click(); await id(page, 'slot-power-15').click()
+  await check(page, 'One crew has two jobs at the same time. A crew can only do one thing at once.')
+  await id(page, 'job-trees').click(); await id(page, 'job-off').click()
+  await shot(page, 'schedule')
+  await solve(page, 'Every must-do job is done before the storm. The extra jobs that fit will help tonight too.')
+
+  // 10.5
+  for (const s of ['A', 'B']) await id(page, `spot-${s}`).click()
+  await check(page, 'A place on the map has no signal yet.')
+  await id(page, 'spot-C').click()
+  await shot(page, 'coverage')
+  await solve(page, 'Every place has a signal, and the hospital and Harbor Field have two.')
+
+  // 10.6: 1 0 2 / 0 3 1 / 1 1 0
+  const heights = [[1, 0, 2], [0, 3, 1], [1, 1, 0]]
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) for (let h = 0; h < heights[r][c]; h++) await id(page, `up-${r}${c}`).click()
+  await shot(page, 'views')
+  await solve(page, 'All three drawings match. The spare stand is ready if something breaks tonight.')
+
+  // 10.7
+  for (const k of '134387') await id(page, `key-${k}`).click()
+  await check(page, 'AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.')
+  await check(page, 'Some tests went wrong. Read what happened, then change the rule that caused it.')
+  await expect(id(page, 'test-stop')).toContainText('Nobody could stop NAVIGATOR.')
+  for (const [rule, option] of Object.entries({ goal: 'safe', switch: 'ask', log: 'never', more: 'ask', sure: 'say', end: 'over', pause: 'yes' })) await id(page, `rule-${rule}-${option}`).click()
+  await shot(page, 'rules')
+  await solve(page, 'ALL TESTS PASSED. NEW RULES SENT TO NAVIGATOR.')
+
+  // 10.8: switch every city off, fix it later
+  await expect(id(page, 'crisis-board')).toContainText('None (the street lights can be switched off)')
+  await id(page, 'next-round').click()
+  await expect(page.getByText('18:00. THE STORM HAS ARRIVED. NEW FORECAST: STRONG.')).toBeVisible()
+  await skipDialogue(page)
+  await id(page, 'ask-nova').click(); await skipDialogue(page)
+  await id(page, 'opt-off').click(); await skipDialogue(page)
+  await expect(id(page, 'crisis-board')).toContainText('Cities switched off')
+  await shot(page, 'night')
+  for (const pick of ['lights', 'stand', 'radios', 'until', 'undo']) {
+    await id(page, 'next-round').click(); await skipDialogue(page)
+    await id(page, `opt-${pick}`).click(); await skipDialogue(page)
+  }
+  await check(page, "Not everything is fixed yet. Look at the Crisis board for what's still wrong.")
+  await id(page, 'fix-dark').click(); await skipDialogue(page)
+  await check(page, '06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.')
+  await id(page, 'answer').fill('They set the rules and check the facts.')
+  await shot(page, 'debrief')
+  await id(page, 'submit').click()
+  await expect(page.getByText("Thank you. Here's what I think: a good AI commander doesn't have to be smarter than the AI.")).toBeVisible()
+  await toLastLine(page)
+  await id(page, 'submit').click()
+  await expect(page.getByText('Storm night').first()).toBeVisible()
+  await id(page, 'rewards-ok').click()
+
+  // The ending call, then the report
+  await expect(page.getByText('Commander, I followed your rules all night. Next time, I will say how sure I am.')).toBeVisible()
+  const last = page.getByText(/^One more thing\. A reward for our new commander/)
+  for (let i = 0; i < 20 && !(await last.count()); i++) await id(page, 'dialogue-forward').click()
+  await id(page, 'open-report').click()
+  await expect(page.getByRole('heading', { name: /Mission 10 complete/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Back to the car' })).toBeVisible()
+  await shot(page, 'complete')
+})

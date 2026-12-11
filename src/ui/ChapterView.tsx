@@ -92,7 +92,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const liveLine = review.liveOnScreen || dialogue.choices.length ? line : null
   const displayedLine = review.line ?? liveLine ?? review.lastLine ?? review.fallbackLine
   const chapterId = view.chapterId
-  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02' || chapterId === 'ch03' || chapterId === 'ch04' || chapterId === 'ch05' || chapterId === 'ch06' || chapterId === 'ch07' || chapterId === 'ch08' || chapterId === 'ch09'
+  const hasChapterNarration = chapterId === 'ch01' || chapterId === 'ch02' || chapterId === 'ch03' || chapterId === 'ch04' || chapterId === 'ch05' || chapterId === 'ch06' || chapterId === 'ch07' || chapterId === 'ch08' || chapterId === 'ch09' || chapterId === 'ch10'
   const incomingLineId = hasChapterNarration ? `${chapterId}-incoming-call` : 'incoming-call'
   const blocked = !!panel || !!milestone || sound || preview || !!review.line || !liveLine
   const narration = useNarrationState()

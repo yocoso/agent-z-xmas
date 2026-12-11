@@ -9,6 +9,7 @@ import type {
   LayerPose, LayerStackPuzzle, StackCheckId,
 } from '../contracts/chapter'
 import type { Drafts } from '../contracts/view'
+import { isStorm, stormCanSubmit, stormCheck, stormDraft } from './storm'
 
 /** What a rule card makes of three readings (2.3). */
 export function applyRule(rule: RuleId | string, row: [number, number, number]): number {
@@ -96,6 +97,7 @@ export function talkStep(p: NegotiationPuzzle, played: string[]): 'ask' | 'offer
 }
 
 export function emptyDraft(p: Puzzle): unknown {
+  if (isStorm(p)) return stormDraft(p)
   switch (p.type) {
     case 'layer-stack': return {
       order: p.slots.map(() => null), pick: null, poses: Object.fromEntries(p.layers.map(l => [l.id, { turn: 0, flip: false }])), checked: null,
@@ -174,6 +176,7 @@ const letter = (cell: string) => cell.split('/')
 
 /** Can the submit button be pressed? */
 export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
+  if (isStorm(p)) return stormCanSubmit(p, draft, stage)
   switch (p.type) {
     case 'field-check': {
       const d = draft as Drafts['field-check']
@@ -259,6 +262,7 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
 export type Check = { ok: true } | { ok: false; reason?: string; vars?: Record<string, string> }
 
 export function check(p: Puzzle, draft: unknown, stage?: string): Check {
+  if (isStorm(p)) return stormCheck(p, draft, stage)
   switch (p.type) {
     case 'observation': return { ok: true }
     case 'negotiation': return { ok: true }

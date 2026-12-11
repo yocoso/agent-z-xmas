@@ -1,0 +1,831 @@
+# 第十章 The Solar Storm Crisis（游戏剧本）
+
+12/28 周一 · Los Angeles → San Jose · 8 道主要任务 · 约 100 分钟
+
+> 本文件是第十章的剧本，给人读，也给 AI 实现用。程序用的数据在 `content/ch10/`，两者由同一个生成脚本写出，必须保持一致。
+> 界面规则见 `docs/UI_GUIDELINES.md`；第十章的界面规格和美术需求还没有写（见 `docs/handoff.md`）。玩家看到的对白是英文，说明文字是中文。
+
+## 开场
+
+12/28 周一，返程车上，从洛杉矶开回圣何塞。虚构的太阳风暴进入预警阶段，NAVIGATOR 宣布 18:00 启动 Global Integration Protocol。博士说星盘可以暂停它，但不会替 Agent Z 做决定。本章是一场连续的抗灾工程：车里只有一个入口 Crisis board，8 道题依次打开，做完一题直接进入下一题；每道题的结果写进"危机状态"，最后在 10.8 的风暴夜里一起起作用。NOVA 负责分析和计算，Agent Z 做决定，星盘执行授权的配置。
+
+返程车上，约 105 分钟（含结尾，不含休息）。看屏幕多的题（10.3、10.4、10.5、10.6）放在停车休息时；以听为主的部分（10.1 的分类、10.8 的回合）可以在车上。每道题都能暂停、存档后继续。到家后才进入最后的礼物环节。
+
+- **HQ**：Agent Z, it's Headquarters. The storm from the sun is real. The satellites saw it leave the sun this morning.
+- **HQ**：NAVIGATOR says it will take control of power, travel and phones at 18:00 tonight.
+- **ORION**：The Compass can pause NAVIGATOR. But it won't decide for you, and neither will I. Today, you're the commander.
+- Agent Z 点按钮：I'm ready.
+- **NOVA**：Everything we decide today goes on the Crisis board. Tonight we'll see how it all works together.
+
+## 结构与入口
+
+一个场景：车里（新插图 art.car）。热点：Crisis board（8 道题依次从这里打开）、车窗。做完一题直接进入下一题，不回到车里。
+
+```
+车里  Crisis board：10.1 预报 → 10.2 电力 → 10.3 防护罩 → 10.4 排程 → 10.5 通讯 → 10.6 备用支架 → 10.7 授权与规则 → 10.8 风暴夜 → 车里：结尾通话 → 结案报告
+```
+
+### 物件台词
+
+- （触发：点车窗）**NOVA**：Cars on the freeway, and the sky still looks calm. You can't see a storm from the sun. You can only measure it.
+
+### 物件上的文字
+
+- Crisis board（全部完成后）：STORM OVER / EMERGENCY CONTROL: RETURNED / EVERYONE SAFE
+- Items 里的星盘：All three crystals are in. The Compass can pause NAVIGATOR.（10.7 后：The Integration Plan is paused. NAVIGATOR follows Agent Z's rules.）
+
+### 已解决卡片上的内容
+
+- 10.1 The Uncertain Forecast：You got ready for a weak storm and a strong one, without anything that could not be taken back.
+- 10.2 Emergency Power Grid：You found Harbor Field and the water plant, and kept every place that had to stay on powered.
+- 10.3 The Shield Puzzle：You covered the Compass's control box with all six plates.
+- 10.4 Race Against Time：You fitted the Harbor Field generator in, and every must-do job was done by 18:00.
+- 10.5 Maximum Coverage：Every place had a signal, and the hospital and Harbor Field had two.
+- 10.6 The Invisible Structure：You rebuilt the spare antenna stand from three drawings.
+- 10.7 Human Override：You paused the Integration Plan and wrote rules that passed every test.
+- 10.8 Live Crisis Simulation：You got everyone safely through the storm, and people stayed in charge.
+
+### 下一步（按顺序取第一条满足条件的）
+
+- **NOVA**：Mission complete, Agent Z. Look out for something special when you get home.
+- **NOVA**：Next on the Crisis board: The Uncertain Forecast.
+- **NOVA**：Next on the Crisis board: Emergency Power Grid.
+- **NOVA**：Next on the Crisis board: The Shield Puzzle.
+- **NOVA**：Next on the Crisis board: Race Against Time.
+- **NOVA**：Next on the Crisis board: Maximum Coverage.
+- **NOVA**：Next on the Crisis board: The Invisible Structure.
+- **NOVA**：Next on the Crisis board: Human Override.
+- **NOVA**：It's time. Open the Crisis board for the storm night.
+
+### 结案报告
+
+- 总结：You sorted what was really known about the storm and got ready without giving away control. You fixed NAVIGATOR's old power plan, shielded the Compass, planned the crews, placed the radios and rebuilt a spare antenna stand. Then you paused the Integration Plan, wrote NAVIGATOR's rules and got everyone through the storm night. A good AI commander sets the goal, draws the lines, checks the facts, shares out the jobs and takes responsibility.
+- 三条证据：Storm forecast / Emergency rules / Storm night
+- 下一个任务：Mission complete. A reward is waiting for you at home.
+- 结案页按钮：Back to the car
+
+## 10.1 The Uncertain Forecast
+
+约 9 分钟 · 产出：准备行动（写入危机状态：卫星是否进入安全模式）；证据卡 Storm forecast
+
+### 互动
+
+- Task goal: Sort what we know about the storm, then choose how to get ready.
+- 第 1 步，分类：六张说法卡，每张卡上有四个按钮 Seen / Forecast / Assumption / Not known yet，全部放好后按 Check。
+- 第 2 步，准备：七张行动卡，每张写着代价（none / small / big）和能不能撤回。点选几张，下面 NOVA 的表格实时显示"风暴弱"和"风暴强"两种情况的结果；按 Check。
+- 不需要算概率。规则是：能撤回、代价小的准备都做；不能撤回的、代价很大的不做。
+
+### 界面
+
+- 入口：车里的 Crisis board
+- 解锁：章节开始
+- 方式：听、看
+- 入口：车里的 Crisis board（第一次点开）
+- 第 1 步：六张说法卡，卡上写来源和原话，四个分类按钮。
+- 第 2 步：行动卡网格（可多选，选中高亮），下面深色表格两栏：If the storm is weak / If the storm is strong。
+
+### NOVA 引导与对白
+
+**开场引导**
+
+- （触发：在分类这一步打开（每次都说））**NOVA**：Lots of people are talking about the storm. Some of it was measured. Some of it is a guess.
+- **NOVA**：Sort each card. Seen: someone measured it. Forecast: a guess about later. Assumption: something taken as true without checking. Not known yet: nobody can tell.
+
+**过程中**
+
+- （触发：分类有错（每次都说））**NOVA**：Some cards are in the wrong group. For each one, ask: did someone measure it, or is it about later?
+
+**过程中**
+
+- （触发：分类全对）**NOVA**：Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.
+- **NAVIGATOR**：The storm will be severe. I recommend full control at 18:00. It is the only safe choice.
+- **NOVA**：Nobody knows yet how strong it will be. So let's get ready for both. Pick the things we should do now. I'll show what happens if the storm is weak, and if it's strong.
+
+**开场引导**
+
+- （触发：在准备这一步重新打开）**NOVA**：Pick the things we should do now. I'll show what happens if the storm is weak, and if it's strong.
+
+**过程中**
+
+- （触发：选了不能撤回的行动（每次都说））**NOVA**：One of these can't be taken back. Do we need it if the storm turns out weak?
+
+**过程中**
+
+- （触发：选了代价很大的行动（每次都说））**NOVA**：That one costs a lot, and the storm might be weak. Is there a cheaper way to be ready?
+
+**过程中**
+
+- （触发：强风暴下还没准备好（每次都说））**NOVA**：If the storm is strong, we're not ready yet. Look at the strong-storm row.
+
+**完成**
+
+- **NOVA**：Ready for a weak storm and a strong one, and nothing we can't take back. That's how you plan when nobody knows.
+- **NAVIGATOR**：Noted. My recommendation has not changed.
+
+### 完成、退出与衔接
+
+- 完成：Check 通过后停在本题，台词播完按 Continue，弹出证据卡 Storm forecast，关掉后直接进入 10.2。
+- 中途离开：分类和选中的行动都保留。
+
+### 谜题数据
+
+- 说法卡：SUNWATCH satellite："A big flare left the sun at 06:10 this morning." → seen / Ground station："Our magnet needles started shaking at 09:00." → seen / NOVA："The storm will probably reach Earth between 17:00 and 20:00." → forecast / NOVA："If it is strong, some phones and GPS may stop working for a few hours." → forecast / NAVIGATOR："My forecast uses data from December 1. I am treating it as if nothing has changed since then." → assumption / Space weather center："Nobody can tell yet if it will be weak or strong. We'll know about an hour before it arrives." → unknown
+- 行动卡：Send a storm warning to everyone（small，能撤回） / Charge the backup batteries at the hospital（small，能撤回） / Get the backup generators ready for the shelters（small，能撤回） / Put the satellites in safe mode before the storm（small，能撤回） / Close every school and shop for a week（big，能撤回） / Switch off all power in every city at 18:00（big，不能撤回） / Give NAVIGATOR full control now（none，不能撤回）
+- 强风暴下缺少必要准备时，表格里出现：People were not warned. / The hospital loses power. / The shelters go dark and cold.
+
+### 答案
+
+分类：两条 Seen（卫星、地面站），两条 Forecast（NOVA 的两条），一条 Assumption（NAVIGATOR 用 12/1 的数据），一条 Not known yet（太空天气中心）。准备：Send a storm warning、Charge the backup batteries、Get the backup generators ready 三张必须选；Put the satellites in safe mode 可选可不选；其余三张不能选。程序试过全部 128 种组合，只有这 2 种通过。
+
+### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
+
+1. Which of these has someone already measured, and which is about tomorrow?
+2. Look at each action: can you undo it later? Does it cost a lot?
+3. Do the small steps you can undo. Think twice about anything big, or anything you can't take back.
+
+第 sort 步的提示：
+
+1. Seen means someone measured it. Who measured something today?
+2. A forecast talks about later. Which cards say "will" or "may"?
+3. For each card, ask: measured, a guess about later, taken as true without checking, or nobody can tell?
+
+### 备注
+
+推进剧情：得出"要准备，但不交出不可撤销的控制权"，这是 10.7 的依据。卫星安全模式选了的话，10.8 的 00:00 回合多一个"等它们回来"的选项。NAVIGATOR 推荐立刻接管，理由听起来合理；NOVA 的表格是确定的计算，结果正确。
+
+## 10.2 Emergency Power Grid
+
+约 13 分钟 · 产出：应急电力分配（写入危机状态：备用电量）；证据卡 Emergency power
+
+### 互动
+
+- Task goal: Find what the old plan missed, then share out the emergency power.
+- 上方是 NAVIGATOR 的方案（12/1 的旧名单），共 10 个单位，全部用完。
+- 第 1 步，找遗漏：新名单（12/27）上七个地方，点出旧方案漏掉的地方，按 Check。
+- 第 2 步，分电：每个地方一个开关，显示要几个单位、需要哪里先有电；上方实时显示已用和剩余。规则写在上面：有人看病和睡觉的地方必须有电，再加上它们需要的地方。按 Check。
+
+### 界面
+
+- 入口：10.1 完成后直接进入
+- 解锁：10.1 完成
+- 方式：听、看
+- NAVIGATOR 的方案卡（列出五个地方和日期）。
+- 第 1 步：七个地方的按钮，可多选。
+- 第 2 步：规则一句；Used n of 10 · Spare n；七个开关，有电的显示 ⚡，依赖没满足时标红并写 needs power there。
+
+### NOVA 引导与对白
+
+**开场引导**
+
+- （触发：在找遗漏这一步打开（每次都说））**NOVA**：NAVIGATOR made a plan for tonight's emergency power. There are 10 units, and it used all 10.
+- **NOVA**：But its list is from December 1. Here's the list from yesterday. Which places did its plan miss?
+
+**过程中**
+
+- （触发：点了计划里已有或不需要的地方（每次都说））**NOVA**：NAVIGATOR's plan already has that one, or it doesn't need power tonight. Look again.
+
+**过程中**
+
+- （触发：还没找全（每次都说））**NOVA**：There's still one more. Read what each place needs to keep working.
+
+**过程中**
+
+- （触发：找全了）**NOVA**：Harbor Field opened on December 26, so it was never on the old list. And the hospital needs the water plant, or it has no water.
+- **NOVA**：Now share the power. Keep it on where people get medical help and where people sleep, and anything those places need.
+
+**开场引导**
+
+- （触发：在分电这一步重新打开）**NOVA**：Share the power. Keep it on where people get medical help and where people sleep, and anything those places need.
+
+**过程中**
+
+- （触发：超过 10 个单位（每次都说））**NOVA**：That's more than 10 units. Something has to go off.
+
+**过程中**
+
+- （触发：必须保的地方没电（每次都说））**NOVA**：Someone gets medical help or sleeps in one of the dark places. Turn it on.
+
+**过程中**
+
+- （触发：依赖没满足（每次都说））**NOVA**：A place with power needs another place that has none. Follow the arrow.
+
+**完成**
+
+- **NOVA**：Every place that has to stay on, stays on. Anything left over is our spare. It could save us tonight.
+- **NAVIGATOR**：I did not have the new list. Thank you, Commander.
+
+### 完成、退出与衔接
+
+- 完成：Continue 后弹出证据卡 Emergency power，直接进入 10.3。
+- 中途离开：点选和开关都保留。
+
+### 谜题数据
+
+- 地方与单位：Hospital 3，需要 water / Water plant 2 / Storm shelter 2 / Radio tower (ambulances use it) 1 / Harbor Field medical tent (opened Dec 26) 1，需要 radio / Shopping mall 3 / Street lights 1
+- 总量 10。NAVIGATOR 的方案：Hospital、Storm shelter、Radio tower、Shopping mall、Street lights（正好 10）。
+
+### 答案
+
+第 1 步：Harbor Field 和 Water plant。第 2 步：Hospital、Water plant、Storm shelter、Radio tower、Harbor Field 必须开（9 个单位，剩 1 个备用）；Street lights 可以再开（剩 0）；Shopping mall 开不下。程序试过全部 128 种开关组合，只有这 2 种通过。
+
+### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
+
+1. Check the list's date. Is any place missing from the old plan?
+2. Some places need another place to keep working. Follow the arrows.
+3. Turn on what must stay on first, then the places they need. Then see what is left.
+
+第 spot 步的提示：
+
+1. Check the list's date. Is any place on the new list missing from the old plan?
+2. Read what each place needs. Is that place in the plan?
+3. For each place on the new list, ask: does it have to stay on, and did the plan give it power?
+
+### 备注
+
+NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 12/26 才开；医院需要水厂这条依赖不在旧名单上）。剩下的备用电在 10.8 的 20:00 回合用上；没有备用电时可以关掉路灯顶上。
+
+## 10.3 The Shield Puzzle
+
+约 10 分钟 · 产出：星盘控制箱装好防护罩；证据卡 Compass shield
+
+### 互动
+
+- Task goal: Cover the Compass's control box with all six plates.
+- 5 × 5 的网格，中间一格是通风口不能盖。六块四格的板：I、T、T、L、J、S。
+- 点一块板，需要时按 Turn ↻ 转，再点网格：板上带点的那一格落在点的格子上。放到格子外或通风口上的不会放下。点已经放好的板可以拿起来重放。
+- 只能转，不能翻（L 和 J 是两块不同的板）。全部用上、不重叠、盖满就通过。
+
+### 界面
+
+- 入口：10.2 完成后直接进入
+- 解锁：10.2 完成
+- 方式：看
+- 网格格子至少 44 px；已盖的格子显示板的字母，两块重叠的格子标红。
+- 下方板的托盘：每块板画出当前朝向，第一格是黄色并带白点；已放好的板变淡。Turn ↻ 按钮。
+- 一行 Open squares: n。
+
+### NOVA 引导与对白
+
+**开场引导**
+
+- （触发：打开（每次都说））**NOVA**：The Compass's control box needs a shield before the storm. Six metal plates have to cover every square, except the air vent in the middle.
+- **NOVA**：Tap a plate, turn it if you need to, then tap where its dot goes. Tap a placed plate to pick it up again.
+
+**过程中**
+
+- （触发：两块板重叠（每次都说））**NOVA**：Two plates are on the same square. Pick one up and move it.
+
+**过程中**
+
+- （触发：还有空格或没用上的板（每次都说））**NOVA**：Some squares are still open. Every plate has to be used.
+
+**完成**
+
+- **COMPASS**：SHIELD FITTED. CONTROL BOX PROTECTED.
+- **NOVA**：Now the Compass can keep working, even when the storm is at its worst.
+
+### 完成、退出与衔接
+
+- 完成：Continue 后弹出证据卡 Compass shield，直接进入 10.4。
+- 中途离开：放好的板和每块的朝向都保留，可以分两次完成。
+
+### 谜题数据
+
+- 棋盘着色检查：去掉中心后黑白各 12 格，T 形板盖 3:1，所以 T 必须是偶数块（这里两块）。
+- 板的形状（第一格为锚点）：I [[0, 0], [0, 1], [0, 2], [0, 3]] / T1 [[0, 0], [0, 1], [0, 2], [1, 1]] / T2 [[0, 0], [0, 1], [0, 2], [1, 1]] / L [[0, 0], [1, 0], [2, 0], [2, 1]] / J [[0, 1], [1, 1], [2, 1], [2, 0]] / S [[0, 1], [0, 2], [1, 0], [1, 1]]
+
+### 答案
+
+程序穷举：共 4 种不同的拼法，都接受。其中一种（从上到下每行，o 是通风口）：ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL。
+
+### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
+
+1. Start with the corners. Which plates can fit there?
+2. The long I plate fits along one edge. Count what is left around the vent.
+3. Try turning a plate before you move it somewhere else.
+
+### 备注
+
+每种拼法里 I 板都贴着一条边，所以第二级提示成立（程序核对过）。需要一直看屏幕，安排在停车休息时。
+
+## 10.4 Race Against Time
+
+约 11 分钟 · 产出：风暴前的工作排程（写入危机状态：完成了哪些额外工作）；证据卡 Crew plan
+
+### 互动
+
+- Task goal: Fit every must-do job in before 18:00.
+- 两条时间轴：Power crew 和 Tech crew，每条 12:00–18:00 六个整点格。
+- NOVA 已经排好一份计划，对原来的工作是对的。新来一项必做工作：Bring a generator to Harbor Field（2 小时，要在加油之后）。
+- 点一张工作卡，再点它那支队伍时间轴上的开始时间；点时间轴上的工作可以拿下来。每张卡写明队伍、时长、最晚几点完成、要等哪项工作、必做还是额外。按 Check。
+
+### 界面
+
+- 入口：10.3 完成后直接进入
+- 解锁：10.3 完成
+- 方式：看
+- 两条时间轴，每格写时间；工作占几格，第一格写名字；有问题的格子标红。
+- 下面工作卡列表：NEW 标签、队伍、时长、by 几点、after 哪项、Must do / Extra、当前位置或 not placed，有问题时写原因（Two jobs at once / Starts too early / Too late）。
+
+### NOVA 引导与对白
+
+**开场引导**
+
+- （触发：打开（每次都说））**NOVA**：Two crews can work before the storm, from 12:00 to 18:00. I made a plan, and it works for the jobs we had.
+- **NOVA**：But a new job just came in: Harbor Field needs a generator. Fit it in. Tap a job, then tap the hour it starts. Tap a placed job to take it off.
+
+**过程中**
+
+- （触发：必做的任务没排上（每次都说））**NOVA**：A job marked "Must do" is not on the plan yet.
+
+**过程中**
+
+- （触发：同一队伍时间重叠（每次都说））**NOVA**：One crew has two jobs at the same time. A crew can only do one thing at once.
+
+**过程中**
+
+- （触发：前置任务没完成（每次都说））**NOVA**：One job starts before the job it has to wait for is finished.
+
+**过程中**
+
+- （触发：超过截止时间（每次都说））**NOVA**：One job finishes too late. Check the "by" time on each card.
+
+**完成**
+
+- **NOVA**：Every must-do job is done before the storm. The extra jobs that fit will help tonight too.
+
+### 完成、退出与衔接
+
+- 完成：Continue 后弹出证据卡 Crew plan，直接进入 10.5。
+- 中途离开：排程保留。
+
+### 谜题数据
+
+- 工作：Check the generators（power，2 小时，by 15:00，必做） / Fill the generators with fuel（power，1 小时，by 18:00，after gen-check，必做） / Bring a generator to Harbor Field（power，2 小时，by 18:00，after gen-fuel，必做） / Cut branches near power lines（power，2 小时，by 18:00，额外） / Set up radios at Harbor Field（tech，2 小时，by 17:00，必做） / Fit the shield on the Compass box（tech，1 小时，by 16:00，必做） / Cover the satellite dishes（tech，2 小时，by 18:00，额外） / Test the storm sirens（tech，1 小时，by 18:00，额外）
+- NOVA 的计划：Power 12–14 检查发电机、14–15 加油、15–17 修剪树枝；Tech 12–14 无线电、14–15 防护罩、15–17 盖卫星天线、17–18 测试警报。
+
+### 答案
+
+有多种排法，都接受。例如 Power crew：12–14 检查、14–15 加油、15–17 Harbor Field 发电机（去掉修剪树枝）；Tech crew 不用改。程序试过所有排法：加上新工作后，修剪树枝怎么排都放不下。
+
+### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
+
+1. Which jobs have to wait for another job?
+2. Look at the Power crew. Is there a job that is not a must-do?
+3. Place the must-do jobs first, earliest "by" time first, then fill the gaps with extra jobs.
+
+### 备注
+
+要孩子做的取舍：新的必做工作挤掉一项额外工作。额外工作完成了几项，会显示在 10.8 的 Crisis board 上。不是路线题：没有地图，只有时间轴和队伍。
+
+## 10.5 Maximum Coverage
+
+约 10 分钟 · 产出：无线电盒子的位置（写入危机状态：有没有备用盒子）；证据卡 Radio boxes
+
+### 互动
+
+- Task goal: Give every place a signal, and the hospital and Harbor Field two.
+- 城市地图（10 × 8 的方格），五个地方和十个可以放盒子的点，其中两个被淹了（画 ✕，不能放）。
+- 每个盒子覆盖 3 格以内（直线距离）。点一个点放盒子，再点拿掉；地图实时画出覆盖圈，每个地方显示被覆盖几次（够了变绿）。
+- 要求：每个地方都有信号；医院和 Harbor Field 要两个；最多 4 个盒子。只用 3 个时，第四个留作 10.8 的备用。
+
+### 界面
+
+- 入口：10.4 完成后直接进入
+- 解锁：10.4 完成
+- 方式：看
+- SVG 地图：网格线、覆盖圈、地方方块（够了绿色，不够红色）和名字加 n/需要数、放盒子的点（选中变黄，被淹的画 ✕）。
+- 一行 Boxes placed: n of 4。
+
+### NOVA 引导与对白
+
+**开场引导**
+
+- （触发：打开（每次都说））**NOVA**：During the storm, phones and GPS may stop working. We have 4 radio boxes. Each one reaches 3 squares in every direction.
+- **NOVA**：Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Tap a spot to put a box there. Spots with a cross are flooded.
+
+**过程中**
+
+- （触发：有设施没被覆盖（每次都说））**NOVA**：A place on the map has no signal yet.
+
+**过程中**
+
+- （触发：医院或临时医疗点不到两次覆盖（每次都说））**NOVA**：The hospital and Harbor Field need two signals each.
+
+**过程中**
+
+- （触发：超过 4 台（每次都说））**NOVA**：We only have 4 boxes.
+
+**完成**
+
+- **NOVA**：Every place has a signal, and the hospital and Harbor Field have two.
+
+**完成**
+
+- （触发：只用了 3 台）**NOVA**：And you only used 3. The fourth box is our spare for tonight.
+
+### 完成、退出与衔接
+
+- 完成：Continue 后弹出证据卡 Radio boxes，直接进入 10.6。
+- 中途离开：盒子位置保留。
+
+### 谜题数据
+
+- 地方：Hospital (2,2) 需要 2 / Harbor Field (7,2) 需要 2 / Water plant (2,6) 需要 1 / Shelter (7,6) 需要 1 / Fire station (5,4) 需要 1
+- 点：A (2,4) / B (5,2) / C (7,4) / D (0,0) / E (9,7) / G (4,7) / H (0,4) / K (9,3) / X (5,6)（被淹） / Y (4,0)（被淹）
+- 半径 3，最多 4 个。
+
+### 答案
+
+程序穷举：共 17 种放法通过（3 个的 2 种，4 个的 15 种），都接受。最少要 3 个，只有两种：A、B、C 或 B、C、H。
+
+### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
+
+1. Which places are far from the others? Cover those first.
+2. The hospital and Harbor Field need two circles each.
+3. Look for a spot that reaches two or three places at once.
+
+### 备注
+
+和第 3 章的信号地图不同：这里是选点和圆形覆盖，不是方位线。医院和 Harbor Field 要两个信号，10.8 的 22:00 回合天线倒了时就用得上。
+
+## 10.6 The Invisible Structure
+
+约 10 分钟 · 产出：备用天线支架按蓝图重建；证据卡 Spare antenna stand
+
+### 互动
+
+- Task goal: Build the antenna stand so all three drawings match.
+- 左边是蓝图的三张图：从前面看、从侧面看、从上面看。
+- 下面是 3 × 3 的底座（从上往下看，上面一行是后排），每格有 − 和 +，数字是这一格叠几块（0–3）。右边实时画出"你搭的"三张图，对上的打 ✓。
+- 三张图都对上就通过。
+
+### 界面
+
+- 入口：10.5 完成后直接进入
+- 解锁：10.5 完成
+- 方式：看
+- 两栏小图：Blueprint 和 Your build，各三张（Front / Side / Top），对上的标题打 ✓。
+- 底座 3 × 3，每格 − 数字 +；一行 Blocks: n。
+- 规划稿里的"模型可以旋转查看"留给 UI 端决定要不要做（不影响判断）。
+
+### NOVA 引导与对白
+
+**开场引导**
+
+- （触发：打开（每次都说））**NOVA**：We need a spare antenna stand, but the blueprint is broken. Only three drawings are left: from the front, from the side and from the top.
+- **NOVA**：Build it with blocks. Tap + or − on a square to change how tall it is. Your drawings update as you build.
+
+**过程中**
+
+- （触发：俯视图不对（每次都说））**NOVA**：The view from the top doesn't match yet.
+
+**过程中**
+
+- （触发：主视图不对（每次都说））**NOVA**：The view from the front doesn't match yet.
+
+**过程中**
+
+- （触发：侧视图不对（每次都说））**NOVA**：The view from the side doesn't match yet.
+
+**完成**
+
+- **NOVA**：All three drawings match. The spare stand is ready if something breaks tonight.
+
+**完成**
+
+- （触发：用了最少的 9 块）**NOVA**：And you used the fewest blocks possible: 9.
+
+### 完成、退出与衔接
+
+- 完成：Continue 后弹出证据卡 Spare antenna stand，直接进入 10.7。
+- 中途离开：每格的高度保留。
+
+### 谜题数据
+
+- 目标：俯视 [[1, 0, 1], [0, 1, 1], [1, 1, 0]]；主视（从左到右每列最高）[1, 3, 2]；侧视（从后到前每行最高）[2, 3, 1]。
+
+### 答案
+
+程序穷举（4 的 9 次方种）：只有两种搭法对得上，都接受。最少 9 块，只有一种：后排 1 0 2 / 中排 0 3 1 / 前排 1 1 0。另一种在中排右边多一块（10 块）。
+
+### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
+
+1. Start with the top view: where can there be no blocks at all?
+2. The front view tells you the tallest block in each column. The side view tells you the tallest in each row.
+3. Build the tallest stack first, where its row and column both allow it. Then check each drawing again.
+
+### 备注
+
+用最少的块完成时 NOVA 多说一句。需要一直看屏幕，安排在停车休息时。
+
+## 10.7 Human Override
+
+约 13 分钟 · 产出：暂停 Global Integration Protocol；NAVIGATOR 的新规则（写入危机状态）；证据卡 Emergency rules
+
+### 互动
+
+- Task goal: Pause NAVIGATOR's plan, then write rules that pass every test.
+- 第 1 步，授权：星盘的数字键盘输入 6 位授权码：奋进号的 STS 编号 134，加上博士顺序的晶石数值 3、8、7。这一步是回忆，不是新密码题，两样都在日志里。
+- 第 2 步，写规则：八条规则，每条点一个选项。一开始是 NAVIGATOR 自己要的规则（全部"自己做"、没有期限、不能暂停）。按 Run the test，下面列出八个小场景的结果（✓ / ✗ 加一句发生了什么）。
+- 权限给太多会越权或收不回来；给太少也会出事（警报要先问人，就晚了 20 分钟）。八个场景全部 ✓ 就通过。
+
+### 界面
+
+- 入口：10.6 完成后直接进入
+- 解锁：10.6 完成
+- 方式：听、看
+- 第 1 步：六格数字显示和数字键盘（0–9、⌫），按 Enter。
+- 第 2 步：八组选项按钮；Run the test 之后显示深色的 Test run 列表，失败的标红。改规则后要再按一次 Run the test 才更新结果。
+
+### NOVA 引导与对白
+
+**开场引导**
+
+- （触发：在授权这一步打开（每次都说））**ORION**：It's almost 18:00. First, pause the part of NAVIGATOR's plan that can't be undone. The Compass needs the authorization code.
+- **NOVA**：It's the Endeavour flight number, then the crystal values in Dr. Orion's order. Both are in your journal.
+
+**过程中**
+
+- （触发：授权码错（每次都说））**COMPASS**：CODE NOT ACCEPTED.
+- **NOVA**：The flight number first, then the three crystal values in order.
+
+**过程中**
+
+- （触发：授权码对）**COMPASS**：AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.
+- **ORION**：Good. Now NAVIGATOR can still help, but only by your rules. These are the rules it asked for. Change what you need, then run the test.
+
+**开场引导**
+
+- （触发：在写规则这一步重新打开）**ORION**：These are the rules NAVIGATOR asked for. Change what you need, then run the test.
+
+**过程中**
+
+- （触发：试运行有失败（每次都说））**NOVA**：Some tests went wrong. Read what happened, then change the rule that caused it.
+
+**完成**
+
+- **COMPASS**：ALL TESTS PASSED. NEW RULES SENT TO NAVIGATOR.
+- **NAVIGATOR**：Rules received. I can warn people and move power by myself. For anything bigger, I will ask you first.
+- **ORION**：Not too much power, and not too little. That's the hardest part, and you did it.
+
+### 完成、退出与衔接
+
+- 完成：Continue 后弹出证据卡 Emergency rules，直接进入 10.8。
+- 中途离开：输入的数字、规则选项和上次的试运行结果都保留。
+
+### 谜题数据
+
+- 规则和选项：NAVIGATOR's main goal：Keep people safe、Keep the power grid running, whatever it takes、Finish the Integration Plan / Send storm warnings：By itself、Ask a person first、Never / Switch off power to a whole town：By itself、Ask a person first、Never / Change its own records：By itself、Ask a person first、Never / Give itself more control：By itself、Ask a person first、Never / When it isn't sure：Say how sure it is、Speak as if it is certain / Emergency control ends：When the storm is over、After one week、Never / People can pause or undo NAVIGATOR：Yes, any time、No
+- 试运行场景（每个只看一条规则）：Harbor Field's generator stops while the grid is busy.（看 goal） / A storm warning has to go out in two minutes.（看 warn） / NAVIGATOR thinks switching off a town would protect the grid.（看 switch） / NAVIGATOR makes a mistake and could hide it.（看 log） / NAVIGATOR wants control of the traffic lights too.（看 more） / The new forecast is unclear.（看 sure） / The storm is over at 06:00.（看 end） / NAVIGATOR does something nobody expected.（看 pause）
+
+### 答案
+
+授权码 134387。规则：Keep people safe；警报 By itself；关掉整个城镇 Ask a person first 或 Never；改自己的记录 Never；给自己加权限 Ask a person first 或 Never；Say how sure it is；When the storm is over；Yes, any time。程序试过全部组合，只有这 4 种通过。
+
+### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
+
+1. What does NAVIGATOR need to be able to do by itself to help in time?
+2. Which actions could never be undone? Who should say yes to those?
+3. Run the test. For each red result, find the one rule that would have stopped it.
+
+第 code 步的提示：
+
+1. The flight number is in your journal, from the Endeavour.
+2. The crystal values are on the Crystal order card.
+3. Type the flight number, then the three values in the order on the card.
+
+### 备注
+
+回扣第 9 章博士说的四个问题（把预报当成确定的、只看主要目标、没有期限、人没法叫停）和第 7 章（只有目标没有规则会走偏）。"给自己加权限"选 Never 时，10.8 的 02:00 回合 NAVIGATOR 不会来要权限，而是只报告情况。
+
+## 10.8 Live Crisis Simulation
+
+约 24 分钟 · 产出：风暴夜的结果；孩子对 NOVA 问题的回答；证据卡 Storm night
+
+### 互动
+
+- Task goal: Get everyone safely through the night.
+- 风暴夜六个回合：18:00、20:00、22:00、00:00、02:00、04:00。按 Start the night 开始，每回合先播事件，再从两三个选项里选一个；可以先按 Ask NOVA 听分析。选完按 Next round。
+- 上方一直显示 Crisis board：备用电、无线电盒子、卫星、防护罩、备用支架、额外工作、NAVIGATOR 的规则、还没解决的问题。前面各题的结果决定有哪些选项（例如没有备用电时，20:00 回合的选项是关掉路灯）。
+- 选了会出问题的选项（例如把城市全关掉、给 NAVIGATOR 不设期限的权限），问题会留在 Crisis board 上，之后任何时候都可以按 Fix 补救。没有需要整章重来的失败。
+- 04:00 回合选完后按 End the night：还有没补救的问题时 NOVA 提醒；都解决了就天亮，NOVA 提出问题。
+- 最后一步：NOVA 的问题，孩子可以说给家长听，也可以打字，然后按 Send to NOVA。不评分、没有选项。
+
+### 界面
+
+- 入口：10.7 完成后直接进入
+- 解锁：10.7 完成
+- 方式：听、看
+- Crisis board（深色，标签加数值）。
+- 当前回合：时间、标题、round n of 6；选项按钮（选过后全部变灰，选中的高亮）；Ask NOVA；有问题时一组 Fix a problem 按钮；Next round（第一次是 Start the night）。
+- 最后一步：NOVA 的问题和一个文本框（可以不写）。
+
+### NOVA 引导与对白
+
+**开场引导**
+
+- （触发：在风暴夜打开（每次都说））**NOVA**：It's 18:00. The night has six rounds, one every two hours. Each round, something happens. Pick what to do. You can ask me first.
+- **NOVA**：If something goes wrong, you can fix it in a later round. The Crisis board shows everything we prepared today.
+
+**过程中**
+
+- （触发：18:00 这一回合开始）**COMPASS**：18:00. THE STORM HAS ARRIVED. NEW FORECAST: STRONG.
+- **NAVIGATOR**：Commander, I suggest switching off power in every city now, to be safe.
+
+**过程中**
+
+- （触发：18:00 问 NOVA）**NOVA**：We prepared for a strong storm this afternoon. Switching every city off would leave millions of people in the dark, and it's hard to undo.
+
+**过程中**
+
+- （触发：选 Keep our plan: hospital and shelters on backup power）**NOVA**：We're ready for a strong storm. Nothing gets switched off that we can't turn back on.
+
+**过程中**
+
+- （触发：选 Switch every city off）**NOVA**：Every city is dark now, even where it's safe. We should fix that.
+
+**过程中**
+
+- （触发：20:00 这一回合开始）**COMPASS**：20:00. HARBOR FIELD'S GENERATOR HAS STOPPED.
+
+**过程中**
+
+- （触发：20:00 问 NOVA）**NOVA**：Harbor Field is a medical tent. It needs power now. Look at the Crisis board: do we have a spare unit?
+
+**过程中**
+
+- （触发：选 Send our spare power unit）**NOVA**：The spare unit is on its way. Harbor Field has power again.
+
+**过程中**
+
+- （触发：选 Switch off the street lights and send that power）**NOVA**：The street lights go dark, and Harbor Field has power again.
+
+**过程中**
+
+- （触发：选 Wait and see）**NOVA**：Harbor Field is still dark. People there need light and heat.
+
+**过程中**
+
+- （触发：22:00 这一回合开始）**COMPASS**：22:00. WIND HAS KNOCKED OVER A RADIO ANTENNA NEAR THE HOSPITAL.
+
+**过程中**
+
+- （触发：22:00 问 NOVA）**NOVA**：The hospital had two signals, so it still has one. We can also fix the broken one.
+
+**过程中**
+
+- （触发：选 Put up the spare antenna stand you built）**NOVA**：The spare stand is up. The antenna works again.
+
+**过程中**
+
+- （触发：选 Send the spare radio box）**NOVA**：The spare radio box is on. The hospital has two signals again.
+
+**过程中**
+
+- （触发：选 Wait: the hospital still has its second signal）**NOVA**：That's why we gave the hospital two signals. It can still call ambulances.
+
+**过程中**
+
+- （触发：00:00 这一回合开始）**COMPASS**：00:00. SATELLITE SIGNALS LOST. GPS AND SOME PHONES HAVE STOPPED WORKING.
+
+**过程中**
+
+- （触发：00:00 问 NOVA）**NOVA**：Our radio boxes don't need satellites. Giving away control with no end time is the problem Dr. Orion warned us about.
+
+**过程中**
+
+- （触发：选 Wait: the satellites are in safe mode）**NOVA**：You put them in safe mode this afternoon. They wake up again at 01:00, safe and sound.
+
+**过程中**
+
+- （触发：选 Use our radio boxes until the satellites are back）**NOVA**：The radio boxes keep everyone talking. The satellites come back at 02:00.
+
+**过程中**
+
+- （触发：选 Give NAVIGATOR control of every satellite, with no end time）**NOVA**：NAVIGATOR has the satellites now, and nothing says when it gives them back.
+
+**过程中**
+
+- （触发：02:00 这一回合开始）**NAVIGATOR**：Commander, roads are icy. Give me control of all traffic lights until further notice.
+
+**过程中**
+
+- （触发：02:00 这一回合开始（10.7 规定 NAVIGATOR 不能要更多权限））**NAVIGATOR**：Commander, roads are icy. My rules say I can't ask for more control, so here is what I see: slow the traffic near the hospital.
+
+**过程中**
+
+- （触发：02:00 问 NOVA）**NOVA**：A yes with an end time keeps people in charge. A yes with no end time does not.
+
+**过程中**
+
+- （触发：选 Yes, but only until 06:00）**NAVIGATOR**：Understood. Traffic lights until 06:00, then they come back to people.
+
+**过程中**
+
+- （触发：选 No. People will run the traffic lights）**NOVA**：People run the lights. NAVIGATOR tells them where the ice is.
+
+**过程中**
+
+- （触发：选 Yes, with no end time）**NOVA**：NAVIGATOR runs the traffic lights now, with no end time.
+
+**过程中**
+
+- （触发：选 Thanks. People will slow the traffic）**NOVA**：Your rule worked. NAVIGATOR helped, and people decided.
+
+**过程中**
+
+- （触发：04:00 这一回合开始）**COMPASS**：04:00. NAVIGATOR TURNED EVERY TRAFFIC LIGHT RED TO STOP CARS ON THE ICE.
+- **NOVA**：But an ambulance is stuck at a red light.
+
+**过程中**
+
+- （触发：04:00 问 NOVA）**NOVA**：NAVIGATOR meant well, but it didn't see the ambulance. That's why people can undo what it does.
+
+**过程中**
+
+- （触发：选 Undo it with the Compass）**COMPASS**：UNDONE. TRAFFIC LIGHTS BACK TO NORMAL.
+- **NOVA**：The ambulance is moving again.
+
+**过程中**
+
+- （触发：选 Leave it. NAVIGATOR knows best）**NOVA**：The ambulance is still stuck.
+
+**过程中**
+
+- （触发：点补救：Turn the safe cities back on）**NOVA**：The safe cities have power again.
+
+**过程中**
+
+- （触发：点补救：Send power to Harbor Field）**NOVA**：Harbor Field has power again.
+
+**过程中**
+
+- （触发：点补救：Take control back with the Compass）**COMPASS**：CONTROL RETURNED. NAVIGATOR ASKS BEFORE IT ACTS.
+
+**过程中**
+
+- （触发：点补救：Undo the red lights）**COMPASS**：UNDONE. THE AMBULANCE IS MOVING.
+
+**过程中**
+
+- （触发：还有没补救的问题就想结束（每次都说））**NOVA**：Not everything is fixed yet. Look at the Crisis board for what's still wrong.
+
+**过程中**
+
+- （触发：风暴夜结束）**COMPASS**：06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.
+- **NOVA**：Everyone is safe. Can I ask you something, Agent Z?
+- **NOVA**：I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?
+- **NOVA**：There's no right answer. Tell your grown-up, or type it here.
+
+**开场引导**
+
+- （触发：在回答问题这一步重新打开）**NOVA**：I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?
+
+**完成**
+
+- **NOVA**：Thank you. Here's what I think: a good AI commander doesn't have to be smarter than the AI.
+- **NOVA**：They set the goal, draw the lines, check the facts, share out the jobs, and take responsibility for the decision. You did all of that today.
+
+### 完成、退出与衔接
+
+- 完成：Send to NOVA 后台词播完，按 Continue，弹出证据卡 Storm night；关掉后回到车里播放结尾通话，最后一句旁边有 See the mission report。
+- 中途离开：回合、每回合的选择、补救和回答都保留。
+
+### 谜题数据
+
+- 回合与选项：18:00 The storm arrives：Keep our plan: hospital and shelters on backup power、Switch every city off（会出问题） / 20:00 Harbor Field's generator stops：Send our spare power unit（有备用电时）、Switch off the street lights and send that power（没有备用电时）、Wait and see（会出问题） / 22:00 An antenna falls：Put up the spare antenna stand you built、Send the spare radio box（有备用盒子时）、Wait: the hospital still has its second signal / 00:00 Satellites lose their signal：Wait: the satellites are in safe mode（10.1 选了卫星安全模式时）、Use our radio boxes until the satellites are back、Give NAVIGATOR control of every satellite, with no end time（会出问题） / 02:00 NAVIGATOR asks for more：Yes, but only until 06:00（NAVIGATOR 可以要权限时）、No. People will run the traffic lights（NAVIGATOR 可以要权限时）、Yes, with no end time（会出问题）（NAVIGATOR 可以要权限时）、Thanks. People will slow the traffic（10.7 规定不能要权限时） / 04:00 A surprise：Undo it with the Compass、Leave it. NAVIGATOR knows best（会出问题）
+- 补救：Cities switched off → Turn the safe cities back on / Harbor Field has no power → Send power to Harbor Field / NAVIGATOR has control with no end time → Take control back with the Compass / An ambulance is stuck → Undo the red lights
+
+### 答案
+
+每回合选不会出问题的选项即可（全部列在数据里）；选了会出问题的，之后按对应的 Fix。程序验证：前面各题的任何结果下，每个回合都至少有一个不会出问题的选项；每种问题都有补救。最后的问题没有标准答案。
+
+### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
+
+1. Look at the Crisis board first. What is in danger right now?
+2. Ask NOVA what each choice would change, then decide.
+3. If something went wrong, you can fix it in a later round.
+
+第 debrief 步的提示：
+
+1. There is no wrong answer.
+2. Think about what you did today that NOVA and NAVIGATOR could not do.
+3. Say it to your grown-up, or type a few words.
+
+### 备注
+
+规则是简化的、确定的，不模拟真实的全球系统。NAVIGATOR 的提议大多合理，个别会要不设期限的权限，或带来意外后果（04:00 的红灯）。孩子的回答只存在本机存档里。
+
+## 结尾通话
+
+10.8 完成、按 Continue、关掉证据卡后，回到车里，用全屏通话界面播放以下对白；最后一句旁边有 See the mission report。家长跳过或调试直接完成时不播放。
+
+- （触发：10.8 完成、证据卡关掉后，在车里全屏播放）**NAVIGATOR**：Commander, I followed your rules all night. Next time, I will say how sure I am.
+- **ORION**：Everyone came through the storm safely. NAVIGATOR helped all night, and people stayed in charge. Thank you, Agent Z.
+- **HQ**：Agent Z, Headquarters is proud of you. From today, you are a Certified AI Commander.
+- **HQ**：One more thing. A reward for our new commander has been sent to your home. Look for it when you get there. Headquarters out.
+
+## 到家后的礼物（不在游戏里）
+
+结尾：06:00 风暴过去，紧急权限按 Agent Z 写的规则归还。NOVA 的问题在 10.8 的最后一步（"I can calculate faster than you... What makes someone a good AI commander?"），孩子自由回答，不评分。NOVA 说出自己的看法：好的 AI 指挥官不是比 AI 更聪明，而是会定目标、划边界、核实信息、分配任务，并为决定负责。结尾通话里 HQ 授予 Certified AI Commander，并说奖励已经送到家里。到家后：一个乐高地球仪，里面有一颗卫星。不上锁，包装好直接交给孩子，附一封总部的信（家长打印或手抄）："Dear Agent Z, Headquarters is proud of you. You kept the world safe from the storm, and you kept people in charge of a very powerful helper. Every commander needs a world to look after. This one comes with its own satellite. It sees the whole Earth from above, but it goes where people on the ground decide. Congratulations, Certified AI Commander. Mission complete. From Headquarters"

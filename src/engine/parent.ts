@@ -44,6 +44,26 @@ function answerText(ch: Chapter, p: Puzzle): string {
     }
     case 'caller-check':
       return `Ask all ${p.questions.length} questions, then pick ${p.callers.find(c => c.id === p.solution.real)?.label}. Records that prove the other caller wrong: ${p.solution.proofs.map(x => `"${p.questions.find(q => q.id === x.question)?.label}" (${x.evidence.map(e => ch.evidence.find(c => c.id === e)?.title ?? e).join(', ')})`).join('; ')}.`
+    case 'forecast':
+      return `Sort: ${p.cards.map(c => `${c.source} → ${p.buckets.find(b => b.id === p.solution.bucketOf[c.id])?.label}`).join('; ')}. Then pick ${p.solution.need.map(id => p.actions.find(a => a.id === id)?.label).join(', ')} (the satellites' safe mode is optional). Never pick: ${[...p.solution.irreversible, ...p.solution.costly].map(id => p.actions.find(a => a.id === id)?.label).join(', ')}.`
+    case 'power-grid': {
+      const name = (id: string) => p.places.find(x => x.id === id)?.label ?? id
+      return `Missed: ${p.solution.missed.map(name).join(' and ')}. Power on: ${p.solution.must.map(name).join(', ')}. ${name('lights')} may also be on; nothing else fits.`
+    }
+    case 'tiling':
+      return 'One layout, rows top to bottom (o is the vent): ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL. There are 4 layouts in all.'
+    case 'schedule':
+      return 'Power crew: Check the generators 12–14, Fill with fuel 14–15, Harbor Field generator 15–17 (take off Cut branches). Tech crew: Radios 12–14, Shield 14–15, then any extra jobs that fit.'
+    case 'coverage':
+      return 'Boxes on spots A (left middle), B (top middle) and C (right middle). Another way with three: B, C and H. Any four that work also pass.'
+    case 'views':
+      return 'Heights, back row to front, left to right: 1 0 2 / 0 3 1 / 1 1 0 (9 blocks, the fewest). The only other build has 2 instead of 1 on the right of the middle row (10 blocks).'
+    case 'override': {
+      const ok = (rule: string) => p.tests.filter(t => t.rule === rule).flatMap(t => Object.entries(t.outcomes).filter(([, v]) => v[0]).map(([k]) => p.rules.find(r => r.id === rule)?.options.find(o => o.id === k)?.label))
+      return `Code ${p.solution.code}. Rules: ${p.rules.map(r => `${r.label}: ${ok(r.id).join(' or ')}`).join('; ')}.`
+    }
+    case 'crisis':
+      return 'Each round, pick an option that causes no problem (any option NOVA does not warn about). If one causes a problem, press its Fix button in a later round. After 04:00, End the night, then answer NOVA in any way.'
     case 'negotiation':
       return 'Any ending is fine: ask all four questions, confirm one offer, then End the talk. "Show me…" and the summary offer each give a clue.'
     case 'cube-key':

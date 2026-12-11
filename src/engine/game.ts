@@ -3,10 +3,11 @@
  * new save. Story reactions (dialogue beats) are found by event name in the chapter data; the engine never
  * contains story text.
  */
-import type { Beat, CallerCheckPuzzle, Chapter, Condition, Hotspot, HotspotState, Item, LayerStackPuzzle, NegotiationPuzzle, Puzzle, ReefSimPuzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
+import type { Beat, CallerCheckPuzzle, Chapter, CrisisPuzzle, Condition, Hotspot, HotspotState, Item, LayerStackPuzzle, NegotiationPuzzle, Puzzle, ReefSimPuzzle, Reward, RoutePuzzle, Scene, SignalMapPuzzle } from '../contracts/chapter'
 import type { Action, Drafts } from '../contracts/view'
 import { applyRule, canSubmit, check, emptyDraft, movePose, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, stackChecks, stackCounts, talkStep, turnCube } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
+import { crisisOptions, earlierOf, isStorm, stormDraftGuard, type StormPuzzle } from './storm'
 
 /** The opening call and the ending call (Chapter.ending: `chapter.end`) use the full-screen call layout. */
 const FULL_SCREEN_EVENTS = /^(chapter\.start|chapter\.end$|choice:b\.open:)/
@@ -55,6 +56,10 @@ export function hotspotState(h: Hotspot, s: Save): { state: HotspotState; index:
 export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefined {
   if (s.holding === id) return 'done'
   const p = findPuzzle(ch, id)
+  if (p?.type === 'forecast') return s.flags.includes(`sorted:${id}`) ? 'prepare' : 'sort'
+  if (p?.type === 'power-grid') return s.flags.includes(`spotted:${id}`) ? 'share' : 'spot'
+  if (p?.type === 'override') return s.flags.includes(`authorized:${id}`) ? 'rules' : 'code'
+  if (p?.type === 'crisis') return s.flags.includes(`night:${id}`) ? 'debrief' : 'night'
   if (p?.type === 'evidence-filter') {
     if (s.flags.includes(`verified:${id}`)) return 'filter'
     if (s.choices[id] === p.solution.challengeOption) return 'evidence'
@@ -495,6 +500,52 @@ function askCaller(ch: Chapter, s: Save, p: CallerCheckPuzzle, question: string)
   return next
 }
 
+// ---------- Chapter 10 ----------
+
+/** What a solved Chapter 10 puzzle leaves for later: the night (10.8) reads these. */
+function stormKeep(p: StormPuzzle, s: Save, draft: unknown): Save {
+  const keep = (key: string, value: string) => ({ ...s, choices: { ...s.choices, [`${p.id}:${key}`]: value } })
+  if (p.type === 'forecast') return keep('prep', (draft as Drafts['forecast']).picks.join(','))
+  if (p.type === 'schedule') {
+    const d = draft as Drafts['schedule']
+    return keep('extras', p.tasks.filter(t => !t.must && d.starts[t.id] != null).map(t => t.id).join(','))
+  }
+  if (p.type === 'coverage' && (draft as Drafts['coverage']).sites.length <= p.solution.fewest) return { ...s, flags: add(s.flags, `fewest:${p.id}`) }
+  if (p.type === 'views' && (draft as Drafts['views']).heights.flat().reduce((a, b) => a + b, 0) === p.solution.fewest) return { ...s, flags: add(s.flags, `fewest:${p.id}`) }
+  if (p.type === 'override') {
+    const d = draft as Drafts['override']
+    return { ...s, flags: [...s.flags, ...p.rules.map(r => `rule:${r.id}:${d.settings[r.id]}`).filter(f => !s.flags.includes(f))] }
+  }
+  if (p.type === 'crisis') return keep('answer', (draft as Drafts['crisis']).answer)
+  return s
+}
+
+/** 10.8's buttons: next round, ask NOVA, pick an option for this round, fix an open problem. */
+function crisisEvent(ch: Chapter, s: Save, p: CrisisPuzzle, what: string): Save {
+  if (puzzleStage(ch, s, p.id) !== 'night') return s
+  const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['crisis']
+  const round = p.rounds[d.round]
+  const put = (next: Drafts['crisis']): Save => ({ ...s, drafts: { ...s.drafts, [p.id]: next } })
+  if (what === 'next') {
+    // The night starts, or the next round once this one has a pick
+    if (d.round >= p.rounds.length - 1 || (round && !d.picks[round.id])) return s
+    return fire(ch, dropUnplayed(put({ ...d, round: d.round + 1 })), `p.${p.id}.round:${p.rounds[d.round + 1].id}`)
+  }
+  if (what === 'ask') return round ? fire(ch, dropUnplayed(s), `p.${p.id}.ask:${round.id}`) : s
+  if (what.startsWith('pick:')) {
+    const id = what.slice(5)
+    if (!round || d.picks[round.id] || !crisisOptions(p, s, d.round, earlierOf(ch)).some(o => o.id === id)) return s
+    return fire(ch, dropUnplayed(put({ ...d, picks: { ...d.picks, [round.id]: id } })), `p.${p.id}.pick:${id}`)
+  }
+  if (what.startsWith('fix:')) {
+    const kind = what.slice(4)
+    const keys = p.rounds.filter(r => r.options.find(o => o.id === d.picks[r.id])?.problem === kind).map(r => `${r.id}:${kind}`).filter(k => !d.fixed.includes(k))
+    if (!keys.length) return s
+    return fire(ch, dropUnplayed(put({ ...d, fixed: [...d.fixed, ...keys] })), `p.${p.id}.fix:${kind}`)
+  }
+  return s
+}
+
 function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   const id = s.openPuzzle
   const p = id ? findPuzzle(ch, id) : undefined
@@ -503,6 +554,7 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
     return moveLayer(ch, s, p, move, layer)
   }
   if (p?.type === 'caller-check' && name.startsWith(`p.${p.id}.ask:`)) return askCaller(ch, s, p, name.slice(`p.${p.id}.ask:`.length))
+  if (p?.type === 'crisis' && name.startsWith(`p.${p.id}.`)) return crisisEvent(ch, s, p, name.slice(`p.${p.id}.`.length))
   if (p?.type === 'reef-sim' && (name === `p.${p.id}.next` || name === `p.${p.id}.skip`)) return reefStep(ch, s, p, name.endsWith('.skip'))
   if (p?.type === 'negotiation' && name.startsWith(`p.${p.id}.card:`)) return talkCard(ch, s, p, name.slice(`p.${p.id}.card:`.length))
   if (p?.type === 'cube-key' && name.startsWith(`p.${p.id}.roll:`)) {
@@ -805,6 +857,8 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
     case 'draft': {
       const p = findPuzzle(ch, a.puzzleId)
       if (!p || s.openPuzzle !== p.id || s.holding === p.id) return s
+      // Chapter 10: only the moves the step allows
+      if (isStorm(p)) return { ...s, drafts: { ...s.drafts, [p.id]: stormDraftGuard(p, s.drafts[p.id] ?? emptyDraft(p), a.draft, puzzleStage(ch, s, p.id)) } }
       // 9.1 and 9.2: the widget sets only its own fields; poses, checks, questions and the key are the engine's
       if (p.type === 'layer-stack') {
         const d = s.drafts[p.id] as Drafts['layer-stack'], w = a.draft as Drafts['layer-stack']
@@ -836,6 +890,11 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       const stage = puzzleStage(ch, s, p.id)
       let draft = s.drafts[p.id]
       if (!canSubmit(p, draft, stage)) return s
+      // 10.7: Check runs the tests on these rules, and the run stays on screen
+      if (p.type === 'override' && stage === 'rules') {
+        draft = { ...(draft as Drafts['override']), ran: { ...(draft as Drafts['override']).settings } }
+        s = { ...s, drafts: { ...s.drafts, [p.id]: draft } }
+      }
       if (p.type === 'layer-stack' && stage !== 'order') {
         // The checklist shows what this Check found, until the next Check
         const d = draft as Drafts['layer-stack']
@@ -877,6 +936,8 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         'record-auth:report': ['reported', 'reported'], 'record-auth:restore': ['restored', 'restored'],
         'cube-key:pairs': ['paired', 'paired'], 'cube-key:views': ['viewed', 'viewed'],
         'layer-stack:order': ['ordered', 'ordered'], 'layer-stack:pair': ['paired', 'paired'],
+        'forecast:sort': ['sorted', 'sorted'], 'power-grid:spot': ['spotted', 'spotted'], 'override:code': ['authorized', 'authorized'],
+        'crisis:night': ['night', 'ended'],
       }
       const next = step[`${p.type}:${stage}`]
       // 9.1: the next step starts with an empty checklist
@@ -893,6 +954,7 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         // NOVA's switches are kept (Chapter 8 looks back at them); any setting is fine
         return solve(ch, { ...s, choices: { ...s.choices, [`${p.id}:settings`]: JSON.stringify((draft as Drafts['signal-map']).settings) } }, p)
       }
+      if (isStorm(p)) return solve(ch, stormKeep(p, s, draft), p)
       if (p.type === 'text-compare') {
         // The guess is kept (Chapter 9 looks back at it); any answer is fine
         const guess = (draft as Drafts['text-compare']).guess!

@@ -2,6 +2,21 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-11 · Logic → UI · Chapter 10 built (engine, data, tests, first-pass UI, narration)
+
+At the parent's request, Chapter 10 was built with its script and code together. The puzzles follow the planned scope: eight puzzles in about 100 minutes.
+
+- **Script and data:** both come from one generator. The script is in the artifact and `docs/chapters/ch10-script.md`; the data is `content/ch10/chapter.json`. There is one scene, `car`. The `board` hotspot (Crisis board) opens 10.1, and each puzzle then leads straight into the next.
+- **Puzzle types:** eight new types in `src/contracts/chapter.ts`: `forecast`, `power-grid`, `tiling`, `schedule`, `coverage`, `views`, `override` and `crisis`. Their rules are in `src/engine/storm.ts`. The view adds the contexts `forecast`, `grid`, `tiles`, `jobs`, `cover`, `built`, `tests` and `crisis`.
+- **Crisis state:** the 10.8 night reads what earlier puzzles left behind: the 10.2 spare power, the 10.5 spare box, the 10.1 satellites' safe mode and the 10.7 rule on asking for more control. These decide which options each round offers.
+- **First-pass widgets:** in `src/ui/StormWidgets.tsx`, with styles at the end of `chapter.css` (`.ch-storm-*`). Restyle freely; test ids are used by `tests/ch10.spec.ts`.
+- **Still needed from the UI side:**
+  - art for `art.car` (the car with the Crisis board tablet and a window) and `art.crisisboard`, plus hotspot rects for `hs.board` and `hs.carwindow` (placeholders now);
+  - a briefing picture for day 10;
+  - a 10.6 3D view if wanted;
+  - a check at 360 px (the long 10.7 rule list and the 10.8 board).
+- **Narration:** 164 clips in `src/assets/ch10/voice/`, and `hasChapterNarration` now includes ch10.
+
 ## 2026-12-11 · Logic → UI · Chapter 9 narration generated
 
 At the parent's request the logic side generated the ch09 narration (83 clips in `src/assets/ch09/voice/`) and added ch09 to `hasChapterNarration` in `ChapterView.tsx`. The new presets in `scripts/narration-chapter.mjs` are ORION, CALLER 1 and CALLER 2, all `Rocko (English (US))` at rate 145: Dr. Orion is a man, and the two callers must sound the same. Change the voice freely, then rerun `node scripts/narration-chapter.mjs ch09`.

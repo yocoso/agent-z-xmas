@@ -7,6 +7,7 @@ import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from
 import { currentScene, findPuzzle, hasEnding, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
 import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, poseCells, reefBelow, routeWalk, sameCell, stackChecks, stackMisses, stackProblems, stackTarget, talkStep, traceLine } from './puzzles'
 import type { Save } from './save'
+import { earlierOf, isStorm, stormContext } from './storm'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   'code-entry': 'Open', 'text-compare': 'Check', 'rule-table': 'Use this rule',
@@ -14,6 +15,7 @@ const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   sequence: 'Check', 'dial-lock': 'Open', tuner: 'Tune in', 'lookup-fill': 'Check', 'grid-cipher': 'Check',
   'clue-lock': 'Check', 'signal-map': 'Check', 'compass-repair': 'Check', 'signal-match': 'Check', 'field-check': 'Check',
   'record-auth': 'Check', observation: 'Send to the Star Compass', 'reef-sim': 'Update rules', negotiation: 'End the talk', 'cube-key': 'Check', 'layer-stack': 'Check', 'caller-check': 'Check',
+  forecast: 'Check', 'power-grid': 'Check', tiling: 'Check', schedule: 'Check', coverage: 'Check', views: 'Check', override: 'Run the test', crisis: 'End the night',
 }
 
 /** Why the button cannot be pressed yet, when the reason is not obvious (7.1: which questions still need an answer). */
@@ -42,6 +44,8 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'negotiation' && stage === 'offer') return 'Confirm offer'
   if (p.type === 'layer-stack' && stage === 'order') return 'Check order'
   if (p.type === 'cube-key') return stage === 'pairs' ? 'Check pairs' : stage === 'turn' ? 'Lock the key' : 'Check'
+  if (p.type === 'override' && stage === 'code') return 'Enter'
+  if (p.type === 'crisis' && stage === 'debrief') return 'Send to NOVA'
   if (p.type === 'record-auth') return { claim: 'Try this year', report: 'Send report', restore: 'Restore records', decode: 'Unlock TIME crystal' }[stage ?? ''] ?? 'Check'
   return SUBMIT_LABEL[p.type]
 }
@@ -108,6 +112,7 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
     const clue = card ? { title: card.title, text: card.text, found: p.orderClue!.found } : null
     c.stack = { slots, movable, cells, checklist, target, misses: p.miss ? misses : null, canFlip: p.flip !== false, clue }
   }
+  if (isStorm(p)) Object.assign(c, stormContext(p, s, s.drafts[p.id] ?? emptyDraft(p), c.stage, earlierOf(ch)))
   if (p.type === 'caller-check') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['caller-check']
     const proving = c.stage === 'prove' || c.stage === 'done'

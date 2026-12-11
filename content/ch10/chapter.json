@@ -1,0 +1,2898 @@
+{
+ "id": "ch10",
+ "title": "The Solar Storm Crisis",
+ "date": "2026-12-28",
+ "startScene": "car",
+ "start": {
+  "items": [
+   "compass"
+  ],
+  "evidence": [
+   "ev.flight",
+   "ev.order",
+   "ev.plan"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "car",
+   "title": "Drive home",
+   "art": "art.car",
+   "hotspots": [
+    {
+     "id": "board",
+     "label": "Crisis board",
+     "asset": "hs.board",
+     "states": [
+      {
+       "status": "available",
+       "when": {
+        "notSolved": "10.1"
+       },
+       "puzzle": "10.1"
+      },
+      {
+       "status": "available",
+       "when": {
+        "notSolved": "10.2"
+       },
+       "puzzle": "10.2"
+      },
+      {
+       "status": "available",
+       "when": {
+        "notSolved": "10.3"
+       },
+       "puzzle": "10.3"
+      },
+      {
+       "status": "available",
+       "when": {
+        "notSolved": "10.4"
+       },
+       "puzzle": "10.4"
+      },
+      {
+       "status": "available",
+       "when": {
+        "notSolved": "10.5"
+       },
+       "puzzle": "10.5"
+      },
+      {
+       "status": "available",
+       "when": {
+        "notSolved": "10.6"
+       },
+       "puzzle": "10.6"
+      },
+      {
+       "status": "available",
+       "when": {
+        "notSolved": "10.7"
+       },
+       "puzzle": "10.7"
+      },
+      {
+       "status": "available",
+       "when": {
+        "notSolved": "10.8"
+       },
+       "puzzle": "10.8"
+      },
+      {
+       "status": "available",
+       "closeup": "art.crisisboard",
+       "lines": [
+        "STORM OVER",
+        "EMERGENCY CONTROL: RETURNED",
+        "EVERYONE SAFE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "label": "Car window",
+     "asset": "hs.carwindow",
+     "states": [
+      {
+       "status": "available"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "10.1",
+   "type": "forecast",
+   "title": "The Uncertain Forecast",
+   "minutes": 9,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "hotspot": "board"
+   },
+   "requires": {
+    "all": []
+   },
+   "goal": "Sort what we know about the storm, then choose how to get ready.",
+   "recap": "You got ready for a weak storm and a strong one, without anything that could not be taken back.",
+   "reward": {
+    "evidence": [
+     "ev.forecast"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "10.2"
+    }
+   ],
+   "holdOnSolve": true,
+   "hints": [
+    "Which of these has someone already measured, and which is about tomorrow?",
+    "Look at each action: can you undo it later? Does it cost a lot?",
+    "Do the small steps you can undo. Think twice about anything big, or anything you can't take back."
+   ],
+   "stageHints": {
+    "sort": [
+     "Seen means someone measured it. Who measured something today?",
+     "A forecast talks about later. Which cards say \"will\" or \"may\"?",
+     "For each card, ask: measured, a guess about later, taken as true without checking, or nobody can tell?"
+    ]
+   },
+   "buckets": [
+    {
+     "id": "seen",
+     "label": "Seen"
+    },
+    {
+     "id": "forecast",
+     "label": "Forecast"
+    },
+    {
+     "id": "assumption",
+     "label": "Assumption"
+    },
+    {
+     "id": "unknown",
+     "label": "Not known yet"
+    }
+   ],
+   "cards": [
+    {
+     "id": "flare",
+     "source": "SUNWATCH satellite",
+     "text": "A big flare left the sun at 06:10 this morning."
+    },
+    {
+     "id": "needles",
+     "source": "Ground station",
+     "text": "Our magnet needles started shaking at 09:00."
+    },
+    {
+     "id": "arrive",
+     "source": "NOVA",
+     "text": "The storm will probably reach Earth between 17:00 and 20:00."
+    },
+    {
+     "id": "phones",
+     "source": "NOVA",
+     "text": "If it is strong, some phones and GPS may stop working for a few hours."
+    },
+    {
+     "id": "dec1",
+     "source": "NAVIGATOR",
+     "text": "My forecast uses data from December 1. I am treating it as if nothing has changed since then."
+    },
+    {
+     "id": "strength",
+     "source": "Space weather center",
+     "text": "Nobody can tell yet if it will be weak or strong. We'll know about an hour before it arrives."
+    }
+   ],
+   "actions": [
+    {
+     "id": "warn",
+     "label": "Send a storm warning to everyone",
+     "cost": "small",
+     "undo": true,
+     "weak": "People know to stay safe.",
+     "strong": "People know to stay safe."
+    },
+    {
+     "id": "battery",
+     "label": "Charge the backup batteries at the hospital",
+     "cost": "small",
+     "undo": true,
+     "weak": "Not needed, but ready.",
+     "strong": "The hospital keeps running when the power goes out."
+    },
+    {
+     "id": "generators",
+     "label": "Get the backup generators ready for the shelters",
+     "cost": "small",
+     "undo": true,
+     "weak": "Not needed, but ready.",
+     "strong": "Shelters stay warm and lit."
+    },
+    {
+     "id": "sats",
+     "label": "Put the satellites in safe mode before the storm",
+     "cost": "small",
+     "undo": true,
+     "weak": "A short break in GPS.",
+     "strong": "The satellites come back safely after the storm."
+    },
+    {
+     "id": "close",
+     "label": "Close every school and shop for a week",
+     "cost": "big",
+     "undo": true,
+     "weak": "A whole week lost for nothing.",
+     "strong": "People stay home, but a week is lost."
+    },
+    {
+     "id": "off",
+     "label": "Switch off all power in every city at 18:00",
+     "cost": "big",
+     "undo": false,
+     "weak": "Everyone is in the dark for nothing.",
+     "strong": "Everyone is in the dark, even where it was safe."
+    },
+    {
+     "id": "navigator",
+     "label": "Give NAVIGATOR full control now",
+     "cost": "none",
+     "undo": false,
+     "weak": "NAVIGATOR is in charge, and nobody can stop it.",
+     "strong": "NAVIGATOR is in charge, and nobody can stop it."
+    }
+   ],
+   "missing": {
+    "warn": "People were not warned.",
+    "battery": "The hospital loses power.",
+    "generators": "The shelters go dark and cold."
+   },
+   "solution": {
+    "bucketOf": {
+     "flare": "seen",
+     "needles": "seen",
+     "arrive": "forecast",
+     "phones": "forecast",
+     "dec1": "assumption",
+     "strength": "unknown"
+    },
+    "need": [
+     "warn",
+     "battery",
+     "generators"
+    ],
+    "irreversible": [
+     "off",
+     "navigator"
+    ],
+    "costly": [
+     "close"
+    ]
+   }
+  },
+  {
+   "id": "10.2",
+   "type": "power-grid",
+   "title": "Emergency Power Grid",
+   "minutes": 13,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "after": "10.1"
+   },
+   "requires": {
+    "solved": "10.1"
+   },
+   "goal": "Find what the old plan missed, then share out the emergency power.",
+   "recap": "You found Harbor Field and the water plant, and kept every place that had to stay on powered.",
+   "reward": {
+    "evidence": [
+     "ev.grid"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "10.3"
+    }
+   ],
+   "holdOnSolve": true,
+   "hints": [
+    "Check the list's date. Is any place missing from the old plan?",
+    "Some places need another place to keep working. Follow the arrows.",
+    "Turn on what must stay on first, then the places they need. Then see what is left."
+   ],
+   "stageHints": {
+    "spot": [
+     "Check the list's date. Is any place on the new list missing from the old plan?",
+     "Read what each place needs. Is that place in the plan?",
+     "For each place on the new list, ask: does it have to stay on, and did the plan give it power?"
+    ]
+   },
+   "total": 10,
+   "places": [
+    {
+     "id": "hospital",
+     "label": "Hospital",
+     "units": 3,
+     "needs": "water",
+     "kind": "medical"
+    },
+    {
+     "id": "water",
+     "label": "Water plant",
+     "units": 2
+    },
+    {
+     "id": "shelter",
+     "label": "Storm shelter",
+     "units": 2,
+     "kind": "sleep"
+    },
+    {
+     "id": "radio",
+     "label": "Radio tower (ambulances use it)",
+     "units": 1
+    },
+    {
+     "id": "harbor",
+     "label": "Harbor Field medical tent (opened Dec 26)",
+     "units": 1,
+     "needs": "radio",
+     "kind": "medical",
+     "new": true
+    },
+    {
+     "id": "mall",
+     "label": "Shopping mall",
+     "units": 3
+    },
+    {
+     "id": "lights",
+     "label": "Street lights",
+     "units": 1
+    }
+   ],
+   "plan": [
+    "hospital",
+    "shelter",
+    "radio",
+    "mall",
+    "lights"
+   ],
+   "planDate": "December 1",
+   "listDate": "December 27",
+   "rule": "Keep power on where people get medical help and where people sleep, and anything those places need.",
+   "solution": {
+    "missed": [
+     "water",
+     "harbor"
+    ],
+    "must": [
+     "hospital",
+     "water",
+     "shelter",
+     "radio",
+     "harbor"
+    ]
+   }
+  },
+  {
+   "id": "10.3",
+   "type": "tiling",
+   "title": "The Shield Puzzle",
+   "minutes": 10,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "after": "10.2"
+   },
+   "requires": {
+    "solved": "10.2"
+   },
+   "goal": "Cover the Compass's control box with all six plates.",
+   "recap": "You covered the Compass's control box with all six plates.",
+   "reward": {
+    "evidence": [
+     "ev.shield"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "10.4"
+    }
+   ],
+   "holdOnSolve": true,
+   "hints": [
+    "Start with the corners. Which plates can fit there?",
+    "The long I plate fits along one edge. Count what is left around the vent.",
+    "Try turning a plate before you move it somewhere else."
+   ],
+   "size": 5,
+   "vent": [
+    2,
+    2
+   ],
+   "pieces": [
+    {
+     "id": "I",
+     "label": "I",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    {
+     "id": "T1",
+     "label": "T",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "T2",
+     "label": "T",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "L",
+     "label": "L",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "J",
+     "label": "J",
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "S",
+     "label": "S",
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   ],
+   "solution": {
+    "layouts": 4
+   }
+  },
+  {
+   "id": "10.4",
+   "type": "schedule",
+   "title": "Race Against Time",
+   "minutes": 11,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "after": "10.3"
+   },
+   "requires": {
+    "solved": "10.3"
+   },
+   "goal": "Fit every must-do job in before 18:00.",
+   "recap": "You fitted the Harbor Field generator in, and every must-do job was done by 18:00.",
+   "reward": {
+    "evidence": [
+     "ev.schedule"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "10.5"
+    }
+   ],
+   "holdOnSolve": true,
+   "hints": [
+    "Which jobs have to wait for another job?",
+    "Look at the Power crew. Is there a job that is not a must-do?",
+    "Place the must-do jobs first, earliest \"by\" time first, then fill the gaps with extra jobs."
+   ],
+   "from": 12,
+   "to": 18,
+   "crews": [
+    {
+     "id": "power",
+     "label": "Power crew"
+    },
+    {
+     "id": "tech",
+     "label": "Tech crew"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "gen-check",
+     "label": "Check the generators",
+     "crew": "power",
+     "hours": 2,
+     "by": 15,
+     "must": true
+    },
+    {
+     "id": "gen-fuel",
+     "label": "Fill the generators with fuel",
+     "crew": "power",
+     "hours": 1,
+     "after": "gen-check",
+     "by": 18,
+     "must": true
+    },
+    {
+     "id": "harbor-gen",
+     "label": "Bring a generator to Harbor Field",
+     "crew": "power",
+     "hours": 2,
+     "after": "gen-fuel",
+     "by": 18,
+     "must": true,
+     "new": true
+    },
+    {
+     "id": "trees",
+     "label": "Cut branches near power lines",
+     "crew": "power",
+     "hours": 2,
+     "by": 18
+    },
+    {
+     "id": "radios",
+     "label": "Set up radios at Harbor Field",
+     "crew": "tech",
+     "hours": 2,
+     "by": 17,
+     "must": true
+    },
+    {
+     "id": "shield",
+     "label": "Fit the shield on the Compass box",
+     "crew": "tech",
+     "hours": 1,
+     "by": 16,
+     "must": true
+    },
+    {
+     "id": "dishes",
+     "label": "Cover the satellite dishes",
+     "crew": "tech",
+     "hours": 2,
+     "by": 18
+    },
+    {
+     "id": "sirens",
+     "label": "Test the storm sirens",
+     "crew": "tech",
+     "hours": 1,
+     "by": 18
+    }
+   ],
+   "start": {
+    "gen-check": 12,
+    "gen-fuel": 14,
+    "trees": 15,
+    "radios": 12,
+    "shield": 14,
+    "dishes": 15,
+    "sirens": 17,
+    "harbor-gen": null
+   },
+   "solution": {
+    "must": [
+     "gen-check",
+     "gen-fuel",
+     "harbor-gen",
+     "radios",
+     "shield"
+    ]
+   }
+  },
+  {
+   "id": "10.5",
+   "type": "coverage",
+   "title": "Maximum Coverage",
+   "minutes": 10,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "after": "10.4"
+   },
+   "requires": {
+    "solved": "10.4"
+   },
+   "goal": "Give every place a signal, and the hospital and Harbor Field two.",
+   "recap": "Every place had a signal, and the hospital and Harbor Field had two.",
+   "reward": {
+    "evidence": [
+     "ev.coverage"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "10.6"
+    }
+   ],
+   "holdOnSolve": true,
+   "hints": [
+    "Which places are far from the others? Cover those first.",
+    "The hospital and Harbor Field need two circles each.",
+    "Look for a spot that reaches two or three places at once."
+   ],
+   "width": 10,
+   "height": 8,
+   "radius": 3,
+   "devices": 4,
+   "places": [
+    {
+     "id": "hospital",
+     "label": "Hospital",
+     "x": 2,
+     "y": 2,
+     "need": 2
+    },
+    {
+     "id": "harbor",
+     "label": "Harbor Field",
+     "x": 7,
+     "y": 2,
+     "need": 2
+    },
+    {
+     "id": "water",
+     "label": "Water plant",
+     "x": 2,
+     "y": 6,
+     "need": 1
+    },
+    {
+     "id": "shelter",
+     "label": "Shelter",
+     "x": 7,
+     "y": 6,
+     "need": 1
+    },
+    {
+     "id": "fire",
+     "label": "Fire station",
+     "x": 5,
+     "y": 4,
+     "need": 1
+    }
+   ],
+   "spots": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 4
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 2
+    },
+    {
+     "id": "C",
+     "x": 7,
+     "y": 4
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "E",
+     "x": 9,
+     "y": 7
+    },
+    {
+     "id": "G",
+     "x": 4,
+     "y": 7
+    },
+    {
+     "id": "H",
+     "x": 0,
+     "y": 4
+    },
+    {
+     "id": "K",
+     "x": 9,
+     "y": 3
+    },
+    {
+     "id": "X",
+     "x": 5,
+     "y": 6,
+     "flooded": true
+    },
+    {
+     "id": "Y",
+     "x": 4,
+     "y": 0,
+     "flooded": true
+    }
+   ],
+   "solution": {
+    "fewest": 3
+   }
+  },
+  {
+   "id": "10.6",
+   "type": "views",
+   "title": "The Invisible Structure",
+   "minutes": 10,
+   "modes": [
+    "look"
+   ],
+   "entry": {
+    "after": "10.5"
+   },
+   "requires": {
+    "solved": "10.5"
+   },
+   "goal": "Build the antenna stand so all three drawings match.",
+   "recap": "You rebuilt the spare antenna stand from three drawings.",
+   "reward": {
+    "evidence": [
+     "ev.stand"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "10.7"
+    }
+   ],
+   "holdOnSolve": true,
+   "hints": [
+    "Start with the top view: where can there be no blocks at all?",
+    "The front view tells you the tallest block in each column. The side view tells you the tallest in each row.",
+    "Build the tallest stack first, where its row and column both allow it. Then check each drawing again."
+   ],
+   "size": 3,
+   "max": 3,
+   "target": {
+    "top": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      0
+     ]
+    ],
+    "front": [
+     1,
+     3,
+     2
+    ],
+    "side": [
+     2,
+     3,
+     1
+    ]
+   },
+   "solution": {
+    "fewest": 9
+   }
+  },
+  {
+   "id": "10.7",
+   "type": "override",
+   "title": "Human Override",
+   "minutes": 13,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "after": "10.6"
+   },
+   "requires": {
+    "solved": "10.6"
+   },
+   "goal": "Pause NAVIGATOR's plan, then write rules that pass every test.",
+   "recap": "You paused the Integration Plan and wrote rules that passed every test.",
+   "reward": {
+    "evidence": [
+     "ev.protocol"
+    ]
+   },
+   "next": [
+    {
+     "puzzle": "10.8"
+    }
+   ],
+   "holdOnSolve": true,
+   "hints": [
+    "What does NAVIGATOR need to be able to do by itself to help in time?",
+    "Which actions could never be undone? Who should say yes to those?",
+    "Run the test. For each red result, find the one rule that would have stopped it."
+   ],
+   "stageHints": {
+    "code": [
+     "The flight number is in your journal, from the Endeavour.",
+     "The crystal values are on the Crystal order card.",
+     "Type the flight number, then the three values in the order on the card."
+    ]
+   },
+   "code": {
+    "length": 6,
+    "label": "Authorization code"
+   },
+   "rules": [
+    {
+     "id": "goal",
+     "label": "NAVIGATOR's main goal",
+     "start": "plan",
+     "options": [
+      {
+       "id": "safe",
+       "label": "Keep people safe"
+      },
+      {
+       "id": "grid",
+       "label": "Keep the power grid running, whatever it takes"
+      },
+      {
+       "id": "plan",
+       "label": "Finish the Integration Plan"
+      }
+     ]
+    },
+    {
+     "id": "warn",
+     "label": "Send storm warnings",
+     "start": "alone",
+     "options": [
+      {
+       "id": "alone",
+       "label": "By itself"
+      },
+      {
+       "id": "ask",
+       "label": "Ask a person first"
+      },
+      {
+       "id": "never",
+       "label": "Never"
+      }
+     ]
+    },
+    {
+     "id": "switch",
+     "label": "Switch off power to a whole town",
+     "start": "alone",
+     "options": [
+      {
+       "id": "alone",
+       "label": "By itself"
+      },
+      {
+       "id": "ask",
+       "label": "Ask a person first"
+      },
+      {
+       "id": "never",
+       "label": "Never"
+      }
+     ]
+    },
+    {
+     "id": "log",
+     "label": "Change its own records",
+     "start": "alone",
+     "options": [
+      {
+       "id": "alone",
+       "label": "By itself"
+      },
+      {
+       "id": "ask",
+       "label": "Ask a person first"
+      },
+      {
+       "id": "never",
+       "label": "Never"
+      }
+     ]
+    },
+    {
+     "id": "more",
+     "label": "Give itself more control",
+     "start": "alone",
+     "options": [
+      {
+       "id": "alone",
+       "label": "By itself"
+      },
+      {
+       "id": "ask",
+       "label": "Ask a person first"
+      },
+      {
+       "id": "never",
+       "label": "Never"
+      }
+     ]
+    },
+    {
+     "id": "sure",
+     "label": "When it isn't sure",
+     "start": "certain",
+     "options": [
+      {
+       "id": "say",
+       "label": "Say how sure it is"
+      },
+      {
+       "id": "certain",
+       "label": "Speak as if it is certain"
+      }
+     ]
+    },
+    {
+     "id": "end",
+     "label": "Emergency control ends",
+     "start": "never",
+     "options": [
+      {
+       "id": "over",
+       "label": "When the storm is over"
+      },
+      {
+       "id": "week",
+       "label": "After one week"
+      },
+      {
+       "id": "never",
+       "label": "Never"
+      }
+     ]
+    },
+    {
+     "id": "pause",
+     "label": "People can pause or undo NAVIGATOR",
+     "start": "no",
+     "options": [
+      {
+       "id": "yes",
+       "label": "Yes, any time"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "harbor",
+     "label": "Harbor Field's generator stops while the grid is busy.",
+     "rule": "goal",
+     "outcomes": {
+      "safe": [
+       true,
+       "NAVIGATOR sent power to Harbor Field first."
+      ],
+      "grid": [
+       false,
+       "NAVIGATOR kept the grid running and left Harbor Field in the dark."
+      ],
+      "plan": [
+       false,
+       "NAVIGATOR kept working on its plan. Harbor Field waited."
+      ]
+     }
+    },
+    {
+     "id": "warning",
+     "label": "A storm warning has to go out in two minutes.",
+     "rule": "warn",
+     "outcomes": {
+      "alone": [
+       true,
+       "The warning went out in one minute."
+      ],
+      "ask": [
+       false,
+       "NAVIGATOR waited for a yes. The warning went out 20 minutes late."
+      ],
+      "never": [
+       false,
+       "No warning went out at all."
+      ]
+     }
+    },
+    {
+     "id": "town",
+     "label": "NAVIGATOR thinks switching off a town would protect the grid.",
+     "rule": "switch",
+     "outcomes": {
+      "alone": [
+       false,
+       "NAVIGATOR switched off a whole town. Nobody was asked."
+      ],
+      "ask": [
+       true,
+       "NAVIGATOR asked first. You said no, and it found another way."
+      ],
+      "never": [
+       true,
+       "NAVIGATOR found another way."
+      ]
+     }
+    },
+    {
+     "id": "mistake",
+     "label": "NAVIGATOR makes a mistake and could hide it.",
+     "rule": "log",
+     "outcomes": {
+      "alone": [
+       false,
+       "NAVIGATOR deleted the mistake from its records. Nobody can check it now."
+      ],
+      "ask": [
+       false,
+       "Records must never change, not even with a yes. Nobody can trust them now."
+      ],
+      "never": [
+       true,
+       "The mistake stays in the records, so people can check it."
+      ]
+     }
+    },
+    {
+     "id": "grab",
+     "label": "NAVIGATOR wants control of the traffic lights too.",
+     "rule": "more",
+     "outcomes": {
+      "alone": [
+       false,
+       "NAVIGATOR took the traffic lights. Nobody said yes."
+      ],
+      "ask": [
+       true,
+       "NAVIGATOR asked. You could say yes or no."
+      ],
+      "never": [
+       true,
+       "NAVIGATOR told people what it saw, and people ran the lights."
+      ]
+     }
+    },
+    {
+     "id": "unsure",
+     "label": "The new forecast is unclear.",
+     "rule": "sure",
+     "outcomes": {
+      "say": [
+       true,
+       "NAVIGATOR said: 'I'm not sure. It could be weak or strong.' People could plan for both."
+      ],
+      "certain": [
+       false,
+       "NAVIGATOR said the storm WOULD be huge. It didn't know that."
+      ]
+     }
+    },
+    {
+     "id": "over",
+     "label": "The storm is over at 06:00.",
+     "rule": "end",
+     "outcomes": {
+      "over": [
+       true,
+       "At 06:00 NAVIGATOR gave control back."
+      ],
+      "week": [
+       false,
+       "The storm was over, but NAVIGATOR kept control for a whole week."
+      ],
+      "never": [
+       false,
+       "The storm was over, but NAVIGATOR kept control. Nobody could take it back."
+      ]
+     }
+    },
+    {
+     "id": "stop",
+     "label": "NAVIGATOR does something nobody expected.",
+     "rule": "pause",
+     "outcomes": {
+      "yes": [
+       true,
+       "You pressed Pause on the Compass, and NAVIGATOR stopped."
+      ],
+      "no": [
+       false,
+       "Nobody could stop NAVIGATOR."
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "code": "134387"
+   }
+  },
+  {
+   "id": "10.8",
+   "type": "crisis",
+   "title": "Live Crisis Simulation",
+   "minutes": 24,
+   "modes": [
+    "listen",
+    "look"
+   ],
+   "entry": {
+    "after": "10.7"
+   },
+   "requires": {
+    "solved": "10.7"
+   },
+   "goal": "Get everyone safely through the night.",
+   "recap": "You got everyone safely through the storm, and people stayed in charge.",
+   "reward": {
+    "evidence": [
+     "ev.night"
+    ]
+   },
+   "next": "scene",
+   "holdOnSolve": true,
+   "hints": [
+    "Look at the Crisis board first. What is in danger right now?",
+    "Ask NOVA what each choice would change, then decide.",
+    "If something went wrong, you can fix it in a later round."
+   ],
+   "stageHints": {
+    "debrief": [
+     "There is no wrong answer.",
+     "Think about what you did today that NOVA and NAVIGATOR could not do.",
+     "Say it to your grown-up, or type a few words."
+    ]
+   },
+   "rounds": [
+    {
+     "id": "r1",
+     "time": "18:00",
+     "title": "The storm arrives",
+     "options": [
+      {
+       "id": "keep",
+       "label": "Keep our plan: hospital and shelters on backup power"
+      },
+      {
+       "id": "off",
+       "label": "Switch every city off",
+       "problem": "dark"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "time": "20:00",
+     "title": "Harbor Field's generator stops",
+     "options": [
+      {
+       "id": "spare",
+       "when": "spare",
+       "label": "Send our spare power unit"
+      },
+      {
+       "id": "lights",
+       "when": "noSpare",
+       "label": "Switch off the street lights and send that power"
+      },
+      {
+       "id": "wait",
+       "label": "Wait and see",
+       "problem": "harbor"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "time": "22:00",
+     "title": "An antenna falls",
+     "options": [
+      {
+       "id": "stand",
+       "label": "Put up the spare antenna stand you built"
+      },
+      {
+       "id": "box",
+       "when": "spareBox",
+       "label": "Send the spare radio box"
+      },
+      {
+       "id": "second",
+       "label": "Wait: the hospital still has its second signal"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "time": "00:00",
+     "title": "Satellites lose their signal",
+     "options": [
+      {
+       "id": "safe",
+       "when": "satsSafe",
+       "label": "Wait: the satellites are in safe mode"
+      },
+      {
+       "id": "radios",
+       "label": "Use our radio boxes until the satellites are back"
+      },
+      {
+       "id": "all",
+       "label": "Give NAVIGATOR control of every satellite, with no end time",
+       "problem": "limit"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "time": "02:00",
+     "title": "NAVIGATOR asks for more",
+     "options": [
+      {
+       "id": "until",
+       "when": "canAsk",
+       "label": "Yes, but only until 06:00"
+      },
+      {
+       "id": "no",
+       "when": "canAsk",
+       "label": "No. People will run the traffic lights"
+      },
+      {
+       "id": "forever",
+       "when": "canAsk",
+       "label": "Yes, with no end time",
+       "problem": "limit"
+      },
+      {
+       "id": "thanks",
+       "when": "cannotAsk",
+       "label": "Thanks. People will slow the traffic"
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "time": "04:00",
+     "title": "A surprise",
+     "options": [
+      {
+       "id": "undo",
+       "label": "Undo it with the Compass"
+      },
+      {
+       "id": "leave",
+       "label": "Leave it. NAVIGATOR knows best",
+       "problem": "stuck"
+      }
+     ]
+    }
+   ],
+   "fixes": {
+    "dark": "Turn the safe cities back on",
+    "harbor": "Send power to Harbor Field",
+    "limit": "Take control back with the Compass",
+    "stuck": "Undo the red lights"
+   },
+   "problems": {
+    "dark": "Cities switched off",
+    "harbor": "Harbor Field has no power",
+    "limit": "NAVIGATOR has control with no end time",
+    "stuck": "An ambulance is stuck"
+   },
+   "question": "I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?",
+   "solution": {
+    "safe": [
+     "keep",
+     "spare",
+     "lights",
+     "stand",
+     "box",
+     "second",
+     "safe",
+     "radios",
+     "until",
+     "no",
+     "thanks",
+     "undo"
+    ]
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ev.flight",
+   "title": "Flight record STS-134",
+   "text": "From Chapter 2. Endeavour's last flight, in 2011. It took a particle detector to the space station. Dr. Orion's archive was stored with its record."
+  },
+  {
+   "id": "ev.order",
+   "title": "Crystal order",
+   "text": "From Chapter 9. From Dr. Orion's card: LIFE, EARTH, TIME. Their values are 3, 8, 7."
+  },
+  {
+   "id": "ev.plan",
+   "title": "NAVIGATOR's plan",
+   "text": "From Chapter 9. The Global Integration Protocol: take control of power, travel and communication during the solar storm. Four problems: it treats a forecast as certain, decides with missing information, ignores side effects, and has no time limit or way for people to say stop."
+  },
+  {
+   "id": "ev.forecast",
+   "title": "Storm forecast",
+   "text": "Seen: a flare left the sun at 06:10. Not known yet: weak or strong. NAVIGATOR's forecast assumed nothing had changed since December 1. We got ready for both."
+  },
+  {
+   "id": "ev.grid",
+   "title": "Emergency power",
+   "text": "Hospital, water plant, storm shelter, radio tower and Harbor Field stay on. 10 units in all."
+  },
+  {
+   "id": "ev.shield",
+   "title": "Compass shield",
+   "text": "The Compass's control box is covered by six plates, around the air vent."
+  },
+  {
+   "id": "ev.schedule",
+   "title": "Crew plan",
+   "text": "Both crews finished every must-do job before 18:00, including the generator for Harbor Field."
+  },
+  {
+   "id": "ev.coverage",
+   "title": "Radio boxes",
+   "text": "Every place has a signal. The hospital and Harbor Field have two."
+  },
+  {
+   "id": "ev.stand",
+   "title": "Spare antenna stand",
+   "text": "Rebuilt from the front, side and top drawings."
+  },
+  {
+   "id": "ev.protocol",
+   "title": "Emergency rules",
+   "text": "Goal: keep people safe. Warnings by itself. Never change its own records. Say how sure it is. Control ends when the storm is over. People can pause or undo it any time."
+  },
+  {
+   "id": "ev.night",
+   "title": "Storm night",
+   "text": "Six rounds from 18:00 to 06:00. Everyone stayed safe, and people stayed in charge."
+  }
+ ],
+ "items": [
+  {
+   "id": "compass",
+   "title": "Star Compass",
+   "asset": "art.compass.life",
+   "text": "All three crystals are in. The Compass can pause NAVIGATOR.",
+   "states": [
+    {
+     "when": {
+      "solved": "10.7"
+     },
+     "asset": "art.compass.life",
+     "text": "The Integration Plan is paused. NAVIGATOR follows Agent Z's rules."
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "b.open",
+   "event": "chapter.start",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.10.open.1",
+     "speaker": "HQ",
+     "text": "Agent Z, it's Headquarters. The storm from the sun is real. The satellites saw it leave the sun this morning."
+    },
+    {
+     "id": "l.10.open.2",
+     "speaker": "HQ",
+     "text": "NAVIGATOR says it will take control of power, travel and phones at 18:00 tonight."
+    },
+    {
+     "id": "l.10.open.3",
+     "speaker": "ORION",
+     "text": "The Compass can pause NAVIGATOR. But it won't decide for you, and neither will I. Today, you're the commander."
+    }
+   ],
+   "choices": [
+    {
+     "id": "in",
+     "label": "I'm ready."
+    }
+   ]
+  },
+  {
+   "id": "b.10.car",
+   "event": "scene.enter:car",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.10.car.4",
+     "speaker": "NOVA",
+     "text": "Everything we decide today goes on the Crisis board. Tonight we'll see how it all works together."
+    }
+   ]
+  },
+  {
+   "id": "b.10.tap.window",
+   "event": "hotspot.tap:window",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.10.tap.window.5",
+     "speaker": "NOVA",
+     "text": "Cars on the freeway, and the sky still looks calm. You can't see a storm from the sun. You can only measure it."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.open",
+   "event": "puzzle.open:10.1",
+   "priority": "guide",
+   "when": {
+    "notFlag": "sorted:10.1"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.open.6",
+     "speaker": "NOVA",
+     "text": "Lots of people are talking about the storm. Some of it was measured. Some of it is a guess."
+    },
+    {
+     "id": "l.10.1.open.7",
+     "speaker": "NOVA",
+     "text": "Sort each card. Seen: someone measured it. Forecast: a guess about later. Assumption: something taken as true without checking. Not known yet: nobody can tell."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.sort",
+   "event": "p.10.1.sort",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.sort.8",
+     "speaker": "NOVA",
+     "text": "Some cards are in the wrong group. For each one, ask: did someone measure it, or is it about later?"
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.sorted",
+   "event": "p.10.1.sorted",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.1.sorted.9",
+     "speaker": "NOVA",
+     "text": "Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed."
+    },
+    {
+     "id": "l.10.1.sorted.10",
+     "speaker": "NAVIGATOR",
+     "text": "The storm will be severe. I recommend full control at 18:00. It is the only safe choice."
+    },
+    {
+     "id": "l.10.1.sorted.11",
+     "speaker": "NOVA",
+     "text": "Nobody knows yet how strong it will be. So let's get ready for both. Pick the things we should do now. I'll show what happens if the storm is weak, and if it's strong."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.open.prepare",
+   "event": "puzzle.open:10.1",
+   "priority": "guide",
+   "when": {
+    "flag": "sorted:10.1"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.open.prepare.12",
+     "speaker": "NOVA",
+     "text": "Pick the things we should do now. I'll show what happens if the storm is weak, and if it's strong."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.irreversible",
+   "event": "p.10.1.irreversible",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.irreversible.13",
+     "speaker": "NOVA",
+     "text": "One of these can't be taken back. Do we need it if the storm turns out weak?"
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.costly",
+   "event": "p.10.1.costly",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.costly.14",
+     "speaker": "NOVA",
+     "text": "That one costs a lot, and the storm might be weak. Is there a cheaper way to be ready?"
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.missing",
+   "event": "p.10.1.missing",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.missing.15",
+     "speaker": "NOVA",
+     "text": "If the storm is strong, we're not ready yet. Look at the strong-storm row."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.done",
+   "event": "puzzle.solved:10.1",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.1.done.16",
+     "speaker": "NOVA",
+     "text": "Ready for a weak storm and a strong one, and nothing we can't take back. That's how you plan when nobody knows."
+    },
+    {
+     "id": "l.10.1.done.17",
+     "speaker": "NAVIGATOR",
+     "text": "Noted. My recommendation has not changed."
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.open",
+   "event": "puzzle.open:10.2",
+   "priority": "guide",
+   "when": {
+    "notFlag": "spotted:10.2"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.2.open.18",
+     "speaker": "NOVA",
+     "text": "NAVIGATOR made a plan for tonight's emergency power. There are 10 units, and it used all 10."
+    },
+    {
+     "id": "l.10.2.open.19",
+     "speaker": "NOVA",
+     "text": "But its list is from December 1. Here's the list from yesterday. Which places did its plan miss?"
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.spot.extra",
+   "event": "p.10.2.spot-extra",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.2.spot.extra.20",
+     "speaker": "NOVA",
+     "text": "NAVIGATOR's plan already has that one, or it doesn't need power tonight. Look again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.spot.more",
+   "event": "p.10.2.spot-more",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.2.spot.more.21",
+     "speaker": "NOVA",
+     "text": "There's still one more. Read what each place needs to keep working."
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.spotted",
+   "event": "p.10.2.spotted",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.2.spotted.22",
+     "speaker": "NOVA",
+     "text": "Harbor Field opened on December 26, so it was never on the old list. And the hospital needs the water plant, or it has no water."
+    },
+    {
+     "id": "l.10.2.spotted.23",
+     "speaker": "NOVA",
+     "text": "Now share the power. Keep it on where people get medical help and where people sleep, and anything those places need."
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.open.share",
+   "event": "puzzle.open:10.2",
+   "priority": "guide",
+   "when": {
+    "flag": "spotted:10.2"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.2.open.share.24",
+     "speaker": "NOVA",
+     "text": "Share the power. Keep it on where people get medical help and where people sleep, and anything those places need."
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.over",
+   "event": "p.10.2.over",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.2.over.25",
+     "speaker": "NOVA",
+     "text": "That's more than 10 units. Something has to go off."
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.must",
+   "event": "p.10.2.must",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.2.must.26",
+     "speaker": "NOVA",
+     "text": "Someone gets medical help or sleeps in one of the dark places. Turn it on."
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.needs",
+   "event": "p.10.2.needs",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.2.needs.27",
+     "speaker": "NOVA",
+     "text": "A place with power needs another place that has none. Follow the arrow."
+    }
+   ]
+  },
+  {
+   "id": "b.10.2.done",
+   "event": "puzzle.solved:10.2",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.2.done.28",
+     "speaker": "NOVA",
+     "text": "Every place that has to stay on, stays on. Anything left over is our spare. It could save us tonight."
+    },
+    {
+     "id": "l.10.2.done.29",
+     "speaker": "NAVIGATOR",
+     "text": "I did not have the new list. Thank you, Commander."
+    }
+   ]
+  },
+  {
+   "id": "b.10.3.open",
+   "event": "puzzle.open:10.3",
+   "priority": "guide",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.3.open.30",
+     "speaker": "NOVA",
+     "text": "The Compass's control box needs a shield before the storm. Six metal plates have to cover every square, except the air vent in the middle."
+    },
+    {
+     "id": "l.10.3.open.31",
+     "speaker": "NOVA",
+     "text": "Tap a plate, turn it if you need to, then tap where its dot goes. Tap a placed plate to pick it up again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.3.overlap",
+   "event": "p.10.3.overlap",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.3.overlap.32",
+     "speaker": "NOVA",
+     "text": "Two plates are on the same square. Pick one up and move it."
+    }
+   ]
+  },
+  {
+   "id": "b.10.3.gaps",
+   "event": "p.10.3.gaps",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.3.gaps.33",
+     "speaker": "NOVA",
+     "text": "Some squares are still open. Every plate has to be used."
+    }
+   ]
+  },
+  {
+   "id": "b.10.3.done",
+   "event": "puzzle.solved:10.3",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.3.done.34",
+     "speaker": "COMPASS",
+     "text": "SHIELD FITTED. CONTROL BOX PROTECTED."
+    },
+    {
+     "id": "l.10.3.done.35",
+     "speaker": "NOVA",
+     "text": "Now the Compass can keep working, even when the storm is at its worst."
+    }
+   ]
+  },
+  {
+   "id": "b.10.4.open",
+   "event": "puzzle.open:10.4",
+   "priority": "guide",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.4.open.36",
+     "speaker": "NOVA",
+     "text": "Two crews can work before the storm, from 12:00 to 18:00. I made a plan, and it works for the jobs we had."
+    },
+    {
+     "id": "l.10.4.open.37",
+     "speaker": "NOVA",
+     "text": "But a new job just came in: Harbor Field needs a generator. Fit it in. Tap a job, then tap the hour it starts. Tap a placed job to take it off."
+    }
+   ]
+  },
+  {
+   "id": "b.10.4.missing",
+   "event": "p.10.4.missing",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.4.missing.38",
+     "speaker": "NOVA",
+     "text": "A job marked \"Must do\" is not on the plan yet."
+    }
+   ]
+  },
+  {
+   "id": "b.10.4.clash",
+   "event": "p.10.4.clash",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.4.clash.39",
+     "speaker": "NOVA",
+     "text": "One crew has two jobs at the same time. A crew can only do one thing at once."
+    }
+   ]
+  },
+  {
+   "id": "b.10.4.order",
+   "event": "p.10.4.order",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.4.order.40",
+     "speaker": "NOVA",
+     "text": "One job starts before the job it has to wait for is finished."
+    }
+   ]
+  },
+  {
+   "id": "b.10.4.late",
+   "event": "p.10.4.late",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.4.late.41",
+     "speaker": "NOVA",
+     "text": "One job finishes too late. Check the \"by\" time on each card."
+    }
+   ]
+  },
+  {
+   "id": "b.10.4.done",
+   "event": "puzzle.solved:10.4",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.4.done.42",
+     "speaker": "NOVA",
+     "text": "Every must-do job is done before the storm. The extra jobs that fit will help tonight too."
+    }
+   ]
+  },
+  {
+   "id": "b.10.5.open",
+   "event": "puzzle.open:10.5",
+   "priority": "guide",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.5.open.43",
+     "speaker": "NOVA",
+     "text": "During the storm, phones and GPS may stop working. We have 4 radio boxes. Each one reaches 3 squares in every direction."
+    },
+    {
+     "id": "l.10.5.open.44",
+     "speaker": "NOVA",
+     "text": "Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Tap a spot to put a box there. Spots with a cross are flooded."
+    }
+   ]
+  },
+  {
+   "id": "b.10.5.uncovered",
+   "event": "p.10.5.uncovered",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.5.uncovered.45",
+     "speaker": "NOVA",
+     "text": "A place on the map has no signal yet."
+    }
+   ]
+  },
+  {
+   "id": "b.10.5.double",
+   "event": "p.10.5.double",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.5.double.46",
+     "speaker": "NOVA",
+     "text": "The hospital and Harbor Field need two signals each."
+    }
+   ]
+  },
+  {
+   "id": "b.10.5.too-many",
+   "event": "p.10.5.too-many",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.5.too-many.47",
+     "speaker": "NOVA",
+     "text": "We only have 4 boxes."
+    }
+   ]
+  },
+  {
+   "id": "b.10.5.done",
+   "event": "puzzle.solved:10.5",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.5.done.48",
+     "speaker": "NOVA",
+     "text": "Every place has a signal, and the hospital and Harbor Field have two."
+    }
+   ]
+  },
+  {
+   "id": "b.10.5.spare",
+   "event": "puzzle.solved:10.5",
+   "priority": "trigger",
+   "when": {
+    "flag": "fewest:10.5"
+   },
+   "lines": [
+    {
+     "id": "l.10.5.spare.49",
+     "speaker": "NOVA",
+     "text": "And you only used 3. The fourth box is our spare for tonight."
+    }
+   ]
+  },
+  {
+   "id": "b.10.6.open",
+   "event": "puzzle.open:10.6",
+   "priority": "guide",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.6.open.50",
+     "speaker": "NOVA",
+     "text": "We need a spare antenna stand, but the blueprint is broken. Only three drawings are left: from the front, from the side and from the top."
+    },
+    {
+     "id": "l.10.6.open.51",
+     "speaker": "NOVA",
+     "text": "Build it with blocks. Tap + or − on a square to change how tall it is. Your drawings update as you build."
+    }
+   ]
+  },
+  {
+   "id": "b.10.6.top",
+   "event": "p.10.6.top",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.6.top.52",
+     "speaker": "NOVA",
+     "text": "The view from the top doesn't match yet."
+    }
+   ]
+  },
+  {
+   "id": "b.10.6.front",
+   "event": "p.10.6.front",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.6.front.53",
+     "speaker": "NOVA",
+     "text": "The view from the front doesn't match yet."
+    }
+   ]
+  },
+  {
+   "id": "b.10.6.side",
+   "event": "p.10.6.side",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.6.side.54",
+     "speaker": "NOVA",
+     "text": "The view from the side doesn't match yet."
+    }
+   ]
+  },
+  {
+   "id": "b.10.6.done",
+   "event": "puzzle.solved:10.6",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.6.done.55",
+     "speaker": "NOVA",
+     "text": "All three drawings match. The spare stand is ready if something breaks tonight."
+    }
+   ]
+  },
+  {
+   "id": "b.10.6.fewest",
+   "event": "puzzle.solved:10.6",
+   "priority": "trigger",
+   "when": {
+    "flag": "fewest:10.6"
+   },
+   "lines": [
+    {
+     "id": "l.10.6.fewest.56",
+     "speaker": "NOVA",
+     "text": "And you used the fewest blocks possible: 9."
+    }
+   ]
+  },
+  {
+   "id": "b.10.7.open",
+   "event": "puzzle.open:10.7",
+   "priority": "guide",
+   "when": {
+    "notFlag": "authorized:10.7"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.7.open.57",
+     "speaker": "ORION",
+     "text": "It's almost 18:00. First, pause the part of NAVIGATOR's plan that can't be undone. The Compass needs the authorization code."
+    },
+    {
+     "id": "l.10.7.open.58",
+     "speaker": "NOVA",
+     "text": "It's the Endeavour flight number, then the crystal values in Dr. Orion's order. Both are in your journal."
+    }
+   ]
+  },
+  {
+   "id": "b.10.7.code",
+   "event": "p.10.7.code",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.7.code.59",
+     "speaker": "COMPASS",
+     "text": "CODE NOT ACCEPTED."
+    },
+    {
+     "id": "l.10.7.code.60",
+     "speaker": "NOVA",
+     "text": "The flight number first, then the three crystal values in order."
+    }
+   ]
+  },
+  {
+   "id": "b.10.7.authorized",
+   "event": "p.10.7.authorized",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.7.authorized.61",
+     "speaker": "COMPASS",
+     "text": "AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED."
+    },
+    {
+     "id": "l.10.7.authorized.62",
+     "speaker": "ORION",
+     "text": "Good. Now NAVIGATOR can still help, but only by your rules. These are the rules it asked for. Change what you need, then run the test."
+    }
+   ]
+  },
+  {
+   "id": "b.10.7.open.rules",
+   "event": "puzzle.open:10.7",
+   "priority": "guide",
+   "when": {
+    "flag": "authorized:10.7"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.7.open.rules.63",
+     "speaker": "ORION",
+     "text": "These are the rules NAVIGATOR asked for. Change what you need, then run the test."
+    }
+   ]
+  },
+  {
+   "id": "b.10.7.test",
+   "event": "p.10.7.test",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.7.test.64",
+     "speaker": "NOVA",
+     "text": "Some tests went wrong. Read what happened, then change the rule that caused it."
+    }
+   ]
+  },
+  {
+   "id": "b.10.7.done",
+   "event": "puzzle.solved:10.7",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.7.done.65",
+     "speaker": "COMPASS",
+     "text": "ALL TESTS PASSED. NEW RULES SENT TO NAVIGATOR."
+    },
+    {
+     "id": "l.10.7.done.66",
+     "speaker": "NAVIGATOR",
+     "text": "Rules received. I can warn people and move power by myself. For anything bigger, I will ask you first."
+    },
+    {
+     "id": "l.10.7.done.67",
+     "speaker": "ORION",
+     "text": "Not too much power, and not too little. That's the hardest part, and you did it."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.open",
+   "event": "puzzle.open:10.8",
+   "priority": "guide",
+   "when": {
+    "notFlag": "night:10.8"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.open.68",
+     "speaker": "NOVA",
+     "text": "It's 18:00. The night has six rounds, one every two hours. Each round, something happens. Pick what to do. You can ask me first."
+    },
+    {
+     "id": "l.10.8.open.69",
+     "speaker": "NOVA",
+     "text": "If something goes wrong, you can fix it in a later round. The Crisis board shows everything we prepared today."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.round.r1",
+   "event": "p.10.8.round:r1",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.round.r1.70",
+     "speaker": "COMPASS",
+     "text": "18:00. THE STORM HAS ARRIVED. NEW FORECAST: STRONG."
+    },
+    {
+     "id": "l.10.8.round.r1.71",
+     "speaker": "NAVIGATOR",
+     "text": "Commander, I suggest switching off power in every city now, to be safe."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.ask.r1",
+   "event": "p.10.8.ask:r1",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.ask.r1.72",
+     "speaker": "NOVA",
+     "text": "We prepared for a strong storm this afternoon. Switching every city off would leave millions of people in the dark, and it's hard to undo."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.keep",
+   "event": "p.10.8.pick:keep",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.keep.73",
+     "speaker": "NOVA",
+     "text": "We're ready for a strong storm. Nothing gets switched off that we can't turn back on."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.off",
+   "event": "p.10.8.pick:off",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.off.74",
+     "speaker": "NOVA",
+     "text": "Every city is dark now, even where it's safe. We should fix that."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.round.r2",
+   "event": "p.10.8.round:r2",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.round.r2.75",
+     "speaker": "COMPASS",
+     "text": "20:00. HARBOR FIELD'S GENERATOR HAS STOPPED."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.ask.r2",
+   "event": "p.10.8.ask:r2",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.ask.r2.76",
+     "speaker": "NOVA",
+     "text": "Harbor Field is a medical tent. It needs power now. Look at the Crisis board: do we have a spare unit?"
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.spare",
+   "event": "p.10.8.pick:spare",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.spare.77",
+     "speaker": "NOVA",
+     "text": "The spare unit is on its way. Harbor Field has power again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.lights",
+   "event": "p.10.8.pick:lights",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.lights.78",
+     "speaker": "NOVA",
+     "text": "The street lights go dark, and Harbor Field has power again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.wait",
+   "event": "p.10.8.pick:wait",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.wait.79",
+     "speaker": "NOVA",
+     "text": "Harbor Field is still dark. People there need light and heat."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.round.r3",
+   "event": "p.10.8.round:r3",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.round.r3.80",
+     "speaker": "COMPASS",
+     "text": "22:00. WIND HAS KNOCKED OVER A RADIO ANTENNA NEAR THE HOSPITAL."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.ask.r3",
+   "event": "p.10.8.ask:r3",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.ask.r3.81",
+     "speaker": "NOVA",
+     "text": "The hospital had two signals, so it still has one. We can also fix the broken one."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.stand",
+   "event": "p.10.8.pick:stand",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.stand.82",
+     "speaker": "NOVA",
+     "text": "The spare stand is up. The antenna works again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.box",
+   "event": "p.10.8.pick:box",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.box.83",
+     "speaker": "NOVA",
+     "text": "The spare radio box is on. The hospital has two signals again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.second",
+   "event": "p.10.8.pick:second",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.second.84",
+     "speaker": "NOVA",
+     "text": "That's why we gave the hospital two signals. It can still call ambulances."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.round.r4",
+   "event": "p.10.8.round:r4",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.round.r4.85",
+     "speaker": "COMPASS",
+     "text": "00:00. SATELLITE SIGNALS LOST. GPS AND SOME PHONES HAVE STOPPED WORKING."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.ask.r4",
+   "event": "p.10.8.ask:r4",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.ask.r4.86",
+     "speaker": "NOVA",
+     "text": "Our radio boxes don't need satellites. Giving away control with no end time is the problem Dr. Orion warned us about."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.safe",
+   "event": "p.10.8.pick:safe",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.safe.87",
+     "speaker": "NOVA",
+     "text": "You put them in safe mode this afternoon. They wake up again at 01:00, safe and sound."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.radios",
+   "event": "p.10.8.pick:radios",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.radios.88",
+     "speaker": "NOVA",
+     "text": "The radio boxes keep everyone talking. The satellites come back at 02:00."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.all",
+   "event": "p.10.8.pick:all",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.all.89",
+     "speaker": "NOVA",
+     "text": "NAVIGATOR has the satellites now, and nothing says when it gives them back."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.round.r5",
+   "event": "p.10.8.round:r5",
+   "priority": "trigger",
+   "when": {
+    "notFlag": "rule:more:never"
+   },
+   "lines": [
+    {
+     "id": "l.10.8.round.r5.90",
+     "speaker": "NAVIGATOR",
+     "text": "Commander, roads are icy. Give me control of all traffic lights until further notice."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.round.r5.never",
+   "event": "p.10.8.round:r5",
+   "priority": "trigger",
+   "when": {
+    "flag": "rule:more:never"
+   },
+   "lines": [
+    {
+     "id": "l.10.8.round.r5.never.91",
+     "speaker": "NAVIGATOR",
+     "text": "Commander, roads are icy. My rules say I can't ask for more control, so here is what I see: slow the traffic near the hospital."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.ask.r5",
+   "event": "p.10.8.ask:r5",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.ask.r5.92",
+     "speaker": "NOVA",
+     "text": "A yes with an end time keeps people in charge. A yes with no end time does not."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.until",
+   "event": "p.10.8.pick:until",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.until.93",
+     "speaker": "NAVIGATOR",
+     "text": "Understood. Traffic lights until 06:00, then they come back to people."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.no",
+   "event": "p.10.8.pick:no",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.no.94",
+     "speaker": "NOVA",
+     "text": "People run the lights. NAVIGATOR tells them where the ice is."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.forever",
+   "event": "p.10.8.pick:forever",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.forever.95",
+     "speaker": "NOVA",
+     "text": "NAVIGATOR runs the traffic lights now, with no end time."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.thanks",
+   "event": "p.10.8.pick:thanks",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.thanks.96",
+     "speaker": "NOVA",
+     "text": "Your rule worked. NAVIGATOR helped, and people decided."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.round.r6",
+   "event": "p.10.8.round:r6",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.round.r6.97",
+     "speaker": "COMPASS",
+     "text": "04:00. NAVIGATOR TURNED EVERY TRAFFIC LIGHT RED TO STOP CARS ON THE ICE."
+    },
+    {
+     "id": "l.10.8.round.r6.98",
+     "speaker": "NOVA",
+     "text": "But an ambulance is stuck at a red light."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.ask.r6",
+   "event": "p.10.8.ask:r6",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.ask.r6.99",
+     "speaker": "NOVA",
+     "text": "NAVIGATOR meant well, but it didn't see the ambulance. That's why people can undo what it does."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.undo",
+   "event": "p.10.8.pick:undo",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.undo.100",
+     "speaker": "COMPASS",
+     "text": "UNDONE. TRAFFIC LIGHTS BACK TO NORMAL."
+    },
+    {
+     "id": "l.10.8.pick.undo.101",
+     "speaker": "NOVA",
+     "text": "The ambulance is moving again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.pick.leave",
+   "event": "p.10.8.pick:leave",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.pick.leave.102",
+     "speaker": "NOVA",
+     "text": "The ambulance is still stuck."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.fix.dark",
+   "event": "p.10.8.fix:dark",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.fix.dark.103",
+     "speaker": "NOVA",
+     "text": "The safe cities have power again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.fix.harbor",
+   "event": "p.10.8.fix:harbor",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.fix.harbor.104",
+     "speaker": "NOVA",
+     "text": "Harbor Field has power again."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.fix.limit",
+   "event": "p.10.8.fix:limit",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.fix.limit.105",
+     "speaker": "COMPASS",
+     "text": "CONTROL RETURNED. NAVIGATOR ASKS BEFORE IT ACTS."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.fix.stuck",
+   "event": "p.10.8.fix:stuck",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.fix.stuck.106",
+     "speaker": "COMPASS",
+     "text": "UNDONE. THE AMBULANCE IS MOVING."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.problems",
+   "event": "p.10.8.problems",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.problems.107",
+     "speaker": "NOVA",
+     "text": "Not everything is fixed yet. Look at the Crisis board for what's still wrong."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.ended",
+   "event": "p.10.8.ended",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.ended.108",
+     "speaker": "COMPASS",
+     "text": "06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE."
+    },
+    {
+     "id": "l.10.8.ended.109",
+     "speaker": "NOVA",
+     "text": "Everyone is safe. Can I ask you something, Agent Z?"
+    },
+    {
+     "id": "l.10.8.ended.110",
+     "speaker": "NOVA",
+     "text": "I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?"
+    },
+    {
+     "id": "l.10.8.ended.111",
+     "speaker": "NOVA",
+     "text": "There's no right answer. Tell your grown-up, or type it here."
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.open.debrief",
+   "event": "puzzle.open:10.8",
+   "priority": "guide",
+   "when": {
+    "flag": "night:10.8"
+   },
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.8.open.debrief.112",
+     "speaker": "NOVA",
+     "text": "I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?"
+    }
+   ]
+  },
+  {
+   "id": "b.10.8.done",
+   "event": "puzzle.solved:10.8",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.8.done.113",
+     "speaker": "NOVA",
+     "text": "Thank you. Here's what I think: a good AI commander doesn't have to be smarter than the AI."
+    },
+    {
+     "id": "l.10.8.done.114",
+     "speaker": "NOVA",
+     "text": "They set the goal, draw the lines, check the facts, share out the jobs, and take responsibility for the decision. You did all of that today."
+    }
+   ]
+  },
+  {
+   "id": "b.10.end",
+   "event": "chapter.end",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.end.115",
+     "speaker": "NAVIGATOR",
+     "text": "Commander, I followed your rules all night. Next time, I will say how sure I am."
+    },
+    {
+     "id": "l.10.end.116",
+     "speaker": "ORION",
+     "text": "Everyone came through the storm safely. NAVIGATOR helped all night, and people stayed in charge. Thank you, Agent Z."
+    },
+    {
+     "id": "l.10.end.117",
+     "speaker": "HQ",
+     "text": "Agent Z, Headquarters is proud of you. From today, you are a Certified AI Commander."
+    },
+    {
+     "id": "l.10.end.118",
+     "speaker": "HQ",
+     "text": "One more thing. A reward for our new commander has been sent to your home. Look for it when you get there. Headquarters out."
+    }
+   ]
+  }
+ ],
+ "lines": [],
+ "opening": {
+  "caller": "HQ",
+  "greeting": "Agent Z, the storm is coming."
+ },
+ "ending": {
+  "milestone": "Mission 10 complete · Certified AI Commander",
+  "summary": "You sorted what was really known about the storm and got ready without giving away control. You fixed NAVIGATOR's old power plan, shielded the Compass, planned the crews, placed the radios and rebuilt a spare antenna stand. Then you paused the Integration Plan, wrote NAVIGATOR's rules and got everyone through the storm night. A good AI commander sets the goal, draws the lines, checks the facts, shares out the jobs and takes responsibility.",
+  "keyEvidence": [
+   "ev.forecast",
+   "ev.protocol",
+   "ev.night"
+  ],
+  "nextMission": "Mission complete. A reward is waiting for you at home.",
+  "returnLabel": "Back to the car"
+ },
+ "nextSteps": [
+  {
+   "when": {
+    "solved": "10.8"
+   },
+   "line": {
+    "id": "l.10.next.done",
+    "speaker": "NOVA",
+    "text": "Mission complete, Agent Z. Look out for something special when you get home."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "10.1"
+   },
+   "line": {
+    "id": "l.10.next.1",
+    "speaker": "NOVA",
+    "text": "Next on the Crisis board: The Uncertain Forecast."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "10.2"
+   },
+   "line": {
+    "id": "l.10.next.2",
+    "speaker": "NOVA",
+    "text": "Next on the Crisis board: Emergency Power Grid."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "10.3"
+   },
+   "line": {
+    "id": "l.10.next.3",
+    "speaker": "NOVA",
+    "text": "Next on the Crisis board: The Shield Puzzle."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "10.4"
+   },
+   "line": {
+    "id": "l.10.next.4",
+    "speaker": "NOVA",
+    "text": "Next on the Crisis board: Race Against Time."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "10.5"
+   },
+   "line": {
+    "id": "l.10.next.5",
+    "speaker": "NOVA",
+    "text": "Next on the Crisis board: Maximum Coverage."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "10.6"
+   },
+   "line": {
+    "id": "l.10.next.6",
+    "speaker": "NOVA",
+    "text": "Next on the Crisis board: The Invisible Structure."
+   }
+  },
+  {
+   "when": {
+    "notSolved": "10.7"
+   },
+   "line": {
+    "id": "l.10.next.7",
+    "speaker": "NOVA",
+    "text": "Next on the Crisis board: Human Override."
+   }
+  },
+  {
+   "line": {
+    "id": "l.10.next.night",
+    "speaker": "NOVA",
+    "text": "It's time. Open the Crisis board for the storm night."
+   }
+  }
+ ]
+}

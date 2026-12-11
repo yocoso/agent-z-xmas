@@ -581,7 +581,137 @@ export interface ReefSimPuzzle extends PuzzleBase {
   solution: { passing: string }
 }
 
+// ---------- Chapter 10: the solar storm ----------
+
+/**
+ * 10.1: steps 'sort' (put each card in a bucket; Check fails with reason 'sort'; success sets `sorted:<id>` and fires
+ * `p.<id>.sorted`), then 'prepare' (pick action cards; the view shows what happens if the storm is weak or strong).
+ * Check reasons on 'prepare': 'irreversible', 'costly', 'missing'. The picks are kept in choices `<id>:prep`.
+ */
+export interface ForecastPuzzle extends PuzzleBase {
+  type: 'forecast'
+  buckets: { id: string; label: string }[]
+  cards: { id: string; source: string; text: string }[]
+  actions: { id: string; label: string; cost: 'none' | 'small' | 'big'; undo: boolean; weak: string; strong: string }[]
+  /** What goes wrong in a strong storm when a needed action is not picked. */
+  missing: Record<string, string>
+  solution: { bucketOf: Record<string, string>; need: string[]; irreversible: string[]; costly: string[] }
+}
+
+/**
+ * 10.2: steps 'spot' (tap the places NAVIGATOR's old plan missed; reasons 'spot-extra', 'spot-more'; success sets
+ * `spotted:<id>`), then 'share' (switch places on and off; the draft starts with NAVIGATOR's plan). Reasons 'over',
+ * 'must', 'needs'. Every allocation that keeps the must-stay-on places and what they need, within the total, passes.
+ */
+export interface PowerGridPuzzle extends PuzzleBase {
+  type: 'power-grid'
+  total: number
+  places: { id: string; label: string; units: number; needs?: string; kind?: 'medical' | 'sleep'; new?: boolean }[]
+  plan: string[]
+  planDate: string
+  listDate: string
+  rule: string
+  solution: { missed: string[]; must: string[] }
+}
+
+/**
+ * 10.3: cover a square board (except the vent) with every piece. A piece is placed with its first cell (top row,
+ * leftmost) on the tapped square after `turn` quarter turns clockwise. Reasons 'overlap', 'gaps'.
+ */
+export interface TilingPuzzle extends PuzzleBase {
+  type: 'tiling'
+  size: number
+  vent: [number, number]
+  pieces: { id: string; label: string; cells: [number, number][] }[]
+  /** How many different layouts work (checked by the content test). */
+  solution: { layouts: number }
+}
+
+/**
+ * 10.4: put job cards on each crew's timeline (whole hours from `from` to `to`). The draft starts with NOVA's plan;
+ * the new job is not placed. Reasons, in this order: 'missing' (a must-do job not placed), 'clash', 'order', 'late'.
+ * The extra jobs done are kept in choices `<id>:extras`.
+ */
+export interface SchedulePuzzle extends PuzzleBase {
+  type: 'schedule'
+  from: number
+  to: number
+  crews: { id: string; label: string }[]
+  tasks: { id: string; label: string; crew: string; hours: number; after?: string; by: number; must?: boolean; new?: boolean }[]
+  start: Record<string, number | null>
+  solution: { must: string[] }
+}
+
+/**
+ * 10.5: put radio boxes on spots (not flooded ones). A box reaches every place within `radius` (straight-line
+ * distance). Reasons 'too-many', 'uncovered', 'double'. With `solution.fewest` boxes or fewer the flag `fewest:<id>` is set.
+ */
+export interface CoveragePuzzle extends PuzzleBase {
+  type: 'coverage'
+  width: number
+  height: number
+  radius: number
+  devices: number
+  places: { id: string; label: string; x: number; y: number; need: number }[]
+  spots: { id: string; x: number; y: number; flooded?: boolean }[]
+  solution: { fewest: number }
+}
+
+/**
+ * 10.6: set the height of each column on a size × size base (rows back to front). The views: top (which squares have
+ * blocks), front (tallest per column, left to right), side (tallest per row, back to front). Reasons 'top', 'front',
+ * 'side'. With `solution.fewest` blocks the flag `fewest:<id>` is set.
+ */
+export interface ViewsPuzzle extends PuzzleBase {
+  type: 'views'
+  size: number
+  max: number
+  target: { top: number[][]; front: number[]; side: number[] }
+  solution: { fewest: number }
+}
+
+/**
+ * 10.7: steps 'code' (the Compass code; reason 'code'; success sets `authorized:<id>` and fires `p.<id>.authorized`),
+ * then 'rules' (pick an option per rule; Check runs every test on the picked rules and keeps the run in the draft;
+ * reason 'test'). On solve each rule sets the flag `rule:<rule>:<option>`.
+ */
+export interface OverridePuzzle extends PuzzleBase {
+  type: 'override'
+  code: { length: number; label: string }
+  rules: { id: string; label: string; start: string; options: { id: string; label: string }[] }[]
+  /** Each test depends on one rule: option → [passes, what happened]. */
+  tests: { id: string; label: string; rule: string; outcomes: Record<string, [boolean, string]> }[]
+  solution: { code: string }
+}
+
+/** When a 10.8 option is offered, from what was prepared earlier in the chapter. */
+export type CrisisFact = 'spare' | 'noSpare' | 'spareBox' | 'satsSafe' | 'canAsk' | 'cannotAsk'
+
+/**
+ * 10.8: steps 'night' (rounds; events `p.<id>.next` starts the next round and fires `p.<id>.round:<round>`,
+ * `p.<id>.ask` fires `p.<id>.ask:<round>`, `p.<id>.pick:<option>` picks for the current round, `p.<id>.fix:<problem>`
+ * fixes every open problem of that kind; Check after the last round fails with 'problems' while any is open, else sets
+ * `night:<id>` and fires `p.<id>.ended`), then 'debrief' (any answer, even none, is right).
+ */
+export interface CrisisPuzzle extends PuzzleBase {
+  type: 'crisis'
+  rounds: { id: string; time: string; title: string; options: { id: string; label: string; when?: CrisisFact; problem?: string }[] }[]
+  fixes: Record<string, string>
+  problems: Record<string, string>
+  question: string
+  /** Options that leave no problem (for the parent's answer and the tests). */
+  solution: { safe: string[] }
+}
+
 export type Puzzle =
+  | ForecastPuzzle
+  | PowerGridPuzzle
+  | TilingPuzzle
+  | SchedulePuzzle
+  | CoveragePuzzle
+  | ViewsPuzzle
+  | OverridePuzzle
+  | CrisisPuzzle
   | LayerStackPuzzle
   | CallerCheckPuzzle
   | NegotiationPuzzle

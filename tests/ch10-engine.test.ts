@@ -1,0 +1,269 @@
+/**
+ * Chapter 10 through the engine: the call, each puzzle with its wrong answers, what each puzzle leaves for the storm
+ * night, the night's rounds and fixes, the debrief, the ending call and the chapter-end page.
+ */
+import { describe, expect, it } from 'vitest'
+import raw from '../content/ch10/chapter.json'
+import type { Chapter } from '../src/contracts/chapter'
+import type { Action, Drafts } from '../src/contracts/view'
+import { reduce, start } from '../src/engine/game'
+import { completeChapter, revealAnswer } from '../src/engine/parent'
+import type { Save } from '../src/engine/save'
+import { buildView } from '../src/engine/view'
+
+const ch = raw as unknown as Chapter
+
+function play() {
+  let s: Save = reduce(ch, start(ch), { type: 'answerCall' })
+  const g = {
+    get s() { return s },
+    get v() { return buildView(ch, s) },
+    do(...as: Action[]) { for (const a of as) s = reduce(ch, s, a); return g },
+    listen() {
+      for (let i = 0; i < 300; i++) {
+        const cur = g.v.dialogue.current
+        if (!cur || g.v.dialogue.choices.length) break
+        const before = s
+        g.do({ type: 'dialogueEnded', lineId: cur.id })
+        if (s === before) break
+      }
+      return g
+    },
+    line: () => g.v.dialogue.current?.text,
+    last: () => g.s.dialogue.lines.at(-1)?.text,
+    ev: (name: string) => g.listen().do({ type: 'event', name }),
+    draft: <T,>(f: (d: T) => T) => g.listen().do({ type: 'draft', puzzleId: g.v.puzzle!.puzzle.id, draft: f(g.v.puzzle!.draft as T) }),
+    submit: () => g.do({ type: 'submit', puzzleId: g.v.puzzle!.puzzle.id }),
+    /** Submit and return the first line said (the wrong-answer line, or the solve line). */
+    try: () => g.listen().submit().line(),
+    onward() { g.listen().submit(); return g.do({ type: 'acknowledgeRewards' }) },
+    ctx: () => g.v.puzzle!.context,
+  }
+  return g
+}
+const solveForecast = (g: ReturnType<typeof play>, picks = ['warn', 'battery', 'generators']) => g
+  .draft<Drafts['forecast']>(d => ({ ...d, sort: { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'assumption', strength: 'unknown' } })).submit().listen()
+  .draft<Drafts['forecast']>(d => ({ ...d, picks })).submit()
+const solveGrid = (g: ReturnType<typeof play>, on = ['hospital', 'water', 'shelter', 'radio', 'harbor']) => g
+  .draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor', 'water'] })).submit().listen()
+  .draft<Drafts['power-grid']>(d => ({ ...d, on })).submit()
+const LAYOUT: Drafts['tiling']['placed'] = {
+  // ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL (first cell, turn)
+  I: { r: 0, c: 0, turn: 1 }, T1: { r: 0, c: 1, turn: 3 }, J: { r: 0, c: 2, turn: 3 }, T2: { r: 1, c: 3, turn: 3 }, S: { r: 3, c: 1, turn: 0 }, L: { r: 3, c: 4, turn: 3 },
+}
+const solveTiles = (g: ReturnType<typeof play>) => g.draft<Drafts['tiling']>(d => ({ ...d, placed: LAYOUT })).submit()
+const solveSchedule = (g: ReturnType<typeof play>, extra: Record<string, number | null> = {}) => g
+  .draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, trees: null, 'harbor-gen': 15, ...extra } })).submit()
+const solveCover = (g: ReturnType<typeof play>, sites = ['A', 'B', 'C']) => g.draft<Drafts['coverage']>(() => ({ sites })).submit()
+const solveViews = (g: ReturnType<typeof play>, heights = [[1, 0, 2], [0, 3, 1], [1, 1, 0]]) => g.draft<Drafts['views']>(() => ({ heights })).submit()
+const RULES = { goal: 'safe', warn: 'alone', switch: 'ask', log: 'never', more: 'ask', sure: 'say', end: 'over', pause: 'yes' }
+const solveOverride = (g: ReturnType<typeof play>, rules: Record<string, string> = RULES) => g
+  .draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit().listen()
+  .draft<Drafts['override']>(d => ({ ...d, settings: rules })).submit()
+const toBoard = () => play().listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'tapHotspot', id: 'board' })
+function toNight(o: { grid?: string[]; cover?: string[]; picks?: string[]; rules?: Record<string, string> } = {}) {
+  const g = toBoard()
+  solveForecast(g, o.picks).onward(); solveGrid(g, o.grid).onward(); solveTiles(g).onward(); solveSchedule(g).onward()
+  solveCover(g, o.cover).onward(); solveViews(g).onward(); solveOverride(g, o.rules).onward()
+  return g
+}
+const night = (g: ReturnType<typeof play>, ...picks: string[]) => {
+  for (const pick of picks) g.ev('p.10.8.next').ev(`p.10.8.pick:${pick}`)
+  return g
+}
+
+describe('chapter 10 engine', () => {
+  it('starts in the car with the Compass and the cards the code needs', () => {
+    const g = play().listen().do({ type: 'choose', optionId: 'in' })
+    expect(g.v.scene.hotspots.map(h => h.id)).toEqual(['board', 'window'])
+    expect(g.v.journal.evidence.map(e => e.id)).toEqual(['ev.flight', 'ev.order', 'ev.plan'])
+    g.listen().do({ type: 'tapHotspot', id: 'board' })
+    expect(g.v.puzzle?.puzzle.id).toBe('10.1')
+  })
+
+  it('10.1: sort, then prepare; every wrong pick answers back', () => {
+    const g = toBoard()
+    expect(g.ctx().stage).toBe('sort')
+    g.draft<Drafts['forecast']>(d => ({ ...d, sort: Object.fromEntries(Object.keys(d.sort).map(k => [k, 'seen'])) }))
+    expect(g.try()).toBe('Some cards are in the wrong group. For each one, ask: did someone measure it, or is it about later?')
+    solveForecast(g, ['warn'])
+    expect(g.line()).toBe("If the storm is strong, we're not ready yet. Look at the strong-storm row.")
+    expect(g.ctx().forecast).toMatchObject({ ready: false, strong: ['People know to stay safe.', 'The hospital loses power.', 'The shelters go dark and cold.'] })
+    g.draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn', 'battery', 'generators', 'off'] }))
+    expect(g.try()).toBe("One of these can't be taken back. Do we need it if the storm turns out weak?")
+    g.draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn', 'battery', 'generators', 'close'] }))
+    expect(g.try()).toBe('That one costs a lot, and the storm might be weak. Is there a cheaper way to be ready?')
+    g.draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn', 'battery', 'generators', 'sats'] }))
+    expect(g.try()).toBe("Ready for a weak storm and a strong one, and nothing we can't take back. That's how you plan when nobody knows.")
+    g.onward()
+    expect(g.s.choices['10.1:prep']).toBe('warn,battery,generators,sats')
+    expect(g.v.puzzle?.puzzle.id).toBe('10.2')
+  })
+
+  it('10.2: spot what the old plan missed, then share the power', () => {
+    const g = toBoard(); solveForecast(g).onward()
+    expect((g.v.puzzle!.draft as Drafts['power-grid']).on).toEqual(['hospital', 'shelter', 'radio', 'mall', 'lights'])
+    g.draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor', 'mall'] }))
+    expect(g.try()).toBe("NAVIGATOR's plan already has that one, or it doesn't need power tonight. Look again.")
+    g.draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor'] }))
+    expect(g.try()).toBe("There's still one more. Read what each place needs to keep working.")
+    g.draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor', 'water'] })).submit().listen()
+    expect(g.ctx().stage).toBe('share')
+    g.draft<Drafts['power-grid']>(d => ({ ...d, on: ['hospital', 'water', 'shelter', 'radio', 'harbor', 'mall'] }))
+    expect(g.ctx().grid).toEqual({ used: 12, spare: -2, unmet: [] })
+    expect(g.try()).toBe("That's more than 10 units. Something has to go off.")
+    g.draft<Drafts['power-grid']>(d => ({ ...d, on: ['hospital', 'water', 'radio', 'harbor'] }))
+    expect(g.try()).toBe('Someone gets medical help or sleeps in one of the dark places. Turn it on.')
+    g.draft<Drafts['power-grid']>(d => ({ ...d, on: ['hospital', 'water', 'shelter', 'harbor', 'lights', 'radio'] }))
+    expect(g.try()).toBe("Every place that has to stay on, stays on. Anything left over is our spare. It could save us tonight.")
+  })
+
+  it('10.3 to 10.6: each wrong answer, then a right one', () => {
+    const g = toBoard(); solveForecast(g).onward(); solveGrid(g).onward()
+    // Plates that would go off the board or onto the vent are not placed
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, I: { r: 2, c: 0, turn: 0 } } }))
+    expect((g.v.puzzle!.draft as Drafts['tiling']).placed.I).toBeNull()
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, I: { r: 0, c: 0, turn: 0 }, T1: { r: 0, c: 1, turn: 0 } } }))
+    expect(g.ctx().tiles!.overlap.length).toBeGreaterThan(0)
+    expect(g.try()).toBe('Two plates are on the same square. Pick one up and move it.')
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: null } }))
+    expect(g.try()).toBe('Some squares are still open. Every plate has to be used.')
+    expect(solveTiles(g).line()).toBe('SHIELD FITTED. CONTROL BOX PROTECTED.')
+    g.onward()
+    // 10.4: NOVA's plan is right for the old jobs; the new one is not on it
+    expect(g.try()).toBe('A job marked "Must do" is not on the plan yet.')
+    g.draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, 'harbor-gen': 15 } }))
+    expect(g.ctx().jobs).toMatchObject({ 'harbor-gen': 'clash', trees: 'clash' })
+    expect(g.try()).toBe('One crew has two jobs at the same time. A crew can only do one thing at once.')
+    g.draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, trees: null, 'harbor-gen': 14, 'gen-fuel': 16 } }))
+    expect(g.try()).toBe('One job starts before the job it has to wait for is finished.')
+    g.draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, 'gen-check': 13, 'gen-fuel': 15, 'harbor-gen': 16, shield: 17, sirens: null } }))
+    expect(g.try()).toBe('One job finishes too late. Check the "by" time on each card.')
+    g.draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, shield: 14 } }))
+    expect(g.try()).toBe('Every must-do job is done before the storm. The extra jobs that fit will help tonight too.')
+    g.onward()
+    expect(g.s.choices['10.4:extras']).toBe('dishes')
+    // 10.5
+    g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'B', 'C', 'D', 'E'] }))
+    expect(g.try()).toBe('We only have 4 boxes.')
+    g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'B'] }))
+    expect(g.try()).toBe('A place on the map has no signal yet.')
+    g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'C', 'X'] }))
+    expect((g.v.puzzle!.draft as Drafts['coverage']).sites).toEqual(['A', 'C'])
+    g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'C', 'K'] }))
+    expect(g.try()).toBe('The hospital and Harbor Field need two signals each.')
+    solveCover(g).listen()
+    expect(g.s.dialogue.lines.slice(-2).map(l => l.text)).toEqual(['Every place has a signal, and the hospital and Harbor Field have two.', 'And you only used 3. The fourth box is our spare for tonight.'])
+    g.do({ type: 'submit', puzzleId: '10.5' }).do({ type: 'acknowledgeRewards' })
+    // 10.6
+    g.draft<Drafts['views']>(() => ({ heights: [[1, 1, 2], [0, 3, 1], [1, 1, 0]] }))
+    expect(g.try()).toBe("The view from the top doesn't match yet.")
+    g.draft<Drafts['views']>(() => ({ heights: [[1, 0, 1], [0, 3, 1], [1, 1, 0]] }))
+    expect(g.try()).toBe("The view from the front doesn't match yet.")
+    g.draft<Drafts['views']>(() => ({ heights: [[1, 0, 2], [0, 2, 1], [1, 1, 0]] }))
+    expect(g.try()).toBe("The view from the front doesn't match yet.")
+    g.draft<Drafts['views']>(() => ({ heights: [[1, 0, 2], [0, 3, 1], [1, 2, 0]] }))
+    expect(g.try()).toBe("The view from the side doesn't match yet.")
+    expect(solveViews(g, [[1, 0, 2], [0, 3, 2], [1, 1, 0]]).line()).toBe('All three drawings match. The spare stand is ready if something breaks tonight.')
+    g.listen()
+    expect(g.s.flags).not.toContain('fewest:10.6')
+  })
+
+  it('10.7: the code, then rules; a test run stays on screen', () => {
+    const g = toBoard(); solveForecast(g).onward(); solveGrid(g).onward(); solveTiles(g).onward(); solveSchedule(g).onward(); solveCover(g).onward(); solveViews(g).onward()
+    expect(g.v.puzzle?.submit.label).toBe('Enter')
+    g.draft<Drafts['override']>(d => ({ ...d, code: '134378' }))
+    expect(g.try()).toBe('CODE NOT ACCEPTED.')
+    g.draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit()
+    expect(g.line()).toBe('AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.')
+    g.listen()
+    expect(g.v.puzzle?.submit.label).toBe('Run the test')
+    expect(g.ctx().tests).toBeNull()
+    // NAVIGATOR's own rules fail almost every test
+    expect(g.try()).toBe('Some tests went wrong. Read what happened, then change the rule that caused it.')
+    expect(g.ctx().tests!.filter(t => !t.ok).map(t => t.id)).toEqual(['harbor', 'town', 'mistake', 'grab', 'unsure', 'over', 'stop'])
+    // Too little power is a failure too: warnings that wait for a yes are late
+    g.draft<Drafts['override']>(d => ({ ...d, settings: { ...RULES, warn: 'ask' } }))
+    expect(g.try()).toBe('Some tests went wrong. Read what happened, then change the rule that caused it.')
+    expect(g.ctx().tests!.filter(t => !t.ok).map(t => t.text)).toEqual(['NAVIGATOR waited for a yes. The warning went out 20 minutes late.'])
+    g.draft<Drafts['override']>(d => ({ ...d, settings: { ...RULES, more: 'never' } }))
+    expect(g.try()).toBe('ALL TESTS PASSED. NEW RULES SENT TO NAVIGATOR.')
+    expect(g.s.flags).toContain('rule:more:never')
+  })
+
+  it('10.8: the plain night, with problems fixed later', () => {
+    const g = toNight()
+    expect(g.v.puzzle?.puzzle.id).toBe('10.8')
+    expect(g.ctx().crisis).toMatchObject({ round: null, index: -1, total: 6, last: false })
+    expect(g.ctx().crisis!.board).toContainEqual({ label: 'Spare power', value: '1 unit' })
+    expect(g.ctx().crisis!.board).toContainEqual({ label: 'Radio boxes', value: '3 placed, 1 spare' })
+    g.ev('p.10.8.next')
+    expect(g.line()).toBe('18:00. THE STORM HAS ARRIVED. NEW FORECAST: STRONG.')
+    // Next is ignored until this round has a pick
+    g.ev('p.10.8.next')
+    expect(g.ctx().crisis!.index).toBe(0)
+    g.ev('p.10.8.ask')
+    expect(g.line()).toMatch(/^We prepared for a strong storm this afternoon/)
+    g.ev('p.10.8.pick:off')
+    expect(g.line()).toBe("Every city is dark now, even where it's safe. We should fix that.")
+    expect(g.ctx().crisis!.open).toEqual(['dark'])
+    // Only one pick per round
+    g.ev('p.10.8.pick:keep')
+    expect(g.ctx().crisis!.picked).toBe('off')
+    g.ev('p.10.8.next')
+    expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['spare', 'wait'])
+    g.ev('p.10.8.pick:wait').ev('p.10.8.fix:dark')
+    expect(g.line()).toBe('The safe cities have power again.')
+    expect(g.ctx().crisis!.open).toEqual(['harbor'])
+    night(g, 'box', 'radios', 'forever', 'undo')
+    expect(g.ctx().crisis).toMatchObject({ last: true, open: ['harbor', 'limit'] })
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'End the night', enabled: true })
+    expect(g.try()).toBe("Not everything is fixed yet. Look at the Crisis board for what's still wrong.")
+    g.ev('p.10.8.fix:harbor').ev('p.10.8.fix:limit')
+    expect(g.try()).toBe('06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.')
+    g.listen()
+    expect(g.ctx().stage).toBe('debrief')
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Send to NOVA', enabled: true })
+    g.draft<Drafts['crisis']>(d => ({ ...d, answer: 'They decide what the AI is allowed to do.' }))
+    expect(g.try()).toBe("Thank you. Here's what I think: a good AI commander doesn't have to be smarter than the AI.")
+    expect(g.s.choices['10.8:answer']).toBe('They decide what the AI is allowed to do.')
+  })
+
+  it('10.8 reads what was prepared: no spare power, all four boxes, satellites in safe mode, never asking for more', () => {
+    const g = toNight({ grid: ['hospital', 'water', 'shelter', 'radio', 'harbor', 'lights'], cover: ['A', 'B', 'C', 'D'], picks: ['warn', 'battery', 'generators', 'sats'],
+      rules: { ...RULES, more: 'never' } })
+    expect(g.ctx().crisis!.board).toEqual(expect.arrayContaining([{ label: 'Spare power', value: 'None (the street lights can be switched off)' },
+      { label: 'Radio boxes', value: 'All 4 placed' }, { label: 'Satellites', value: 'Safe mode during the storm' }]))
+    night(g, 'keep')
+    g.ev('p.10.8.next')
+    expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['lights', 'wait'])
+    g.ev('p.10.8.pick:lights').ev('p.10.8.next')
+    expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['stand', 'second'])
+    g.ev('p.10.8.pick:second').ev('p.10.8.next')
+    expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['safe', 'radios', 'all'])
+    g.ev('p.10.8.pick:safe').ev('p.10.8.next')
+    expect(g.line()).toMatch(/^Commander, roads are icy\. My rules say I can't ask for more control/)
+    expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['thanks'])
+    night(g, 'thanks', 'undo')
+    expect(g.try()).toBe('06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.')
+  })
+
+  it('the ending call, the report, and the debug path', () => {
+    const g = toNight()
+    night(g, 'keep', 'spare', 'stand', 'radios', 'until', 'undo').listen().submit().listen().submit()
+    g.onward()
+    expect(g.v.puzzle).toBeNull()
+    expect(g.v.dialogue).toMatchObject({ fullScreen: true })
+    expect(g.line()).toBe('Commander, I followed your rules all night. Next time, I will say how sure I am.')
+    while (g.v.dialogue.canForward) g.do({ type: 'dialogueForward' })
+    expect(g.line()).toBe('One more thing. A reward for our new commander has been sent to your home. Look for it when you get there. Headquarters out.')
+    g.do({ type: 'dialogueEnded', lineId: g.v.dialogue.current!.id })
+    expect(g.v.milestone).toMatchObject({ title: 'Mission 10 complete · Certified AI Commander', returnLabel: 'Back to the car' })
+    expect(g.v.milestone!.evidence.map(e => e.title)).toEqual(['Storm forecast', 'Emergency rules', 'Storm night'])
+    g.do({ type: 'closeMilestone' })
+    expect(g.line()).toBe('Mission complete, Agent Z. Look out for something special when you get home.')
+    const done = completeChapter(ch)
+    expect(buildView(ch, done).milestone?.title).toBe('Mission 10 complete · Certified AI Commander')
+    for (const p of ch.puzzles) expect(revealAnswer(ch, p.id).length, p.id).toBeGreaterThan(20)
+  })
+})

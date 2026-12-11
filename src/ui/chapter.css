@@ -1797,3 +1797,50 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-layers-pick .ch-layers-card { width: 100%; }
 .ch-layers-turn { min-height: 44px; border-radius: 10px; border: 2px solid #c9b27a; background: #fdf6e3; color: #2a2118; font-weight: 700; font-size: 1rem; }
 .ch-layers-turn:disabled { opacity: .5; }
+
+/* Chapter 10: the solar storm (first pass; restyle freely) */
+.ch-storm-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .45rem; }
+.ch-shell .ch-talk .ch-storm button.ch-talk-card small { display: block; margin-top: .25rem; font-weight: 400; font-size: .85rem; color: #5a4a2e; }
+.ch-storm-actions { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.ch-storm-card p { margin: 0 0 .45rem; }
+.ch-storm-board { padding: .7rem .9rem; border-radius: .4rem; background: #173840; color: #e8f4f0; }
+.ch-storm-board h3 { margin: .2rem 0 .3rem; font-size: 1rem; color: var(--mint); }
+.ch-storm-board ul { margin: 0 0 .4rem; padding-left: 1.1rem; }
+.ch-storm-board li[data-ok="false"] { color: #ffb4a8; }
+.ch-storm-board dl { margin: 0; display: grid; gap: .2rem; }
+.ch-storm-board dl div { display: flex; gap: .5rem; flex-wrap: wrap; }
+.ch-storm-board dt { font-weight: 700; }
+.ch-storm-board dd { margin: 0; }
+.ch-storm-rule, .ch-storm-meter { margin: .2rem 0; font-weight: 700; color: #f4e7a1; }
+.ch-shell .ch-talk .ch-storm button.ch-talk-card[data-warn] { border-color: #b3261e; }
+.ch-storm-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 20rem; }
+.ch-storm-tiles button { aspect-ratio: 1; min-height: 44px; border: 1px solid #2c3e57; border-radius: 4px; background: #0f1c2e; color: #fff; font-weight: 800; }
+.ch-storm-tiles button:disabled { background: #2c3e57; color: #9fb3c8; font-size: .75rem; }
+.ch-storm-tiles button[data-piece] { background: #6b8aa6; }
+.ch-storm-tiles button[data-bad] { background: #b3261e; }
+.ch-shell .ch-talk .ch-storm button.ch-storm-piece { display: flex; align-items: center; gap: .5rem; }
+.ch-shell .ch-talk .ch-storm button.ch-storm-piece[data-placed] { opacity: .55; }
+.ch-storm-lane h3 { margin: .3rem 0; color: #f4e7a1; font-size: 1rem; }
+.ch-storm-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.ch-storm-hours button { min-height: 56px; border: 1px solid #c8b48a; border-radius: 4px; background: #fffaf0; color: #2a2118; font-size: .8rem; font-weight: 700; padding: 2px; }
+.ch-storm-hours button small { display: block; font-weight: 400; color: #8a7a5a; }
+.ch-storm-hours button[data-job] { background: #eef5fb; border-color: #2f6fa8; }
+.ch-storm-hours button[data-bad] { background: #fdecea; border-color: #b3261e; }
+.ch-storm-map { width: 100%; max-width: 34rem; background: #0f1c2e; border-radius: 6px; }
+.ch-storm-views { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; color: #e8f4f0; }
+.ch-storm-views h3 { margin: 0 0 .3rem; color: #f4e7a1; font-size: 1rem; }
+.ch-storm-view { display: inline-block; margin: 0 .5rem .5rem 0; }
+.ch-storm-view figcaption { font-size: .85rem; }
+.ch-storm-view div { display: grid; gap: 2px; width: 4.5rem; }
+.ch-storm-view span { aspect-ratio: 1; background: #2c3e57; border-radius: 2px; }
+.ch-storm-view span[data-on] { background: #6ec8b4; }
+.ch-storm-base { display: grid; gap: 4px; max-width: 18rem; }
+.ch-storm-base div { display: flex; align-items: center; justify-content: space-between; padding: .2rem; border-radius: 4px; background: #fffaf0; color: #2a2118; }
+.ch-storm-base button { min-width: 36px; min-height: 40px; border-radius: 4px; border: 1px solid #c8b48a; background: #fff; font-weight: 800; font-size: 1.1rem; }
+.ch-storm-base b { font-size: 1.2rem; }
+.ch-storm-code { font: 800 1.8rem ui-monospace, monospace; letter-spacing: .1em; color: #f4e7a1; margin: .3rem 0; }
+.ch-storm-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 6rem)); gap: .4rem; }
+.ch-shell .ch-talk .ch-storm-pad button.ch-talk-card { text-align: center; font-size: 1.3rem; }
+.ch-shell .ch-talk .ch-storm button.ch-storm-next { border-color: #a67c00; background: #ffd45c; text-align: center; }
+.ch-storm-answer { display: grid; gap: .35rem; color: #e8f4f0; font-weight: 700; }
+.ch-storm-answer textarea { font: inherit; font-weight: 400; padding: .5rem; border-radius: 4px; }

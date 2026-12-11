@@ -89,6 +89,28 @@ export interface PuzzleContext {
    */
   /** 9.2. asked: question ids asked so far. proving: answers can be picked. */
   calls?: { asked: string[]; proving: boolean }
+  /** 10.1 'prepare': what happens with the picked actions if the storm is weak or strong. */
+  forecast?: { weak: string[]; strong: string[]; ready: boolean }
+  /** 10.2 'share': units used and left, and places whose needed place has no power. */
+  grid?: { used: number; spare: number; unmet: string[] }
+  /** 10.3: square "rc" → pieces on it; overlap: squares with two pieces; open: squares still uncovered. */
+  tiles?: { cells: Record<string, string[]>; overlap: string[]; open: number }
+  /** 10.4: job → what is wrong with it now. */
+  jobs?: Record<string, 'clash' | 'order' | 'late' | null>
+  /** 10.5: place → how many boxes reach it; reach: spot → places it reaches. */
+  cover?: { counts: Record<string, number>; reach: Record<string, string[]> }
+  /** 10.6: the views of what is built now, and how many blocks. */
+  built?: { top: number[][]; front: number[]; side: number[]; blocks: number }
+  /** 10.7 'rules': the last test run, or null before the first. */
+  tests?: { id: string; label: string; ok: boolean; text: string }[] | null
+  /**
+   * 10.8: the current round (null before the night starts) with the options offered now; picked: this round's pick;
+   * open: problems not fixed yet; board: the Crisis board lines; last: every round has been played.
+   */
+  crisis?: {
+    round: { id: string; time: string; title: string; options: { id: string; label: string }[] } | null
+    index: number; total: number; picked: string | null; open: string[]; board: { label: string; value: string }[]; last: boolean
+  }
   /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */
   recap?: string
   /**
@@ -262,6 +284,22 @@ export interface Drafts {
   'layer-stack': { order: (string | null)[]; pick: string | null; poses: Record<string, { turn: number; flip: boolean }>; checked: Record<string, number> | null }
   /** 9.2. asked is the engine's (ask events). pick: the caller picked as Dr. Orion (the widget submits right after). */
   'caller-check': { asked: string[]; pick: string | null }
+  /** 10.1. sort: card → bucket. picks: action ids. */
+  forecast: { sort: Record<string, string | null>; picks: string[] }
+  /** 10.2. missed: places tapped as missing from the old plan. on: places with power. */
+  'power-grid': { missed: string[]; on: string[] }
+  /** 10.3. placed: piece → where its first cell is and its turn. turns: each piece's turn in the tray. pick: the piece picked. */
+  tiling: { placed: Record<string, { r: number; c: number; turn: number } | null>; turns: Record<string, number>; pick: string | null }
+  /** 10.4. starts: job → start hour, or null when not on the plan. pick: the job picked. */
+  schedule: { starts: Record<string, number | null>; pick: string | null }
+  /** 10.5. sites: spots with a radio box. */
+  coverage: { sites: string[] }
+  /** 10.6. heights: rows back to front, columns left to right. */
+  views: { heights: number[][] }
+  /** 10.7. code typed; settings: rule → option; ran: the settings of the last test run (the engine sets it on Check). */
+  override: { code: string; settings: Record<string, string>; ran: Record<string, string> | null }
+  /** 10.8. round: index of the current round (-1 before the night starts). picks: round → option. fixed: problem keys fixed. answer: the debrief. All but answer are the engine's. */
+  crisis: { round: number; picks: Record<string, string>; fixed: string[]; answer: string }
   /** played: card ids in the order played (the engine sets this on card events). */
   /** 8.1: cards played so far; `pick`: the offer chosen in step 'offer', sent with the Confirm button. */
   negotiation: { played: string[]; pick?: string | null }

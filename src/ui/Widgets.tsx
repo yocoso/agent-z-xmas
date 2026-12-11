@@ -10,6 +10,7 @@ import { Observation, ReefSim } from './SeaWidgets'
 import { RecordAuth } from './RecordWidgets'
 import { FieldCheck, ProbeRoute } from './FieldWidgets'
 import { CodeEntry, RuleTable, TextCompare } from './ArchiveWidgets'
+import { Coverage, Crisis, Forecast, Override, PowerGrid, Schedule, Tiling, Views } from './StormWidgets'
 
 type PublicWidgetPuzzle = { [Kind in Puzzle['type']]: PublicPuzzle<Extract<Puzzle, { type: Kind }>> }[Puzzle['type']]
 type InputProps = PuzzleWidgetProps & { mode: PlayMode; onSound: (active: boolean) => void; preview: boolean }
@@ -551,6 +552,7 @@ function Grid({ view, onDraft }: Props) {
 }
 
 const widgets = {
+  forecast: Forecast, 'power-grid': PowerGrid, tiling: Tiling, schedule: Schedule, coverage: Coverage, views: Views, override: Override, crisis: Crisis,
   'layer-stack': LayerStack, 'caller-check': CallerCheck,
   negotiation: Negotiation, 'cube-key': CubeKey,
   observation: Observation, 'reef-sim': ReefSim,
