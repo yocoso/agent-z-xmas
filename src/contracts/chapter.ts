@@ -529,20 +529,17 @@ export interface LayerStackPuzzle extends PuzzleBase {
 
 /**
  * Chapter 9.2: two callers both say they are Dr. Orion. Steps: 'ask' (question cards, events `p.<id>.ask:<question>`;
- * both callers answer right; after `challenge.after` questions the challenge card can be played, event
- * `p.<id>.challenge`), then 'challenge' (the Compass asks which face is on the right when `top` and `front` are
- * set; each caller answers; the player turns the 8.2 key with `p.<id>.roll:up|down|left|right`, picks a symbol and a
- * caller, and Checks).
+ * both callers answer; the first time a question is asked the engine fires `p.<id>.first:<question>`; once every
+ * question is asked it sets the flag `proving:<id>` and fires `p.<id>.asked:all`), then 'prove' (the player picks one
+ * caller's answer and one journal card that proves it false, and Checks). Questions can be asked again on both steps.
+ * Check reasons: 'true' (the answer matches the records), 'card' (the card does not prove that answer false).
  */
 export interface CallerCheckPuzzle extends PuzzleBase {
   type: 'caller-check'
   callers: { id: string; label: string }[]
   questions: { id: string; label: string; replies: Record<string, string> }[]
-  challenge: { label: string; after: number; top: string; front: string; replies: Record<string, string> }
-  /** The six symbols to choose from, and the folded key as it starts (8.2's locked orientation). */
-  faces: string[]
-  start: Record<CubeSide, string>
-  solution: { symbol: string; caller: string }
+  /** real: the caller who is Dr. Orion. proofs: every answer a record proves false, with every card that proves it. */
+  solution: { real: string; proofs: { question: string; caller: string; evidence: string[] }[] }
 }
 
 /**

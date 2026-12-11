@@ -5,7 +5,6 @@
 import type { CallerCheckPuzzle, LayerStackPuzzle } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { Avatar } from './Avatar'
-import { Cube, Face } from './CommandWidgets'
 
 type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] }
 
@@ -151,53 +150,31 @@ export function CallerCheck({ view, onDraft, onEvent }: Base) {
   const calls = view.context.calls!
   const stage = view.context.stage
   const asked = puzzle.questions.filter(q => calls.asked.includes(q.id))
+  const picking = stage === 'prove'
+  const isAnswer = (q: string, c: string) => draft.answer?.question === q && draft.answer?.caller === c
   return <div className="ch-stack ch-talk ch-calls">
     <div className="ch-calls-row">
       {puzzle.callers.map(c => <article key={c.id} className="ch-talk-offer ch-caller" data-testid={`caller-${c.id}`} aria-label={c.label}>
         <h3><Avatar speaker={c.label.toUpperCase()} /> {c.label}</h3>
-        {asked.map(q => <p key={q.id}><b>{q.label}</b><br />{q.replies[c.id]}</p>)}
-        {calls.challenged && <p className="ch-caller-challenge"><b>Challenge:</b> {puzzle.challenge.replies[c.id]}</p>}
+        {asked.map(q => calls.proving
+          ? <button key={q.id} type="button" className="ch-caller-answer" data-testid={`answer-${q.id}-${c.id}`} aria-pressed={isAnswer(q.id, c.id)}
+              disabled={!picking} onClick={() => onDraft({ ...draft, answer: { question: q.id, caller: c.id } })}><b>{q.label}</b><br />{q.replies[c.id]}</button>
+          : <p key={q.id}><b>{q.label}</b><br />{q.replies[c.id]}</p>)}
       </article>)}
     </div>
-    {stage === 'ask' && <section className="ch-talk-group">
+    {stage !== 'done' && <section className="ch-talk-group">
       <h3>Ask</h3>
       <div className="ch-talk-cards">
         {puzzle.questions.map(q => <button key={q.id} type="button" className="ch-talk-card" data-testid={`ask-${q.id}`}
           aria-pressed={calls.asked.includes(q.id)} onClick={() => onEvent(`p.${puzzle.id}.ask:${q.id}`)}>{q.label}</button>)}
-        <button type="button" className="ch-talk-card ch-calls-challenge" data-testid="challenge" disabled={!calls.canChallenge}
-          onClick={() => onEvent(`p.${puzzle.id}.challenge`)}>{puzzle.challenge.label}</button>
       </div>
     </section>}
-    {calls.challenged && <>
-      <article className="ch-calls-compass" aria-label="The Compass's challenge">
-        <h3><Avatar speaker="COMPASS" /> New challenge</h3>
-        <p><Face id={puzzle.challenge.top} /> on top, <Face id={puzzle.challenge.front} /> at the front. Which symbol is on the right?</p>
-      </article>
-      <div className="ch-key">
-        <section className="ch-key-turn" aria-label="Your folded key">
-          <Cube top={draft.cube.top} front={draft.cube.front} right={draft.cube.right} big />
-          {stage === 'challenge' && <div className="ch-key-moves" role="group" aria-label="Turn the key">
-            <button type="button" data-testid="roll-up" onClick={() => onEvent(`p.${puzzle.id}.roll:up`)}>Roll up ↑</button>
-            <button type="button" data-testid="roll-down" onClick={() => onEvent(`p.${puzzle.id}.roll:down`)}>Roll down ↓</button>
-            <button type="button" data-testid="roll-left" onClick={() => onEvent(`p.${puzzle.id}.roll:left`)}>← Turn left</button>
-            <button type="button" data-testid="roll-right" onClick={() => onEvent(`p.${puzzle.id}.roll:right`)}>Turn right →</button>
-          </div>}
-        </section>
+    {calls.proving && <section className="ch-talk-group" aria-label="Which card proves it?">
+      <h3>Which card proves it?</h3>
+      <div className="ch-calls-cards">
+        {calls.cards.map(e => <button key={e.id} type="button" className="ch-talk-card ch-calls-card" data-testid={`card-${e.id}`} aria-pressed={draft.card === e.id}
+          disabled={!picking} onClick={() => onDraft({ ...draft, card: e.id })}><b>{e.title}</b><br />{e.text}</button>)}
       </div>
-      <section className="ch-talk-group" aria-label="The right side shows">
-        <h3>The right side shows</h3>
-        <div className="ch-calls-picks">
-          {puzzle.faces.map(f => <button key={f} type="button" className="ch-talk-card" data-testid={`symbol-${f}`} aria-pressed={draft.symbol === f}
-            disabled={stage !== 'challenge'} onClick={() => onDraft({ ...draft, symbol: f })}>{f}</button>)}
-        </div>
-      </section>
-      <section className="ch-talk-group" aria-label="The real Dr. Orion is">
-        <h3>The real Dr. Orion is</h3>
-        <div className="ch-calls-picks">
-          {puzzle.callers.map(c => <button key={c.id} type="button" className="ch-talk-card" data-testid={`pick-${c.id}`} aria-pressed={draft.caller === c.id}
-            disabled={stage !== 'challenge'} onClick={() => onDraft({ ...draft, caller: c.id })}>{c.label}</button>)}
-        </div>
-      </section>
-    </>}
+    </section>}
   </div>
 }

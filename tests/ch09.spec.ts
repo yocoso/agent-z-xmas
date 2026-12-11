@@ -1,6 +1,6 @@
 /**
  * Chapter 9 end to end in a phone-sized browser: the call, 9.1 from the Compass (a wrong order, the top two layers,
- * TIME underneath), straight into 9.2 (questions, the challenge, a wrong answer, the key), Dr. Orion's call in the
+ * TIME underneath), straight into 9.2 (four questions, a card that does not prove it, then one that does), Dr. Orion's call in the
  * cabin and the chapter-end page.
  */
 import { expect, test, type Page } from '@playwright/test'
@@ -74,32 +74,27 @@ test('plays Chapter 9 from the call to the chapter-end page', async ({ page }) =
   await expect(page.getByText('Crystal order').first()).toBeVisible()
   await id(page, 'rewards-ok').click()
 
-  // 9.2: two questions, the challenge, then the key
+  // 9.2: four questions, then an answer and the card that proves it false
   await expect(page.getByText('Two callers, and both say they are Dr. Orion.')).toBeVisible()
   await skipDialogue(page)
   await expect(id(page, 'submit')).toHaveCount(0)
-  await expect(id(page, 'challenge')).toBeDisabled()
-  await id(page, 'ask-badge').click(); await skipDialogue(page)
-  await id(page, 'ask-card').click(); await skipDialogue(page)
-  await expect(id(page, 'caller-caller2')).toContainText('Six. It says Team Lead')
+  for (const q of ['badge', 'project', 'dec18']) { await id(page, `ask-${q}`).click(); await skipDialogue(page) }
+  await expect(id(page, 'caller-caller1')).toContainText('Nobody goes down there anymore.')
+  await expect(id(page, 'answer-dec18-caller1')).toHaveCount(0)
   await shot(page, 'ask')
-  await id(page, 'challenge').click()
-  await expect(page.getByText('Compass, make a new challenge.')).toBeVisible()
-  await skipDialogue(page)
-  await expect(id(page, 'caller-caller1')).toContainText('Challenge: SUN')
-  await expect(id(page, 'caller-caller2')).toContainText('Challenge: TIME')
-  await expect(page.getByRole('img', { name: 'Cube: EARTH on top, TIME in front, SUN on the right' })).toBeVisible()
-  await expect(id(page, 'submit-note')).toHaveText('Pick a symbol and a caller.')
-  await id(page, 'symbol-SUN').click(); await id(page, 'pick-caller1').click()
+  await id(page, 'ask-message').click(); await skipDialogue(page)
+  await expect(id(page, 'submit-note')).toHaveText('Tap an answer, then pick a card.')
+  await id(page, 'answer-dec18-caller1').click()
+  await id(page, 'card-ev.deepstar').click()
   await id(page, 'submit').click()
-  await expect(page.getByText('RESPONSE DOES NOT MATCH THE KEY.')).toBeVisible()
+  await expect(page.getByText('Read that card again. Does it really say something different from that answer?')).toBeVisible()
   await skipDialogue(page)
-  await id(page, 'roll-right').click(); await id(page, 'roll-up').click()
-  await expect(page.getByRole('img', { name: 'Cube: MOON on top, LIFE in front, TIME on the right' })).toBeVisible()
-  await id(page, 'symbol-TIME').click(); await id(page, 'pick-caller2').click()
-  await shot(page, 'challenge')
+  await id(page, 'card-ev.doorlog').click()
+  await expect(id(page, 'answer-dec18-caller1')).toHaveAttribute('aria-pressed', 'true')
+  await expect(id(page, 'card-ev.doorlog')).toHaveAttribute('aria-pressed', 'true')
+  await shot(page, 'prove')
   await id(page, 'submit').click()
-  await expect(page.getByText('RESPONSE MATCHES. CALLER 2 VERIFIED.')).toBeVisible()
+  await expect(page.getByText('Our records prove Caller 1 wrong. So Caller 2 is the real Dr. Orion!')).toBeVisible()
   await expect(id(page, 'submit')).toHaveText('Continue')
   await toLastLine(page)
   await id(page, 'submit').click()

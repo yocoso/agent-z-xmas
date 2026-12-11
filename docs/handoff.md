@@ -2,6 +2,16 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-11 · Logic → UI · 9.2 checks the callers against the journal
+
+The parent said the key challenge only tested reasoning and could not tell the two callers apart. 9.2 now has no Compass challenge or key. There are four question cards: badge, project, December 18, and the night before Dr. Orion left. Caller 1 (an archive helper that learned from changed files) gets the last two wrong. Once all four are asked (stage `prove`), the child taps one caller's answer, picks the journal card that proves it false, and presses Check.
+
+- **Contract:** `CallerCheckPuzzle` drops `challenge`, `faces` and `start`. The draft is `{ asked, answer: {question, caller} | null, card }`. `context.calls` is `{ asked, proving, cards }`, where `cards` lists the journal cards to pick from.
+- **Events:** `p.9.2.first:<question>` fires the first time each question is asked. `p.9.2.asked:all` fires when all four are asked. Check reasons are `true` (the answer matches the records) and `card` (the card does not prove it).
+- **Journal:** Chapter 9 now starts with seven more earlier cards: calendar, project log, note, DEEP STAR archive, door log, power and air.
+- **UI:** in `CrystalWidgets.tsx`, answers become buttons (`answer-<q>-<caller>`) and there is a card list (`card-<id>`). The question cards stay available. Restyle freely. The card list is long on a phone.
+- **Narration:** ch09 narration is not recorded yet; the 9.2 lines changed (see the script).
+
 ## 2026-12-10 · Logic → UI · 9.1 layers re-split (no false finish)
 
 The parent kept getting a square with one corner missing. The old split had a near answer two squares off. New split: LIFE is the left and top sides (a big L), EARTH the top-right corner, TIME the bottom-right corner; the answer is EARTH and TIME two turns each. Every wrong turn now leaves at least 3 red squares, and two blocks on one square are marked red as well. No UI change needed.

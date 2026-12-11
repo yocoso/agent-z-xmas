@@ -100,7 +100,7 @@ export function emptyDraft(p: Puzzle): unknown {
     case 'layer-stack': return {
       order: p.slots.map(() => null), pick: null, poses: Object.fromEntries(p.layers.map(l => [l.id, { turn: 0, flip: false }])), checked: null,
     } satisfies Drafts['layer-stack']
-    case 'caller-check': return { asked: [], cube: { ...p.start }, symbol: null, caller: null } satisfies Drafts['caller-check']
+    case 'caller-check': return { asked: [], answer: null, card: null } satisfies Drafts['caller-check']
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
     case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
@@ -185,7 +185,7 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
     }
     case 'caller-check': {
       const d = draft as Drafts['caller-check']
-      return stage === 'challenge' && Boolean(d.symbol) && Boolean(d.caller)
+      return stage === 'prove' && Boolean(d.answer) && Boolean(d.card)
     }
     // 8.1 moves on through card events only
     case 'negotiation': return stage === 'offer' && p.cards.some(c => c.kind === 'offer' && c.id === (draft as Drafts['negotiation']).pick)
@@ -276,8 +276,9 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
     }
     case 'caller-check': {
       const d = draft as Drafts['caller-check']
-      if (d.symbol !== p.solution.symbol) return { ok: false, reason: 'symbol' }
-      return d.caller === p.solution.caller ? { ok: true } : { ok: false, reason: 'caller' }
+      const proof = p.solution.proofs.find(x => x.question === d.answer?.question && x.caller === d.answer?.caller)
+      if (!proof) return { ok: false, reason: 'true' }
+      return d.card && proof.evidence.includes(d.card) ? { ok: true } : { ok: false, reason: 'card' }
     }
     case 'cube-key': {
       const d = draft as Drafts['cube-key']

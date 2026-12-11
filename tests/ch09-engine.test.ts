@@ -1,6 +1,6 @@
 /**
- * Chapter 9 through the engine: the call, 9.1 (order, the top two layers, TIME; the checklist), 9.2 (questions, the
- * challenge, the key, both wrong answers), the ending call with the Chapter 2 guess, and the chapter-end page.
+ * Chapter 9 through the engine: the call, 9.1 (order and turns on one page), 9.2 (questions, then an answer and the card
+ * that proves it false; both wrong reasons), the ending call with the Chapter 2 guess, and the chapter-end page.
  */
 import { describe, expect, it } from 'vitest'
 import raw from '../content/ch09/chapter.json'
@@ -43,7 +43,9 @@ function play(flags: string[] = []) {
     pose(layer: string, ...moves: ('turn' | 'flip')[]) { for (const m of moves) g.ev(`p.9.1.${m}:${layer}`); return g },
     stack: () => g.v.puzzle!.context.stack!,
     calls: () => g.v.puzzle!.context.calls!,
-    pick: (symbol: string | null, caller: string | null) => g.draft('9.2', { ...(g.v.puzzle!.draft as Drafts['caller-check']), symbol, caller }),
+    /** Pick a caller's answer and a journal card on the 'prove' step. */
+    prove: (question: string, caller: string, card: string) => g.draft('9.2', { ...(g.v.puzzle!.draft as Drafts['caller-check']), answer: { question, caller }, card }),
+    askAll: () => { for (const q of ['badge', 'project', 'dec18', 'message']) g.ev(`p.9.2.ask:${q}`); return g.listen() },
     /** Continue on a held puzzle, then close its cards. */
     onward(id: string) { return g.listen().submit(id).do({ type: 'acknowledgeRewards' }) },
   }
@@ -53,10 +55,11 @@ const toCompass = (flags: string[] = []) => play(flags).listen().do({ type: 'cho
 const to92 = (flags: string[] = []) => toCompass(flags).pose('EARTH', 'turn', 'turn').pose('TIME', 'turn', 'turn').order('LIFE', 'EARTH', 'TIME').onward('9.1')
 
 describe('chapter 9 engine', () => {
-  it('starts in the cabin with the safe card and the folded key in the journal', () => {
+  it('starts in the cabin with the safe card, the cards 9.2 checks against, and the folded key in the journal', () => {
     const g = play().listen().do({ type: 'choose', optionId: 'in' })
     expect(g.v.scene.hotspots.map(h => h.id)).toEqual(['tv', 'window', 'program'])
-    expect(g.v.journal.evidence.map(e => e.id)).toEqual(['ev.card', 'ev.earth', 'ev.time', 'ev.life', 'ev.integration', 'ev.key'])
+    expect(g.v.journal.evidence.map(e => e.id)).toEqual(['ev.card', 'ev.calendar', 'ev.deleted', 'ev.note', 'ev.deepstar', 'ev.doorlog', 'ev.power', 'ev.air',
+      'ev.earth', 'ev.time', 'ev.life', 'ev.integration', 'ev.key'])
     expect(g.line()).toBe("The Compass is in your Items. I'm ready when you are.")
     expect(g.v.journal.items[0].opens).toBe(true)
     g.listen().do({ type: 'tapHotspot', id: 'tv' })
@@ -128,55 +131,67 @@ describe('chapter 9 engine', () => {
     expect(g.stack().misses).toEqual(misses)
   })
 
-  it('9.2: questions, the challenge after two, wrong symbol and wrong caller, then Caller 2', () => {
+  it('9.2: four questions, then an answer and the card that proves it; both wrong reasons', () => {
     const g = to92()
     expect(g.v.puzzle?.context.stage).toBe('ask')
-    expect(g.calls()).toEqual({ asked: [], canChallenge: false, challenged: false })
-    g.ev('p.9.2.challenge')
-    expect(g.calls().challenged).toBe(false)
+    expect(g.calls()).toEqual({ asked: [], proving: false, cards: [] })
     g.listen().ev('p.9.2.ask:badge')
     expect(g.line()).toBe('What number was on your badge?')
     expect(g.listen().said().slice(-4)).toEqual(['What number was on your badge?', 'My badge number is six. It says Team Lead.',
-      "Six. It says Team Lead, but everyone just calls me Orion.", 'They both got it right.'])
+      "Six. It says Team Lead, but everyone just calls me Orion.", 'They both know that one.'])
     // Asking the same question again: the same answers, no new comment
     g.ev('p.9.2.ask:badge').listen()
     expect(g.last()).toBe("Six. It says Team Lead, but everyone just calls me Orion.")
-    g.ev('p.9.2.ask:card').listen()
-    expect(g.last()).toBe('The Compass can make a brand-new question. Only someone holding the same key could answer it.')
-    expect(g.calls()).toEqual({ asked: ['badge', 'card'], canChallenge: true, challenged: false })
-    expect(g.v.puzzle?.submit.enabled).toBe(false)
-    g.ev('p.9.2.challenge')
-    expect(g.line()).toBe('Compass, make a new challenge.')
-    expect(g.listen().last()).toBe('Two different answers. Your folded key is right here. Turn it and see which one is true.')
-    expect(g.v.puzzle?.context.stage).toBe('challenge')
-    expect(g.calls()).toMatchObject({ canChallenge: false, challenged: true })
-    // Questions are over
-    g.ev('p.9.2.ask:project')
-    expect(g.calls().asked).toEqual(['badge', 'card'])
-    // The key starts where 8.2 locked it and turns
-    const key = () => (g.v.puzzle!.draft as Drafts['caller-check']).cube
-    expect(key()).toMatchObject({ top: 'EARTH', front: 'TIME', right: 'SUN' })
-    g.ev('p.9.2.roll:up')
-    expect(key().top).toBe('TIME')
-    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Check', enabled: false, note: 'Pick a symbol and a caller.' })
-    g.pick('SUN', 'caller1').submit('9.2')
-    expect(g.line()).toBe('RESPONSE DOES NOT MATCH THE KEY.')
-    expect(g.listen().last()).toBe('Check your key again. Get the top right first, then the front.')
-    g.pick('SUN', 'caller1').submit('9.2')
-    expect(g.line()).toBe('RESPONSE DOES NOT MATCH THE KEY.')
-    g.pick('TIME', 'caller1').submit('9.2')
-    expect(g.line()).toBe('Your key says TIME. Which caller said TIME?')
-    // Picking does not change the key
-    expect(key().top).toBe('TIME')
-    g.pick('TIME', 'caller2').submit('9.2')
-    expect(g.line()).toBe('RESPONSE MATCHES. CALLER 2 VERIFIED.')
+    // Picks are ignored before every question is asked
+    g.prove('dec18', 'caller1', 'ev.doorlog')
+    expect((g.v.puzzle!.draft as Drafts['caller-check']).answer).toBeNull()
+    g.ev('p.9.2.ask:dec18').listen()
+    expect(g.last()).toBe('Different answers! Only one of them can be true. What do your records say?')
+    g.ev('p.9.2.ask:message').listen()
+    expect(g.last()).toBe('Different answers again. Remember the desk plaque: trust only records you can check twice.')
+    expect(g.v.puzzle?.context.stage).toBe('ask')
+    g.ev('p.9.2.ask:project').listen()
+    expect(g.said().slice(-2)).toEqual(["Same answer again. But facts like that are in Dr. Orion's files. Anyone who read them would know.",
+      'Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it.'])
+    expect(g.v.puzzle?.context.stage).toBe('prove')
+    expect(g.calls()).toMatchObject({ asked: ['badge', 'dec18', 'message', 'project'], proving: true })
+    expect(g.calls().cards.map(c => c.id)).toEqual(g.v.journal.evidence.map(e => e.id))
+    expect(g.v.puzzle?.submit).toMatchObject({ label: 'Check', enabled: false, note: 'Tap an answer, then pick a card.' })
+    // Questions can still be asked again
+    g.ev('p.9.2.ask:badge').listen()
+    expect(g.last()).toBe("Six. It says Team Lead, but everyone just calls me Orion.")
+    // A true answer, whatever the card
+    g.prove('dec18', 'caller2', 'ev.calendar').submit('9.2')
+    expect(g.line()).toBe("That answer matches our records. Look for one that doesn't.")
+    g.listen().prove('badge', 'caller1', 'ev.doorlog').submit('9.2')
+    expect(g.line()).toBe("That answer matches our records. Look for one that doesn't.")
+    // A false answer with a card that does not prove it (the changed record agrees with Caller 1)
+    g.listen().prove('dec18', 'caller1', 'ev.deepstar').submit('9.2')
+    expect(g.line()).toBe('Read that card again. Does it really say something different from that answer?')
+    g.listen().prove('message', 'caller1', 'ev.doorlog').submit('9.2')
+    expect(g.line()).toBe('Read that card again. Does it really say something different from that answer?')
+    // A card not in the journal is not taken
+    g.listen().prove('message', 'caller1', 'ev.verified')
+    expect((g.v.puzzle!.draft as Drafts['caller-check']).card).toBeNull()
+    g.prove('dec18', 'caller1', 'ev.doorlog').submit('9.2')
+    expect(g.line()).toBe('Our records prove Caller 1 wrong. So Caller 2 is the real Dr. Orion!')
     expect(g.v.puzzle?.context.stage).toBe('done')
   })
 
+  it('9.2 left and reopened keeps the questions and the picks, and says the prove-step line', () => {
+    const g = to92().listen().askAll().prove('message', 'caller1', 'ev.note')
+    g.do({ type: 'back' }).listen().do({ type: 'useItem', id: 'compass' })
+    expect(g.v.puzzle?.puzzle.id).toBe('9.2')
+    expect(g.line()).toBe('Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it.')
+    expect(g.calls().asked).toHaveLength(4)
+    expect(g.v.puzzle!.draft).toMatchObject({ answer: { question: 'message', caller: 'caller1' }, card: 'ev.note' })
+    g.listen().submit('9.2')
+    expect(g.line()).toBe('Our records prove Caller 1 wrong. So Caller 2 is the real Dr. Orion!')
+  })
+
   it('the ending call plays in the cabin after 9.2, with the Chapter 2 guess, then the report', () => {
-    const g = to92(['carry:guess:outside']).listen().ev('p.9.2.ask:badge').ev('p.9.2.ask:card').ev('p.9.2.challenge').listen()
-      .pick('TIME', 'caller2').submit('9.2').listen()
-    expect(g.last()).toBe('You did exactly the right thing, Agent Z. Knowing facts about someone is not the same as being them.')
+    const g = to92(['carry:guess:outside']).listen().askAll().prove('dec18', 'caller1', 'ev.calendar').submit('9.2').listen()
+    expect(g.last()).toBe("You did exactly the right thing. You didn't trust a voice. You checked it against your records.")
     expect(g.v.puzzle?.submit).toMatchObject({ label: 'Continue', enabled: true })
     g.submit('9.2')
     expect(g.v.rewardCards.map(c => c.title)).toEqual(['Dr. Orion verified'])
@@ -208,8 +223,7 @@ describe('chapter 9 engine', () => {
   })
 
   it('without a Chapter 2 guess the ending has no guess line; leaving 9.2 early still plays the call', () => {
-    const g = to92().listen().ev('p.9.2.ask:badge').ev('p.9.2.ask:card').ev('p.9.2.challenge').listen()
-      .pick('TIME', 'caller2').submit('9.2').listen().do({ type: 'back' })
+    const g = to92().listen().askAll().prove('message', 'caller1', 'ev.deleted').submit('9.2').listen().do({ type: 'back' })
     expect(g.v.rewardCards.map(c => c.title)).toEqual(['Dr. Orion verified'])
     g.do({ type: 'acknowledgeRewards' }).listen()
     expect(g.said().some(t => t.startsWith('On Day 2'))).toBe(false)
@@ -239,6 +253,6 @@ describe('chapter 9 engine', () => {
     expect(buildView(ch, done).milestone?.title).toBe('Mission 9 complete')
     expect(done.dialogue.lines.some(l => l.beat === 'b.9.end')).toBe(false)
     expect(revealAnswer(ch, '9.1')).toBe('Order, top first: LIFE, EARTH, TIME. Then from the start: LIFE turn 0 time(s); EARTH turn 2 time(s); TIME turn 2 time(s). Turning the whole stack the same way also works.')
-    expect(revealAnswer(ch, '9.2')).toBe('Ask any 2 questions, then ask the Compass for a new challenge. Turn the key: MOON on top and LIFE at the front shows TIME on the right. Pick TIME and Caller 2.')
+    expect(revealAnswer(ch, '9.2')).toBe('Ask all 4 questions. Then tap Caller 1\'s answer to "Where did you go on December 18?" and pick one of: DEEP STAR door log, Wall calendar, DEEP STAR power, DEEP STAR air; or Caller 1\'s answer to "What did you write the night before you left?" and pick one of: Project log, Dr. Orion\'s note. Caller 2 is Dr. Orion.')
   })
 })

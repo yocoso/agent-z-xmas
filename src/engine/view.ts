@@ -23,7 +23,7 @@ function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { not
   if (p.type === 'cube-key' && stage === 'views') return { note: 'Pick at least one cube.' }
   if (p.type === 'negotiation' && stage === 'offer') return { note: 'Pick one offer first.' }
   if (p.type === 'layer-stack' && (stage === 'order' || stage === 'build')) return { note: 'Put a layer in every slot first.' }
-  if (p.type === 'caller-check' && stage === 'challenge') return { note: 'Pick a symbol and a caller.' }
+  if (p.type === 'caller-check' && stage === 'prove') return { note: 'Tap an answer, then pick a card.' }
   if (p.type !== 'observation' || stage !== 'card') return {}
   const picks = (draft as Drafts['observation']).picks
   const missing = p.questions.filter(q => !(picks[q.id]?.length)).map(q => q.label)
@@ -111,8 +111,8 @@ function context(ch: Chapter, s: Save, p: Puzzle, now: Date): PuzzleContext {
   }
   if (p.type === 'caller-check') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['caller-check']
-    const challenged = c.stage === 'challenge' || c.stage === 'done'
-    c.calls = { asked: [...d.asked], canChallenge: c.stage === 'ask' && d.asked.length >= p.challenge.after, challenged }
+    const proving = c.stage === 'prove' || c.stage === 'done'
+    c.calls = { asked: [...d.asked], proving, cards: proving ? s.evidence.map(id => evidenceText(ch, s, id)) : [] }
   }
   if (p.type === 'reef-sim') {
     const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['reef-sim']

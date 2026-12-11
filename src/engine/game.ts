@@ -66,7 +66,7 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'observation') return s.flags.includes(`visited:${id}`) ? 'card' : 'visit'
   if (p?.type === 'negotiation') return talkStep(p, (s.drafts[id] as Drafts['negotiation'] | undefined)?.played ?? []) === 'offer' ? 'offer' : 'talk'
   if (p?.type === 'layer-stack') return p.oneStep ? 'build' : s.flags.includes(`paired:${id}`) ? 'time' : s.flags.includes(`ordered:${id}`) ? 'pair' : 'order'
-  if (p?.type === 'caller-check') return s.flags.includes(`challenged:${id}`) ? 'challenge' : 'ask'
+  if (p?.type === 'caller-check') return s.flags.includes(`proving:${id}`) ? 'prove' : 'ask'
   if (p?.type === 'cube-key') return s.flags.includes(`viewed:${id}`) ? 'turn' : s.flags.includes(`paired:${id}`) ? 'views' : 'pairs'
   if (p?.type === 'reef-sim') {
     const d = s.drafts[id] as Drafts['reef-sim'] | undefined
@@ -478,14 +478,21 @@ function moveLayer(ch: Chapter, s: Save, p: LayerStackPuzzle, move: 'turn' | 'fl
   return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, poses: { ...d.poses, [layer]: movePose(d.poses[layer], move) }, checked: null } } }
 }
 
-/** A question card: Agent Z asks, both callers answer; NOVA comments on the first, second and third new question. */
+/**
+ * A question card: Agent Z asks, both callers answer. The first time, NOVA comments on that question; once every
+ * question is asked, the answers can be picked (flag `proving:<id>`).
+ */
 function askCaller(ch: Chapter, s: Save, p: CallerCheckPuzzle, question: string): Save {
-  if (puzzleStage(ch, s, p.id) !== 'ask' || !p.questions.some(q => q.id === question)) return s
+  const stage = puzzleStage(ch, s, p.id)
+  if ((stage !== 'ask' && stage !== 'prove') || !p.questions.some(q => q.id === question)) return s
   const d = s.drafts[p.id] as Drafts['caller-check']
   const fresh = !d.asked.includes(question)
-  const asked: Save = { ...s, drafts: { ...s.drafts, [p.id]: { ...d, asked: add(d.asked, question) } } }
-  const next = fire(ch, dropUnplayed(asked), `p.${p.id}.ask:${question}`)
-  return fresh ? fire(ch, next, `p.${p.id}.asked:${d.asked.length + 1}`) : next
+  const asked = add(d.asked, question)
+  let next = fire(ch, dropUnplayed({ ...s, drafts: { ...s.drafts, [p.id]: { ...d, asked } } }), `p.${p.id}.ask:${question}`)
+  if (!fresh) return next
+  next = fire(ch, next, `p.${p.id}.first:${question}`)
+  if (stage === 'ask' && p.questions.every(q => asked.includes(q.id))) next = fire(ch, { ...next, flags: add(next.flags, `proving:${p.id}`) }, `p.${p.id}.asked:all`)
+  return next
 }
 
 function widgetEvent(ch: Chapter, s: Save, name: string): Save {
@@ -495,20 +502,7 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
     const [move, layer] = name.slice(`p.${p.id}.`.length).split(':') as ['turn' | 'flip', string]
     return moveLayer(ch, s, p, move, layer)
   }
-  if (p?.type === 'caller-check') {
-    if (name.startsWith(`p.${p.id}.ask:`)) return askCaller(ch, s, p, name.slice(`p.${p.id}.ask:`.length))
-    const d = s.drafts[p.id] as Drafts['caller-check']
-    if (name === `p.${p.id}.challenge`) {
-      // The Compass's challenge once enough questions have shown that facts can be copied
-      if (puzzleStage(ch, s, p.id) !== 'ask' || d.asked.length < p.challenge.after) return s
-      return fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `challenged:${p.id}`) }), name)
-    }
-    if (name.startsWith(`p.${p.id}.roll:`)) {
-      const move = name.slice(`p.${p.id}.roll:`.length) as 'up' | 'down' | 'left' | 'right'
-      if (puzzleStage(ch, s, p.id) !== 'challenge' || !['up', 'down', 'left', 'right'].includes(move)) return s
-      return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, cube: turnCube(d.cube, move) } } }
-    }
-  }
+  if (p?.type === 'caller-check' && name.startsWith(`p.${p.id}.ask:`)) return askCaller(ch, s, p, name.slice(`p.${p.id}.ask:`.length))
   if (p?.type === 'reef-sim' && (name === `p.${p.id}.next` || name === `p.${p.id}.skip`)) return reefStep(ch, s, p, name.endsWith('.skip'))
   if (p?.type === 'negotiation' && name.startsWith(`p.${p.id}.card:`)) return talkCard(ch, s, p, name.slice(`p.${p.id}.card:`.length))
   if (p?.type === 'cube-key' && name.startsWith(`p.${p.id}.roll:`)) {
@@ -821,8 +815,12 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, order: [...w.order], pick: w.pick, checked: moved ? null : d.checked } } }
       }
       if (p.type === 'caller-check') {
+        // Picks only on the 'prove' step, and only answers that were asked and cards in the journal
         const d = s.drafts[p.id] as Drafts['caller-check'], w = a.draft as Drafts['caller-check']
-        return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, symbol: w.symbol, caller: w.caller } } }
+        if (puzzleStage(ch, s, p.id) !== 'prove') return s
+        const answer = w.answer && d.asked.includes(w.answer.question) && p.callers.some(c => c.id === w.answer!.caller) ? { ...w.answer } : null
+        const card = w.card && s.evidence.includes(w.card) ? w.card : null
+        return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, answer, card } } }
       }
       return draftEvents(ch, { ...s, drafts: { ...s.drafts, [p.id]: a.draft } }, p, a.draft, s.drafts[p.id])
     }

@@ -1,17 +1,20 @@
 /**
  * Chapter 9 content proofs: every reference resolves; 9.1 has exactly one picture that works (only in Dr. Orion's
- * order, and the same picture turned or flipped as a whole), checked by trying every order and pose; 9.2's challenge
- * has one answer on the 8.2 key, and it is not the old answer; every approved line is in the game.
+ * order, and the same picture turned or flipped as a whole), checked by trying every order and pose; 9.2's wrong
+ * answers are all listed with every card that proves them, checked by trying every answer with every card; every
+ * approved line is in the game.
  */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import raw from '../content/ch09/chapter.json'
 import ch01 from '../content/ch01/chapter.json'
 import ch02 from '../content/ch02/chapter.json'
+import ch05 from '../content/ch05/chapter.json'
+import ch06 from '../content/ch06/chapter.json'
 import ch08 from '../content/ch08/chapter.json'
 import registry from '../content/assets.json'
-import type { CallerCheckPuzzle, Chapter, Condition, CubeKeyPuzzle, CubeSide, LayerPose, LayerStackPuzzle, Puzzle, TextComparePuzzle } from '../src/contracts/chapter'
-import { movePose, poseCells, stackLines, stackMisses, stackPicture, stackTarget, turnCube } from '../src/engine/puzzles'
+import type { CallerCheckPuzzle, Chapter, Condition, LayerPose, LayerStackPuzzle, Puzzle, TextComparePuzzle } from '../src/contracts/chapter'
+import { check, movePose, poseCells, stackLines, stackMisses, stackPicture, stackTarget } from '../src/engine/puzzles'
 
 const ch = raw as unknown as Chapter
 const puzzle = <T extends Puzzle>(id: string) => ch.puzzles.find(p => p.id === id) as T
@@ -51,7 +54,7 @@ describe('chapter 9 content: references', () => {
     }
     // Each step's hints match a step the engine has
     expect(puzzle('9.1').stageHints).toBeUndefined()
-    expect(Object.keys(puzzle('9.2').stageHints!)).toEqual(['challenge'])
+    expect(puzzle('9.2').stageHints).toBeUndefined()
   })
 
   it('resolves every puzzle, evidence and item reference', () => {
@@ -87,12 +90,19 @@ describe('chapter 9 content: references', () => {
   it('makes every wrong answer answer back every time', () => {
     for (const b of ch.beats.filter(x => x.priority === 'feedback')) expect(b.once, b.id).toBe(false)
     for (const reason of ['order', 'loop']) expect(ch.beats.find(b => b.event === `p.9.1.${reason}`)?.priority, reason).toBe('feedback')
-    for (const reason of ['symbol', 'caller']) expect(ch.beats.find(b => b.event === `p.9.2.${reason}`)?.priority, reason).toBe('feedback')
+    for (const reason of ['true', 'card']) expect(ch.beats.find(b => b.event === `p.9.2.${reason}`)?.priority, reason).toBe('feedback')
   })
 
   it('carries the earlier evidence word for word, and the 2.2 guess options', () => {
-    const earlier = [...(ch01 as unknown as Chapter).evidence, ...(ch08 as unknown as Chapter).evidence]
-    for (const id of ch.start!.evidence!) expect(ch.evidence.find(e => e.id === id)).toEqual(earlier.find(e => e.id === id))
+    // The latest earlier copy of each card; a card carried for the first time gets "From Chapter N." in front
+    const earlier = [ch08, ch06, ch05, ch01].flatMap(c => (c as unknown as Chapter).evidence)
+    const strip = (t: string) => t.replace(/^From Chapter \d+\. /, '')
+    for (const id of ch.start!.evidence!) {
+      const was = earlier.find(e => e.id === id)!, now = ch.evidence.find(e => e.id === id)!
+      expect(now.title, id).toBe(was.title)
+      if (id === 'ev.deleted') expect(now.text).toBe('From Chapter 1. Message deleted at 23:52, the night before Dr. Orion went missing.')
+      else expect(strip(now.text), id).toBe(strip(was.text))
+    }
     expect(ch.start!.evidence).toContain('ev.card')
     expect(ch.start!.evidence).toContain('ev.key')
     const guess = ((ch02 as unknown as Chapter).puzzles.find(p => p.id === '2.2') as TextComparePuzzle).guess.options.map(o => o.id)
@@ -195,40 +205,64 @@ describe('chapter 9 content: 9.1 crystal layers', () => {
   })
 })
 
-describe('chapter 9 content: 9.2 the challenge', () => {
+describe('chapter 9 content: 9.2 which answer the records prove false', () => {
   const p = puzzle<CallerCheckPuzzle>('9.2')
-  const key = (ch08 as unknown as Chapter).puzzles.find(x => x.id === '8.2') as CubeKeyPuzzle
+  const cards = ch.start!.evidence!
+  const proofs = (question: string, caller: string) => p.solution.proofs.find(x => x.question === question && x.caller === caller)?.evidence ?? []
 
-  it('starts the key where 8.2 locked it, and the challenge has one answer that is not the old one', () => {
-    const all = new Map<string, Record<CubeSide, string>>()
-    const todo = [key.start]
-    while (todo.length) {
-      const c = todo.pop()!
-      if (all.has(JSON.stringify(c))) continue
-      all.set(JSON.stringify(c), c)
-      for (const m of ['up', 'down', 'left', 'right'] as const) todo.push(turnCube(c, m))
-    }
-    expect(all.has(JSON.stringify(p.start))).toBe(true)
-    expect(p.start).toMatchObject(key.target)
-    const hits = [...all.values()].filter(c => c.top === p.challenge.top && c.front === p.challenge.front)
-    expect(hits).toHaveLength(1)
-    expect(hits[0].right).toBe(p.solution.symbol)
-    // Caller 1 plays yesterday's answer: the right side of 8.2's locked key
-    expect(p.challenge.replies.caller1).toBe(p.start.right)
-    expect(p.challenge.replies.caller1).not.toBe(p.solution.symbol)
-    // Exactly one caller said the key's answer, and it is the solution
-    expect(Object.entries(p.challenge.replies).filter(([, v]) => v === p.solution.symbol).map(([k]) => k)).toEqual([p.solution.caller])
-    expect([...p.faces].sort()).toEqual(key.net.flat().filter(Boolean).sort())
+  it('lists exactly these false answers and cards: Caller 1 on December 18 and on the last night', () => {
+    expect(p.solution).toEqual({ real: 'caller2', proofs: [
+      { question: 'dec18', caller: 'caller1', evidence: ['ev.doorlog', 'ev.calendar', 'ev.power', 'ev.air'] },
+      { question: 'message', caller: 'caller1', evidence: ['ev.deleted', 'ev.note'] }] })
+    // Every proof card is in the journal from the start; the real caller has no false answer
+    for (const x of p.solution.proofs) for (const e of x.evidence) expect(cards, e).toContain(e)
+    expect(p.solution.proofs.some(x => x.caller === p.solution.real)).toBe(false)
   })
 
-  it('every question card is asked by Agent Z and answered right by both callers', () => {
-    const safe = (ch01 as unknown as Chapter).evidence.find(e => e.id === 'ev.card')!.text
-    expect(p.questions.find(q => q.id === 'card')!.replies).toEqual({ caller1: safe, caller2: safe })
+  it('Check passes for exactly the listed answer and card pairs, tried with every answer and every card', () => {
+    let passes = 0
+    for (const q of p.questions) for (const c of p.callers) for (const card of cards) {
+      const r = check(p, { asked: p.questions.map(x => x.id), answer: { question: q.id, caller: c.id }, card }, 'prove')
+      const listed = proofs(q.id, c.id)
+      expect(r, `${q.id} ${c.id} ${card}`).toEqual(listed.includes(card) ? { ok: true } : { ok: false, reason: listed.length ? 'card' : 'true' })
+      if (r.ok) passes++
+    }
+    expect(passes).toBe(6)
+  })
+
+  it('the cards say what the proofs need', () => {
+    const text = (id: string) => ch.evidence.find(e => e.id === id)!.text
+    const reply = (q: string, c: string) => p.questions.find(x => x.id === q)!.replies[c]
+    // December 18: Caller 1 says nobody goes into DEEP STAR; the cards show someone did, at 07:00, and it is kept running for one person
+    expect(reply('dec18', 'caller1')).toMatch(/Nobody goes down there/)
+    expect(text('ev.doorlog')).toMatch(/December 18, 07:00: someone went down into DEEP STAR/)
+    expect(text('ev.calendar')).toMatch(/December 18 is circled: "DS 07:00"/)
+    expect(text('ev.power')).toMatch(/power is still on/)
+    expect(text('ev.air')).toMatch(/one person/)
+    // The changed record agrees with Caller 1, so it proves nothing
+    expect(text('ev.deepstar')).toMatch(/shut down in 2024/)
+    expect(reply('dec18', 'caller1')).toMatch(/shut down in 2024/)
+    expect(proofs('dec18', 'caller1')).not.toContain('ev.deepstar')
+    // The last night: Caller 1 says no message; the project log and the note show one was written
+    expect(reply('message', 'caller1')).toMatch(/didn't write any messages/)
+    expect(text('ev.deleted')).toMatch(/Message deleted at 23:52/)
+    const note = (ch01 as unknown as Chapter).evidence.find(e => e.id === 'ev.note')!.text.replace(/ — O\.$/, '').toLowerCase()
+    expect(reply('message', 'caller2').toLowerCase()).toContain(note.replace(/\.$/, ''))
+    // The two answers everyone could copy: both callers say the same facts as the records
+    for (const c of p.callers) {
+      expect(reply('badge', c.id)).toMatch(/six/i)
+      expect(reply('project', c.id)).toMatch(/Project Voyager\. We started it in 2018/)
+    }
+  })
+
+  it('every question card is asked by Agent Z and answered by both callers, and NOVA comments the first time', () => {
+    expect(ids(p.questions)).toEqual(['badge', 'project', 'dec18', 'message'])
     for (const q of p.questions) {
       const b = ch.beats.find(x => x.event === `p.9.2.ask:${q.id}`)!
       expect(b.lines.map(l => [l.speaker, l.text])).toEqual([['Z', q.label], ['CALLER 1', q.replies.caller1], ['CALLER 2', q.replies.caller2]])
+      expect(ch.beats.filter(x => x.event === `p.9.2.first:${q.id}`), q.id).toHaveLength(1)
     }
-    expect(p.challenge.after).toBe(2)
+    expect(ch.beats.filter(x => x.event === 'p.9.2.asked:all')).toHaveLength(1)
   })
 })
 

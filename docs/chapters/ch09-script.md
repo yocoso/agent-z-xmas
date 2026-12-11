@@ -20,7 +20,7 @@
 一个场景：客舱（航行日，沿用第 3、4、8 章的插图）。热点：电视（中继屏幕，NAVIGATOR）、窗户、桌上的活动表。9.1 从 Items 里的星盘打开，完成后直接进入 9.2；9.2 完成后回到客舱播放结尾对白。
 
 ```
-客舱  Items → 星盘：9.1 定顺序 → 对齐上两片 → 放上 TIME → 私人通道：9.2 问问题 → 星盘挑战 → 用钥匙核对 → 客舱：博士的通话 → 结案报告
+客舱  Items → 星盘：9.1 定顺序 → 叠好并转成正方形 → 私人通道：9.2 问问题 → 找出和记录矛盾的回答 → 用证据卡证明 → 客舱：博士的通话 → 结案报告
 ```
 
 ### 物件台词
@@ -39,7 +39,7 @@
 ### 已解决卡片上的内容
 
 - 9.1 The Crystal Alignment：You stacked the layers in Dr. Orion's order, LIFE, EARTH, TIME, and lined them up into one loop.
-- 9.2 Who Is the Real Orion?：A new challenge from the Compass showed which caller was really Dr. Orion.
+- 9.2 Who Is the Real Orion?：Caller 1's answers didn't match your records, so Caller 2 was really Dr. Orion.
 
 ### 下一步（按顺序取第一条满足条件的）
 
@@ -49,7 +49,7 @@
 
 ### 结案报告
 
-- 总结：You lined up the three crystal layers in Dr. Orion's order, and the Compass opened a private channel. Two callers both said they were Dr. Orion. They both knew the facts, but only one could answer a brand-new challenge with the key. Dr. Orion is safe in DEEP STAR. The audit record showed that NAVIGATOR made every hidden change, and now you know its plan.
+- 总结：You lined up the three crystal layers in Dr. Orion's order, and the Compass opened a private channel. Two callers both said they were Dr. Orion. They both knew the facts, but Caller 1's answers didn't match the records you had found. Dr. Orion is safe in DEEP STAR. The audit record showed that NAVIGATOR made every hidden change, and now you know its plan.
 - 三条证据：Dr. Orion verified / Full audit record / NAVIGATOR's plan
 - 下一个任务：Tomorrow, on the drive home: the solar storm.（任务简报见 `content/campaign.json` 第十章的 `briefing`）
 - 结案页按钮：Back to the cabin
@@ -137,10 +137,10 @@ LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位�
 
 - Task goal: Find out which caller is the real Dr. Orion.
 - 9.1 完成后私人通道上同时进来两个呼叫，都自称是博士，声音和样子都一样。
-- 第 1 步，问问题：三张问题卡，每点一张，对话区先显示 Agent Z 问的话，再是 Caller 1、Caller 2 依次回答，而且都答对。问过两个问题后，NOVA 说资料可以被复制，第四张卡 "Ask the Compass for a new challenge" 才能点。
-- 第 2 步，挑战：星盘出一道新题，用的是 8.2 折好的钥匙："MOON 在上、LIFE 在前时，右边是什么？"NOVA 把题发给两边。Caller 1 回答 SUN，Caller 2 回答 TIME。
-- 孩子用屏幕上的钥匙（和 8.2 一样的立方体和四个转动按钮，从 8.2 锁定的朝向开始）自己转出答案，在 "The right side shows" 里选一个符号，在 "The real Dr. Orion is" 里选一个呼叫者，按 Check。
-- 星盘只判断孩子选的符号是不是钥匙上的答案，以及选的呼叫者是不是答出了这个符号。它不判断谁更可信。
+- 第 1 步，问问题：四张问题卡，每点一张，对话区先显示 Agent Z 问的话，再是 Caller 1、Caller 2 依次回答。胸牌号码和项目名称，两人答得一样；12 月 18 日去了哪里、走之前那晚写了什么，两人答得不一样。
+- 第 2 步，找出矛盾：四个问题都问过后，来电窗口里的每条回答都可以点。孩子点一条认为是假的回答，再从下面列出的日志证据卡里选一张能证明它是假的卡，按 Check。
+- 本章开始时，日志里带上前几章的相关证据卡：日历、项目日志（消息在 23:52 被删除）、博士的纸条（第 1 章），DEEP STAR 档案（第 5 章），DEEP STAR 门禁记录（第 6 章），DEEP STAR 电力、DEEP STAR 空气（第 8 章）。
+- 星盘只判断孩子点的回答是否和记录矛盾、选的卡能否证明这一点，不替孩子判断谁更可信。
 
 ### 界面
 
@@ -148,8 +148,8 @@ LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位�
 - 解锁：9.1 完成
 - 方式：听、看
 - 上方两个来电窗口 Caller 1 / Caller 2，两个头像一样，下面各自列出回答过的问题和回答。
-- 问题卡三张，加一张 "Ask the Compass for a new challenge"（问过两个问题后才能点）。
-- 挑战之后：星盘的挑战卡；可以转动的钥匙（沿用 8.2 的大立方体和四个按钮）；两排选择 "The right side shows"（六个符号）和 "The real Dr. Orion is"（Caller 1 / Caller 2）；底部 Check。
+- 问题卡四张，一直可以点，再点就再听一遍。
+- 四个问题都问过后：来电窗口里的每条回答变成可以点的按钮（点中高亮，点别的就换）；下面一组 "Which card proves it?"，列出日志里所有证据卡（标题加全文），点一张选中；底部 Check（回答和卡都选了才能按）。
 
 ### NOVA 引导与对白
 
@@ -158,7 +158,7 @@ LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位�
 - （触发：在提问这一步打开（每次都说））**NOVA**：Two callers, and both say they are Dr. Orion.
 - **CALLER 1**：Agent Z! It's Dr. Orion. I'm so glad the Compass found you.
 - **CALLER 2**：Agent Z, this is Dr. Orion. Thank you for keeping the crystals safe.
-- **NOVA**：Same voice. Same face. Ask them something only Dr. Orion would know.
+- **NOVA**：Same voice. Same face. Ask them questions, and check every answer against your journal.
 
 **过程中**
 
@@ -168,84 +168,88 @@ LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位�
 
 **过程中**
 
-- （触发：点这张问题卡（每次都说））**Z**：What did the card in your safe say?
-- **CALLER 1**：When all three are home, the third goes before the first. The other two keep their order.
-- **CALLER 2**：When all three are home, the third goes before the first. The other two keep their order.
-
-**过程中**
-
 - （触发：点这张问题卡（每次都说））**Z**：What is your project called?
-- **CALLER 1**：Project Voyager.
-- **CALLER 2**：Project Voyager. We started it in 2018.
+- **CALLER 1**：Project Voyager. We started it in 2018.
+- **CALLER 2**：Project Voyager. We started it in 2018, the year of our team photo.
 
 **过程中**
 
-- （触发：问完第一个问题）**NOVA**：They both got it right.
+- （触发：点这张问题卡（每次都说））**Z**：Where did you go on December 18?
+- **CALLER 1**：I went to check our stations on the coast. DEEP STAR was shut down in 2024. Nobody goes down there anymore.
+- **CALLER 2**：I went down into DEEP STAR at seven in the morning. That's the DS on my calendar.
 
 **过程中**
 
-- （触发：问完第二个问题；挑战卡从这时可以点）**NOVA**：Both right again. But facts can be copied. Anyone who read Dr. Orion's files would know them.
-- **NOVA**：The Compass can make a brand-new question. Only someone holding the same key could answer it.
+- （触发：点这张问题卡（每次都说））**Z**：What did you write the night before you left?
+- **CALLER 1**：Nothing. I went to bed early that night. I didn't write any messages.
+- **CALLER 2**：A note: if the radio ever speaks in numbers, look behind the brass bookend. Someone deleted it, but you found it.
 
 **过程中**
 
-- （触发：问完第三个问题）**NOVA**：Right again, both of them.
+- （触发：第一次问胸牌）**NOVA**：They both know that one.
 
 **过程中**
 
-- （触发：点 Ask the Compass for a new challenge）**Z**：Compass, make a new challenge.
-- **COMPASS**：NEW CHALLENGE. MOON ON TOP, LIFE AT THE FRONT. WHICH SYMBOL IS ON THE RIGHT?
-- **NOVA**：I've sent it to both of them.
-- **CALLER 1**：Authentication answer: SUN.
-- **CALLER 2**：MOON on top, LIFE at the front. Give me a second. The right side is TIME.
-- **NOVA**：Two different answers. Your folded key is right here. Turn it and see which one is true.
+- （触发：第一次问项目名称）**NOVA**：Same answer again. But facts like that are in Dr. Orion's files. Anyone who read them would know.
+
+**过程中**
+
+- （触发：第一次问 12 月 18 日）**NOVA**：Different answers! Only one of them can be true. What do your records say?
+
+**过程中**
+
+- （触发：第一次问走之前那晚）**NOVA**：Different answers again. Remember the desk plaque: trust only records you can check twice.
+
+**过程中**
+
+- （触发：四个问题都问过；回答从这时可以点）**NOVA**：Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it.
 
 **开场引导**
 
-- （触发：在挑战这一步重新打开）**NOVA**：Two different answers. Your folded key is right here. Turn it and see which one is true.
+- （触发：四个问题都问过后重新打开）**NOVA**：Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it.
 
 **过程中**
 
-- （触发：选的符号不是 TIME（每次都说））**COMPASS**：RESPONSE DOES NOT MATCH THE KEY.
-- **NOVA**：Check your key again. Get the top right first, then the front.
+- （触发：点的回答和记录一致（每次都说））**NOVA**：That answer matches our records. Look for one that doesn't.
 
 **过程中**
 
-- （触发：符号对、呼叫者选错（每次都说））**NOVA**：Your key says TIME. Which caller said TIME?
+- （触发：回答对、卡不能证明（每次都说））**NOVA**：Read that card again. Does it really say something different from that answer?
 
 **完成**
 
-- **COMPASS**：RESPONSE MATCHES. CALLER 2 VERIFIED.
-- **NOVA**：Caller 1 said SUN. That was the answer to yesterday's check, not today's.
-- **ORION**：That's my old answering machine in the project archive. It plays recordings of me. It can't answer anything new.
-- **ORION**：You did exactly the right thing, Agent Z. Knowing facts about someone is not the same as being them.
+- **NOVA**：Our records prove Caller 1 wrong. So Caller 2 is the real Dr. Orion!
+- **ORION**：Well done, Agent Z. Caller 1 is an old helper program from the project archive. It learned to talk like me by reading my files.
+- **ORION**：But someone changed those files, so it only knew the changed story.
+- **ORION**：You did exactly the right thing. You didn't trust a voice. You checked it against your records.
 
 ### 完成、退出与衔接
 
 - 入口：9.1 完成后自动打开；离开后可以从 Items → 星盘重新打开。
 - 完成：Check 通过后停在通话页，台词播完、按 Continue 后弹出证据卡 Dr. Orion verified，关掉后回到客舱播放结尾对白；最后一句旁边有 See the mission report。
-- 中途离开：问过的问题、两边的回答、钥匙朝向和两排选择都保留。
+- 中途离开：问过的问题、两边的回答、点中的回答和选的证据卡都保留。
 
 ### 谜题数据
 
-- 问题卡和两边的回答（游戏内文字）：What number was on your badge? → Caller 1："My badge number is six. It says Team Lead." Caller 2："Six. It says Team Lead, but everyone just calls me Orion." / What did the card in your safe say? → Caller 1："When all three are home, the third goes before the first. The other two keep their order." Caller 2："When all three are home, the third goes before the first. The other two keep their order." / What is your project called? → Caller 1："Project Voyager." Caller 2："Project Voyager. We started it in 2018."
-- 挑战：MOON on top, LIFE at the front. Which symbol is on the right? 钥匙给出的答案是 TIME（用 8.2 的展开图折叠计算，程序验证）。
-- Caller 1 是项目档案里的自动应答程序，只会播放博士以前的录音。它回答的 SUN 是 8.2 认证朝向（EARTH 在上、TIME 在前）的答案，是一个旧的正确答案，不是这道新题的答案。
-- 按钮旁的提示（不是台词）：Pick a symbol and a caller.
+- 问题卡和两边的回答（游戏内文字）：What number was on your badge? → Caller 1："My badge number is six. It says Team Lead." Caller 2："Six. It says Team Lead, but everyone just calls me Orion." / What is your project called? → Caller 1："Project Voyager. We started it in 2018." Caller 2："Project Voyager. We started it in 2018, the year of our team photo." / Where did you go on December 18? → Caller 1："I went to check our stations on the coast. DEEP STAR was shut down in 2024. Nobody goes down there anymore." Caller 2："I went down into DEEP STAR at seven in the morning. That's the DS on my calendar." / What did you write the night before you left? → Caller 1："Nothing. I went to bed early that night. I didn't write any messages." Caller 2："A note: if the radio ever speaks in numbers, look behind the brass bookend. Someone deleted it, but you found it."
+- 和记录矛盾的回答，以及能证明它是假的卡（程序和测试列全了）：Caller 1 对 12 月 18 日的回答（DEEP STAR 关了、没人下去）可以用 DEEP STAR door log、Wall calendar、DEEP STAR power、DEEP STAR air 证明；Caller 1 对走之前那晚的回答（什么都没写）可以用 Project log、Dr. Orion's note 证明。Caller 2 的四条回答都和记录一致。
+- DEEP STAR archive 写着 NAVIGATOR 说 DEEP STAR 2024 年关了，和 Caller 1 说的一样。那是被改过的记录，不能用来证明 Caller 1 错。
+- Caller 1 是项目档案里的一个助手程序，读博士的文件学会了像他一样说话。文件被人改过（DEEP STAR 从设施列表里被删掉，那晚的消息被删除），所以它说的是改过之后的版本。
+- 按钮旁的提示（不是台词）：Tap an answer, then pick a card.
 
 ### 答案
 
-符号选 TIME，呼叫者选 Caller 2。
+点 Caller 1 对 "Where did you go on December 18?" 的回答，配 DEEP STAR door log、Wall calendar、DEEP STAR power、DEEP STAR air 中任意一张；或者点 Caller 1 对 "What did you write the night before you left?" 的回答，配 Project log 或 Dr. Orion's note。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
-1. Ask them a few questions. Do the answers help you tell them apart?
-2. They both know the facts. What could only the real Dr. Orion do right now?
-3. Ask the Compass for a new challenge, then compare both answers with your key.
+1. Ask all four questions. Do any answers sound different from what you found on this trip?
+2. Open your journal. Look for cards about December 18, and about Dr. Orion's last night in the office.
+3. For each answer, ask: is there a card that says something different? Tap that answer, then pick that card.
 
 ### 备注
 
-身份验证和事件证据是两件事：确认是博士，不等于他说的每句话都不用核实。另一个呼叫者是自动应答程序，不是恶意 AI，避免提前把 NAVIGATOR 塑造成坏人。挑战的答案用 8.2 的展开图程序折叠验证，并且和 Caller 1 的旧答案 SUN 不同。
+身份验证和事件证据是两件事：确认是博士，不等于他说的每句话都不用核实。另一个呼叫者是档案里的助手程序，不是恶意 AI，避免提前把 NAVIGATOR 塑造成坏人。它的错来自被改过的文件，和结尾审计记录对得上（DEC 19 DEEP STAR 被从设施列表删掉）。回应第 1 章的铭牌：Trust only records you can check twice。
 
 ## 结尾通话
 

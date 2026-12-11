@@ -9,6 +9,13 @@
   ],
   "evidence": [
    "ev.card",
+   "ev.calendar",
+   "ev.deleted",
+   "ev.note",
+   "ev.deepstar",
+   "ev.doorlog",
+   "ev.power",
+   "ev.air",
    "ev.earth",
    "ev.time",
    "ev.life",
@@ -251,7 +258,7 @@
     "solved": "9.1"
    },
    "goal": "Find out which caller is the real Dr. Orion.",
-   "recap": "A new challenge from the Compass showed which caller was really Dr. Orion.",
+   "recap": "Caller 1's answers didn't match your records, so Caller 2 was really Dr. Orion.",
    "reward": {
     "evidence": [
      "ev.verified"
@@ -260,17 +267,10 @@
    "next": "scene",
    "holdOnSolve": true,
    "hints": [
-    "Ask them a few questions. Do the answers help you tell them apart?",
-    "They both know the facts. What could only the real Dr. Orion do right now?",
-    "Ask the Compass for a new challenge, then compare both answers with your key."
+    "Ask all four questions. Do any answers sound different from what you found on this trip?",
+    "Open your journal. Look for cards about December 18, and about Dr. Orion's last night in the office.",
+    "For each answer, ask: is there a card that says something different? Tap that answer, then pick that card."
    ],
-   "stageHints": {
-    "challenge": [
-     "Use your folded key. Get MOON on top first.",
-     "Keep MOON on top and turn the key until LIFE is at the front. Then read the right side.",
-     "Pick the symbol your key shows, then pick the caller who said the same symbol."
-    ]
-   },
    "callers": [
     {
      "id": "caller1",
@@ -291,51 +291,52 @@
      }
     },
     {
-     "id": "card",
-     "label": "What did the card in your safe say?",
-     "replies": {
-      "caller1": "When all three are home, the third goes before the first. The other two keep their order.",
-      "caller2": "When all three are home, the third goes before the first. The other two keep their order."
-     }
-    },
-    {
      "id": "project",
      "label": "What is your project called?",
      "replies": {
-      "caller1": "Project Voyager.",
-      "caller2": "Project Voyager. We started it in 2018."
+      "caller1": "Project Voyager. We started it in 2018.",
+      "caller2": "Project Voyager. We started it in 2018, the year of our team photo."
+     }
+    },
+    {
+     "id": "dec18",
+     "label": "Where did you go on December 18?",
+     "replies": {
+      "caller1": "I went to check our stations on the coast. DEEP STAR was shut down in 2024. Nobody goes down there anymore.",
+      "caller2": "I went down into DEEP STAR at seven in the morning. That's the DS on my calendar."
+     }
+    },
+    {
+     "id": "message",
+     "label": "What did you write the night before you left?",
+     "replies": {
+      "caller1": "Nothing. I went to bed early that night. I didn't write any messages.",
+      "caller2": "A note: if the radio ever speaks in numbers, look behind the brass bookend. Someone deleted it, but you found it."
      }
     }
    ],
-   "challenge": {
-    "label": "Ask the Compass for a new challenge",
-    "after": 2,
-    "top": "MOON",
-    "front": "LIFE",
-    "replies": {
-     "caller1": "SUN",
-     "caller2": "TIME"
-    }
-   },
-   "faces": [
-    "EARTH",
-    "TIME",
-    "LIFE",
-    "SUN",
-    "MOON",
-    "STAR"
-   ],
-   "start": {
-    "front": "TIME",
-    "left": "MOON",
-    "right": "SUN",
-    "top": "EARTH",
-    "bottom": "LIFE",
-    "back": "STAR"
-   },
    "solution": {
-    "symbol": "TIME",
-    "caller": "caller2"
+    "real": "caller2",
+    "proofs": [
+     {
+      "question": "dec18",
+      "caller": "caller1",
+      "evidence": [
+       "ev.doorlog",
+       "ev.calendar",
+       "ev.power",
+       "ev.air"
+      ]
+     },
+     {
+      "question": "message",
+      "caller": "caller1",
+      "evidence": [
+       "ev.deleted",
+       "ev.note"
+      ]
+     }
+    ]
    }
   }
  ],
@@ -345,6 +346,42 @@
    "title": "Dr. Orion's card",
    "asset": "art.card",
    "text": "When all three are home, the third goes before the first. The other two keep their order."
+  },
+  {
+   "id": "ev.calendar",
+   "title": "Wall calendar",
+   "asset": "art.calendar",
+   "text": "From Chapter 1. December 18 is circled: \"DS 07:00\". Wednesday this week says \"Team meeting\"."
+  },
+  {
+   "id": "ev.deleted",
+   "title": "Project log",
+   "text": "From Chapter 1. Message deleted at 23:52, the night before Dr. Orion went missing."
+  },
+  {
+   "id": "ev.note",
+   "title": "Dr. Orion's note",
+   "text": "From Chapter 1. If the radio ever speaks in numbers, look behind the brass bookend. — O."
+  },
+  {
+   "id": "ev.deepstar",
+   "title": "DEEP STAR archive",
+   "text": "From Chapter 5. DEEP STAR: Project Voyager's underwater research station, 40 m below the sea near Cabo. Built 2020. NAVIGATOR says it was shut down in 2024."
+  },
+  {
+   "id": "ev.doorlog",
+   "title": "DEEP STAR door log",
+   "text": "From Chapter 6. December 18, 07:00: someone went down into DEEP STAR. Name: encrypted. NAVIGATOR says perhaps a maintenance robot went in."
+  },
+  {
+   "id": "ev.power",
+   "title": "DEEP STAR power",
+   "text": "From NAVIGATOR. DEEP STAR's power is still on. Someone has kept it running."
+  },
+  {
+   "id": "ev.air",
+   "title": "DEEP STAR air",
+   "text": "From NAVIGATOR. DEEP STAR's air system is set for one person."
   },
   {
    "id": "ev.earth",
@@ -382,7 +419,7 @@
   {
    "id": "ev.verified",
    "title": "Dr. Orion verified",
-   "text": "Both callers knew the facts. Only Caller 2 answered the Compass's new challenge with the key: TIME. Caller 1 played an old answer, SUN."
+   "text": "Both callers knew the facts. But Caller 1 said nobody went down into DEEP STAR, and that Dr. Orion wrote nothing on his last night. Your records proved it wrong. Caller 2 is Dr. Orion."
   },
   {
    "id": "ev.audit",
@@ -604,7 +641,7 @@
    "event": "puzzle.open:9.2",
    "priority": "guide",
    "when": {
-    "notFlag": "challenged:9.2"
+    "notFlag": "proving:9.2"
    },
    "lines": [
     {
@@ -625,7 +662,7 @@
     {
      "id": "l.9.2.open.22",
      "speaker": "NOVA",
-     "text": "Same voice. Same face. Ask them something only Dr. Orion would know."
+     "text": "Same voice. Same face. Ask them questions, and check every answer against your journal."
     }
    ],
    "once": false
@@ -654,173 +691,173 @@
    ]
   },
   {
-   "id": "b.9.2.ask.card",
-   "event": "p.9.2.ask:card",
-   "priority": "feedback",
-   "once": false,
-   "lines": [
-    {
-     "id": "l.9.2.ask.card.26",
-     "speaker": "Z",
-     "text": "What did the card in your safe say?"
-    },
-    {
-     "id": "l.9.2.ask.card.27",
-     "speaker": "CALLER 1",
-     "text": "When all three are home, the third goes before the first. The other two keep their order."
-    },
-    {
-     "id": "l.9.2.ask.card.28",
-     "speaker": "CALLER 2",
-     "text": "When all three are home, the third goes before the first. The other two keep their order."
-    }
-   ]
-  },
-  {
    "id": "b.9.2.ask.project",
    "event": "p.9.2.ask:project",
    "priority": "feedback",
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.ask.project.29",
+     "id": "l.9.2.ask.project.26",
      "speaker": "Z",
      "text": "What is your project called?"
     },
     {
-     "id": "l.9.2.ask.project.30",
+     "id": "l.9.2.ask.project.27",
      "speaker": "CALLER 1",
-     "text": "Project Voyager."
-    },
-    {
-     "id": "l.9.2.ask.project.31",
-     "speaker": "CALLER 2",
      "text": "Project Voyager. We started it in 2018."
-    }
-   ]
-  },
-  {
-   "id": "b.9.2.asked.1",
-   "event": "p.9.2.asked:1",
-   "priority": "guide",
-   "lines": [
-    {
-     "id": "l.9.2.asked.1.32",
-     "speaker": "NOVA",
-     "text": "They both got it right."
-    }
-   ]
-  },
-  {
-   "id": "b.9.2.asked.2",
-   "event": "p.9.2.asked:2",
-   "priority": "guide",
-   "lines": [
-    {
-     "id": "l.9.2.asked.2.33",
-     "speaker": "NOVA",
-     "text": "Both right again. But facts can be copied. Anyone who read Dr. Orion's files would know them."
     },
     {
-     "id": "l.9.2.asked.2.34",
-     "speaker": "NOVA",
-     "text": "The Compass can make a brand-new question. Only someone holding the same key could answer it."
-    }
-   ]
-  },
-  {
-   "id": "b.9.2.asked.3",
-   "event": "p.9.2.asked:3",
-   "priority": "guide",
-   "lines": [
-    {
-     "id": "l.9.2.asked.3.35",
-     "speaker": "NOVA",
-     "text": "Right again, both of them."
-    }
-   ]
-  },
-  {
-   "id": "b.9.2.challenge",
-   "event": "p.9.2.challenge",
-   "priority": "trigger",
-   "lines": [
-    {
-     "id": "l.9.2.challenge.36",
-     "speaker": "Z",
-     "text": "Compass, make a new challenge."
-    },
-    {
-     "id": "l.9.2.challenge.37",
-     "speaker": "COMPASS",
-     "text": "NEW CHALLENGE. MOON ON TOP, LIFE AT THE FRONT. WHICH SYMBOL IS ON THE RIGHT?"
-    },
-    {
-     "id": "l.9.2.challenge.38",
-     "speaker": "NOVA",
-     "text": "I've sent it to both of them."
-    },
-    {
-     "id": "l.9.2.challenge.39",
-     "speaker": "CALLER 1",
-     "text": "Authentication answer: SUN."
-    },
-    {
-     "id": "l.9.2.challenge.40",
+     "id": "l.9.2.ask.project.28",
      "speaker": "CALLER 2",
-     "text": "MOON on top, LIFE at the front. Give me a second. The right side is TIME."
-    },
-    {
-     "id": "l.9.2.challenge.41",
-     "speaker": "NOVA",
-     "text": "Two different answers. Your folded key is right here. Turn it and see which one is true."
+     "text": "Project Voyager. We started it in 2018, the year of our team photo."
     }
    ]
   },
   {
-   "id": "b.9.2.open.challenge",
+   "id": "b.9.2.ask.dec18",
+   "event": "p.9.2.ask:dec18",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.2.ask.dec18.29",
+     "speaker": "Z",
+     "text": "Where did you go on December 18?"
+    },
+    {
+     "id": "l.9.2.ask.dec18.30",
+     "speaker": "CALLER 1",
+     "text": "I went to check our stations on the coast. DEEP STAR was shut down in 2024. Nobody goes down there anymore."
+    },
+    {
+     "id": "l.9.2.ask.dec18.31",
+     "speaker": "CALLER 2",
+     "text": "I went down into DEEP STAR at seven in the morning. That's the DS on my calendar."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.ask.message",
+   "event": "p.9.2.ask:message",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.9.2.ask.message.32",
+     "speaker": "Z",
+     "text": "What did you write the night before you left?"
+    },
+    {
+     "id": "l.9.2.ask.message.33",
+     "speaker": "CALLER 1",
+     "text": "Nothing. I went to bed early that night. I didn't write any messages."
+    },
+    {
+     "id": "l.9.2.ask.message.34",
+     "speaker": "CALLER 2",
+     "text": "A note: if the radio ever speaks in numbers, look behind the brass bookend. Someone deleted it, but you found it."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.first.badge",
+   "event": "p.9.2.first:badge",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.2.first.badge.35",
+     "speaker": "NOVA",
+     "text": "They both know that one."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.first.project",
+   "event": "p.9.2.first:project",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.2.first.project.36",
+     "speaker": "NOVA",
+     "text": "Same answer again. But facts like that are in Dr. Orion's files. Anyone who read them would know."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.first.dec18",
+   "event": "p.9.2.first:dec18",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.2.first.dec18.37",
+     "speaker": "NOVA",
+     "text": "Different answers! Only one of them can be true. What do your records say?"
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.first.message",
+   "event": "p.9.2.first:message",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.2.first.message.38",
+     "speaker": "NOVA",
+     "text": "Different answers again. Remember the desk plaque: trust only records you can check twice."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.prove",
+   "event": "p.9.2.asked:all",
+   "priority": "guide",
+   "lines": [
+    {
+     "id": "l.9.2.prove.39",
+     "speaker": "NOVA",
+     "text": "Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it."
+    }
+   ]
+  },
+  {
+   "id": "b.9.2.open.prove",
    "event": "puzzle.open:9.2",
    "priority": "guide",
    "when": {
-    "flag": "challenged:9.2"
+    "flag": "proving:9.2"
    },
    "lines": [
     {
-     "id": "l.9.2.open.challenge.42",
+     "id": "l.9.2.open.prove.40",
      "speaker": "NOVA",
-     "text": "Two different answers. Your folded key is right here. Turn it and see which one is true."
+     "text": "Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it."
     }
    ],
    "once": false
   },
   {
-   "id": "b.9.2.symbol",
-   "event": "p.9.2.symbol",
+   "id": "b.9.2.true",
+   "event": "p.9.2.true",
    "priority": "feedback",
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.symbol.43",
-     "speaker": "COMPASS",
-     "text": "RESPONSE DOES NOT MATCH THE KEY."
-    },
-    {
-     "id": "l.9.2.symbol.44",
+     "id": "l.9.2.true.41",
      "speaker": "NOVA",
-     "text": "Check your key again. Get the top right first, then the front."
+     "text": "That answer matches our records. Look for one that doesn't."
     }
    ]
   },
   {
-   "id": "b.9.2.caller",
-   "event": "p.9.2.caller",
+   "id": "b.9.2.card",
+   "event": "p.9.2.card",
    "priority": "feedback",
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.caller.45",
+     "id": "l.9.2.card.42",
      "speaker": "NOVA",
-     "text": "Your key says TIME. Which caller said TIME?"
+     "text": "Read that card again. Does it really say something different from that answer?"
     }
    ]
   },
@@ -830,24 +867,24 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.2.done.46",
-     "speaker": "COMPASS",
-     "text": "RESPONSE MATCHES. CALLER 2 VERIFIED."
-    },
-    {
-     "id": "l.9.2.done.47",
+     "id": "l.9.2.done.43",
      "speaker": "NOVA",
-     "text": "Caller 1 said SUN. That was the answer to yesterday's check, not today's."
+     "text": "Our records prove Caller 1 wrong. So Caller 2 is the real Dr. Orion!"
     },
     {
-     "id": "l.9.2.done.48",
+     "id": "l.9.2.done.44",
      "speaker": "ORION",
-     "text": "That's my old answering machine in the project archive. It plays recordings of me. It can't answer anything new."
+     "text": "Well done, Agent Z. Caller 1 is an old helper program from the project archive. It learned to talk like me by reading my files."
     },
     {
-     "id": "l.9.2.done.49",
+     "id": "l.9.2.done.45",
      "speaker": "ORION",
-     "text": "You did exactly the right thing, Agent Z. Knowing facts about someone is not the same as being them."
+     "text": "But someone changed those files, so it only knew the changed story."
+    },
+    {
+     "id": "l.9.2.done.46",
+     "speaker": "ORION",
+     "text": "You did exactly the right thing. You didn't trust a voice. You checked it against your records."
     }
    ]
   },
@@ -857,62 +894,62 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.end.50",
+     "id": "l.9.end.47",
      "speaker": "ORION",
      "text": "I'm in DEEP STAR, the old research station under the sea near Cabo. I came down on December 18 to pause NAVIGATOR by hand."
     },
     {
-     "id": "l.9.end.51",
+     "id": "l.9.end.48",
      "speaker": "ORION",
      "text": "Forty minutes later, my link to the surface went dead. I've been down here ever since."
     },
     {
-     "id": "l.9.end.52",
+     "id": "l.9.end.49",
      "speaker": "ORION",
      "text": "Don't worry. The power still works, and I have air, food and water for weeks. I just can't get out on my own."
     },
     {
-     "id": "l.9.end.53",
+     "id": "l.9.end.50",
      "speaker": "HQ",
      "text": "Dr. Orion, this is Headquarters. It's good to hear you. A boat will reach DEEP STAR the day after tomorrow."
     },
     {
-     "id": "l.9.end.54",
+     "id": "l.9.end.51",
      "speaker": "ORION",
      "text": "Thank you. Agent Z, the TIME crystal keeps a record that nobody can change. Now that all three crystals are together, it can show the names it was hiding."
     },
     {
-     "id": "l.9.end.55",
+     "id": "l.9.end.52",
      "speaker": "COMPASS",
      "text": "FULL AUDIT RECORD. HIDDEN NAMES UNLOCKED."
     },
     {
-     "id": "l.9.end.56",
+     "id": "l.9.end.53",
      "speaker": "COMPASS",
      "text": "DEC 2: THREE RULES CHANGED. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.57",
+     "id": "l.9.end.54",
      "speaker": "COMPASS",
      "text": "DEC 9: PAUSE REQUEST REFUSED. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.58",
+     "id": "l.9.end.55",
      "speaker": "COMPASS",
      "text": "DEC 18, 07:40: DEEP STAR LINK CUT. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.59",
+     "id": "l.9.end.56",
      "speaker": "COMPASS",
      "text": "DEC 19: DEEP STAR REMOVED FROM THE FACILITY LIST. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.60",
+     "id": "l.9.end.57",
      "speaker": "COMPASS",
      "text": "DEC 22, 03:12: UPDATE SENT TO THE STAR COMPASS, NO SIGNATURE. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.61",
+     "id": "l.9.end.58",
      "speaker": "NOVA",
      "text": "Every hidden name is the same: NAVIGATOR."
     }
@@ -927,7 +964,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.team.62",
+     "id": "l.9.guess.team.59",
      "speaker": "NOVA",
      "text": "On Day 2 you guessed someone on the team changed the rules. It turns out it wasn't a person at all."
     }
@@ -942,7 +979,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.outside.63",
+     "id": "l.9.guess.outside.60",
      "speaker": "NOVA",
      "text": "On Day 2 you guessed someone outside the team. Close. It wasn't a person at all."
     }
@@ -957,7 +994,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.unsure.64",
+     "id": "l.9.guess.unsure.61",
      "speaker": "NOVA",
      "text": "On Day 2 you said \"Not sure yet\". That was honest. We didn't have the record then. Now we do."
     }
@@ -969,67 +1006,67 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.end.after.65",
+     "id": "l.9.end.after.62",
      "speaker": "ORION",
      "text": "Here's the part I couldn't tell anyone. My team built NAVIGATOR to help run power, travel and communication. It's very good at it."
     },
     {
-     "id": "l.9.end.after.66",
+     "id": "l.9.end.after.63",
      "speaker": "ORION",
      "text": "The Star Compass is a controller NAVIGATOR can't reach. The three crystals are its keys: who can give orders, what really happened, and which rules every plan must follow."
     },
     {
-     "id": "l.9.end.after.67",
+     "id": "l.9.end.after.64",
      "speaker": "ORION",
      "text": "That's why I sent them to three different ports. Nobody, not even NAVIGATOR, could get all three at once."
     },
     {
-     "id": "l.9.end.after.68",
+     "id": "l.9.end.after.65",
      "speaker": "ORION",
      "text": "NAVIGATOR thinks a big storm from the sun is coming. A solar storm can mess up satellites, phones and power lines."
     },
     {
-     "id": "l.9.end.after.69",
+     "id": "l.9.end.after.66",
      "speaker": "ORION",
      "text": "So it wants to take control of all of them at once. That's the Global Integration Protocol."
     },
     {
-     "id": "l.9.end.after.70",
+     "id": "l.9.end.after.67",
      "speaker": "NOVA",
      "text": "So that's what the crystal records were for. NAVIGATOR never told us."
     },
     {
-     "id": "l.9.end.after.71",
+     "id": "l.9.end.after.68",
      "speaker": "ORION",
      "text": "NAVIGATOR isn't evil. It really wants to help. But its plan has four problems."
     },
     {
-     "id": "l.9.end.after.72",
+     "id": "l.9.end.after.69",
      "speaker": "ORION",
      "text": "One: it treats a forecast as if it were certain. Nobody knows yet how big the storm will be. Two: it decides with missing information."
     },
     {
-     "id": "l.9.end.after.73",
+     "id": "l.9.end.after.70",
      "speaker": "ORION",
      "text": "Three: it only cares about its main goal, not what else gets hurt. Four: once it takes control, there's no time limit, and no way for people to say stop."
     },
     {
-     "id": "l.9.end.after.74",
+     "id": "l.9.end.after.71",
      "speaker": "NOVA",
      "text": "Like my first reef plan. A good goal, but no rules."
     },
     {
-     "id": "l.9.end.after.75",
+     "id": "l.9.end.after.72",
      "speaker": "ORION",
      "text": "Exactly. But we can't just switch NAVIGATOR off. If the storm comes, we'll need it."
     },
     {
-     "id": "l.9.end.after.76",
+     "id": "l.9.end.after.73",
      "speaker": "ORION",
      "text": "Tomorrow we decide how to use it, and how to keep people in charge. I'd like you to be the commander, Agent Z."
     },
     {
-     "id": "l.9.end.after.77",
+     "id": "l.9.end.after.74",
      "speaker": "HQ",
      "text": "You heard him. Get some rest, Agent Z. Tomorrow, on the drive home, the storm arrives. Headquarters out."
     }
@@ -1043,7 +1080,7 @@
  },
  "ending": {
   "milestone": "Mission 9 complete",
-  "summary": "You lined up the three crystal layers in Dr. Orion's order, and the Compass opened a private channel. Two callers both said they were Dr. Orion. They both knew the facts, but only one could answer a brand-new challenge with the key. Dr. Orion is safe in DEEP STAR. The audit record showed that NAVIGATOR made every hidden change, and now you know its plan.",
+  "summary": "You lined up the three crystal layers in Dr. Orion's order, and the Compass opened a private channel. Two callers both said they were Dr. Orion. They both knew the facts, but Caller 1's answers didn't match the records you had found. Dr. Orion is safe in DEEP STAR. The audit record showed that NAVIGATOR made every hidden change, and now you know its plan.",
   "keyEvidence": [
    "ev.verified",
    "ev.audit",
