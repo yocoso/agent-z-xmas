@@ -1,6 +1,6 @@
 /**
  * Chapter 9 end to end in a phone-sized browser: the call, 9.1 from the Compass (a wrong order, the top two layers,
- * TIME underneath), straight into 9.2 (four questions, a true answer turned down, then the false one), Dr. Orion's call in the
+ * TIME underneath), straight into 9.2 (four questions, a wrong pick, then Caller 2), Dr. Orion's call in the
  * cabin and the chapter-end page.
  */
 import { expect, test, type Page } from '@playwright/test'
@@ -74,26 +74,21 @@ test('plays Chapter 9 from the call to the chapter-end page', async ({ page }) =
   await expect(page.getByText('Crystal order').first()).toBeVisible()
   await id(page, 'rewards-ok').click()
 
-  // 9.2: four questions, then the answer the records prove false
+  // 9.2: four questions, then pick the real Dr. Orion
   await expect(page.getByText('Two callers, and both say they are Dr. Orion.')).toBeVisible()
   await skipDialogue(page)
   await expect(id(page, 'submit')).toHaveCount(0)
   for (const q of ['badge', 'project', 'dec18']) { await id(page, `ask-${q}`).click(); await skipDialogue(page) }
   await expect(id(page, 'caller-caller1')).toContainText('Nobody goes down there anymore.')
-  await expect(id(page, 'answer-dec18-caller1')).toHaveCount(0)
+  await expect(id(page, 'pick-caller1')).toHaveCount(0)
   await shot(page, 'ask')
   await id(page, 'ask-message').click(); await skipDialogue(page)
-  await expect(id(page, 'submit-note')).toHaveText('Tap an answer first.')
-  await expect(page.getByText('Which card proves it?')).toHaveCount(0)
-  await id(page, 'answer-dec18-caller2').click()
-  await id(page, 'submit').click()
-  await expect(page.getByText("That answer matches our records. Look for one that doesn't.")).toBeVisible()
-  await skipDialogue(page)
-  await id(page, 'answer-dec18-caller1').click()
-  await expect(id(page, 'answer-dec18-caller1')).toHaveAttribute('aria-pressed', 'true')
-  await expect(id(page, 'answer-dec18-caller2')).toHaveAttribute('aria-pressed', 'false')
+  await expect(id(page, 'submit')).toHaveCount(0)
   await shot(page, 'prove')
-  await id(page, 'submit').click()
+  await id(page, 'pick-caller1').click()
+  await expect(page.getByText(/^Are you sure\? Look again at what they said/)).toBeVisible()
+  await skipDialogue(page)
+  await id(page, 'pick-caller2').click()
   await expect(page.getByText('Our records prove Caller 1 wrong. So Caller 2 is the real Dr. Orion!')).toBeVisible()
   await expect(id(page, 'submit')).toHaveText('Continue')
   await toLastLine(page)

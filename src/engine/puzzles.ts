@@ -100,7 +100,7 @@ export function emptyDraft(p: Puzzle): unknown {
     case 'layer-stack': return {
       order: p.slots.map(() => null), pick: null, poses: Object.fromEntries(p.layers.map(l => [l.id, { turn: 0, flip: false }])), checked: null,
     } satisfies Drafts['layer-stack']
-    case 'caller-check': return { asked: [], answer: null } satisfies Drafts['caller-check']
+    case 'caller-check': return { asked: [], pick: null } satisfies Drafts['caller-check']
     case 'clue-lock': return { code: '0'.repeat(p.dials), deck: null } satisfies Drafts['clue-lock']
     case 'compass-repair': return { plan: null, tested: [], pick: null, flagged: [] } satisfies Drafts['compass-repair']
     case 'field-check': return { visit: null, labels: Object.fromEntries(p.map.areas.map(a => [a.id, null])) } satisfies Drafts['field-check']
@@ -185,7 +185,7 @@ export function canSubmit(p: Puzzle, draft: unknown, stage?: string): boolean {
     }
     case 'caller-check': {
       const d = draft as Drafts['caller-check']
-      return stage === 'prove' && Boolean(d.answer)
+      return stage === 'prove' && Boolean(d.pick)
     }
     // 8.1 moves on through card events only
     case 'negotiation': return stage === 'offer' && p.cards.some(c => c.kind === 'offer' && c.id === (draft as Drafts['negotiation']).pick)
@@ -276,7 +276,7 @@ export function check(p: Puzzle, draft: unknown, stage?: string): Check {
     }
     case 'caller-check': {
       const d = draft as Drafts['caller-check']
-      return p.solution.proofs.some(x => x.question === d.answer?.question && x.caller === d.answer?.caller) ? { ok: true } : { ok: false, reason: 'true' }
+      return d.pick === p.solution.real ? { ok: true } : { ok: false, reason: 'caller' }
     }
     case 'cube-key': {
       const d = draft as Drafts['cube-key']

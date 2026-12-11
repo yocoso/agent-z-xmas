@@ -144,22 +144,17 @@ export function LayerStack({ view, onDraft, onEvent }: Base) {
   </div>
 }
 
-export function CallerCheck({ view, onDraft, onEvent }: Base) {
+export function CallerCheck({ view, onDraft, onSubmit, onEvent }: Base) {
   const puzzle = view.puzzle as PublicPuzzle<CallerCheckPuzzle>
   const draft = view.draft as Drafts['caller-check']
   const calls = view.context.calls!
   const stage = view.context.stage
   const asked = puzzle.questions.filter(q => calls.asked.includes(q.id))
-  const picking = stage === 'prove'
-  const isAnswer = (q: string, c: string) => draft.answer?.question === q && draft.answer?.caller === c
   return <div className="ch-stack ch-talk ch-calls">
     <div className="ch-calls-row">
       {puzzle.callers.map(c => <article key={c.id} className="ch-talk-offer ch-caller" data-testid={`caller-${c.id}`} aria-label={c.label}>
         <h3><Avatar speaker={c.label.toUpperCase()} /> {c.label}</h3>
-        {asked.map(q => calls.proving
-          ? <button key={q.id} type="button" className="ch-caller-answer" data-testid={`answer-${q.id}-${c.id}`} aria-pressed={isAnswer(q.id, c.id)}
-              disabled={!picking} onClick={() => onDraft({ ...draft, answer: { question: q.id, caller: c.id } })}><b>{q.label}</b><br />{q.replies[c.id]}</button>
-          : <p key={q.id}><b>{q.label}</b><br />{q.replies[c.id]}</p>)}
+        {asked.map(q => <p key={q.id}><b>{q.label}</b><br />{q.replies[c.id]}</p>)}
       </article>)}
     </div>
     {stage !== 'done' && <section className="ch-talk-group">
@@ -167,6 +162,13 @@ export function CallerCheck({ view, onDraft, onEvent }: Base) {
       <div className="ch-talk-cards">
         {puzzle.questions.map(q => <button key={q.id} type="button" className="ch-talk-card" data-testid={`ask-${q.id}`}
           aria-pressed={calls.asked.includes(q.id)} onClick={() => onEvent(`p.${puzzle.id}.ask:${q.id}`)}>{q.label}</button>)}
+      </div>
+    </section>}
+    {stage === 'prove' && <section className="ch-talk-group" aria-label="Who is the real Dr. Orion?">
+      <h3>Who is the real Dr. Orion?</h3>
+      <div className="ch-calls-picks">
+        {puzzle.callers.map(c => <button key={c.id} type="button" className="ch-talk-card" data-testid={`pick-${c.id}`}
+          onClick={() => { onDraft({ ...draft, pick: c.id }); onSubmit() }}>{c.label}</button>)}
       </div>
     </section>}
   </div>

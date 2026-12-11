@@ -23,7 +23,6 @@ function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { not
   if (p.type === 'cube-key' && stage === 'views') return { note: 'Pick at least one cube.' }
   if (p.type === 'negotiation' && stage === 'offer') return { note: 'Pick one offer first.' }
   if (p.type === 'layer-stack' && (stage === 'order' || stage === 'build')) return { note: 'Put a layer in every slot first.' }
-  if (p.type === 'caller-check' && stage === 'prove') return { note: 'Tap an answer first.' }
   if (p.type !== 'observation' || stage !== 'card') return {}
   const picks = (draft as Drafts['observation']).picks
   const missing = p.questions.filter(q => !(picks[q.id]?.length)).map(q => q.label)

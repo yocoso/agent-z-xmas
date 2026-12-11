@@ -530,9 +530,9 @@ export interface LayerStackPuzzle extends PuzzleBase {
 /**
  * Chapter 9.2: two callers both say they are Dr. Orion. Steps: 'ask' (question cards, events `p.<id>.ask:<question>`;
  * both callers answer; the first time a question is asked the engine fires `p.<id>.first:<question>`; once every
- * question is asked it sets the flag `proving:<id>` and fires `p.<id>.asked:all`), then 'prove' (the player taps the
- * caller's answer that the journal proves false, and Checks). Questions can be asked again on both steps.
- * Check reason: 'true' (the answer matches the records).
+ * question is asked it sets the flag `proving:<id>` and fires `p.<id>.asked:all`), then 'prove' (the player picks the
+ * caller who is Dr. Orion; the pick is checked at once, no Check button). Questions can be asked again on both steps.
+ * Check reason: 'caller' (picked the other caller).
  */
 export interface CallerCheckPuzzle extends PuzzleBase {
   type: 'caller-check'

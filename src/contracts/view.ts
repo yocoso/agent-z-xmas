@@ -260,8 +260,8 @@ export interface Drafts {
    * last Check on this step (check id → count).
    */
   'layer-stack': { order: (string | null)[]; pick: string | null; poses: Record<string, { turn: number; flip: boolean }>; checked: Record<string, number> | null }
-  /** 9.2. asked is the engine's (ask events). answer: the caller's answer picked as false. */
-  'caller-check': { asked: string[]; answer: { question: string; caller: string } | null }
+  /** 9.2. asked is the engine's (ask events). pick: the caller picked as Dr. Orion (the widget submits right after). */
+  'caller-check': { asked: string[]; pick: string | null }
   /** played: card ids in the order played (the engine sets this on card events). */
   /** 8.1: cards played so far; `pick`: the offer chosen in step 'offer', sent with the Confirm button. */
   negotiation: { played: string[]; pick?: string | null }

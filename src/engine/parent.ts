@@ -43,7 +43,7 @@ function answerText(ch: Chapter, p: Puzzle): string {
       return `Order, top first: ${p.solution.order.join(', ')}. Then from the start: ${p.solution.order.map(id => `${id} ${moves(id)}`).join('; ')}.${stays}`
     }
     case 'caller-check':
-      return `Ask all ${p.questions.length} questions. Then tap ${p.solution.proofs.map(x => `${p.callers.find(c => c.id === x.caller)?.label}'s answer to "${p.questions.find(q => q.id === x.question)?.label}" (proved wrong by: ${x.evidence.map(e => ch.evidence.find(c => c.id === e)?.title ?? e).join(', ')})`).join(', or ')}. ${p.callers.find(c => c.id === p.solution.real)?.label} is Dr. Orion.`
+      return `Ask all ${p.questions.length} questions, then pick ${p.callers.find(c => c.id === p.solution.real)?.label}. Records that prove the other caller wrong: ${p.solution.proofs.map(x => `"${p.questions.find(q => q.id === x.question)?.label}" (${x.evidence.map(e => ch.evidence.find(c => c.id === e)?.title ?? e).join(', ')})`).join('; ')}.`
     case 'negotiation':
       return 'Any ending is fine: ask all four questions, confirm one offer, then End the talk. "Show me…" and the summary offer each give a clue.'
     case 'cube-key':

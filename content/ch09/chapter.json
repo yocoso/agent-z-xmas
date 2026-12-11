@@ -269,7 +269,7 @@
    "hints": [
     "Ask all four questions. Do any answers sound different from what you found on this trip?",
     "Open your journal. Look for cards about December 18, and about Dr. Orion's last night in the office.",
-    "For each answer, ask: is there a card in your journal that says something different? Tap that answer."
+    "For each caller, compare every answer with the cards in your journal. Whose answers all match the records?"
    ],
    "callers": [
     {
@@ -815,7 +815,7 @@
     {
      "id": "l.9.2.prove.39",
      "speaker": "NOVA",
-     "text": "Now check them against your journal, and tap the answer that our records prove wrong."
+     "text": "You asked them everything. Now, who is the real Dr. Orion? Check your journal if you are not sure."
     }
    ]
   },
@@ -830,21 +830,21 @@
     {
      "id": "l.9.2.open.prove.40",
      "speaker": "NOVA",
-     "text": "Now check them against your journal, and tap the answer that our records prove wrong."
+     "text": "You asked them everything. Now, who is the real Dr. Orion? Check your journal if you are not sure."
     }
    ],
    "once": false
   },
   {
-   "id": "b.9.2.true",
-   "event": "p.9.2.true",
+   "id": "b.9.2.caller",
+   "event": "p.9.2.caller",
    "priority": "feedback",
    "once": false,
    "lines": [
     {
-     "id": "l.9.2.true.41",
+     "id": "l.9.2.caller.41",
      "speaker": "NOVA",
-     "text": "That answer matches our records. Look for one that doesn't."
+     "text": "Are you sure? Look again at what they said about December 18 and about the last night. Whose answers match your journal?"
     }
    ]
   },

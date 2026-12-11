@@ -400,7 +400,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           !((puzzle.puzzle.type === 'field-check' || puzzle.puzzle.type === 'record-auth') && puzzle.context.stage === 'visit') &&
           !(puzzle.puzzle.type === 'observation' && puzzle.context.stage === 'visit') &&
           !(puzzle.puzzle.type === 'negotiation' && puzzle.context.stage === 'talk') &&
-          !(puzzle.puzzle.type === 'caller-check' && puzzle.context.stage === 'ask') &&
+          !(puzzle.puzzle.type === 'caller-check' && (puzzle.context.stage === 'ask' || puzzle.context.stage === 'prove')) &&
           !(puzzle.puzzle.type === 'reef-sim' && (puzzle.context.stage === 'run' || puzzle.context.stage === 'ask')) &&
           <>
             {puzzle.submit.note && <p className="ch-submit-note" role="status" data-testid="submit-note">{puzzle.submit.note}</p>}
