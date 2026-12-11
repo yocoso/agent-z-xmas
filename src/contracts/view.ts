@@ -87,8 +87,8 @@ export interface PuzzleContext {
    * 9.2: `asked`: question ids in the order asked. `canChallenge`: the challenge card can be played. `challenged`: the
    * Compass's challenge is out, so the key, the two pick rows and Check are shown.
    */
-  /** 9.2. asked: question ids asked so far. proving: answers can be picked. cards: the journal cards to prove with. */
-  calls?: { asked: string[]; proving: boolean; cards: { id: string; title: string; text: string }[] }
+  /** 9.2. asked: question ids asked so far. proving: answers can be picked. */
+  calls?: { asked: string[]; proving: boolean }
   /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */
   recap?: string
   /**
@@ -260,8 +260,8 @@ export interface Drafts {
    * last Check on this step (check id → count).
    */
   'layer-stack': { order: (string | null)[]; pick: string | null; poses: Record<string, { turn: number; flip: boolean }>; checked: Record<string, number> | null }
-  /** 9.2. asked is the engine's (ask events). answer: the caller's answer picked as false; card: the evidence id picked to prove it. */
-  'caller-check': { asked: string[]; answer: { question: string; caller: string } | null; card: string | null }
+  /** 9.2. asked is the engine's (ask events). answer: the caller's answer picked as false. */
+  'caller-check': { asked: string[]; answer: { question: string; caller: string } | null }
   /** played: card ids in the order played (the engine sets this on card events). */
   /** 8.1: cards played so far; `pick`: the offer chosen in step 'offer', sent with the Confirm button. */
   negotiation: { played: string[]; pick?: string | null }

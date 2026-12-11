@@ -530,15 +530,15 @@ export interface LayerStackPuzzle extends PuzzleBase {
 /**
  * Chapter 9.2: two callers both say they are Dr. Orion. Steps: 'ask' (question cards, events `p.<id>.ask:<question>`;
  * both callers answer; the first time a question is asked the engine fires `p.<id>.first:<question>`; once every
- * question is asked it sets the flag `proving:<id>` and fires `p.<id>.asked:all`), then 'prove' (the player picks one
- * caller's answer and one journal card that proves it false, and Checks). Questions can be asked again on both steps.
- * Check reasons: 'true' (the answer matches the records), 'card' (the card does not prove that answer false).
+ * question is asked it sets the flag `proving:<id>` and fires `p.<id>.asked:all`), then 'prove' (the player taps the
+ * caller's answer that the journal proves false, and Checks). Questions can be asked again on both steps.
+ * Check reason: 'true' (the answer matches the records).
  */
 export interface CallerCheckPuzzle extends PuzzleBase {
   type: 'caller-check'
   callers: { id: string; label: string }[]
   questions: { id: string; label: string; replies: Record<string, string> }[]
-  /** real: the caller who is Dr. Orion. proofs: every answer a record proves false, with every card that proves it. */
+  /** real: the caller who is Dr. Orion. proofs: every answer a record proves false, with the journal cards that prove it (for the parent and the tests). */
   solution: { real: string; proofs: { question: string; caller: string; evidence: string[] }[] }
 }
 

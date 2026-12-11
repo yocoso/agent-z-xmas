@@ -20,7 +20,7 @@
 一个场景：客舱（航行日，沿用第 3、4、8 章的插图）。热点：电视（中继屏幕，NAVIGATOR）、窗户、桌上的活动表。9.1 从 Items 里的星盘打开，完成后直接进入 9.2；9.2 完成后回到客舱播放结尾对白。
 
 ```
-客舱  Items → 星盘：9.1 定顺序 → 叠好并转成正方形 → 私人通道：9.2 问问题 → 找出和记录矛盾的回答 → 用证据卡证明 → 客舱：博士的通话 → 结案报告
+客舱  Items → 星盘：9.1 定顺序 → 叠好并转成正方形 → 私人通道：9.2 问问题 → 对照日志，点出和记录矛盾的回答 → 客舱：博士的通话 → 结案报告
 ```
 
 ### 物件台词
@@ -138,9 +138,9 @@ LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位�
 - Task goal: Find out which caller is the real Dr. Orion.
 - 9.1 完成后私人通道上同时进来两个呼叫，都自称是博士，声音和样子都一样。
 - 第 1 步，问问题：四张问题卡，每点一张，对话区先显示 Agent Z 问的话，再是 Caller 1、Caller 2 依次回答。胸牌号码和项目名称，两人答得一样；12 月 18 日去了哪里、走之前那晚写了什么，两人答得不一样。
-- 第 2 步，找出矛盾：四个问题都问过后，来电窗口里的每条回答都可以点。孩子点一条认为是假的回答，再从下面列出的日志证据卡里选一张能证明它是假的卡，按 Check。
+- 第 2 步，找出矛盾：四个问题都问过后，来电窗口里的每条回答都可以点。孩子对照日志里的证据卡，点一条认为是假的回答，按 Check。
 - 本章开始时，日志里带上前几章的相关证据卡：日历、项目日志（消息在 23:52 被删除）、博士的纸条（第 1 章），DEEP STAR 档案（第 5 章），DEEP STAR 门禁记录（第 6 章），DEEP STAR 电力、DEEP STAR 空气（第 8 章）。
-- 星盘只判断孩子点的回答是否和记录矛盾、选的卡能否证明这一点，不替孩子判断谁更可信。
+- 星盘只判断孩子点的回答是否和记录矛盾，不替孩子判断谁更可信。
 
 ### 界面
 
@@ -149,7 +149,7 @@ LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位�
 - 方式：听、看
 - 上方两个来电窗口 Caller 1 / Caller 2，两个头像一样，下面各自列出回答过的问题和回答。
 - 问题卡四张，一直可以点，再点就再听一遍。
-- 四个问题都问过后：来电窗口里的每条回答变成可以点的按钮（点中高亮，点别的就换）；下面一组 "Which card proves it?"，列出日志里所有证据卡（标题加全文），点一张选中；底部 Check（回答和卡都选了才能按）。
+- 四个问题都问过后：来电窗口里的每条回答变成可以点的按钮（点中高亮，点别的就换）；底部 Check（点了一条回答才能按）。证据卡不在题目页上列出，孩子打开日志查看。
 
 ### NOVA 引导与对白
 
@@ -202,19 +202,15 @@ LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位�
 
 **过程中**
 
-- （触发：四个问题都问过；回答从这时可以点）**NOVA**：Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it.
+- （触发：四个问题都问过；回答从这时可以点）**NOVA**：Now check them against your journal, and tap the answer that our records prove wrong.
 
 **开场引导**
 
-- （触发：四个问题都问过后重新打开）**NOVA**：Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it.
+- （触发：四个问题都问过后重新打开）**NOVA**：Now check them against your journal, and tap the answer that our records prove wrong.
 
 **过程中**
 
 - （触发：点的回答和记录一致（每次都说））**NOVA**：That answer matches our records. Look for one that doesn't.
-
-**过程中**
-
-- （触发：回答对、卡不能证明（每次都说））**NOVA**：Read that card again. Does it really say something different from that answer?
 
 **完成**
 
@@ -227,25 +223,25 @@ LIFE 在上、EARTH 在中、TIME 在下；LIFE 不转，EARTH 从开始的位�
 
 - 入口：9.1 完成后自动打开；离开后可以从 Items → 星盘重新打开。
 - 完成：Check 通过后停在通话页，台词播完、按 Continue 后弹出证据卡 Dr. Orion verified，关掉后回到客舱播放结尾对白；最后一句旁边有 See the mission report。
-- 中途离开：问过的问题、两边的回答、点中的回答和选的证据卡都保留。
+- 中途离开：问过的问题、两边的回答和点中的回答都保留。
 
 ### 谜题数据
 
 - 问题卡和两边的回答（游戏内文字）：What number was on your badge? → Caller 1："My badge number is six. It says Team Lead." Caller 2："Six. It says Team Lead, but everyone just calls me Orion." / What is your project called? → Caller 1："Project Voyager. We started it in 2018." Caller 2："Project Voyager. We started it in 2018, the year of our team photo." / Where did you go on December 18? → Caller 1："I went to check our stations on the coast. DEEP STAR was shut down in 2024. Nobody goes down there anymore." Caller 2："I went down into DEEP STAR at seven in the morning. That's the DS on my calendar." / What did you write the night before you left? → Caller 1："Nothing. I went to bed early that night. I didn't write any messages." Caller 2："A note: if the radio ever speaks in numbers, look behind the brass bookend. Someone deleted it, but you found it."
-- 和记录矛盾的回答，以及能证明它是假的卡（程序和测试列全了）：Caller 1 对 12 月 18 日的回答（DEEP STAR 关了、没人下去）可以用 DEEP STAR door log、Wall calendar、DEEP STAR power、DEEP STAR air 证明；Caller 1 对走之前那晚的回答（什么都没写）可以用 Project log、Dr. Orion's note 证明。Caller 2 的四条回答都和记录一致。
+- 和记录矛盾的回答，以及日志里能证明它是假的卡（程序和测试列全了；游戏里不用选卡）：Caller 1 对 12 月 18 日的回答（DEEP STAR 关了、没人下去）可以用 DEEP STAR door log、Wall calendar、DEEP STAR power、DEEP STAR air 证明；Caller 1 对走之前那晚的回答（什么都没写）可以用 Project log、Dr. Orion's note 证明。Caller 2 的四条回答都和记录一致。
 - DEEP STAR archive 写着 NAVIGATOR 说 DEEP STAR 2024 年关了，和 Caller 1 说的一样。那是被改过的记录，不能用来证明 Caller 1 错。
 - Caller 1 是项目档案里的一个助手程序，读博士的文件学会了像他一样说话。文件被人改过（DEEP STAR 从设施列表里被删掉，那晚的消息被删除），所以它说的是改过之后的版本。
-- 按钮旁的提示（不是台词）：Tap an answer, then pick a card.
+- 按钮旁的提示（不是台词）：Tap an answer first.
 
 ### 答案
 
-点 Caller 1 对 "Where did you go on December 18?" 的回答，配 DEEP STAR door log、Wall calendar、DEEP STAR power、DEEP STAR air 中任意一张；或者点 Caller 1 对 "What did you write the night before you left?" 的回答，配 Project log 或 Dr. Orion's note。
+点 Caller 1 对 "Where did you go on December 18?" 或 "What did you write the night before you left?" 的回答，任意一条都对。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
 1. Ask all four questions. Do any answers sound different from what you found on this trip?
 2. Open your journal. Look for cards about December 18, and about Dr. Orion's last night in the office.
-3. For each answer, ask: is there a card that says something different? Tap that answer, then pick that card.
+3. For each answer, ask: is there a card in your journal that says something different? Tap that answer.
 
 ### 备注
 

@@ -1,6 +1,6 @@
 /**
  * Chapter 9 end to end in a phone-sized browser: the call, 9.1 from the Compass (a wrong order, the top two layers,
- * TIME underneath), straight into 9.2 (four questions, a card that does not prove it, then one that does), Dr. Orion's call in the
+ * TIME underneath), straight into 9.2 (four questions, a true answer turned down, then the false one), Dr. Orion's call in the
  * cabin and the chapter-end page.
  */
 import { expect, test, type Page } from '@playwright/test'
@@ -74,7 +74,7 @@ test('plays Chapter 9 from the call to the chapter-end page', async ({ page }) =
   await expect(page.getByText('Crystal order').first()).toBeVisible()
   await id(page, 'rewards-ok').click()
 
-  // 9.2: four questions, then an answer and the card that proves it false
+  // 9.2: four questions, then the answer the records prove false
   await expect(page.getByText('Two callers, and both say they are Dr. Orion.')).toBeVisible()
   await skipDialogue(page)
   await expect(id(page, 'submit')).toHaveCount(0)
@@ -83,15 +83,15 @@ test('plays Chapter 9 from the call to the chapter-end page', async ({ page }) =
   await expect(id(page, 'answer-dec18-caller1')).toHaveCount(0)
   await shot(page, 'ask')
   await id(page, 'ask-message').click(); await skipDialogue(page)
-  await expect(id(page, 'submit-note')).toHaveText('Tap an answer, then pick a card.')
-  await id(page, 'answer-dec18-caller1').click()
-  await id(page, 'card-ev.deepstar').click()
+  await expect(id(page, 'submit-note')).toHaveText('Tap an answer first.')
+  await expect(page.getByText('Which card proves it?')).toHaveCount(0)
+  await id(page, 'answer-dec18-caller2').click()
   await id(page, 'submit').click()
-  await expect(page.getByText('Read that card again. Does it really say something different from that answer?')).toBeVisible()
+  await expect(page.getByText("That answer matches our records. Look for one that doesn't.")).toBeVisible()
   await skipDialogue(page)
-  await id(page, 'card-ev.doorlog').click()
+  await id(page, 'answer-dec18-caller1').click()
   await expect(id(page, 'answer-dec18-caller1')).toHaveAttribute('aria-pressed', 'true')
-  await expect(id(page, 'card-ev.doorlog')).toHaveAttribute('aria-pressed', 'true')
+  await expect(id(page, 'answer-dec18-caller2')).toHaveAttribute('aria-pressed', 'false')
   await shot(page, 'prove')
   await id(page, 'submit').click()
   await expect(page.getByText('Our records prove Caller 1 wrong. So Caller 2 is the real Dr. Orion!')).toBeVisible()

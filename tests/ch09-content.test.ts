@@ -1,8 +1,8 @@
 /**
  * Chapter 9 content proofs: every reference resolves; 9.1 has exactly one picture that works (only in Dr. Orion's
  * order, and the same picture turned or flipped as a whole), checked by trying every order and pose; 9.2's wrong
- * answers are all listed with every card that proves them, checked by trying every answer with every card; every
- * approved line is in the game.
+ * answers are all listed with the cards that prove them, and Check passes only for them; every approved line is in
+ * the game.
  */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
@@ -90,7 +90,7 @@ describe('chapter 9 content: references', () => {
   it('makes every wrong answer answer back every time', () => {
     for (const b of ch.beats.filter(x => x.priority === 'feedback')) expect(b.once, b.id).toBe(false)
     for (const reason of ['order', 'loop']) expect(ch.beats.find(b => b.event === `p.9.1.${reason}`)?.priority, reason).toBe('feedback')
-    for (const reason of ['true', 'card']) expect(ch.beats.find(b => b.event === `p.9.2.${reason}`)?.priority, reason).toBe('feedback')
+    for (const reason of ['true']) expect(ch.beats.find(b => b.event === `p.9.2.${reason}`)?.priority, reason).toBe('feedback')
   })
 
   it('carries the earlier evidence word for word, and the 2.2 guess options', () => {
@@ -219,15 +219,10 @@ describe('chapter 9 content: 9.2 which answer the records prove false', () => {
     expect(p.solution.proofs.some(x => x.caller === p.solution.real)).toBe(false)
   })
 
-  it('Check passes for exactly the listed answer and card pairs, tried with every answer and every card', () => {
-    let passes = 0
-    for (const q of p.questions) for (const c of p.callers) for (const card of cards) {
-      const r = check(p, { asked: p.questions.map(x => x.id), answer: { question: q.id, caller: c.id }, card }, 'prove')
-      const listed = proofs(q.id, c.id)
-      expect(r, `${q.id} ${c.id} ${card}`).toEqual(listed.includes(card) ? { ok: true } : { ok: false, reason: listed.length ? 'card' : 'true' })
-      if (r.ok) passes++
-    }
-    expect(passes).toBe(6)
+  it('Check passes for exactly the listed answers, tried with every answer', () => {
+    const passing = p.questions.flatMap(q => p.callers.map(c => [q.id, c.id]))
+      .filter(([q, c]) => check(p, { asked: p.questions.map(x => x.id), answer: { question: q, caller: c } }, 'prove').ok)
+    expect(passing).toEqual([['dec18', 'caller1'], ['message', 'caller1']])
   })
 
   it('the cards say what the proofs need', () => {
@@ -277,7 +272,7 @@ describe('chapter 9 content: matches the approved script', () => {
 
   it('has every line from the script artifact', () => {
     const script = [...entry.lines as string[][], ...Object.entries(nv).filter(([id]) => id.startsWith('9.')).flatMap(([, stages]) => stages.flatMap(([, lines]) => lines))]
-    expect(script.length).toBeGreaterThan(40)
+    expect(script.length).toBeGreaterThan(35)
     expect(script.filter(([speaker, text]) => !game.has(`${speaker}|${text}`))).toEqual([])
   })
 

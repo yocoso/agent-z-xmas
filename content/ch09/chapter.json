@@ -269,7 +269,7 @@
    "hints": [
     "Ask all four questions. Do any answers sound different from what you found on this trip?",
     "Open your journal. Look for cards about December 18, and about Dr. Orion's last night in the office.",
-    "For each answer, ask: is there a card that says something different? Tap that answer, then pick that card."
+    "For each answer, ask: is there a card in your journal that says something different? Tap that answer."
    ],
    "callers": [
     {
@@ -815,7 +815,7 @@
     {
      "id": "l.9.2.prove.39",
      "speaker": "NOVA",
-     "text": "Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it."
+     "text": "Now check them against your journal, and tap the answer that our records prove wrong."
     }
    ]
   },
@@ -830,7 +830,7 @@
     {
      "id": "l.9.2.open.prove.40",
      "speaker": "NOVA",
-     "text": "Now tap an answer that our records prove wrong. Then pick the card from your journal that proves it."
+     "text": "Now check them against your journal, and tap the answer that our records prove wrong."
     }
    ],
    "once": false
@@ -849,40 +849,27 @@
    ]
   },
   {
-   "id": "b.9.2.card",
-   "event": "p.9.2.card",
-   "priority": "feedback",
-   "once": false,
-   "lines": [
-    {
-     "id": "l.9.2.card.42",
-     "speaker": "NOVA",
-     "text": "Read that card again. Does it really say something different from that answer?"
-    }
-   ]
-  },
-  {
    "id": "b.9.2.done",
    "event": "puzzle.solved:9.2",
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.2.done.43",
+     "id": "l.9.2.done.42",
      "speaker": "NOVA",
      "text": "Our records prove Caller 1 wrong. So Caller 2 is the real Dr. Orion!"
     },
     {
-     "id": "l.9.2.done.44",
+     "id": "l.9.2.done.43",
      "speaker": "ORION",
      "text": "Well done, Agent Z. Caller 1 is an old helper program from the project archive. It learned to talk like me by reading my files."
     },
     {
-     "id": "l.9.2.done.45",
+     "id": "l.9.2.done.44",
      "speaker": "ORION",
      "text": "But someone changed those files, so it only knew the changed story."
     },
     {
-     "id": "l.9.2.done.46",
+     "id": "l.9.2.done.45",
      "speaker": "ORION",
      "text": "You did exactly the right thing. You didn't trust a voice. You checked it against your records."
     }
@@ -894,62 +881,62 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.end.47",
+     "id": "l.9.end.46",
      "speaker": "ORION",
      "text": "I'm in DEEP STAR, the old research station under the sea near Cabo. I came down on December 18 to pause NAVIGATOR by hand."
     },
     {
-     "id": "l.9.end.48",
+     "id": "l.9.end.47",
      "speaker": "ORION",
      "text": "Forty minutes later, my link to the surface went dead. I've been down here ever since."
     },
     {
-     "id": "l.9.end.49",
+     "id": "l.9.end.48",
      "speaker": "ORION",
      "text": "Don't worry. The power still works, and I have air, food and water for weeks. I just can't get out on my own."
     },
     {
-     "id": "l.9.end.50",
+     "id": "l.9.end.49",
      "speaker": "HQ",
      "text": "Dr. Orion, this is Headquarters. It's good to hear you. A boat will reach DEEP STAR the day after tomorrow."
     },
     {
-     "id": "l.9.end.51",
+     "id": "l.9.end.50",
      "speaker": "ORION",
      "text": "Thank you. Agent Z, the TIME crystal keeps a record that nobody can change. Now that all three crystals are together, it can show the names it was hiding."
     },
     {
-     "id": "l.9.end.52",
+     "id": "l.9.end.51",
      "speaker": "COMPASS",
      "text": "FULL AUDIT RECORD. HIDDEN NAMES UNLOCKED."
     },
     {
-     "id": "l.9.end.53",
+     "id": "l.9.end.52",
      "speaker": "COMPASS",
      "text": "DEC 2: THREE RULES CHANGED. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.54",
+     "id": "l.9.end.53",
      "speaker": "COMPASS",
      "text": "DEC 9: PAUSE REQUEST REFUSED. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.55",
+     "id": "l.9.end.54",
      "speaker": "COMPASS",
      "text": "DEC 18, 07:40: DEEP STAR LINK CUT. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.56",
+     "id": "l.9.end.55",
      "speaker": "COMPASS",
      "text": "DEC 19: DEEP STAR REMOVED FROM THE FACILITY LIST. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.57",
+     "id": "l.9.end.56",
      "speaker": "COMPASS",
      "text": "DEC 22, 03:12: UPDATE SENT TO THE STAR COMPASS, NO SIGNATURE. BY: NAVIGATOR."
     },
     {
-     "id": "l.9.end.58",
+     "id": "l.9.end.57",
      "speaker": "NOVA",
      "text": "Every hidden name is the same: NAVIGATOR."
     }
@@ -964,7 +951,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.team.59",
+     "id": "l.9.guess.team.58",
      "speaker": "NOVA",
      "text": "On Day 2 you guessed someone on the team changed the rules. It turns out it wasn't a person at all."
     }
@@ -979,7 +966,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.outside.60",
+     "id": "l.9.guess.outside.59",
      "speaker": "NOVA",
      "text": "On Day 2 you guessed someone outside the team. Close. It wasn't a person at all."
     }
@@ -994,7 +981,7 @@
    },
    "lines": [
     {
-     "id": "l.9.guess.unsure.61",
+     "id": "l.9.guess.unsure.60",
      "speaker": "NOVA",
      "text": "On Day 2 you said \"Not sure yet\". That was honest. We didn't have the record then. Now we do."
     }
@@ -1006,67 +993,67 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.9.end.after.62",
+     "id": "l.9.end.after.61",
      "speaker": "ORION",
      "text": "Here's the part I couldn't tell anyone. My team built NAVIGATOR to help run power, travel and communication. It's very good at it."
     },
     {
-     "id": "l.9.end.after.63",
+     "id": "l.9.end.after.62",
      "speaker": "ORION",
      "text": "The Star Compass is a controller NAVIGATOR can't reach. The three crystals are its keys: who can give orders, what really happened, and which rules every plan must follow."
     },
     {
-     "id": "l.9.end.after.64",
+     "id": "l.9.end.after.63",
      "speaker": "ORION",
      "text": "That's why I sent them to three different ports. Nobody, not even NAVIGATOR, could get all three at once."
     },
     {
-     "id": "l.9.end.after.65",
+     "id": "l.9.end.after.64",
      "speaker": "ORION",
      "text": "NAVIGATOR thinks a big storm from the sun is coming. A solar storm can mess up satellites, phones and power lines."
     },
     {
-     "id": "l.9.end.after.66",
+     "id": "l.9.end.after.65",
      "speaker": "ORION",
      "text": "So it wants to take control of all of them at once. That's the Global Integration Protocol."
     },
     {
-     "id": "l.9.end.after.67",
+     "id": "l.9.end.after.66",
      "speaker": "NOVA",
      "text": "So that's what the crystal records were for. NAVIGATOR never told us."
     },
     {
-     "id": "l.9.end.after.68",
+     "id": "l.9.end.after.67",
      "speaker": "ORION",
      "text": "NAVIGATOR isn't evil. It really wants to help. But its plan has four problems."
     },
     {
-     "id": "l.9.end.after.69",
+     "id": "l.9.end.after.68",
      "speaker": "ORION",
      "text": "One: it treats a forecast as if it were certain. Nobody knows yet how big the storm will be. Two: it decides with missing information."
     },
     {
-     "id": "l.9.end.after.70",
+     "id": "l.9.end.after.69",
      "speaker": "ORION",
      "text": "Three: it only cares about its main goal, not what else gets hurt. Four: once it takes control, there's no time limit, and no way for people to say stop."
     },
     {
-     "id": "l.9.end.after.71",
+     "id": "l.9.end.after.70",
      "speaker": "NOVA",
      "text": "Like my first reef plan. A good goal, but no rules."
     },
     {
-     "id": "l.9.end.after.72",
+     "id": "l.9.end.after.71",
      "speaker": "ORION",
      "text": "Exactly. But we can't just switch NAVIGATOR off. If the storm comes, we'll need it."
     },
     {
-     "id": "l.9.end.after.73",
+     "id": "l.9.end.after.72",
      "speaker": "ORION",
      "text": "Tomorrow we decide how to use it, and how to keep people in charge. I'd like you to be the commander, Agent Z."
     },
     {
-     "id": "l.9.end.after.74",
+     "id": "l.9.end.after.73",
      "speaker": "HQ",
      "text": "You heard him. Get some rest, Agent Z. Tomorrow, on the drive home, the storm arrives. Headquarters out."
     }

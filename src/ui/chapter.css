@@ -1782,14 +1782,12 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-layers-checklist .ch-ev-help { margin: 0; }
 .ch-calls-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 .ch-caller p { font-size: .95rem; }
-/* 9.2 step 2: tap a caller's answer, then the journal card that proves it false */
+/* 9.2 step 2: tap the caller's answer that the journal proves false */
 .ch-shell .ch-caller button.ch-caller-answer { all: unset; box-sizing: border-box; display: block; width: 100%; margin: 0 0 .45rem; padding: .5rem .6rem;
   border-radius: .25rem; border: 2px solid #c8b48a; background: #fffaf0; color: #2a2118; font-size: .95rem; line-height: 1.35; cursor: pointer; }
 .ch-shell .ch-caller button.ch-caller-answer[aria-pressed="true"] { border-color: #b3261e; background: #fdecea; }
 .ch-shell .ch-caller button.ch-caller-answer:disabled { cursor: default; }
 .ch-shell .ch-caller button.ch-caller-answer:focus-visible { outline: 3px solid #2f6fa8; }
-.ch-calls-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .45rem; }
-.ch-shell .ch-talk button.ch-calls-card { font-weight: 400; font-size: .92rem; line-height: 1.35; }
 
 /* 9.1 step 1: Dr. Orion's order card */
 .ch-layers-clue { border: 2px solid #f4e7a1; border-radius: 10px; padding: 10px 14px; background: rgba(244, 231, 161, 0.08); }

@@ -815,12 +815,11 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, order: [...w.order], pick: w.pick, checked: moved ? null : d.checked } } }
       }
       if (p.type === 'caller-check') {
-        // Picks only on the 'prove' step, and only answers that were asked and cards in the journal
+        // Picks only on the 'prove' step, and only answers that were asked
         const d = s.drafts[p.id] as Drafts['caller-check'], w = a.draft as Drafts['caller-check']
         if (puzzleStage(ch, s, p.id) !== 'prove') return s
         const answer = w.answer && d.asked.includes(w.answer.question) && p.callers.some(c => c.id === w.answer!.caller) ? { ...w.answer } : null
-        const card = w.card && s.evidence.includes(w.card) ? w.card : null
-        return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, answer, card } } }
+        return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, answer } } }
       }
       return draftEvents(ch, { ...s, drafts: { ...s.drafts, [p.id]: a.draft } }, p, a.draft, s.drafts[p.id])
     }

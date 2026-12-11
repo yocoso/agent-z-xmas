@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-11 · Logic → UI · 9.2 without the card list
+
+The parent asked to drop "Which card proves it?". On the `prove` step the child now only taps the caller's answer that the journal proves wrong, then Checks. The draft is `{ asked, answer }`, `context.calls` is `{ asked, proving }`, and the only Check reason is `true`. The card list and its styles are gone from `CrystalWidgets.tsx` and `chapter.css`. `solution.proofs[].evidence` stays for the parent answer and the tests.
+
 ## 2026-12-11 · Logic → UI · 9.2 checks the callers against the journal
 
 The parent said the key challenge only tested reasoning and could not tell the two callers apart. 9.2 now has no Compass challenge or key. There are four question cards: badge, project, December 18, and the night before Dr. Orion left. Caller 1 (an archive helper that learned from changed files) gets the last two wrong. Once all four are asked (stage `prove`), the child taps one caller's answer, picks the journal card that proves it false, and presses Check.

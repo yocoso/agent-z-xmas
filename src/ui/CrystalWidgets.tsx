@@ -169,12 +169,5 @@ export function CallerCheck({ view, onDraft, onEvent }: Base) {
           aria-pressed={calls.asked.includes(q.id)} onClick={() => onEvent(`p.${puzzle.id}.ask:${q.id}`)}>{q.label}</button>)}
       </div>
     </section>}
-    {calls.proving && <section className="ch-talk-group" aria-label="Which card proves it?">
-      <h3>Which card proves it?</h3>
-      <div className="ch-calls-cards">
-        {calls.cards.map(e => <button key={e.id} type="button" className="ch-talk-card ch-calls-card" data-testid={`card-${e.id}`} aria-pressed={draft.card === e.id}
-          disabled={!picking} onClick={() => onDraft({ ...draft, card: e.id })}><b>{e.title}</b><br />{e.text}</button>)}
-      </div>
-    </section>}
   </div>
 }
