@@ -2,6 +2,19 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-12 · Logic → UI · Chapter 10 art request
+
+The parent asked for the Chapter 10 pictures. Please write `docs/art/ch10-art-brief.md` and `docs/art/ch10-imagegen.md` in the usual way, then make the three pictures below. Keep the style of the earlier chapters, and put no readable text in any picture.
+
+| Asset | File | What it shows |
+| --- | --- | --- |
+| `art.car` (scene) | `src/assets/ch10/car.webp` | Inside a family car on the drive home from Los Angeles to San Jose, seen from the back seat in late afternoon. A tablet on the back of the front seat shows a dark Crisis board with a few glowing panels (no readable words). A side window shows cars on the freeway and a calm, clear sky. The child is not shown. |
+| `art.crisisboard` (closeup) | `src/assets/ch10/crisisboard.webp` | The same tablet close up after the storm: a dark screen with soft green "all safe" panels and a calm dawn tone at the edge. Leave the middle empty: the UI draws "STORM OVER / EMERGENCY CONTROL: RETURNED / EVERYONE SAFE" over it. |
+| `day-10` briefing | add to `src/ui/BriefingArt.tsx` | The blueprint style of the earlier briefings (1536 × 1024): dark-blue grid with thin cyan lines. The Earth with a few thin field lines, a small sun at one edge sending a curved wave towards it, and a small satellite. No people, cities or text. |
+
+- **Hotspots:** after the scene is drawn, set `hs.board` on the tablet and `hs.carwindow` on the side window in `content/assets.json` (both are placeholders now), and set both art entries' `status` to done.
+- **Check:** play 10.1 to 10.8 at 360 px once the art is in, and look at the long 10.7 rule list and the 10.8 board.
+
 ## 2026-12-11 · Logic → UI · Chapter 10 built (engine, data, tests, first-pass UI, narration)
 
 At the parent's request, Chapter 10 was built with its script and code together. The puzzles follow the planned scope: eight puzzles in about 100 minutes.
