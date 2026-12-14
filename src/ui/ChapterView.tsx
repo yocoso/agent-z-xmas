@@ -56,9 +56,9 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
     </button>
   }
   return <>
-    <p className="ch-office-pan">Swipe to look around</p>
+    {scene.art !== 'art.car' && <p className="ch-office-pan">Swipe to look around</p>}
     <div className="ch-office-scroll" role="region" aria-label="Scene illustration" tabIndex={0}>
-      <div className={`illustrated-room ch-office${labelledScene ? ' ch-hall' : ''}`} style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
+      <div data-art={scene.art} className={`illustrated-room ch-office${labelledScene ? ' ch-hall' : ''}`} style={{ '--room-art': `url("${picture(scene.art)}")` } as CSSProperties}>
         {hotspots.map(control)}
       </div>
     </div>

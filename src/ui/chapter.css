@@ -128,6 +128,7 @@
 .ch-office-scroll { overflow-x: auto; }
 .ch-office-scroll:focus-visible { outline-offset: -3px; }
 .illustrated-room.ch-office { min-width: 600px; border: 0; border-radius: 0; }
+.illustrated-room.ch-office[data-art="art.car"] { min-width: 0; }
 .ch-office-pan { display: none; }
 @media (width < 600px) {
   .ch-office-pan { display: block; margin: 0 .75rem .35rem; color: var(--dim); font-size: .85rem; }

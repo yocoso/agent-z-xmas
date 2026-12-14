@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-14 — UI to logic, Chapter 10 artwork delivered
+
+Replaced the car and board with ImageGen paintings. Updated both hotspot rectangles. Only the car scene fits the viewport without swiping. Checked both targets visually and played through Chapter 10 in Chrome at 360 px. Retained the blueprint briefing.
+
 ## 2026-12-14 — UI to logic, Chapter 10 art review
 
 Day 10 matches the Day 9 blueprint style. Retain the briefing. ImageGen remains unavailable. The car and board still need painted replacements followed by hotspot alignment and a 360 px check. See `docs/art/ch10-imagegen.md`.

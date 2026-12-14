@@ -1,8 +1,8 @@
 # Chapter 10 image generation record
 
-The logic side rendered all three current WebPs from SVG. The car and briefing are 1536 × 1024. The crisis board is 1024 × 1024. The prompts below describe intended artwork. No ImageGen replacements have been generated yet.
+Generated with the ImageGen CLI (gpt-image-2, high quality, WebP). Image 1 was `src/assets/ch03/cabin.webp` for painted style only. Both prompts excluded all lettering and digits, including on screens and cars. The first 1536 × 1024 car draft cropped the right window. It served as image 2 for both final edits.
 
-For both replacements use `src/assets/ch03/cabin.webp` as the painted style reference. Keep the entire tablet and framed right passenger window in view in the car scene. Exclude all lettering and digits, including on the screen and vehicles. Verify both hotspots at 360 px after replacement.
+The final car edit (1536 × 1024) asked to pull back and pan right, frame the entire right rear window with trim, roof and a wide right pillar, leave 10% margin, and preserve the tablet design. The square board edit (1024 × 1024) matched the draft tablet. The Day 10 briefing (1536 × 1024) remains the original SVG render.
 
 ## `car.webp` — scene
 

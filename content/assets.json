@@ -636,10 +636,10 @@
    "kind": "hotspot",
    "scene": "art.car",
    "rect": {
-    "x": 36,
-    "y": 38,
-    "w": 26,
-    "h": 28
+    "x": 22,
+    "y": 59,
+    "w": 18,
+    "h": 22
    },
    "note": "The Crisis board tablet."
   },
@@ -648,10 +648,10 @@
    "kind": "hotspot",
    "scene": "art.car",
    "rect": {
-    "x": 72,
-    "y": 14,
-    "w": 26,
-    "h": 46
+    "x": 55,
+    "y": 31,
+    "w": 33,
+    "h": 33
    },
    "note": "Car window with the freeway."
   }
