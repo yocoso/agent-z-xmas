@@ -51,7 +51,7 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   // 10.1
   await expect(page.getByText(/^Lots of people are talking about the storm/)).toBeVisible()
   await skipDialogue(page)
-  const sort = { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'assumption', strength: 'unknown' }
+  const sort = { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'old', strength: 'forecast' }
   for (const [card, bucket] of Object.entries(sort)) await id(page, `sort-${card}-${bucket}`).click()
   await shot(page, 'sort')
   await check(page, "Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.")

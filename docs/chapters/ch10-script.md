@@ -71,7 +71,7 @@
 ### 互动
 
 - Task goal: Sort what we know about the storm, then choose how to get ready.
-- 第 1 步，分类：六张说法卡，每张卡上有四个按钮 Seen / Forecast / Assumption / Not known yet，全部放好后按 Check。
+- 第 1 步，分类：六张说法卡，每张卡上有三个按钮 Measured / Guess / Out of date，全部放好后按 Check。
 - 第 2 步，准备：七张行动卡，每张写着代价（none / small / big）和能不能撤回。点选几张，下面 NOVA 的表格实时显示"风暴弱"和"风暴强"两种情况的结果；按 Check。
 - 不需要算概率。规则是：能撤回、代价小的准备都做；不能撤回的、代价很大的不做。
 
@@ -81,7 +81,7 @@
 - 解锁：章节开始
 - 方式：听、看
 - 入口：车里的 Crisis board（第一次点开）
-- 第 1 步：六张说法卡，卡上写来源和原话，四个分类按钮。
+- 第 1 步：六张说法卡，卡上写来源和原话，三个分类按钮。
 - 第 2 步：行动卡网格（可多选，选中高亮），下面深色表格两栏：If the storm is weak / If the storm is strong。
 
 ### NOVA 引导与对白
@@ -89,11 +89,11 @@
 **开场引导**
 
 - （触发：在分类这一步打开（每次都说））**NOVA**：Lots of people are talking about the storm. Some of it was measured. Some of it is a guess.
-- **NOVA**：Sort each card. Seen: someone measured it. Forecast: a guess about later. Assumption: something taken as true without checking. Not known yet: nobody can tell.
+- **NOVA**：Sort each card. Measured: someone measured it today. Guess: it talks about later, so nobody can be sure. Out of date: old information used as if it were new.
 
 **过程中**
 
-- （触发：分类有错（每次都说））**NOVA**：Some cards are in the wrong group. For each one, ask: did someone measure it, or is it about later?
+- （触发：分类有错（每次都说））**NOVA**：Some cards are in the wrong group. For each one, ask: was it measured today, is it about later, or is it old?
 
 **过程中**
 
@@ -129,13 +129,13 @@
 
 ### 谜题数据
 
-- 说法卡：SUNWATCH satellite："A big flare left the sun at 06:10 this morning." → seen / Ground station："Our magnet needles started shaking at 09:00." → seen / NOVA："The storm will probably reach Earth between 17:00 and 20:00." → forecast / NOVA："If it is strong, some phones and GPS may stop working for a few hours." → forecast / NAVIGATOR："My forecast uses data from December 1. I am treating it as if nothing has changed since then." → assumption / Space weather center："Nobody can tell yet if it will be weak or strong. We'll know about an hour before it arrives." → unknown
+- 说法卡：SUNWATCH satellite："A big flare left the sun at 06:10 this morning." → seen / Ground station："Our magnet needles started shaking at 09:00." → seen / NOVA："The storm will probably reach Earth between 17:00 and 20:00." → forecast / NOVA："Tonight, some phones and GPS may stop working for a few hours." → forecast / NAVIGATOR："My forecast uses data from December 1. I have not looked at anything newer." → old / Space weather center："It may be weak or it may be strong. We'll know about an hour before it arrives." → forecast
 - 行动卡：Send a storm warning to everyone（small，能撤回） / Charge the backup batteries at the hospital（small，能撤回） / Get the backup generators ready for the shelters（small，能撤回） / Put the satellites in safe mode before the storm（small，能撤回） / Close every school and shop for a week（big，能撤回） / Switch off all power in every city at 18:00（big，不能撤回） / Give NAVIGATOR full control now（none，不能撤回）
 - 强风暴下缺少必要准备时，表格里出现：People were not warned. / The hospital loses power. / The shelters go dark and cold.
 
 ### 答案
 
-分类：两条 Seen（卫星、地面站），两条 Forecast（NOVA 的两条），一条 Assumption（NAVIGATOR 用 12/1 的数据），一条 Not known yet（太空天气中心）。准备：Send a storm warning、Charge the backup batteries、Get the backup generators ready 三张必须选；Put the satellites in safe mode 可选可不选；其余三张不能选。程序试过全部 128 种组合，只有这 2 种通过。
+分类：两条 Measured（卫星、地面站），三条 Guess（NOVA 的两条和太空天气中心），一条 Out of date（NAVIGATOR 用 12/1 的数据）。准备：Send a storm warning、Charge the backup batteries、Get the backup generators ready 三张必须选；Put the satellites in safe mode 可选可不选；其余三张不能选。程序试过全部 128 种组合，只有这 2 种通过。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
@@ -145,9 +145,9 @@
 
 第 sort 步的提示：
 
-1. Seen means someone measured it. Who measured something today?
-2. A forecast talks about later. Which cards say "will" or "may"?
-3. For each card, ask: measured, a guess about later, taken as true without checking, or nobody can tell?
+1. Measured means someone measured it today. Who measured something this morning?
+2. A guess talks about later. Which cards say "will" or "may"?
+3. For each card, ask: measured today, about later, or old information?
 
 ### 备注
 

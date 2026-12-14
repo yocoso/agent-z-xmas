@@ -140,27 +140,23 @@
    ],
    "stageHints": {
     "sort": [
-     "Seen means someone measured it. Who measured something today?",
-     "A forecast talks about later. Which cards say \"will\" or \"may\"?",
-     "For each card, ask: measured, a guess about later, taken as true without checking, or nobody can tell?"
+     "Measured means someone measured it today. Who measured something this morning?",
+     "A guess talks about later. Which cards say \"will\" or \"may\"?",
+     "For each card, ask: measured today, about later, or old information?"
     ]
    },
    "buckets": [
     {
      "id": "seen",
-     "label": "Seen"
+     "label": "Measured"
     },
     {
      "id": "forecast",
-     "label": "Forecast"
+     "label": "Guess"
     },
     {
-     "id": "assumption",
-     "label": "Assumption"
-    },
-    {
-     "id": "unknown",
-     "label": "Not known yet"
+     "id": "old",
+     "label": "Out of date"
     }
    ],
    "cards": [
@@ -182,17 +178,17 @@
     {
      "id": "phones",
      "source": "NOVA",
-     "text": "If it is strong, some phones and GPS may stop working for a few hours."
+     "text": "Tonight, some phones and GPS may stop working for a few hours."
     },
     {
      "id": "dec1",
      "source": "NAVIGATOR",
-     "text": "My forecast uses data from December 1. I am treating it as if nothing has changed since then."
+     "text": "My forecast uses data from December 1. I have not looked at anything newer."
     },
     {
      "id": "strength",
      "source": "Space weather center",
-     "text": "Nobody can tell yet if it will be weak or strong. We'll know about an hour before it arrives."
+     "text": "It may be weak or it may be strong. We'll know about an hour before it arrives."
     }
    ],
    "actions": [
@@ -264,8 +260,8 @@
      "needles": "seen",
      "arrive": "forecast",
      "phones": "forecast",
-     "dec1": "assumption",
-     "strength": "unknown"
+     "dec1": "old",
+     "strength": "forecast"
     },
     "need": [
      "warn",
@@ -1443,7 +1439,7 @@
   {
    "id": "ev.forecast",
    "title": "Storm forecast",
-   "text": "Seen: a flare left the sun at 06:10. Not known yet: weak or strong. NAVIGATOR's forecast assumed nothing had changed since December 1. We got ready for both."
+   "text": "Measured: a flare left the sun at 06:10. Still a guess: weak or strong. NAVIGATOR's forecast used old data from December 1. We got ready for both."
   },
   {
    "id": "ev.grid",
@@ -1568,7 +1564,7 @@
     {
      "id": "l.10.1.open.7",
      "speaker": "NOVA",
-     "text": "Sort each card. Seen: someone measured it. Forecast: a guess about later. Assumption: something taken as true without checking. Not known yet: nobody can tell."
+     "text": "Sort each card. Measured: someone measured it today. Guess: it talks about later, so nobody can be sure. Out of date: old information used as if it were new."
     }
    ]
   },
@@ -1581,7 +1577,7 @@
     {
      "id": "l.10.1.sort.8",
      "speaker": "NOVA",
-     "text": "Some cards are in the wrong group. For each one, ask: did someone measure it, or is it about later?"
+     "text": "Some cards are in the wrong group. For each one, ask: was it measured today, is it about later, or is it old?"
     }
    ]
   },

@@ -42,7 +42,7 @@ function play() {
   return g
 }
 const solveForecast = (g: ReturnType<typeof play>, picks = ['warn', 'battery', 'generators']) => g
-  .draft<Drafts['forecast']>(d => ({ ...d, sort: { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'assumption', strength: 'unknown' } })).submit().listen()
+  .draft<Drafts['forecast']>(d => ({ ...d, sort: { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'old', strength: 'forecast' } })).submit().listen()
   .draft<Drafts['forecast']>(d => ({ ...d, picks })).submit()
 const solveGrid = (g: ReturnType<typeof play>, on = ['hospital', 'water', 'shelter', 'radio', 'harbor']) => g
   .draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor', 'water'] })).submit().listen()
@@ -85,7 +85,7 @@ describe('chapter 10 engine', () => {
     const g = toBoard()
     expect(g.ctx().stage).toBe('sort')
     g.draft<Drafts['forecast']>(d => ({ ...d, sort: Object.fromEntries(Object.keys(d.sort).map(k => [k, 'seen'])) }))
-    expect(g.try()).toBe('Some cards are in the wrong group. For each one, ask: did someone measure it, or is it about later?')
+    expect(g.try()).toBe('Some cards are in the wrong group. For each one, ask: was it measured today, is it about later, or is it old?')
     solveForecast(g, ['warn'])
     expect(g.line()).toBe("If the storm is strong, we're not ready yet. Look at the strong-storm row.")
     expect(g.ctx().forecast).toMatchObject({ ready: false, strong: ['People know to stay safe.', 'The hospital loses power.', 'The shelters go dark and cold.'] })
