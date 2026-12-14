@@ -621,14 +621,14 @@
    "id": "art.car",
    "kind": "scene",
    "file": "src/assets/ch10/car.webp",
-   "status": "needs-art",
+   "status": "done",
    "note": "Chapter 10: inside the car on the drive home, Los Angeles to San Jose. A tablet with the Crisis board on the back of the front seat, and a window with the freeway and a calm sky."
   },
   {
    "id": "art.crisisboard",
    "kind": "closeup",
    "file": "src/assets/ch10/crisisboard.webp",
-   "status": "needs-art",
+   "status": "done",
    "note": "Chapter 10: the Crisis board tablet after the storm (text drawn by the UI)."
   },
   {
@@ -636,24 +636,24 @@
    "kind": "hotspot",
    "scene": "art.car",
    "rect": {
-    "x": 30,
-    "y": 35,
-    "w": 40,
-    "h": 40
+    "x": 36,
+    "y": 38,
+    "w": 26,
+    "h": 28
    },
-   "note": "The Crisis board tablet. Placeholder rect."
+   "note": "The Crisis board tablet."
   },
   {
    "id": "hs.carwindow",
    "kind": "hotspot",
    "scene": "art.car",
    "rect": {
-    "x": 2,
-    "y": 5,
+    "x": 72,
+    "y": 14,
     "w": 26,
-    "h": 45
+    "h": 46
    },
-   "note": "Car window with the freeway. Placeholder rect."
+   "note": "Car window with the freeway."
   }
  ]
 }

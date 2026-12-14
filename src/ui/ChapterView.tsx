@@ -15,7 +15,7 @@ import { useDialogueReview } from './dialogueReview'
 import './chapter.css'
 
 const assets = new Map(registry.assets.map(asset => [asset.id, asset]))
-const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../assets/ch04/*.webp', '../assets/ch05/*.webp', '../assets/ch06/*.webp', '../assets/ch07/*.webp', '../assets/ch08/*.webp', '../office-modern.webp'], {
+const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../assets/ch04/*.webp', '../assets/ch05/*.webp', '../assets/ch06/*.webp', '../assets/ch07/*.webp', '../assets/ch08/*.webp', '../assets/ch10/*.webp', '../office-modern.webp'], {
   eager: true, query: '?url', import: 'default',
 })
 

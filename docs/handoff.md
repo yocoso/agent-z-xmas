@@ -2,6 +2,14 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-14 · Logic → UI · Chapter 10 art drawn as SVG (stand-in)
+
+Codex could not generate images, so at the parent's request the logic side drew the three Chapter 10 pictures as SVG and rendered them to WebP: `src/assets/ch10/car.webp`, `crisisboard.webp` and `briefing.webp`. The briefing matches the blueprint style. The car scene and the Crisis board are flat vector pictures, not the painted style of the other scenes; replace them with ImageGen pictures when that works again, keeping the tablet and the right-hand window where they are or moving the rects.
+
+- `content/assets.json`: `art.car` and `art.crisisboard` are `done`; `hs.board` is the tablet (36, 38, 26 × 28) and `hs.carwindow` the side window (72, 14, 26 × 46).
+- `ChapterView.tsx` now loads `../assets/ch10/*.webp`, and `BriefingArt.tsx` maps `day-10` to the new briefing.
+- `docs/art/ch10-imagegen.md` (Codex's, not committed) says ImageGen made the pictures; that is not true for these files.
+
 ## 2026-12-12 · Logic → UI · Chapter 10 art request
 
 The parent asked for the Chapter 10 pictures. Please write `docs/art/ch10-art-brief.md` and `docs/art/ch10-imagegen.md` in the usual way, then make the three pictures below. Keep the style of the earlier chapters, and put no readable text in any picture.

@@ -6,6 +6,7 @@ import theatreBlueprint from '../assets/ch06/briefing.webp'
 import bayBlueprint from '../assets/ch07/briefing.webp'
 import dayEightBlueprint from '../assets/ch08/briefing.webp'
 import dayNineBlueprint from '../assets/ch09/briefing.webp'
+import dayTenBlueprint from '../assets/ch10/briefing.webp'
 
 const blueprints: Record<string, { src: string; alt: string }> = {
   'day-02': { src: endeavourBlueprint, alt: 'Blueprint of a space shuttle' },
@@ -16,6 +17,7 @@ const blueprints: Record<string, { src: string; alt: string }> = {
   'day-07': { src: bayBlueprint, alt: 'Blueprint of Puerto Vallarta Bay' },
   'day-08': { src: dayEightBlueprint, alt: 'Blueprint of a cruise ship at sea' },
   'day-09': { src: dayNineBlueprint, alt: 'Blueprint of three crystal layers sending a signal' },
+  'day-10': { src: dayTenBlueprint, alt: 'Blueprint of the sun sending a wave towards the Earth and a satellite' },
 }
 
 export function BriefingArt({ chapterId }: { chapterId: string }) {
