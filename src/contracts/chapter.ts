@@ -686,7 +686,9 @@ export interface CoveragePuzzle extends PuzzleBase {
 /**
  * 10.6: set the height of each column on a size × size base (rows back to front). The views: top (which squares have
  * blocks), front (tallest per column, left to right), side (tallest per row, back to front). Reasons 'top', 'front',
- * 'side'. With `solution.fewest` blocks the flag `fewest:<id>` is set.
+ * 'side'. Steps, one light at a time: 'top' (checks the top view; success sets `floor:<id>` and fires `p.<id>.floor-ok`),
+ * 'front' (top and front; sets `back:<id>`, fires `p.<id>.back-ok`), then 'side' (all three; solves).
+ * With `solution.fewest` blocks the flag `fewest:<id>` is set.
  */
 export interface ViewsPuzzle extends PuzzleBase {
   type: 'views'

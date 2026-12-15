@@ -2,6 +2,17 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.6 as lights and shadows in a room corner, one light at a time
+
+The parent found 10.6 too abstract. `Views` in `src/ui/StormWidgets.tsx` is rebuilt; the answer is unchanged.
+
+- The stand is drawn in 3D (isometric SVG) in a corner of a room: the floor, the back wall and the right wall. Each wall stands as far from the stand as the base is wide, so no shadow is hidden behind it.
+- The three drawings are shadows: the top light gives the floor (top view), the front light the back wall (front view), the left light the right wall (side view). Each target is a dashed yellow outline. Shadow cells outside an outline are soft red; blocks on a floor square outside the outline are red.
+- Tap a column to add a block; the Take tool removes one. A tapped column flashes its column on the back wall and its row on the right wall.
+- New engine steps for `views`: 'top' → 'front' → 'side' (flags `floor:<id>`, `back:<id>`; events `p.<id>.floor-ok`, `p.<id>.back-ok`, both brief). Each Check tests its own view and the ones before it. A wall's light is off (dark, no outline) until its step.
+- Class names are prefixed `ch-shade` / `ch-blk-*`: the first version used `ch-cube-*`, which clashed with the Chapter 9 cube and hid the block tops.
+- **Known limit:** an empty back square right behind a tall stack is only partly visible, so it is a smaller tap target.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.5 is harder: 5 boxes, 8 masts, one way with 4
 
 The parent found 10.5 too easy (3 boxes were enough) and asked to drop the flooded masts and draw the places as pictures.

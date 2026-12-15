@@ -160,3 +160,34 @@
 .ch-radio-tray [data-lifted] { opacity: .15; }
 .ch-radio-carry { position: fixed; z-index: 100; pointer-events: none; transform: translate(-50%, -110%); font-size: 2.2rem;
   filter: drop-shadow(0 4px 8px #000a); }
+
+/* 10.6 */
+.ch-shade svg { width: 100%; max-width: 30rem; margin: 0 auto; display: block; }
+.ch-shade .ch-floor { fill: #142636; }
+.ch-shade .ch-base { fill: #1b3246; stroke: #2c4a63; stroke-width: 1; }
+.ch-shade .ch-wall { fill: #101c28; stroke: #2c4a63; }
+.ch-shade .ch-wall[data-lit] { fill: #33506a; }
+.ch-shade .ch-wall-side[data-lit] { fill: #2b465e; }
+.ch-shade .ch-outline { fill: none; stroke: #ffd45c; stroke-width: 2.5; stroke-dasharray: 6 4; stroke-linecap: round; pointer-events: none; }
+.ch-shade .ch-shadow { stroke: #0b1320; stroke-width: .6; }
+.ch-shade .ch-shadow[data-state=in] { fill: #0b1320; fill-opacity: .82; }
+.ch-shade .ch-shadow[data-state=out] { fill: #d8483a; fill-opacity: .5; }
+.ch-shade .ch-shadow[data-state=empty] { fill: #ffd45c; fill-opacity: .1; stroke: none; }
+.ch-shade .ch-shadow[data-hot] { stroke: white; stroke-width: 2; }
+.ch-shade .ch-fit { fill: #7ee2a0; font: 700 20px system-ui; }
+.ch-shade .ch-lamp { opacity: .22; filter: grayscale(1); pointer-events: none; }
+.ch-shade .ch-lamp-name { fill: #f4e7a1; font-weight: 700; }
+.ch-shade .ch-lamp[data-on] { opacity: 1; filter: drop-shadow(0 0 6px #ffe27a); }
+.ch-shade .ch-col { cursor: pointer; }
+.ch-shade .ch-blk polygon { stroke: #0e2a24; stroke-width: 1; stroke-linejoin: round; }
+.ch-shade .ch-blk-t { fill: #93e6cf; }
+.ch-shade .ch-blk-l { fill: #4fae95; }
+.ch-shade .ch-blk-f { fill: #3a8a76; }
+.ch-shade .ch-col[data-wrong] .ch-blk-t { fill: #f0a79c; }
+.ch-shade .ch-col[data-wrong] .ch-blk-l { fill: #c96f63; }
+.ch-shade .ch-col[data-wrong] .ch-blk-f { fill: #a9564b; }
+.ch-shade-tools { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ch-shell .ch-shade-tools button { min-height: 48px; padding: .3rem 1rem; border-radius: .6rem; background: #102328; color: #e8f4f0; border: 1px solid #658189; font-weight: 700; }
+.ch-shell .ch-shade-tools button[aria-pressed=true] { background: #f4e7a1; color: #1d2a22; border-color: #f4e7a1; }
+.ch-shade-tools span { margin-left: auto; font-weight: 700; color: #f4e7a1; }
+@media (prefers-reduced-motion: no-preference) { .ch-shade .ch-shadow { transition: fill .25s; } }

@@ -176,10 +176,21 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await solve(page, 'Every place has a signal, and the hospital and Harbor Field have two.')
 
   // 10.6: 1 0 2 / 0 3 1 / 1 1 0
+  // One light at a time: the floor, then the back wall, then the right wall. A wrong block is taken off with Take.
   const heights = [[1, 0, 2], [0, 3, 1], [1, 1, 0]]
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) for (let h = 0; h < heights[r][c]; h++) await id(page, `up-${r}${c}`).click()
+  const tapCol = (r: number, c: number) => id(page, `col-${r}${c}`).dispatchEvent('click')
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) for (let h = 0; h < heights[r][c]; h++) await tapCol(r, c)
+  await tapCol(0, 1)
+  await expect(id(page, 'col-01')).toHaveAttribute('data-wrong', 'true')
+  await shot(page, 'views-floor')
+  await check(page, 'Some blocks are outside the outline on the floor, or a square inside it is empty.')
+  await id(page, 'tool-take').click(); await tapCol(0, 1); await id(page, 'tool-add').click()
+  await check(page, "The floor fits! Now I'm turning on the light in front. The stand's shadow falls on the back wall.")
+  await expect(id(page, 'back-1-2')).toHaveAttribute('data-state', 'in')
+  await shot(page, 'views-back')
+  await check(page, 'The back wall fits too! Last one: the light on the left. Its shadow falls on the right wall.')
   await shot(page, 'views')
-  await solve(page, 'All three drawings match. The spare stand is ready if something breaks tonight.')
+  await solve(page, 'All three shadows fit. The spare stand is ready if something breaks tonight.')
 
   // 10.7
   for (const k of '134387') await id(page, `key-${k}`).click()

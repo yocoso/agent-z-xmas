@@ -561,35 +561,100 @@ export function Coverage({ view, onDraft }: Base) {
 }
 
 // ---------- 10.6
-function View({ title, cells, testid }: { title: string; cells: number[][]; testid: string }) {
-  return <figure className="ch-storm-view" data-testid={testid}><figcaption>{title}</figcaption>
-    <div style={{ gridTemplateColumns: `repeat(${cells[0].length}, 1fr)` }}>{cells.flat().map((x, i) => <span key={i} data-on={x > 0 || undefined} />)}</div></figure>
-}
-/** A front or side view as a picture: column i is `tall[i]` blocks high, drawn from the bottom. */
-const tallToRows = (tall: number[], max: number) => Array.from({ length: max }, (_, r) => tall.map(h => (h >= max - r ? 1 : 0)))
+/**
+ * A corner of a room seen from the front left: the floor, the back wall and the right wall. The stand stands on a
+ * size × size base; each wall is as far from it as the base is wide, so no shadow is ever hidden behind the stand.
+ * World units: x is the column (left to right), y the row (back to front), z the height.
+ */
+const ISO = { edge: 34, wall: 3.4 }
+type Pt = [number, number]
 export function Views({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<ViewsPuzzle>
   const d = view.draft as Drafts['views']
   const b = view.context.built!
-  const done = view.context.stage === 'done'
-  const set = (r: number, c: number, h: number) => onDraft({ heights: d.heights.map((row, i) => row.map((x, j) => (i === r && j === c ? h : x))) })
-  const same = (a: unknown, b2: unknown) => JSON.stringify(a) === JSON.stringify(b2)
-  return <div className="ch-stack ch-talk ch-storm">
-    <div className="ch-storm-views">
-      <div><h3>Blueprint</h3><View title="Front" cells={tallToRows(p.target.front, p.max)} testid="target-front" /><View title="Side" cells={tallToRows(p.target.side, p.max)} testid="target-side" /><View title="Top" cells={p.target.top} testid="target-top" /></div>
-      <div><h3>Your build</h3>
-        <View title={`Front ${same(b.front, p.target.front) ? '✓' : '✗'}`} cells={tallToRows(b.front, p.max)} testid="built-front" />
-        <View title={`Side ${same(b.side, p.target.side) ? '✓' : '✗'}`} cells={tallToRows(b.side, p.max)} testid="built-side" />
-        <View title={`Top ${same(b.top, p.target.top) ? '✓' : '✗'}`} cells={b.top} testid="built-top" /></div>
-    </div>
-    <p className="ch-storm-rule">The base, seen from the top (back row first). Blocks: {b.blocks}</p>
-    <div className="ch-storm-base" style={{ gridTemplateColumns: `repeat(${p.size}, 1fr)` }}>
-      {d.heights.map((row, r) => row.map((h, c) => <div key={`${r}${c}`} data-testid={`base-${r}${c}`}>
-        <button type="button" data-testid={`down-${r}${c}`} disabled={done || h === 0} onClick={() => set(r, c, h - 1)}>−</button>
-        <b>{h}</b>
-        <button type="button" data-testid={`up-${r}${c}`} disabled={done || h === p.max} onClick={() => set(r, c, h + 1)}>+</button>
-      </div>))}
-    </div>
+  const stage = view.context.stage
+  const done = stage === 'done'
+  const lit = { top: true, front: stage !== 'top', side: stage === 'side' || done }
+  const [take, setTake] = useState(false)
+  const [flash, setFlash] = useState<{ r: number; c: number; n: number } | null>(null)
+  useEffect(() => { if (!flash) return; const t = setTimeout(() => setFlash(null), 1400); return () => clearTimeout(t) }, [flash])
+  const n = p.size, L = ISO.edge, cx = L * Math.cos(Math.PI / 6), sy = L / 2, pad = 14
+  const ox = pad + cx * n, oy = pad + sy * (3 * n) + ISO.wall * L
+  const P = (x: number, y: number, z = 0): Pt => [ox + cx * (x + y), oy + sy * (y - x) - z * L]
+  const poly = (...pts: Pt[]) => pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')
+  const W = 2 * n // the far side of the room
+  const back = (x0: number, x1: number, z0: number, z1: number) => poly(P(x0, -n, z0), P(x1, -n, z0), P(x1, -n, z1), P(x0, -n, z1))
+  const right = (y0: number, y1: number, z0: number, z1: number) => poly(P(W, y0, z0), P(W, y1, z0), P(W, y1, z1), P(W, y0, z1))
+  const floor = (x: number, y: number) => poly(P(x, y), P(x + 1, y), P(x + 1, y + 1), P(x, y + 1))
+  // The edge of a set of cells, as segments between cells that are in and cells that are out
+  const outline = (on: (i: number, j: number) => boolean, ni: number, nj: number, at: (i: number, j: number) => Pt) => {
+    const segs: [Pt, Pt][] = []
+    for (let i = 0; i < ni; i++) for (let j = 0; j < nj; j++) {
+      if (!on(i, j)) continue
+      if (!on(i - 1, j)) segs.push([at(i, j), at(i, j + 1)])
+      if (!on(i + 1, j)) segs.push([at(i + 1, j), at(i + 1, j + 1)])
+      if (!on(i, j - 1)) segs.push([at(i, j), at(i + 1, j)])
+      if (!on(i, j + 1)) segs.push([at(i, j + 1), at(i + 1, j + 1)])
+    }
+    return segs.map(([a, c]) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}`).join('')
+  }
+  const inTop = (r: number, c: number) => p.target.top[r]?.[c] === 1
+  const matches = { top: JSON.stringify(b.top) === JSON.stringify(p.target.top), front: JSON.stringify(b.front) === JSON.stringify(p.target.front), side: JSON.stringify(b.side) === JSON.stringify(p.target.side) }
+  // Shadow cells on a wall: i is the column (back wall) or row (right wall), k the level
+  const shadows = (tall: number[], want: number[], quad: (i: number, k: number) => string, key: string, hot: number | null) =>
+    tall.flatMap((_, i) => Array.from({ length: p.max }, (_, k) => {
+      const has = k < tall[i], should = k < want[i]
+      if (!has && !should) return null
+      return <polygon key={`${key}${i}${k}`} points={quad(i, k)} data-testid={`${key}-${i}-${k}`} data-state={has ? should ? 'in' : 'out' : 'empty'}
+        className="ch-shadow" data-hot={hot === i || undefined} />
+    }))
+  const tap = (r: number, c: number) => {
+    if (done) return
+    const h = d.heights[r][c], next = take ? Math.max(0, h - 1) : Math.min(p.max, h + 1)
+    setFlash({ r, c, n: Date.now() })
+    if (next !== h) onDraft({ heights: d.heights.map((row, i) => row.map((x, j) => (i === r && j === c ? next : x))) })
+  }
+  // Columns from the far corner (back right) to the near corner (front left), so nearer blocks are drawn on top
+  const cells = Array.from({ length: n * n }, (_, i) => ({ r: Math.floor(i / n), c: i % n })).sort((a, z) => (a.r - a.c) - (z.r - z.c))
+  const minX = pad, maxX = ox + cx * (W + n) + pad, h = oy + sy * n + pad + 44
+  const lamp = (q: Pt, on: boolean, label: string) => <g className="ch-lamp" data-on={on || undefined} aria-label={`${label} light${on ? ', on' : ', off'}`}>
+    <text x={q[0]} y={q[1]} textAnchor="middle" fontSize="24">💡</text>
+    <text x={q[0]} y={q[1] + 15} textAnchor="middle" fontSize="11" className="ch-lamp-name">{label}</text>
+  </g>
+  return <div className="ch-stack ch-talk ch-storm ch-shade">
+    <svg viewBox={`${minX - pad} 0 ${maxX} ${h}`} role="img" aria-label="The antenna stand in a corner of the room, with its shadows">
+      <polygon points={poly(P(0, -n), P(W, -n), P(W, n), P(0, n))} className="ch-floor" />
+      <polygon points={back(0, W, 0, ISO.wall)} className="ch-wall" data-lit={lit.front || undefined} />
+      <polygon points={right(-n, n, 0, ISO.wall)} className="ch-wall ch-wall-side" data-lit={lit.side || undefined} />
+      {Array.from({ length: n * n }, (_, i) => <polygon key={`f${i}`} points={floor(i % n, Math.floor(i / n))} className="ch-base" />)}
+      <path d={outline(inTop, n, n, (r, c) => P(c, r))} className="ch-outline" />
+      {lit.front && <>{shadows(b.front, p.target.front, (i, k) => back(i, i + 1, k, k + 1), 'back', flash?.c ?? null)}
+        <path d={outline((i, k) => k >= 0 && k < (p.target.front[i] ?? 0), n, p.max, (i, k) => P(i, -n, k))} className="ch-outline" /></>}
+      {lit.side && <>{shadows(b.side, p.target.side, (i, k) => right(i, i + 1, k, k + 1), 'side', flash?.r ?? null)}
+        <path d={outline((i, k) => k >= 0 && k < (p.target.side[i] ?? 0), n, p.max, (i, k) => P(W, i, k))} className="ch-outline" /></>}
+      {lit.front && matches.front && <text x={P(W - .4, -n, ISO.wall)[0]} y={P(W - .4, -n, ISO.wall)[1] + 22} className="ch-fit">✓</text>}
+      {lit.side && matches.side && <text x={P(W, n - .6, ISO.wall)[0]} y={P(W, n - .6, ISO.wall)[1] + 22} className="ch-fit">✓</text>}
+      {lamp(P(n / 2, n / 2, p.max + 1.1), lit.top, 'Top')}
+      {lamp(P(n / 2 + .6, n + 2.2, 0), lit.front, 'Front')}
+      {lamp(P(-2.2, n / 2 - .6, 0), lit.side, 'Left')}
+      {cells.map(({ r, c }) => {
+        const tall = d.heights[r][c], wrong = tall > 0 && !inTop(r, c)
+        return <g key={`${r}${c}`} data-testid={`col-${r}${c}`} className="ch-col" data-wrong={wrong || undefined}
+          role="button" aria-label={`Row ${r + 1}, column ${c + 1}: ${tall} ${tall === 1 ? 'block' : 'blocks'}`} onClick={() => tap(r, c)}>
+          <polygon points={floor(c, r)} fill="transparent" />
+          {Array.from({ length: tall }, (_, z) => <g key={z} className="ch-blk">
+            <polygon points={poly(P(c, r, z), P(c, r + 1, z), P(c, r + 1, z + 1), P(c, r, z + 1))} className="ch-blk-l" />
+            <polygon points={poly(P(c, r + 1, z), P(c + 1, r + 1, z), P(c + 1, r + 1, z + 1), P(c, r + 1, z + 1))} className="ch-blk-f" />
+            <polygon points={poly(P(c, r, z + 1), P(c + 1, r, z + 1), P(c + 1, r + 1, z + 1), P(c, r + 1, z + 1))} className="ch-blk-t" />
+          </g>)}
+        </g>
+      })}
+    </svg>
+    {!done && <div className="ch-shade-tools" role="group" aria-label="Tool">
+      <button type="button" data-testid="tool-add" aria-pressed={!take} onClick={() => setTake(false)}>➕ Add</button>
+      <button type="button" data-testid="tool-take" aria-pressed={take} onClick={() => setTake(true)}>➖ Take</button>
+      <span>Blocks: {b.blocks}</span>
+    </div>}
   </div>
 }
 

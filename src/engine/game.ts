@@ -59,6 +59,7 @@ export function puzzleStage(ch: Chapter, s: Save, id: string): string | undefine
   if (p?.type === 'forecast') return s.flags.includes(`sorted:${id}`) ? 'prepare' : 'sort'
   if (p?.type === 'power-grid') return s.flags.includes(`spotted:${id}`) ? 'share' : 'spot'
   if (p?.type === 'override') return s.flags.includes(`authorized:${id}`) ? 'rules' : 'code'
+  if (p?.type === 'views') return s.flags.includes(`back:${id}`) ? 'side' : s.flags.includes(`floor:${id}`) ? 'front' : 'top'
   if (p?.type === 'crisis') return s.flags.includes(`night:${id}`) ? 'debrief' : 'night'
   if (p?.type === 'evidence-filter') {
     if (s.flags.includes(`verified:${id}`)) return 'filter'
@@ -944,6 +945,7 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         'cube-key:pairs': ['paired', 'paired'], 'cube-key:views': ['viewed', 'viewed'],
         'layer-stack:order': ['ordered', 'ordered'], 'layer-stack:pair': ['paired', 'paired'],
         'forecast:sort': ['sorted', 'sorted'], 'power-grid:spot': ['spotted', 'spotted'], 'override:code': ['authorized', 'authorized'],
+        'views:top': ['floor', 'floor-ok'], 'views:front': ['back', 'back-ok'],
         'crisis:night': ['night', 'ended'],
       }
       const next = step[`${p.type}:${stage}`]

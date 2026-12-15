@@ -80,7 +80,9 @@ const solveTiles = (g: ReturnType<typeof play>) => g.draft<Drafts['tiling']>(d =
 const solveSchedule = (g: ReturnType<typeof play>, extra: Record<string, number | null> = {}) => g
   .draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, trees: null, 'harbor-gen': 15, ...extra } })).submit()
 const solveCover = (g: ReturnType<typeof play>, sites = ['B', 'C', 'G', 'K']) => g.draft<Drafts['coverage']>(() => ({ sites })).submit()
-const solveViews = (g: ReturnType<typeof play>, heights = [[1, 0, 2], [0, 3, 1], [1, 1, 0]]) => g.draft<Drafts['views']>(() => ({ heights })).submit()
+/** 10.6: one Check per light (floor, back wall, right wall). */
+const solveViews = (g: ReturnType<typeof play>, heights = [[1, 0, 2], [0, 3, 1], [1, 1, 0]]) => g.draft<Drafts['views']>(() => ({ heights }))
+  .submit().listen().submit().listen().submit()
 const RULES = { goal: 'safe', warn: 'alone', switch: 'ask', log: 'never', more: 'ask', sure: 'say', end: 'over', pause: 'yes' }
 const solveOverride = (g: ReturnType<typeof play>, rules: Record<string, string> = RULES) => g
   .draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit().listen()
@@ -331,15 +333,27 @@ describe('chapter 10 engine', () => {
     expect(g.s.dialogue.lines.slice(-2).map(l => l.text)).toEqual(['Every place has a signal, and the hospital and Harbor Field have two.', 'And you only used 4. The fifth box is our spare for tonight.'])
     g.do({ type: 'submit', puzzleId: '10.5' }).do({ type: 'acknowledgeRewards' }).listen().do({ type: 'tapHotspot', id: 'board' })
     // 10.6
+    // One light at a time: the floor (top view) first; a wrong front view does not matter yet
+    expect(g.ctx().stage).toBe('top')
     g.draft<Drafts['views']>(() => ({ heights: [[1, 1, 2], [0, 3, 1], [1, 1, 0]] }))
-    expect(g.try()).toBe("The view from the top doesn't match yet.")
+    expect(g.try()).toBe('Some blocks are outside the outline on the floor, or a square inside it is empty.')
     g.draft<Drafts['views']>(() => ({ heights: [[1, 0, 1], [0, 3, 1], [1, 1, 0]] }))
-    expect(g.try()).toBe("The view from the front doesn't match yet.")
+    expect(g.try()).toBe("The floor fits! Now I'm turning on the light in front. The stand's shadow falls on the back wall.")
+    expect(g.v.puzzle!.listening).toBe(true)
+    g.listen()
+    expect(g.ctx().stage).toBe('front')
+    expect(g.try()).toBe("The shadow on the back wall doesn't fit its outline yet.")
     g.draft<Drafts['views']>(() => ({ heights: [[1, 0, 2], [0, 2, 1], [1, 1, 0]] }))
-    expect(g.try()).toBe("The view from the front doesn't match yet.")
+    expect(g.try()).toBe("The shadow on the back wall doesn't fit its outline yet.")
+    g.draft<Drafts['views']>(() => ({ heights: [[1, 1, 2], [0, 3, 1], [1, 2, 0]] }))
+    expect(g.try()).toBe('Some blocks are outside the outline on the floor, or a square inside it is empty.')
     g.draft<Drafts['views']>(() => ({ heights: [[1, 0, 2], [0, 3, 1], [1, 2, 0]] }))
-    expect(g.try()).toBe("The view from the side doesn't match yet.")
-    expect(solveViews(g, [[1, 0, 2], [0, 3, 2], [1, 1, 0]]).line()).toBe('All three drawings match. The spare stand is ready if something breaks tonight.')
+    expect(g.try()).toBe('The back wall fits too! Last one: the light on the left. Its shadow falls on the right wall.')
+    g.listen()
+    expect(g.ctx().stage).toBe('side')
+    expect(g.try()).toBe("The shadow on the right wall doesn't fit its outline yet.")
+    g.draft<Drafts['views']>(() => ({ heights: [[1, 0, 2], [0, 3, 2], [1, 1, 0]] }))
+    expect(g.try()).toBe('All three shadows fit. The spare stand is ready if something breaks tonight.')
     g.listen()
     expect(g.s.flags).not.toContain('fewest:10.6')
   })

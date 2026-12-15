@@ -55,9 +55,9 @@ function answerText(ch: Chapter, p: Puzzle): string {
     case 'schedule':
       return 'Power crew: Check the generators 12–14, Fill with fuel 14–15, Harbor Field generator 15–17 (take off Cut branches). Tech crew: Radios 12–14, Shield 14–15, then any extra jobs that fit.'
     case 'coverage':
-      return 'Boxes on spots A (left middle), B (top middle) and C (right middle). Another way with three: B, C and H. Any four that work also pass.'
+      return 'The only way with four boxes: masts B (right of the hospital), C (below the hospital), G (top right) and K (right, middle row). Any five that work also pass.'
     case 'views':
-      return 'Heights, back row to front, left to right: 1 0 2 / 0 3 1 / 1 1 0 (9 blocks, the fewest). The only other build has 2 instead of 1 on the right of the middle row (10 blocks).'
+      return 'Heights, back row to front, left to right: 1 0 2 / 0 3 1 / 1 1 0 (9 blocks, the fewest). The only other build has 2 instead of 1 on the right of the middle row (10 blocks). Check once per light: floor, back wall, right wall.'
     case 'override': {
       const ok = (rule: string) => p.tests.filter(t => t.rule === rule).flatMap(t => Object.entries(t.outcomes).filter(([, v]) => v[0]).map(([k]) => p.rules.find(r => r.id === rule)?.options.find(o => o.id === k)?.label))
       return `Code ${p.solution.code}. Rules: ${p.rules.map(r => `${r.label}: ${ok(r.id).join(' or ')}`).join('; ')}.`

@@ -322,9 +322,12 @@ export function stormCheck(p: StormPuzzle, draft: unknown, stage: string | undef
       return p.places.every(f => counts[f.id] >= f.need) ? { ok: true } : fail('double')
     }
     case 'views': {
+      // Each step checks its own view and the ones before it: top, then front, then side
       const v = viewsOf((draft as Drafts['views']).heights)
       if (JSON.stringify(v.top) !== JSON.stringify(p.target.top)) return fail('top')
+      if (stage === 'top') return { ok: true }
       if (JSON.stringify(v.front) !== JSON.stringify(p.target.front)) return fail('front')
+      if (stage === 'front') return { ok: true }
       return JSON.stringify(v.side) === JSON.stringify(p.target.side) ? { ok: true } : fail('side')
     }
     case 'override': {

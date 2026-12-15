@@ -851,7 +851,7 @@
    "requires": {
     "solved": "10.5"
    },
-   "goal": "Build the antenna stand so all three drawings match.",
+   "goal": "Build the antenna stand so all three shadows fit their outlines.",
    "recap": "You rebuilt the spare antenna stand from three drawings.",
    "reward": {
     "evidence": [
@@ -861,9 +861,9 @@
    "next": "scene",
    "holdOnSolve": true,
    "hints": [
-    "Start with the top view: where can there be no blocks at all?",
-    "The front view tells you the tallest block in each column. The side view tells you the tallest in each row.",
-    "Build the tallest stack first, where its row and column both allow it. Then check each drawing again."
+    "Start with the floor: where can there be no blocks at all?",
+    "The back wall shows the tallest stack in each column, left to right. The right wall shows the tallest stack in each row, back to front.",
+    "Build the tallest stack first, where both wall shadows allow it. Then check each shadow again."
    ],
    "size": 3,
    "max": 3,
@@ -2889,12 +2889,12 @@
     {
      "id": "l.10.6.open.127",
      "speaker": "NOVA",
-     "text": "We need a spare antenna stand ready before the storm. Here are the three drawings that were saved: from the front, from the side and from the top."
+     "text": "We need a spare antenna stand before the storm. The three saved drawings are like its shadows: from the top, from the front and from the side."
     },
     {
      "id": "l.10.6.open.128",
      "speaker": "NOVA",
-     "text": "Build it with blocks. Tap + or − on a square to change how tall it is. Your drawings update as you build."
+     "text": "Tap a square to add a block. Pick Take to remove one. First the light above: the blocks must fill the yellow outline on the floor, and nothing outside it."
     }
    ],
    "brief": true
@@ -2908,7 +2908,7 @@
     {
      "id": "l.10.6.top.129",
      "speaker": "NOVA",
-     "text": "The view from the top doesn't match yet."
+     "text": "Some blocks are outside the outline on the floor, or a square inside it is empty."
     }
    ]
   },
@@ -2921,7 +2921,7 @@
     {
      "id": "l.10.6.front.130",
      "speaker": "NOVA",
-     "text": "The view from the front doesn't match yet."
+     "text": "The shadow on the back wall doesn't fit its outline yet."
     }
    ]
   },
@@ -2934,9 +2934,45 @@
     {
      "id": "l.10.6.side.131",
      "speaker": "NOVA",
-     "text": "The view from the side doesn't match yet."
+     "text": "The shadow on the right wall doesn't fit its outline yet."
     }
    ]
+  },
+  {
+   "id": "b.10.6.floor-ok",
+   "event": "p.10.6.floor-ok",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.6.floor-ok.1",
+     "speaker": "NOVA",
+     "text": "The floor fits! Now I'm turning on the light in front. The stand's shadow falls on the back wall."
+    },
+    {
+     "id": "l.10.6.floor-ok.2",
+     "speaker": "NOVA",
+     "text": "Make the shadow fill the yellow outline on the back wall. Taller stacks make taller shadows."
+    }
+   ],
+   "brief": true
+  },
+  {
+   "id": "b.10.6.back-ok",
+   "event": "p.10.6.back-ok",
+   "priority": "trigger",
+   "lines": [
+    {
+     "id": "l.10.6.back-ok.1",
+     "speaker": "NOVA",
+     "text": "The back wall fits too! Last one: the light on the left. Its shadow falls on the right wall."
+    },
+    {
+     "id": "l.10.6.back-ok.2",
+     "speaker": "NOVA",
+     "text": "Make that shadow fill its outline, and keep the other two."
+    }
+   ],
+   "brief": true
   },
   {
    "id": "b.10.6.done",
@@ -2946,7 +2982,7 @@
     {
      "id": "l.10.6.done.132",
      "speaker": "NOVA",
-     "text": "All three drawings match. The spare stand is ready if something breaks tonight."
+     "text": "All three shadows fit. The spare stand is ready if something breaks tonight."
     }
    ]
   },

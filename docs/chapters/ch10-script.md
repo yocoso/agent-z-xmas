@@ -698,19 +698,20 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 互动
 
-- Task goal: Build the antenna stand so all three drawings match.
-- 左边是蓝图的三张图：从前面看、从侧面看、从上面看。
-- 下面是 3 × 3 的底座（从上往下看，上面一行是后排），每格有 − 和 +，数字是这一格叠几块（0–3）。右边实时画出"你搭的"三张图，对上的打 ✓。
-- 三张图都对上就通过。
+- Task goal: Build the antenna stand so all three shadows fit their outlines.
+- 画面是斜着看的房间一角：地板、后墙和右墙。支架搭在地板上的 3 × 3 底座上，用立体方块画出来。
+- 三张保存下来的图就是支架在三盏灯下的影子：顶灯照出地板上的影子（从上面看），前面的灯照出后墙上的影子（从前面看），左边的灯照出右墙上的影子（从侧面看）。每张图画成地板或墙上的黄色虚线轮廓。
+- 点底座上的一格加一块（每格最多 3 块）；选 Take 后点一格拿掉一块。
+- 分三步，一次开一盏灯。先开顶灯：方块要正好铺满地板上的轮廓。按 Check 对了，NOVA 开前面的灯；后墙对上后再开左边的灯。每一步检查这一盏灯和之前开过的灯。
+- 影子超出轮廓的格子是淡红色，轮廓里还空着的格子只有虚线。点一格时，它在后墙和右墙上对应的那一列影子会亮一下。
 
 ### 界面
 
 - 入口：车里的 Crisis board（10.5 完成后的插曲之后亮起）
 - 解锁：10.5 完成
 - 方式：看
-- 两栏小图：Blueprint 和 Your build，各三张（Front / Side / Top），对上的标题打 ✓。
-- 底座 3 × 3，每格 − 数字 +；一行 Blocks: n。
-- 规划稿里的"模型可以旋转查看"留给 UI 端决定要不要做（不影响判断）。
+- SVG 房间一角（斜 45° 视角）：地板、后墙、右墙。支架和墙之间留出一段距离，墙上的影子不会被支架挡住。还没开的灯，对应的墙是暗的，不显示轮廓。
+- 工具按钮 Add / Take；一行 Blocks: n。
 
 ### NOVA 引导与对白
 
@@ -722,24 +723,34 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **开场引导**
 
-- （触发：打开（每次都说））**NOVA**：We need a spare antenna stand ready before the storm. Here are the three drawings that were saved: from the front, from the side and from the top.
-- **NOVA**：Build it with blocks. Tap + or − on a square to change how tall it is. Your drawings update as you build.
+- （触发：打开（每次都说））**NOVA**：We need a spare antenna stand before the storm. The three saved drawings are like its shadows: from the top, from the front and from the side.
+- **NOVA**：Tap a square to add a block. Pick Take to remove one. First the light above: the blocks must fill the yellow outline on the floor, and nothing outside it.
 
 **过程中**
 
-- （触发：俯视图不对（每次都说））**NOVA**：The view from the top doesn't match yet.
+- （触发：地板不对（每次都说））**NOVA**：Some blocks are outside the outline on the floor, or a square inside it is empty.
 
 **过程中**
 
-- （触发：主视图不对（每次都说））**NOVA**：The view from the front doesn't match yet.
+- （触发：地板对上后按 Check）**NOVA**：The floor fits! Now I'm turning on the light in front. The stand's shadow falls on the back wall.
+- **NOVA**：Make the shadow fill the yellow outline on the back wall. Taller stacks make taller shadows.
 
 **过程中**
 
-- （触发：侧视图不对（每次都说））**NOVA**：The view from the side doesn't match yet.
+- （触发：后墙不对（每次都说））**NOVA**：The shadow on the back wall doesn't fit its outline yet.
+
+**过程中**
+
+- （触发：后墙对上后按 Check）**NOVA**：The back wall fits too! Last one: the light on the left. Its shadow falls on the right wall.
+- **NOVA**：Make that shadow fill its outline, and keep the other two.
+
+**过程中**
+
+- （触发：右墙不对（每次都说））**NOVA**：The shadow on the right wall doesn't fit its outline yet.
 
 **完成**
 
-- **NOVA**：All three drawings match. The spare stand is ready if something breaks tonight.
+- **NOVA**：All three shadows fit. The spare stand is ready if something breaks tonight.
 
 **完成**
 
@@ -756,17 +767,17 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 答案
 
-程序穷举（4 的 9 次方种）：只有两种搭法对得上，都接受。最少 9 块，只有一种：后排 1 0 2 / 中排 0 3 1 / 前排 1 1 0。另一种在中排右边多一块（10 块）。
+程序穷举（4 的 9 次方种）：只有两种搭法三张图都对得上，都接受。每盏灯要按一次 Check：地板、后墙、右墙。最少 9 块，只有一种：后排 1 0 2 / 中排 0 3 1 / 前排 1 1 0。另一种在中排右边多一块（10 块）。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
-1. Start with the top view: where can there be no blocks at all?
-2. The front view tells you the tallest block in each column. The side view tells you the tallest in each row.
-3. Build the tallest stack first, where its row and column both allow it. Then check each drawing again.
+1. Start with the floor: where can there be no blocks at all?
+2. The back wall shows the tallest stack in each column, left to right. The right wall shows the tallest stack in each row, back to front.
+3. Build the tallest stack first, where both wall shadows allow it. Then check each shadow again.
 
 ### 备注
 
-用最少的块完成时 NOVA 多说一句。需要一直看屏幕，安排在停车休息时。
+用最少的块完成时 NOVA 多说一句。三视图用灯和影子来讲：地板这一步定哪些格子有方块，后墙定每一列的高度，右墙定每一行的高度。需要一直看屏幕，安排在停车休息时。
 
 ## 10.7 Human Override
 
