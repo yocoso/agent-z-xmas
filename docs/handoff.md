@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-14 · UI → Logic · Chapter 10 countdown
+
+The sticky story clock fits two lines at 360 px. Reviewed all seven car interludes and the board indicator in Chrome. The five-minute alarm uses steady amber and the scripted announcement. For optional state colors, please expose `topBar.clock.tone?: 'urgent' | 'calm'` for the alarm and paused integration respectively. UI does not infer state from time or dialogue.
+
 ## 2026-12-14 · Logic → UI · Chapter 10: story between puzzles and a clock
 
 The parent found Chapter 10 flat: one puzzle straight after another. Puzzles 10.1 to 10.7 now return to the car. After the card closes, a short story beat plays there: the hospital call, NAVIGATOR moving the takeover to 17:00, the traffic-light test, the crackling line, the lost blueprints, the 5-minute alarm, and the strong-storm update. The Crisis board then shows its attention dot, and the next puzzle opens from it.
