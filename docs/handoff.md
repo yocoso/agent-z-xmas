@@ -6,7 +6,7 @@ Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivere
 
 The parent asked for these changes in `Schedule` (`src/ui/StormWidgets.tsx`):
 
-- Each card shows "⭐ Must" or "Extra" and "⏰ by 15". One-hour cards on a row are narrow, so they drop the two icons.
+- Each card shows "Must" or "Extra" and "by 15", as plain text with no icons, so every card looks the same.
 - A tap only opens or closes the job's details card. It never moves a job. Jobs move only by dragging.
 - Removed the tap-to-place controls: the "Last →" button, the invisible button over each row, and tapping "Not on the plan". The tray heading is now plain text.
 - `tests/ch10.spec.ts` checks that a tap leaves the job where it was, then reorders the Tech row by dragging.

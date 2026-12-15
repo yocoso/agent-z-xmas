@@ -403,7 +403,6 @@ export function Schedule({ view, onDraft }: Base) {
   const card = (t: SchedulePuzzle['tasks'][number]) => {
     const id = t.id, start = starts[id], waiting = d.starts[id] == null
     const bad = !moving && jobs[id]
-    const narrow = !waiting && t.hours < 2
     const [icon, name] = JOB_ICON[id] ?? ['🧰', t.label]
     return <button type="button" key={id} data-crew={t.crew} data-testid={`job-${id}`}
       className="ch-shift" disabled={done} aria-pressed={d.pick === id}
@@ -420,9 +419,8 @@ export function Schedule({ view, onDraft }: Base) {
       onClick={e => { e.stopPropagation(); if (!e.detail) tap(id) }}>
       {bad && <em className="ch-job-bad" aria-hidden="true">{JOB_PROBLEM[bad][0]}</em>}
       <b>{icon}</b><span>{name}</span>
-      {/* One-hour cards on the timeline are narrow, so they drop the small icons. */}
-      <small data-must={t.must || undefined}>{t.must ? (narrow ? 'Must' : '⭐ Must') : 'Extra'}{t.new && ' · NEW'}</small>
-      <small>{narrow ? '' : '⏰ '}by {t.by}{waiting && ' · ' + t.hours + 'h'}</small>
+      <small data-must={t.must || undefined}>{t.must ? 'Must' : 'Extra'}</small>
+      <small>by {t.by}{waiting && ' · ' + t.hours + 'h'}</small>
     </button>
   }
   return <div className="ch-stack ch-talk ch-storm ch-sched"
