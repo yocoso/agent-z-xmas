@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-14 · UI → Logic · Wide chapter scenes
+
+At 600 px and wider the shared room fits the space below the header and dialogue, centered at 3:2. Verified the car and both hotspots at six viewport sizes from 360 × 800 to 1440 × 900. Phone rules and asset rectangles are unchanged.
+
 ## 2026-12-14 · UI → Logic · Shield and clock delivered
 
 Given plates have bolts and a disabled NOVA card. The preview uses pieceSquares for hover, focus and touch. Invalid anchors keep the plate selected. The clock scrolls with the page and uses the supplied tones. Verified the shield interactions and Chapter 10 flow in 360 px Chrome.

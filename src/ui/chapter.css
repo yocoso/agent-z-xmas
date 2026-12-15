@@ -141,6 +141,7 @@
     flex-direction: column;
   }
   .ch-shell-office { max-height: 100dvh; }
+  .ch-shell-office .ch-zones { align-items: stretch; min-height: 0; }
   .ch-shell-office > :not(.ch-zones), .ch-shell-office .ch-dialogue { flex: none; }
   .ch-shell-office .ch-dialogue { align-self: center; }
   .ch-main-office {
