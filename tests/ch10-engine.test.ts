@@ -4,13 +4,13 @@
  */
 import { describe, expect, it } from 'vitest'
 import raw from '../content/ch10/chapter.json'
-import type { Chapter, TilingPuzzle } from '../src/contracts/chapter'
+import type { Chapter, SchedulePuzzle, TilingPuzzle } from '../src/contracts/chapter'
 import type { Action, Drafts } from '../src/contracts/view'
 import { reduce, start } from '../src/engine/game'
 import { completeChapter, revealAnswer } from '../src/engine/parent'
 import type { Save } from '../src/engine/save'
 import { buildView } from '../src/engine/view'
-import { turnInPlace } from '../src/engine/storm'
+import { jobProblems, laneOrder, packLane, turnInPlace } from '../src/engine/storm'
 
 const ch = raw as unknown as Chapter
 
@@ -435,3 +435,25 @@ describe('chapter 10 engine', () => {
     for (const p of ch.puzzles) expect(revealAnswer(ch, p.id).length, p.id).toBeGreaterThan(20)
   })
 })
+
+describe('10.4 rows as queues', () => {
+  const p = ch.puzzles.find(x => x.id === '10.4') as SchedulePuzzle
+  it('packs a row back to back in the order given, and the puzzle still needs the right order and the right job left out', () => {
+    expect(laneOrder(p, p.start, 'power')).toEqual(['gen-check', 'gen-fuel', 'trees'])
+    // The new job at the end runs past 18:00
+    let s = packLane(p, p.start, 'power', [...laneOrder(p, p.start, 'power'), 'harbor-gen'])
+    expect(s).toMatchObject({ 'gen-check': 12, 'gen-fuel': 14, trees: 15, 'harbor-gen': 17 })
+    expect(jobProblems(p, s)['harbor-gen']).toBe('late')
+    // Before the fuel it has to wait
+    s = packLane(p, p.start, 'power', ['gen-check', 'harbor-gen', 'gen-fuel'])
+    expect(jobProblems(p, s)['harbor-gen']).toBe('order')
+    expect(s.trees).toBeNull()
+    // Branches off the row, the new job after the fuel: no problems; the Tech row is untouched
+    s = packLane(p, p.start, 'power', ['gen-check', 'gen-fuel', 'harbor-gen'])
+    expect(Object.values(jobProblems(p, s)).every(x => x == null)).toBe(true)
+    expect(s.radios).toBe(p.start.radios)
+    // A job of the other crew is ignored
+    expect(packLane(p, p.start, 'power', ['radios']).radios).toBe(p.start.radios)
+  })
+})
+

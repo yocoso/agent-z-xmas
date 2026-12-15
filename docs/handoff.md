@@ -2,6 +2,28 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic → UI (Codex) · Request: redo the 10.4 Race Against Time interaction
+
+The parent play-tested the 10.4 timeline below and finds it still hard to use for a nine-year-old. They asked for Codex to try a better interaction and look. What the parent asked for:
+
+- **Each crew has its own colour.** Power crew jobs and Tech crew jobs must be told apart at a glance (the block, the card in the tray, and the row).
+- **Drag freely to change the order.** Dropping a job between or onto other jobs in its row reorders the row; the child should not have to find a free hour.
+- **Drag a job out of the timeline back to the waiting area** ("Not on the plan").
+- Overall: fewer things to read, bigger targets, clear feedback while dragging (where it will land, what moves aside).
+
+**Suggested model (the logic side recommends it):** treat each crew's row as a queue. The jobs sit back to back from 12:00, and the child only chooses which jobs are on the row and in which order. No gaps are ever needed to solve the puzzle, so this keeps the puzzle intact: the child still has to put the new generator job after the fuel and take a job that is not a must-do off the Power row.
+
+- New pure helpers in `src/engine/storm.ts`, tested in `tests/ch10-engine.test.ts`:
+  - `laneOrder(p, starts, crew)` returns that crew's job ids on the row, earliest first.
+  - `packLane(p, starts, crew, order)` returns new `starts` with the row packed back to back in that order. That crew's jobs not in `order` go off the plan; the other crew is unchanged.
+- Send the result as the draft: `onDraft({ ...d, starts: packLane(p, d.starts, crew, newOrder), pick: null })`. The draft shape and `context.jobs` (the problem per job) are unchanged.
+- A packed row can run past 18:00. Those jobs are 'late' in `context.jobs`; please draw the part past 18:00 clearly (for example behind the storm line), so the child sees that the row is too full.
+- A job can only go on its own crew's row. Dropping it on the other row should send it back.
+
+**Please keep:** the test ids `job-<id>` (a job wherever it is), `tray` (the waiting area) and `data-bad` on a job that has a problem; a tap-only way to do every move (tap a job, then tap where it goes); a soft, not bright, red for problems; slow animations only, off under reduced motion. Remove or change `slot-<crew>-<h>` and `job-off` if the new design does not need them, and note the new tap flow here so the logic side can update `tests/ch10.spec.ts` (its 10.4 part uses a `drag(from, to)` helper with the mouse).
+
+The current widget is `Schedule` in `src/ui/StormWidgets.tsx` with styles under "10.4" in `src/ui/storm-steps.css`. NOVA's opening line says: "Drag a job onto its crew's row. Drag it down to Not on the plan to take it off." If the new design needs different words, ask here and the logic side will change the line and its audio.
+
 ## 2026-12-15 · Logic (with UI) → UI · Drag jobs in 10.4, emergency alarm on the Crisis board
 
 At the parent's request the logic side changed these screens. No contract or engine change; please keep the behaviour and the test ids.

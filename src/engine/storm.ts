@@ -132,6 +132,27 @@ export function tileCover(p: TilingPuzzle, placed: Drafts['tiling']['placed']) {
 }
 
 // ---------- 10.4
+/** 10.4: the jobs on one crew's row, earliest start first. */
+export function laneOrder(p: SchedulePuzzle, starts: Record<string, number | null>, crew: string): string[] {
+  return p.tasks.filter(t => t.crew === crew && starts[t.id] != null).sort((a, b) => starts[a.id]! - starts[b.id]!).map(t => t.id)
+}
+/**
+ * 10.4: one crew's row with its jobs back to back from `p.from`, in the given order. That crew's jobs not in `order`
+ * go off the plan (null); the other crew is unchanged. A row may run past `p.to`; those jobs are then 'late'.
+ */
+export function packLane(p: SchedulePuzzle, starts: Record<string, number | null>, crew: string, order: string[]): Record<string, number | null> {
+  const out = { ...starts }
+  for (const t of p.tasks) if (t.crew === crew) out[t.id] = null
+  let at = p.from
+  for (const id of order) {
+    const t = p.tasks.find(x => x.id === id)
+    if (!t || t.crew !== crew) continue
+    out[id] = at
+    at += t.hours
+  }
+  return out
+}
+
 export function jobProblems(p: SchedulePuzzle, starts: Record<string, number | null>): Record<string, 'clash' | 'order' | 'late' | null> {
   const out: Record<string, 'clash' | 'order' | 'late' | null> = {}
   const end = (id: string) => (starts[id] ?? 0) + p.tasks.find(t => t.id === id)!.hours
