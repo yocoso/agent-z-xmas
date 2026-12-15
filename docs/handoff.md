@@ -2,6 +2,15 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.4 cards show Must and the by time; a tap only shows details
+
+The parent asked for these changes in `Schedule` (`src/ui/StormWidgets.tsx`):
+
+- Each card shows "⭐ Must" or "Extra" and "⏰ by 15". One-hour cards on a row are narrow, so they drop the two icons.
+- A tap only opens or closes the job's details card. It never moves a job. Jobs move only by dragging.
+- Removed the tap-to-place controls: the "Last →" button, the invisible button over each row, and tapping "Not on the plan". The tray heading is now plain text.
+- `tests/ch10.spec.ts` checks that a tap leaves the job where it was, then reorders the Tech row by dragging.
+
 ## 2026-12-15 · Logic → UI · 10.4 crew queues: blocker fixed, layout repaired
 
 - **Blocker fixed:** the schedule draft now keeps a packed row that runs past 18:00 (up to all of that crew's jobs end to end). Those jobs are 'late'. Covered in `tests/ch10-engine.test.ts` through the draft path.
