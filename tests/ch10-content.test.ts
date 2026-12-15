@@ -48,7 +48,7 @@ describe('chapter 10 content: references', () => {
       ...['hospital', 'harbor', 'shelter', 'water', 'radio', 'lights'].map(x => `10.2.on:${x}`), '10.2.spot:harbor', '10.2.spot:water']) {
       expect(ch.beats.find(b => b.event === `p.${e}`)?.priority, e).toBe('feedback')
     }
-    for (const e of ['p.10.1.sorted', 'p.10.2.spotted', 'p.10.2.step:needs', 'p.10.2.step:spare', 'p.10.6.floor-ok', 'p.10.6.back-ok']) expect(ch.beats.find(b => b.event === e)?.brief, e).toBe(true)
+    for (const e of ['p.10.1.sorted', 'p.10.2.spotted', 'p.10.2.step:needs', 'p.10.2.step:spare']) expect(ch.beats.find(b => b.event === e)?.brief, e).toBe(true)
     for (const [id, rs] of Object.entries(reasons)) for (const r of rs) expect(ch.beats.find(b => b.event === `p.${id}.${r}`)?.priority, `${id} ${r}`).toBe('feedback')
   })
 

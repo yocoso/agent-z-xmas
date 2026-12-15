@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.6: all three lights on from the start (steps removed)
+
+The parent prefers all three shadows at once. The 'top' / 'front' / 'side' steps, their flags and the two step beats (with their voice clips) are removed, and so is `ViewsPuzzle.steps`. One Check tests floor, back wall, right wall in that order and names the first that does not fit. `Views` keeps a one-line help above the room. The second opening line now says to fill all three outlines (voice regenerated). The shadow fill no longer animates: the transition showed a yellow flash on every tap.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.6 shows the current step above the room
 
 The parent found that 10.6 gave no instruction once NOVA's opening was over (and none after a pause, when the opening does not replay). `ViewsPuzzle` now has `steps: { top, front, side }` in the content. `Views` shows the current one above the room as "💡 Step n of 3" plus the text, for the whole step (`data-testid="views-step"`).

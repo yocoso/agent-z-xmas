@@ -896,11 +896,6 @@
      1
     ]
    },
-   "steps": {
-    "top": "Top light: put blocks only on the squares inside the yellow outline on the floor. Fill every one.",
-    "front": "Front light: make the shadow on the back wall fill its outline. Taller stacks make taller shadows.",
-    "side": "Left light: make the shadow on the right wall fill its outline. Keep the other two."
-   },
    "solution": {
     "fewest": 9
    }
@@ -2899,7 +2894,7 @@
     {
      "id": "l.10.6.open.128",
      "speaker": "NOVA",
-     "text": "Tap a square to add a block. Pick Take to remove one. First the light above: the blocks must fill the yellow outline on the floor, and nothing outside it."
+     "text": "Tap a square to add a block. Pick Take to remove one. Make each shadow fill its yellow outline: on the floor, on the back wall and on the right wall."
     }
    ],
    "brief": true
@@ -2942,42 +2937,6 @@
      "text": "The shadow on the right wall doesn't fit its outline yet."
     }
    ]
-  },
-  {
-   "id": "b.10.6.floor-ok",
-   "event": "p.10.6.floor-ok",
-   "priority": "trigger",
-   "lines": [
-    {
-     "id": "l.10.6.floor-ok.1",
-     "speaker": "NOVA",
-     "text": "The floor fits! Now I'm turning on the light in front. The stand's shadow falls on the back wall."
-    },
-    {
-     "id": "l.10.6.floor-ok.2",
-     "speaker": "NOVA",
-     "text": "Make the shadow fill the yellow outline on the back wall. Taller stacks make taller shadows."
-    }
-   ],
-   "brief": true
-  },
-  {
-   "id": "b.10.6.back-ok",
-   "event": "p.10.6.back-ok",
-   "priority": "trigger",
-   "lines": [
-    {
-     "id": "l.10.6.back-ok.1",
-     "speaker": "NOVA",
-     "text": "The back wall fits too! Last one: the light on the left. Its shadow falls on the right wall."
-    },
-    {
-     "id": "l.10.6.back-ok.2",
-     "speaker": "NOVA",
-     "text": "Make that shadow fill its outline, and keep the other two."
-    }
-   ],
-   "brief": true
   },
   {
    "id": "b.10.6.done",

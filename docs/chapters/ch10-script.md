@@ -702,7 +702,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 画面是斜着看的房间一角：地板、后墙和右墙。支架搭在地板上的 3 × 3 底座上，用立体方块画出来。
 - 三张保存下来的图就是支架在三盏灯下的影子：顶灯照出地板上的影子（从上面看），前面的灯照出后墙上的影子（从前面看），左边的灯照出右墙上的影子（从侧面看）。每张图画成地板或墙上的黄色虚线轮廓。
 - 点底座上的一格加一块（每格最多 3 块）；选 Take 后点一格拿掉一块。
-- 分三步，一次开一盏灯。先开顶灯：方块要正好铺满地板上的轮廓。按 Check 对了，NOVA 开前面的灯；后墙对上后再开左边的灯。每一步检查这一盏灯和之前开过的灯。
+- 三盏灯一开始就都亮着，三个影子同时显示。按 Check 时依次检查地板、后墙、右墙，说出第一个没对上的。
 - 影子超出轮廓的格子是淡红色，轮廓里还空着的格子只有虚线。点一格时，它在后墙和右墙上对应的那一列影子会亮一下。
 
 ### 界面
@@ -710,8 +710,8 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 入口：车里的 Crisis board（10.5 完成后的插曲之后亮起）
 - 解锁：10.5 完成
 - 方式：看
-- 房间图上方一直显示这一步的提示（暂停后回来也在）：Step 1 of 3 · Top light: put blocks only on the squares inside the yellow outline on the floor. Fill every one. / Step 2 of 3 · Front light: make the shadow on the back wall fill its outline. Taller stacks make taller shadows. / Step 3 of 3 · Left light: make the shadow on the right wall fill its outline. Keep the other two.
-- SVG 房间一角（斜 45° 视角）：地板、后墙、右墙。支架和墙之间留出一段距离，墙上的影子不会被支架挡住。还没开的灯，对应的墙是暗的，不显示轮廓。
+- 房间图上方一行提示：Tap a square to add a block. Fill all three yellow outlines: the floor, the back wall and the right wall.
+- SVG 房间一角（斜 45° 视角）：地板、后墙、右墙。支架和墙之间留出一段距离，墙上的影子不会被支架挡住。
 - 工具按钮 Add / Take；一行 Blocks: n。
 
 ### NOVA 引导与对白
@@ -725,7 +725,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 **开场引导**
 
 - （触发：打开（每次都说））**NOVA**：We need a spare antenna stand before the storm. The three saved drawings are like its shadows: from the top, from the front and from the side.
-- **NOVA**：Tap a square to add a block. Pick Take to remove one. First the light above: the blocks must fill the yellow outline on the floor, and nothing outside it.
+- **NOVA**：Tap a square to add a block. Pick Take to remove one. Make each shadow fill its yellow outline: on the floor, on the back wall and on the right wall.
 
 **过程中**
 
@@ -733,17 +733,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **过程中**
 
-- （触发：地板对上后按 Check）**NOVA**：The floor fits! Now I'm turning on the light in front. The stand's shadow falls on the back wall.
-- **NOVA**：Make the shadow fill the yellow outline on the back wall. Taller stacks make taller shadows.
-
-**过程中**
-
 - （触发：后墙不对（每次都说））**NOVA**：The shadow on the back wall doesn't fit its outline yet.
-
-**过程中**
-
-- （触发：后墙对上后按 Check）**NOVA**：The back wall fits too! Last one: the light on the left. Its shadow falls on the right wall.
-- **NOVA**：Make that shadow fill its outline, and keep the other two.
 
 **过程中**
 
@@ -768,7 +758,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 答案
 
-程序穷举（4 的 9 次方种）：只有两种搭法三张图都对得上，都接受。每盏灯要按一次 Check：地板、后墙、右墙。最少 9 块，只有一种：后排 1 0 2 / 中排 0 3 1 / 前排 1 1 0。另一种在中排右边多一块（10 块）。
+程序穷举（4 的 9 次方种）：只有两种搭法三张图都对得上，都接受。最少 9 块，只有一种：后排 1 0 2 / 中排 0 3 1 / 前排 1 1 0。另一种在中排右边多一块（10 块）。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
