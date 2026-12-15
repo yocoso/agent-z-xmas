@@ -109,18 +109,17 @@
 .ch-sched-clock span[data-storm] { color: #ffc0b6; }
 .ch-sched-clock span[data-storm] { transform: translateX(-70%); }
 .ch-sched [data-track] h3 { margin: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-size: .95rem; }
-.ch-shell .ch-sched h3 button, .ch-shell .ch-sched [data-tray] > button:first-child {
-  background: transparent; border: none; color: inherit; min-height: 44px; padding: .25rem; font-size: .9rem; opacity: 1; }
+.ch-sched [data-tray] > strong { padding: .25rem; font-size: .9rem; }
 .ch-queue { position: relative; height: 5.4rem; background: #173039; border-radius: .5rem; }
-.ch-shell .ch-sched .ch-queue > button:first-child { position: absolute; inset: 0; width: 100%; border: none; background: transparent; }
 .ch-queue::after { content: ''; position: absolute; inset: 0 0 0 var(--storm); border-left: 2px dashed #ffaea4;
   background: repeating-linear-gradient(135deg,#dc84794a 0 5px,#b962561c 5px 10px); pointer-events: none; }
 .ch-shell .ch-sched button.ch-shift, .ch-carry { background: var(--fill); border: 1px solid var(--ink); border-radius: .5rem;
-  color: white; padding: 0; display: grid; justify-items: center; align-content: center; gap: .25rem; line-height: 1.1;
+  color: white; padding: 0; display: grid; justify-items: center; align-content: center; gap: .15rem; line-height: 1.1;
   touch-action: none; user-select: none; cursor: grab; font-size: clamp(.66rem, 3vw, .86rem); letter-spacing: 0; }
 .ch-queue .ch-shift { position: absolute; top: 0; height: 100%; }
 .ch-shift b { font-size: 1.35rem; }
-.ch-shift small { color: var(--ink); font-size: .63rem; }
+.ch-shift small { color: var(--ink); font-size: .63rem; white-space: nowrap; }
+.ch-shift small[data-must] { color: #ffe27a; font-weight: 700; }
 .ch-shell .ch-sched button.ch-shift { position: relative; }
 .ch-queue .ch-shift { position: absolute !important; }
 .ch-shell .ch-sched button[data-bad] { box-shadow: inset 0 0 0 100px #d8483a59; border: 2px solid #ffb0a4; }

@@ -153,8 +153,13 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await check(page, 'One job finishes too late. Check the "by" time on each card.')
   await drag(page, id(page, 'job-trees'), id(page, 'tray'))
   await expect(id(page, 'tray').getByTestId('job-trees')).toBeVisible()
-  // Tap works too: tap a job, then another job on its row to take its place
+  // A tap only shows the job's details; it never moves the job
+  await expect(id(page, 'job-trees')).toContainText('by 18')
+  const left = await id(page, 'job-sirens').evaluate(e => (e as HTMLElement).style.left)
   await id(page, 'job-sirens').click(); await id(page, 'job-dishes').click()
+  await expect(id(page, 'job-info')).toContainText('Cover the satellite dishes')
+  expect(await id(page, 'job-sirens').evaluate(e => (e as HTMLElement).style.left)).toBe(left)
+  await drag(page, id(page, 'job-sirens'), id(page, 'job-dishes'))
   await shot(page, 'schedule')
   await solve(page, 'Every must-do job is done before the storm. The extra jobs that fit will help tonight too.')
 

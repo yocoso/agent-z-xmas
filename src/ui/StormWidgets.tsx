@@ -373,12 +373,9 @@ export function Schedule({ view, onDraft }: Base) {
     onDraft({ ...d, starts, pick: null })
   }
   const reject = (id: string) => setWrong(p.crews.find(c => c.id === task(id).crew)!.label)
+  // A tap only opens or closes the job's details; jobs move by dragging.
   const tap = (id: string) => {
     setWrong('')
-    if (d.pick && d.pick !== id && d.starts[id] != null) {
-      if (task(d.pick).crew !== task(id).crew) return reject(d.pick)
-      return commit(place(d.pick, order(task(id).crew).indexOf(id)))
-    }
     onDraft({ ...d, pick: d.pick === id ? null : id })
   }
   // Hit-test against the saved positions so shifting cards cannot move the drop target.
@@ -406,6 +403,7 @@ export function Schedule({ view, onDraft }: Base) {
   const card = (t: SchedulePuzzle['tasks'][number]) => {
     const id = t.id, start = starts[id], waiting = d.starts[id] == null
     const bad = !moving && jobs[id]
+    const narrow = !waiting && t.hours < 2
     const [icon, name] = JOB_ICON[id] ?? ['🧰', t.label]
     return <button type="button" key={id} data-crew={t.crew} data-testid={`job-${id}`}
       className="ch-shift" disabled={done} aria-pressed={d.pick === id}
@@ -422,7 +420,9 @@ export function Schedule({ view, onDraft }: Base) {
       onClick={e => { e.stopPropagation(); if (!e.detail) tap(id) }}>
       {bad && <em className="ch-job-bad" aria-hidden="true">{JOB_PROBLEM[bad][0]}</em>}
       <b>{icon}</b><span>{name}</span>
-      <small>{t.must ? '⭐' : 'Extra'}{t.new && ' NEW'}{waiting && ' · ' + t.hours + 'h'}</small>
+      {/* One-hour cards on the timeline are narrow, so they drop the small icons. */}
+      <small data-must={t.must || undefined}>{t.must ? (narrow ? 'Must' : '⭐ Must') : 'Extra'}{t.new && ' · NEW'}</small>
+      <small>{narrow ? '' : '⏰ '}by {t.by}{waiting && ' · ' + t.hours + 'h'}</small>
     </button>
   }
   return <div className="ch-stack ch-talk ch-storm ch-sched"
@@ -439,31 +439,26 @@ export function Schedule({ view, onDraft }: Base) {
       if (next === 'wrong') reject(drag.id)
       else if (next) commit(next)
     }}>
-    <p className="ch-tile-help">⭐ Must do · Drag or tap a job, then its spot.</p>
+    <p className="ch-tile-help">Drag a job to move it · Tap a job to read about it</p>
     <div className="ch-roster" style={{ '--storm': pct(p.to - p.from) } as React.CSSProperties}>
       <div className="ch-sched-clock" aria-hidden="true">{Array.from({ length: Math.min(width, p.to - p.from) + 1 }, (_, i) =>
         <span key={i} style={{ left: pct(i) }} data-storm={p.from + i === p.to || undefined}>{p.from + i === p.to ? '⛈️ 18' : p.from + i}</span>)}</div>
       {p.crews.map(c => {
-        const mine = sel && sel.crew === c.id
+        const mine = moving && sel && sel.crew === c.id
         const lane = p.tasks.filter(t => t.crew === c.id && d.starts[t.id] != null)
         return <section key={c.id} data-track={c.id} data-crew={c.id} data-active={mine || undefined}>
-          <h3>{CREW_ICON[c.id]} {c.label}
-            {mine && !moving && <button type="button" onClick={() => commit(place(sel.id, lane.length))}>Last →</button>}
-          </h3>
+          <h3>{CREW_ICON[c.id]} {c.label}</h3>
           <div className="ch-queue">
-            <button type="button" disabled={!mine || done} aria-label={'Last on ' + c.label}
-              onClick={() => d.pick && commit(place(d.pick, lane.length))} />
             {lane.map(card)}
-            {moving && mine && starts !== d.starts && starts[moving.id] != null &&
+            {mine && starts !== d.starts && starts[moving.id] != null &&
               <i style={{ left: pct(starts[moving.id]! - p.from), width: pct(task(moving.id).hours) }} />}
           </div>
         </section>
       })}
     </div>
-    {!done && <section data-tray="" data-testid="tray" data-active={focus && d.starts[focus] != null || undefined}
-      data-over={moving && starts[moving.id] == null || undefined}
-      onClick={() => d.pick && commit(place(d.pick, null))}>
-      <button type="button" disabled={!d.pick}>Not on the plan</button>
+    {!done && <section data-tray="" data-testid="tray" data-active={moving && d.starts[moving.id] != null || undefined}
+      data-over={moving && starts[moving.id] == null || undefined}>
+      <strong>Not on the plan</strong>
       {p.tasks.filter(t => d.starts[t.id] == null).map(card)}
     </section>}
     {wrong && <p role="status">This is a {wrong} job.</p>}
