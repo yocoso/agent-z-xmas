@@ -164,9 +164,15 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await solve(page, 'Every must-do job is done before the storm. The extra jobs that fit will help tonight too.')
 
   // 10.5
-  for (const s of ['A', 'B']) await id(page, `spot-${s}`).click()
+  // 10.5: drag radio boxes from the tray onto masts; a box dragged back to the tray comes off
+  for (const s of ['A', 'B', 'K']) await drag(page, id(page, 'box-0'), id(page, `spot-${s}`))
+  await expect(id(page, 'radio-K')).toBeVisible()
+  await drag(page, id(page, 'radio-K'), id(page, 'radio-tray'))
+  await expect(id(page, 'radio-K')).toHaveCount(0)
+  await drag(page, id(page, 'box-0'), id(page, 'spot-X'))
+  await expect(page.getByText('Boxes placed: 2 of 4')).toBeVisible()
   await check(page, 'A place on the map has no signal yet.')
-  await id(page, 'spot-C').click()
+  await drag(page, id(page, 'box-0'), id(page, 'spot-C'))
   await shot(page, 'coverage')
   await solve(page, 'Every place has a signal, and the hospital and Harbor Field have two.')
 

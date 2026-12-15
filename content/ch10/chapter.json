@@ -748,7 +748,7 @@
    "hints": [
     "Which places are far from the others? Cover those first.",
     "The hospital and Harbor Field need two circles each.",
-    "Look for a spot that reaches two or three places at once."
+    "Look for a mast that reaches two or three places at once."
    ],
    "width": 10,
    "height": 8,
@@ -2799,7 +2799,7 @@
     {
      "id": "l.10.5.open.118",
      "speaker": "NOVA",
-     "text": "Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Tap a spot to put a box there. Spots with a cross are flooded."
+     "text": "Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Drag a box onto a radio mast. Masts under water can't be used."
     }
    ],
    "brief": true

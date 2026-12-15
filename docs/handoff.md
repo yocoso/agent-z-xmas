@@ -2,6 +2,15 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.5 radio boxes are dragged onto masts
+
+The parent asked for 10.5 Maximum Coverage to be a drag puzzle without letters on the map. `Coverage` in `src/ui/StormWidgets.tsx` now works as follows:
+
+- The places to put a box are drawn as radio masts: a base, a pole and a yellow light. An empty mast has a dashed ring. A flooded mast is grey and stands in water. Spot letters are not shown; they stay as ids in the data and test ids (`spot-A`).
+- A tray under the map holds the unused boxes (`box-0`…). Drag a box onto a mast to place it. While dragging near a free mast, its range is drawn as a dashed yellow circle.
+- Drag a placed box (`radio-<spot>`) to another mast to move it, or to the tray to take it off. Dropped anywhere else on the map, it goes back to its mast. Flooded and occupied masts do not accept a box.
+- The opening line, hint 3 and the script's 互动/界面 bullets now say "mast" instead of "spot". Voice clip `l.10.5.open.118` was regenerated.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.4 cards show Must and the by time; a tap only shows details
 
 The parent asked for these changes in `Schedule` (`src/ui/StormWidgets.tsx`):

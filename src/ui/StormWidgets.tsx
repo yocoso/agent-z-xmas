@@ -475,28 +475,87 @@ export function Schedule({ view, onDraft }: Base) {
 }
 
 // ---------- 10.5
+type BoxDrag = { from: string | null; pointer: number; sx: number; sy: number; x: number; y: number; moved: boolean }
 export function Coverage({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<CoveragePuzzle>
   const d = view.draft as Drafts['coverage']
   const cover = view.context.cover!
   const done = view.context.stage === 'done'
+  const svg = useRef<SVGSVGElement>(null)
+  const [drag, setDrag] = useState<BoxDrag | null>(null)
   const u = 34, pad = 18
-  return <div className="ch-stack ch-talk ch-storm">
-    <svg className="ch-storm-map" viewBox={`0 0 ${(p.width - 1) * u + pad * 2} ${(p.height - 1) * u + pad * 2}`} role="img" aria-label="City map">
-      {Array.from({ length: p.width }, (_, x) => <line key={`x${x}`} x1={pad + x * u} y1={pad} x2={pad + x * u} y2={pad + (p.height - 1) * u} stroke="#2c3e57" />)}
-      {Array.from({ length: p.height }, (_, y) => <line key={`y${y}`} x1={pad} y1={pad + y * u} x2={pad + (p.width - 1) * u} y2={pad + y * u} stroke="#2c3e57" />)}
-      {p.spots.filter(s => d.sites.includes(s.id)).map(s => <circle key={`c${s.id}`} cx={pad + s.x * u} cy={pad + s.y * u} r={p.radius * u} fill="rgba(110,200,180,.15)" stroke="#6ec8b4" />)}
+  const at = (n: number) => pad + n * u
+  // The free, dry mast nearest the pointer, if the pointer is close enough to it.
+  const mastAt = (x: number, y: number, from: string | null) => {
+    const m = svg.current?.getScreenCTM()
+    if (!m) return null
+    const q = new DOMPoint(x, y).matrixTransform(m.inverse())
+    const near = p.spots.filter(s => !s.flooded && (s.id === from || !d.sites.includes(s.id)))
+      .map(s => ({ id: s.id, far: Math.hypot(at(s.x) - q.x, at(s.y) - q.y) }))
+      .sort((a, b) => a.far - b.far)[0]
+    return near && near.far < u * .9 ? near.id : null
+  }
+  const moving = drag?.moved ? drag : null
+  const over = moving && mastAt(moving.x, moving.y, moving.from)
+  const shown = moving ? d.sites.filter(s => s !== moving.from) : d.sites
+  const grab = (from: string | null) => (e: ReactPointerEvent) => {
+    if (done || !e.isPrimary || e.button !== 0) return
+    e.preventDefault()
+    ;(e.currentTarget as Element).setPointerCapture(e.pointerId)
+    setDrag({ from, pointer: e.pointerId, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, moved: false })
+  }
+  const spot = (id: string) => p.spots.find(s => s.id === id)!
+  const ring = (id: string, dashed?: boolean) => <circle key={`c${id}`} cx={at(spot(id).x)} cy={at(spot(id).y)} r={p.radius * u}
+    fill={dashed ? 'rgba(255,212,92,.12)' : 'rgba(110,200,180,.15)'} stroke={dashed ? '#ffd45c' : '#6ec8b4'} strokeDasharray={dashed ? '6 4' : undefined} />
+  const left = p.devices - d.sites.length
+  return <div className="ch-stack ch-talk ch-storm ch-radios"
+    onPointerCancel={() => setDrag(null)}
+    onPointerMove={e => {
+      if (drag?.pointer === e.pointerId) setDrag({ ...drag, x: e.clientX, y: e.clientY,
+        moved: drag.moved || Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6 })
+    }}
+    onPointerUp={e => {
+      if (!drag || drag.pointer !== e.pointerId) return
+      setDrag(null)
+      if (!drag.moved) return
+      const to = mastAt(e.clientX, e.clientY, drag.from)
+      const rest = d.sites.filter(s => s !== drag.from)
+      if (to) onDraft({ sites: [...rest, to] })
+      else if (drag.from && !e.currentTarget.querySelector('svg')?.contains(document.elementFromPoint(e.clientX, e.clientY))) onDraft({ sites: rest })
+    }}>
+    <svg ref={svg} className="ch-storm-map" viewBox={`0 0 ${(p.width - 1) * u + pad * 2} ${(p.height - 1) * u + pad * 2}`} role="img" aria-label="City map">
+      {Array.from({ length: p.width }, (_, x) => <line key={`x${x}`} x1={at(x)} y1={pad} x2={at(x)} y2={at(p.height - 1)} stroke="#2c3e57" />)}
+      {Array.from({ length: p.height }, (_, y) => <line key={`y${y}`} x1={pad} y1={at(y)} x2={at(p.width - 1)} y2={at(y)} stroke="#2c3e57" />)}
+      {shown.map(id => ring(id))}
+      {over && ring(over, true)}
       {p.places.map(f => <g key={f.id} data-testid={`place-${f.id}`}>
-        <rect x={pad + f.x * u - 11} y={pad + f.y * u - 11} width={22} height={22} rx={4} fill={cover.counts[f.id] >= f.need ? '#3f9b55' : '#b3261e'} />
-        <text x={pad + f.x * u} y={pad + f.y * u + 26} textAnchor="middle" fontSize="11" fill="#e8f4f0">{f.label} {cover.counts[f.id]}/{f.need}</text>
+        <rect x={at(f.x) - 11} y={at(f.y) - 11} width={22} height={22} rx={4} fill={cover.counts[f.id] >= f.need ? '#3f9b55' : '#b3261e'} />
+        <text x={at(f.x)} y={at(f.y) + 26} textAnchor="middle" fontSize="11" fill="#e8f4f0">{f.label} {cover.counts[f.id]}/{f.need}</text>
       </g>)}
-      {p.spots.map(s => <g key={s.id} data-testid={`spot-${s.id}`} role="button" aria-pressed={d.sites.includes(s.id)} aria-label={`Spot ${s.id}${s.flooded ? ', flooded' : ''}`}
-        onClick={() => !s.flooded && !done && onDraft({ sites: toggle(d.sites, s.id) })} style={{ cursor: s.flooded ? 'default' : 'pointer' }}>
-        <circle cx={pad + s.x * u} cy={pad + s.y * u} r={10} fill={d.sites.includes(s.id) ? '#ffd45c' : '#fffaf0'} stroke="#a67c00" strokeWidth={2} />
-        <text x={pad + s.x * u} y={pad + s.y * u + 4} textAnchor="middle" fontSize="11" fill="#2a2118">{s.flooded ? '✕' : s.id}</text>
-      </g>)}
+      {p.spots.map(s => {
+        const x = at(s.x), y = at(s.y), has = shown.includes(s.id)
+        return <g key={s.id} data-testid={`spot-${s.id}`} data-flooded={s.flooded || undefined} data-over={over === s.id || undefined}
+          aria-label={s.flooded ? 'Radio mast under water' : has ? 'Radio mast with a box' : 'Empty radio mast'}
+          className="ch-mast" onPointerDown={has ? grab(s.id) : undefined}>
+          <circle cx={x} cy={y} r={14} fill="transparent" />
+          {!s.flooded && !has && <circle cx={x} cy={y} r={14} fill="none" stroke={over === s.id ? '#ffd45c' : '#8fb3c9'} strokeWidth={1.5} strokeDasharray="3 3" />}
+          <ellipse cx={x} cy={y + 8} rx={8} ry={3} fill={s.flooded ? '#55606e' : '#7d8fa3'} />
+          <line x1={x} y1={y + 8} x2={x} y2={y - 7} stroke={s.flooded ? '#6d7f94' : '#c9d6e3'} strokeWidth={2.5} strokeLinecap="round" />
+          <circle cx={x} cy={y - 8} r={2.6} fill={s.flooded ? '#6d7f94' : '#ffd45c'} />
+          {s.flooded && <><ellipse cx={x} cy={y + 9} rx={15} ry={5} fill="#3d7fc4" opacity={.85} />
+            <path d={`M${x - 14} ${y + 9} q3.5 -3 7 0 t7 0 t7 0 t7 0`} fill="none" stroke="#9fd0ff" strokeWidth={1.5} /></>}
+          {has && <text x={x} y={y + 2} textAnchor="middle" fontSize="18" data-testid={`radio-${s.id}`} style={{ cursor: done ? 'default' : 'grab' }}>📻</text>}
+        </g>
+      })}
     </svg>
+    {!done && <section className="ch-radio-tray" data-testid="radio-tray" data-over={moving?.from && !over || undefined}>
+      <strong>Radio boxes</strong>
+      {Array.from({ length: left }, (_, i) => <button type="button" key={i} data-testid={`box-${i}`} aria-label="Radio box"
+        data-lifted={moving && !moving.from && i === left - 1 || undefined} onPointerDown={grab(null)}>📻</button>)}
+      {!left && <em>All 4 boxes are on the map.</em>}
+    </section>}
     <p className="ch-storm-meter">Boxes placed: {d.sites.length} of {p.devices}</p>
+    {moving && <div className="ch-radio-carry" style={{ left: moving.x, top: moving.y }}>📻</div>}
   </div>
 }
 

@@ -621,8 +621,8 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 ### 互动
 
 - Task goal: Give every place a signal, and the hospital and Harbor Field two.
-- 城市地图（10 × 8 的方格），五个地方和十个可以放盒子的点，其中两个被淹了（画 ✕，不能放）。
-- 每个盒子覆盖 3 格以内（直线距离）。点一个点放盒子，再点拿掉；地图实时画出覆盖圈，每个地方显示被覆盖几次（够了变绿）。
+- 城市地图（10 × 8 的方格），五个地方和十根可以架盒子的天线杆，其中两根泡在水里，不能用。地图上不显示编号。
+- 每个盒子覆盖 3 格以内（直线距离）。地图下方放着 4 个无线电盒子，拖到天线杆上就架好，拖回下方就拿掉，也可以从一根杆拖到另一根。拖到杆旁边时先用虚线画出这根杆的覆盖范围。地图实时画出覆盖圈，每个地方显示被覆盖几次（够了变绿）。
 - 要求：每个地方都有信号；医院和 Harbor Field 要两个；最多 4 个盒子。只用 3 个时，第四个留作 10.8 的备用。
 
 ### 界面
@@ -630,7 +630,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 入口：车里的 Crisis board（10.4 完成后的插曲之后亮起）
 - 解锁：10.4 完成
 - 方式：看
-- SVG 地图：网格线、覆盖圈、地方方块（够了绿色，不够红色）和名字加 n/需要数、放盒子的点（选中变黄，被淹的画 ✕）。
+- SVG 地图：网格线、覆盖圈、地方方块（够了绿色，不够红色）和名字加 n/需要数、天线杆（架上盒子后显示 📻，被淹的杆是灰色，下面画着水）。地图下方是盒子托盘，放着还没用的盒子。
 - 一行 Boxes placed: n of 4。
 
 ### NOVA 引导与对白
@@ -645,7 +645,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 **开场引导**
 
 - （触发：打开（每次都说））**NOVA**：During the storm, phones and GPS may stop working. We have 4 radio boxes. Each one reaches 3 squares in every direction.
-- **NOVA**：Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Tap a spot to put a box there. Spots with a cross are flooded.
+- **NOVA**：Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Drag a box onto a radio mast. Masts under water can't be used.
 
 **过程中**
 
@@ -675,7 +675,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 ### 谜题数据
 
 - 地方：Hospital (2,2) 需要 2 / Harbor Field (7,2) 需要 2 / Water plant (2,6) 需要 1 / Shelter (7,6) 需要 1 / Fire station (5,4) 需要 1
-- 点：A (2,4) / B (5,2) / C (7,4) / D (0,0) / E (9,7) / G (4,7) / H (0,4) / K (9,3) / X (5,6)（被淹） / Y (4,0)（被淹）
+- 天线杆（编号只在数据里用，游戏里不显示）：A (2,4) / B (5,2) / C (7,4) / D (0,0) / E (9,7) / G (4,7) / H (0,4) / K (9,3) / X (5,6)（被淹） / Y (4,0)（被淹）
 - 半径 3，最多 4 个。
 
 ### 答案
@@ -686,7 +686,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 1. Which places are far from the others? Cover those first.
 2. The hospital and Harbor Field need two circles each.
-3. Look for a spot that reaches two or three places at once.
+3. Look for a mast that reaches two or three places at once.
 
 ### 备注
 
