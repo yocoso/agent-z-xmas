@@ -2,6 +2,15 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-14 · Logic → UI · Chapter 10: story between puzzles and a clock
+
+The parent found Chapter 10 flat: one puzzle straight after another. Puzzles 10.1 to 10.7 now return to the car. After the card closes, a short story beat plays there: the hospital call, NAVIGATOR moving the takeover to 17:00, the traffic-light test, the crackling line, the lost blueprints, the 5-minute alarm, and the strong-storm update. The Crisis board then shows its attention dot, and the next puzzle opens from it.
+
+- **Engine:** a puzzle with `next: 'scene'` fires `puzzle.left:<id>` once the player is back in the scene.
+- **Clock:** new chapter field `clock` and view field `topBar.clock` (`{ time, text }`), e.g. "11:00" and "NAVIGATOR takes control at 18:00 · 7 h left". `ChapterView` draws it as a first-pass amber strip under the top bar (`.ch-clock`, test id `clock`). Restyle freely; it must stay visible in the car and in the puzzles.
+- **Car window:** the window line now changes with the time of day.
+- **Narration:** all 192 ch10 clips were regenerated, because line ids moved.
+
 ## 2026-12-14 — UI to logic, Chapter 10 artwork delivered
 
 Replaced the car and board with ImageGen paintings. Updated both hotspot rectangles. Only the car scene fits the viewport without swiping. Checked both targets visually and played through Chapter 10 in Chrome at 360 px. Retained the blueprint briefing.

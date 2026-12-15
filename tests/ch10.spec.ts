@@ -28,6 +28,10 @@ async function solve(page: Page, line: string) {
   await toLastLine(page)
   await id(page, 'submit').click()
   await id(page, 'rewards-ok').click()
+  // Back in the car: the story between puzzles, the clock, then the next puzzle from the Crisis board
+  await expect(id(page, 'clock')).toBeVisible()
+  await skipDialogue(page)
+  await page.getByRole('button', { name: /Crisis board/ }).first().click()
   await skipDialogue(page)
 }
 async function check(page: Page, line: string) {
@@ -111,7 +115,7 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   // 10.8: switch every city off, fix it later
   await expect(id(page, 'crisis-board')).toContainText('None (the street lights can be switched off)')
   await id(page, 'next-round').click()
-  await expect(page.getByText('18:00. THE STORM HAS ARRIVED. NEW FORECAST: STRONG.')).toBeVisible()
+  await expect(page.getByText('18:00. THE STORM HAS ARRIVED. IT IS STRONG.')).toBeVisible()
   await skipDialogue(page)
   await id(page, 'ask-nova').click(); await skipDialogue(page)
   await id(page, 'opt-off').click(); await skipDialogue(page)

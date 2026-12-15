@@ -131,6 +131,7 @@ interface PuzzleBase {
   recap?: string
   reward: Reward
   /** Where the player goes after solving: the first matching puzzle opens in the same screen, otherwise back to the scene. */
+  /** With 'scene', the event `puzzle.left:<id>` fires once the player is back in the scene (10: the story between puzzles). */
   next: { puzzle: string; when?: Condition }[] | 'scene'
   /** Hotspot to open right after solving, instead of going back to the scene (2.1: the archive opens on the project overview). */
   then?: { open: string }
@@ -802,6 +803,11 @@ export interface Chapter {
    * The first entry whose `when` holds is used; the last entry has no `when`.
    */
   nextSteps: { when?: Condition; line: Line }[]
+  /**
+   * The story clock shown in the top bar (10: the time and how long until NAVIGATOR takes control). The first entry
+   * whose `when` holds is shown; none holding shows no clock.
+   */
+  clock?: { when?: Condition; time: string; text: string }[]
   /** Milestone card shown when the chapter ends. */
   /** `returnLabel`: the button that closes the chapter-end page and goes back to the scene. Default "Back to the office". */
   /**

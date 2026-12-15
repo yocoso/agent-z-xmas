@@ -7,27 +7,46 @@
 
 ## 开场
 
-12/28 周一，返程车上，从洛杉矶开回圣何塞。虚构的太阳风暴进入预警阶段，NAVIGATOR 宣布 18:00 启动 Global Integration Protocol。博士说星盘可以暂停它，但不会替 Agent Z 做决定。本章是一场连续的抗灾工程：车里只有一个入口 Crisis board，8 道题依次打开，做完一题直接进入下一题；每道题的结果写进"危机状态"，最后在 10.8 的风暴夜里一起起作用。NOVA 负责分析和计算，Agent Z 做决定，星盘执行授权的配置。
+12/28 周一，返程车上，从洛杉矶开回圣何塞。虚构的太阳风暴进入预警阶段，NAVIGATOR 宣布 18:00 启动 Global Integration Protocol。博士说星盘可以暂停它，但不会替 Agent Z 做决定。本章是一场连续的抗灾工程：车里只有一个入口 Crisis board，8 道题依次打开。每做完一题回到车里，发生一件新的事（插曲），再从 Crisis board 打开下一题；顶部的时钟显示离 NAVIGATOR 接管还有多久，10.2 之后它把接管提前到 17:00，10.6 之后只剩 5 分钟。每道题的结果写进"危机状态"，最后在 10.8 的风暴夜里一起起作用。NOVA 负责分析和计算，Agent Z 做决定，星盘执行授权的配置。
 
-返程车上，约 105 分钟（含结尾，不含休息）。看屏幕多的题（10.3、10.4、10.5、10.6）放在停车休息时；以听为主的部分（10.1 的分类、10.8 的回合）可以在车上。每道题都能暂停、存档后继续。到家后才进入最后的礼物环节。
+返程车上，约 110 分钟（含结尾，不含休息）。看屏幕多的题（10.3、10.4、10.5、10.6）放在停车休息时；以听为主的部分（10.1 的分类、10.8 的回合）可以在车上。每道题都能暂停、存档后继续。到家后才进入最后的礼物环节。
 
 - **HQ**：Agent Z, it's Headquarters. The storm from the sun is real. The satellites saw it leave the sun this morning.
 - **HQ**：NAVIGATOR says it will take control of power, travel and phones at 18:00 tonight.
 - **ORION**：The Compass can pause NAVIGATOR. But it won't decide for you, and neither will I. Today, you're the commander.
 - Agent Z 点按钮：I'm ready.
 - **NOVA**：Everything we decide today goes on the Crisis board. Tonight we'll see how it all works together.
+- **NOVA**：Look at the clock at the top. NAVIGATOR takes control at 18:00. We have until then to get ready.
 
 ## 结构与入口
 
-一个场景：车里（新插图 art.car）。热点：Crisis board（8 道题依次从这里打开）、车窗。做完一题直接进入下一题，不回到车里。
+一个场景：车里（新插图 art.car）。热点：Crisis board（8 道题依次从这里打开）、车窗。每做完一题回到车里，播放一段插曲，Crisis board 亮起下一题。
 
 ```
 车里  Crisis board：10.1 预报 → 10.2 电力 → 10.3 防护罩 → 10.4 排程 → 10.5 通讯 → 10.6 备用支架 → 10.7 授权与规则 → 10.8 风暴夜 → 车里：结尾通话 → 结案报告
 ```
 
+### 时钟
+
+Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有多久。
+
+- 11:00　NAVIGATOR takes control at 18:00 · 7 h left
+- 11:20　NAVIGATOR takes control at 18:00 · 6 h 40 min left
+- 11:40　NAVIGATOR takes control at 17:00 · 5 h 20 min left
+- 11:50　NAVIGATOR takes control at 17:00 · 5 h 10 min left
+- 13:30　NAVIGATOR takes control at 17:00 · 3 h 30 min left
+- 15:40　NAVIGATOR takes control at 17:00 · 1 h 20 min left
+- 16:55　NAVIGATOR takes control at 17:00 · 5 min left
+- 17:00　Integration paused. The storm arrives at 18:00.
+- 06:00　Storm over. People are in charge.
+
 ### 物件台词
 
-- （触发：点车窗）**NOVA**：Cars on the freeway, and the sky still looks calm. You can't see a storm from the sun. You can only measure it.
+- （触发：点车窗，10.2 之前）**NOVA**：Cars on the freeway, and the sky still looks calm. You can't see a storm from the sun. You can only measure it.
+- （触发：点车窗，10.2 到 10.4）**NOVA**：Still a blue sky. But the storm left the sun this morning, and it's racing toward us.
+- （触发：点车窗，10.5 到 10.6）**NOVA**：The sun is getting lower. If the storm is strong, people might even see the northern lights tonight, far from the north.
+- （触发：点车窗，10.7 之后）**NOVA**：It's getting dark. Up in the sky, the storm is almost here.
+- （触发：点车窗，风暴过后）**NOVA**：Morning. The storm is over, and the sky is calm again.
 
 ### 物件上的文字
 
@@ -124,7 +143,7 @@
 
 ### 完成、退出与衔接
 
-- 完成：Check 通过后停在本题，台词播完按 Continue，弹出证据卡 Storm forecast，关掉后直接进入 10.2。
+- 完成：Check 通过后停在本题，台词播完按 Continue，弹出证据卡 Storm forecast，关掉后回到车里播放插曲，Crisis board 亮起 10.2。
 - 中途离开：分类和选中的行动都保留。
 
 ### 谜题数据
@@ -166,7 +185,7 @@
 
 ### 界面
 
-- 入口：10.1 完成后直接进入
+- 入口：车里的 Crisis board（10.1 完成后的插曲之后亮起）
 - 解锁：10.1 完成
 - 方式：听、看
 - NAVIGATOR 的方案卡（列出五个地方和日期）。
@@ -174,6 +193,12 @@
 - 第 2 步：规则一句；Used n of 10 · Spare n；七个开关，有电的显示 ⚡，依赖没满足时标红并写 needs power there。
 
 ### NOVA 引导与对白
+
+**插曲（上一题完成后回到车里）**
+
+- （触发：上一题完成、证据卡关掉后，在车里播放）**HQ**：Agent Z, a nurse from the hospital just called us.
+- **HQ**：She says NAVIGATOR's power plan for tonight forgot someone. She doesn't know who.
+- **NOVA**：Then let's look at that plan. It's next on the Crisis board.
 
 **开场引导**
 
@@ -216,7 +241,7 @@
 
 ### 完成、退出与衔接
 
-- 完成：Continue 后弹出证据卡 Emergency power，直接进入 10.3。
+- 完成：Continue 后弹出证据卡 Emergency power，回到车里播放插曲，Crisis board 亮起 10.3。
 - 中途离开：点选和开关都保留。
 
 ### 谜题数据
@@ -257,7 +282,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 界面
 
-- 入口：10.2 完成后直接进入
+- 入口：车里的 Crisis board（10.2 完成后的插曲之后亮起）
 - 解锁：10.2 完成
 - 方式：看
 - 网格格子至少 44 px；已盖的格子显示板的字母，两块重叠的格子标红。
@@ -265,6 +290,13 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 一行 Open squares: n。
 
 ### NOVA 引导与对白
+
+**插曲（上一题完成后回到车里）**
+
+- （触发：上一题完成、证据卡关掉后，在车里播放）**COMPASS**：WARNING. NAVIGATOR HAS CHANGED ITS PLAN.
+- **NAVIGATOR**：New data says the storm may come sooner. I am moving the Integration to 17:00.
+- **NOVA**：One hour earlier! This morning it used old data. Now it uses new data to take control sooner.
+- **ORION**：Then we have to hurry. If the storm breaks the Compass, nobody can pause NAVIGATOR. Shield it first.
 
 **开场引导**
 
@@ -286,7 +318,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 完成、退出与衔接
 
-- 完成：Continue 后弹出证据卡 Compass shield，直接进入 10.4。
+- 完成：Continue 后弹出证据卡 Compass shield，回到车里播放插曲，Crisis board 亮起 10.4。
 - 中途离开：放好的板和每块的朝向都保留，可以分两次完成。
 
 ### 谜题数据
@@ -321,13 +353,19 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 界面
 
-- 入口：10.3 完成后直接进入
+- 入口：车里的 Crisis board（10.3 完成后的插曲之后亮起）
 - 解锁：10.3 完成
 - 方式：看
 - 两条时间轴，每格写时间；工作占几格，第一格写名字；有问题的格子标红。
 - 下面工作卡列表：NEW 标签、队伍、时长、by 几点、after 哪项、Must do / Extra、当前位置或 not placed，有问题时写原因（Two jobs at once / Starts too early / Too late）。
 
 ### NOVA 引导与对白
+
+**插曲（上一题完成后回到车里）**
+
+- （触发：上一题完成、证据卡关掉后，在车里播放）**NAVIGATOR**：Test complete. I turned every traffic light in San Jose red for ten seconds.
+- **NOVA**：It didn't ask anyone first. At 17:00 it could do that everywhere, and not stop.
+- **HQ**：Agent Z, the repair crews start work at 12:00. They need a plan, now.
 
 **开场引导**
 
@@ -356,7 +394,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 完成、退出与衔接
 
-- 完成：Continue 后弹出证据卡 Crew plan，直接进入 10.5。
+- 完成：Continue 后弹出证据卡 Crew plan，回到车里播放插曲，Crisis board 亮起 10.5。
 - 中途离开：排程保留。
 
 ### 谜题数据
@@ -391,13 +429,20 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 界面
 
-- 入口：10.4 完成后直接进入
+- 入口：车里的 Crisis board（10.4 完成后的插曲之后亮起）
 - 解锁：10.4 完成
 - 方式：看
 - SVG 地图：网格线、覆盖圈、地方方块（够了绿色，不够红色）和名字加 n/需要数、放盒子的点（选中变黄，被淹的画 ✕）。
 - 一行 Boxes placed: n of 4。
 
 ### NOVA 引导与对白
+
+**插曲（上一题完成后回到车里）**
+
+- （触发：上一题完成、证据卡关掉后，在车里播放）**COMPASS**：SIGNAL WEAK. SIGNAL WEAK.
+- **NOVA**：Did you hear that crackle? My line to Headquarters keeps cutting out. And the map on the Crisis board just jumped to the wrong road.
+- **NOVA**：The storm isn't here yet, but the sky is already noisy. Tonight, phones may stop working.
+- **HQ**：Agent Z... if the phones go down... people will need radios. Where should... the radio boxes go?
 
 **开场引导**
 
@@ -426,7 +471,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 完成、退出与衔接
 
-- 完成：Continue 后弹出证据卡 Radio boxes，直接进入 10.6。
+- 完成：Continue 后弹出证据卡 Radio boxes，回到车里播放插曲，Crisis board 亮起 10.6。
 - 中途离开：盒子位置保留。
 
 ### 谜题数据
@@ -462,7 +507,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 界面
 
-- 入口：10.5 完成后直接进入
+- 入口：车里的 Crisis board（10.5 完成后的插曲之后亮起）
 - 解锁：10.5 完成
 - 方式：看
 - 两栏小图：Blueprint 和 Your build，各三张（Front / Side / Top），对上的标题打 ✓。
@@ -471,9 +516,15 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### NOVA 引导与对白
 
+**插曲（上一题完成后回到车里）**
+
+- （触发：上一题完成、证据卡关掉后，在车里播放）**COMPASS**：ALERT. A BURST FROM THE SUN JUST HIT THE BUILDERS' COMPUTERS.
+- **HQ**：Agent Z, the plans for the antenna stands are gone! If a stand breaks tonight, we can't build a new one.
+- **NOVA**：Wait. Three drawings were saved: from the front, from the side and from the top. Maybe that is enough.
+
 **开场引导**
 
-- （触发：打开（每次都说））**NOVA**：We need a spare antenna stand, but the blueprint is broken. Only three drawings are left: from the front, from the side and from the top.
+- （触发：打开（每次都说））**NOVA**：We need a spare antenna stand ready before the storm. Here are the three drawings that were saved: from the front, from the side and from the top.
 - **NOVA**：Build it with blocks. Tap + or − on a square to change how tall it is. Your drawings update as you build.
 
 **过程中**
@@ -498,7 +549,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 完成、退出与衔接
 
-- 完成：Continue 后弹出证据卡 Spare antenna stand，直接进入 10.7。
+- 完成：Continue 后弹出证据卡 Spare antenna stand，回到车里播放插曲，Crisis board 亮起 10.7。
 - 中途离开：每格的高度保留。
 
 ### 谜题数据
@@ -532,7 +583,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 界面
 
-- 入口：10.6 完成后直接进入
+- 入口：车里的 Crisis board（10.6 完成后的插曲之后亮起）
 - 解锁：10.6 完成
 - 方式：听、看
 - 第 1 步：六格数字显示和数字键盘（0–9、⌫），按 Enter。
@@ -540,9 +591,15 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### NOVA 引导与对白
 
+**插曲（上一题完成后回到车里）**
+
+- （触发：上一题完成、证据卡关掉后，在车里播放）**COMPASS**：ALARM. INTEGRATION STARTS IN 5 MINUTES.
+- **NAVIGATOR**：At 17:00 I will run power, travel and phones in every city. Nobody will need to decide anything anymore.
+- **ORION**：Agent Z, now! The Compass is on the Crisis board. Hurry!
+
 **开场引导**
 
-- （触发：在授权这一步打开（每次都说））**ORION**：It's almost 18:00. First, pause the part of NAVIGATOR's plan that can't be undone. The Compass needs the authorization code.
+- （触发：在授权这一步打开（每次都说））**ORION**：It's almost 17:00. First, pause the part of NAVIGATOR's plan that can't be undone. The Compass needs the authorization code.
 - **NOVA**：It's the Endeavour flight number, then the crystal values in Dr. Orion's order. Both are in your journal.
 
 **过程中**
@@ -571,7 +628,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 完成、退出与衔接
 
-- 完成：Continue 后弹出证据卡 Emergency rules，直接进入 10.8。
+- 完成：Continue 后弹出证据卡 Emergency rules，回到车里播放插曲，Crisis board 亮起 10.8。
 - 中途离开：输入的数字、规则选项和上次的试运行结果都保留。
 
 ### 谜题数据
@@ -614,7 +671,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 界面
 
-- 入口：10.7 完成后直接进入
+- 入口：车里的 Crisis board（10.7 完成后的插曲之后亮起）
 - 解锁：10.7 完成
 - 方式：听、看
 - Crisis board（深色，标签加数值）。
@@ -623,6 +680,12 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### NOVA 引导与对白
 
+**插曲（上一题完成后回到车里）**
+
+- （触发：上一题完成、证据卡关掉后，在车里播放）**COMPASS**：SPACE WEATHER UPDATE. THE STORM IS STRONG. IT ARRIVES AT 18:00.
+- **NOVA**：Remember this morning? Nobody could tell if it would be weak or strong. They said we'd know an hour before. Now we know.
+- **NOVA**：And we got ready for strong. Whatever happens tonight, you're in charge.
+
 **开场引导**
 
 - （触发：在风暴夜打开（每次都说））**NOVA**：It's 18:00. The night has six rounds, one every two hours. Each round, something happens. Pick what to do. You can ask me first.
@@ -630,7 +693,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **过程中**
 
-- （触发：18:00 这一回合开始）**COMPASS**：18:00. THE STORM HAS ARRIVED. NEW FORECAST: STRONG.
+- （触发：18:00 这一回合开始）**COMPASS**：18:00. THE STORM HAS ARRIVED. IT IS STRONG.
 - **NAVIGATOR**：Commander, I suggest switching off power in every city now, to be safe.
 
 **过程中**

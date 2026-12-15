@@ -36,7 +36,11 @@ function play() {
     submit: () => g.do({ type: 'submit', puzzleId: g.v.puzzle!.puzzle.id }),
     /** Submit and return the first line said (the wrong-answer line, or the solve line). */
     try: () => g.listen().submit().line(),
-    onward() { g.listen().submit(); return g.do({ type: 'acknowledgeRewards' }) },
+    /** Continue, close the card, hear the story back in the car, then open the next puzzle from the Crisis board. */
+    onward() {
+      g.listen().submit().do({ type: 'acknowledgeRewards' })
+      return g.v.puzzle || g.s.milestone ? g : g.listen().do({ type: 'tapHotspot', id: 'board' })
+    },
     ctx: () => g.v.puzzle!.context,
   }
   return g
@@ -79,6 +83,33 @@ describe('chapter 10 engine', () => {
     expect(g.v.journal.evidence.map(e => e.id)).toEqual(['ev.flight', 'ev.order', 'ev.plan'])
     g.listen().do({ type: 'tapHotspot', id: 'board' })
     expect(g.v.puzzle?.puzzle.id).toBe('10.1')
+  })
+
+  it('between puzzles: back in the car, the story moves on and the clock runs down', () => {
+    const g = toBoard()
+    expect(g.v.topBar.clock).toEqual({ time: '11:00', text: 'NAVIGATOR takes control at 18:00 · 7\u00a0h left' })
+    solveForecast(g).listen().submit().do({ type: 'acknowledgeRewards' })
+    expect(g.v.puzzle).toBeNull()
+    expect(g.line()).toBe('Agent Z, a nurse from the hospital just called us.')
+    expect(g.v.scene.hotspots.find(h => h.id === 'board')?.attention).toBe(true)
+    expect(g.v.topBar.clock?.time).toBe('11:20')
+    g.listen().do({ type: 'tapHotspot', id: 'board' })
+    expect(g.v.puzzle?.puzzle.id).toBe('10.2')
+    solveGrid(g).listen().submit().do({ type: 'acknowledgeRewards' })
+    expect(g.line()).toBe('WARNING. NAVIGATOR HAS CHANGED ITS PLAN.')
+    expect(g.v.topBar.clock).toEqual({ time: '11:40', text: 'NAVIGATOR takes control at 17:00 · 5\u00a0h 20\u00a0min left' })
+    g.listen().do({ type: 'tapHotspot', id: 'window' })
+    expect(g.line()).toBe("Still a blue sky. But the storm left the sun this morning, and it's racing toward us.")
+  })
+
+  it('every puzzle but the last leads back to the car and a story beat', () => {
+    for (const p of ch.puzzles.slice(0, 7)) {
+      expect(p.next).toBe('scene')
+      expect(ch.beats.some(b => b.event === `puzzle.left:${p.id}`)).toBe(true)
+    }
+    const g = toNight()
+    expect(g.v.puzzle?.puzzle.id).toBe('10.8')
+    expect(g.v.topBar.clock?.text).toBe('Integration paused. The storm arrives at 18:00.')
   })
 
   it('10.1: sort, then prepare; every wrong pick answers back', () => {
@@ -154,7 +185,7 @@ describe('chapter 10 engine', () => {
     expect(g.try()).toBe('The hospital and Harbor Field need two signals each.')
     solveCover(g).listen()
     expect(g.s.dialogue.lines.slice(-2).map(l => l.text)).toEqual(['Every place has a signal, and the hospital and Harbor Field have two.', 'And you only used 3. The fourth box is our spare for tonight.'])
-    g.do({ type: 'submit', puzzleId: '10.5' }).do({ type: 'acknowledgeRewards' })
+    g.do({ type: 'submit', puzzleId: '10.5' }).do({ type: 'acknowledgeRewards' }).listen().do({ type: 'tapHotspot', id: 'board' })
     // 10.6
     g.draft<Drafts['views']>(() => ({ heights: [[1, 1, 2], [0, 3, 1], [1, 1, 0]] }))
     expect(g.try()).toBe("The view from the top doesn't match yet.")
@@ -198,7 +229,7 @@ describe('chapter 10 engine', () => {
     expect(g.ctx().crisis!.board).toContainEqual({ label: 'Spare power', value: '1 unit' })
     expect(g.ctx().crisis!.board).toContainEqual({ label: 'Radio boxes', value: '3 placed, 1 spare' })
     g.ev('p.10.8.next')
-    expect(g.line()).toBe('18:00. THE STORM HAS ARRIVED. NEW FORECAST: STRONG.')
+    expect(g.line()).toBe('18:00. THE STORM HAS ARRIVED. IT IS STRONG.')
     // Next is ignored until this round has a pick
     g.ev('p.10.8.next')
     expect(g.ctx().crisis!.index).toBe(0)

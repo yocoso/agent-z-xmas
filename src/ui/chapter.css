@@ -1845,3 +1845,8 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-shell .ch-talk .ch-storm button.ch-storm-next { border-color: #a67c00; background: #ffd45c; text-align: center; }
 .ch-storm-answer { display: grid; gap: .35rem; color: #e8f4f0; font-weight: 700; }
 .ch-storm-answer textarea { font: inherit; font-weight: 400; padding: .5rem; border-radius: 4px; }
+
+/* Chapter 10: the story clock under the top bar */
+.ch-clock { display: flex; align-items: baseline; gap: 10px; margin: 0 16px 8px; padding: 6px 12px; border: 1px solid rgba(242, 182, 96, .45);
+  border-radius: 10px; background: rgba(58, 42, 18, .55); color: #f6d9a8; font-size: .95rem; }
+.ch-clock b { font-family: ui-monospace, Menlo, monospace; font-size: 1.1rem; color: #ffd38a; }

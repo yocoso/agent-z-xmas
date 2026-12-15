@@ -295,6 +295,7 @@ function moveOn(ch: Chapter, s: Save, p: Puzzle): Save {
   next = follow ? openPuzzle(ch, { ...next, openPuzzle: null }, follow.puzzle) : { ...next, openPuzzle: null }
   if (!follow && p.then) next = fire(ch, showCloseup(ch, next, p.then.open), `hotspot.tap:${p.then.open}`)
   else if (!follow && next.within) next = showCloseup(ch, { ...next, within: null }, next.within)
+  else if (p.next === 'scene') next = fire(ch, next, `puzzle.left:${p.id}`)
   return next
 }
 

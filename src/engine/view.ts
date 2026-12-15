@@ -299,6 +299,7 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
       title: ch.title, place: scene.title, journalNew: Math.max(0, s.evidence.length + s.items.length - s.journalSeen), mode: s.mode,
       progress: { solved: ch.puzzles.filter(p => s.solved.includes(p.id)).length, total: ch.puzzles.length },
       ...(ch.items.some(item => canOpen(item, s)) ? { itemsAlert: true } : {}),
+      ...(() => { const c = ch.clock?.find(x => holds(x.when, s)); return c ? { clock: { time: c.time, text: c.text } } : {} })(),
     },
     scene: { id: scene.id, art: scene.art, hotspots },
     incomingCall: ringing(s) ? { ...ch.opening } : null,

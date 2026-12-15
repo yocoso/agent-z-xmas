@@ -263,6 +263,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
         </button>
       </nav>
     </header>
+    {topBar.clock && <p className="ch-clock" data-testid="clock"><b>{topBar.clock.time}</b><span>{topBar.clock.text}</span></p>}
     <div className="ch-zones">
       {!panel && !milestone && <section aria-label="Dialogue" className="ch-dialogue">
         <div className="ch-line" aria-live="polite">
