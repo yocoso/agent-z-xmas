@@ -188,7 +188,7 @@ export interface ViewModel {
   /** `itemsAlert`: an item can be opened (show a dot on the Items button). */
   topBar: { title: string; place: string; journalNew: number; mode: PlayMode; progress: { solved: number; total: number }; itemsAlert?: boolean
     /** The story clock (10), e.g. time "11:20", text "NAVIGATOR takes control at 18:00 · 6 h 40 min left". */
-    clock?: { time: string; text: string } }
+    clock?: { time: string; text: string; tone?: 'urgent' | 'calm' } }
   scene: { id: string; art: string; hotspots: HotspotView[] }
   /** While set, show the ringing incoming-call screen with an Answer button that sends `answerCall`. */
   incomingCall: { caller: string; greeting: string } | null

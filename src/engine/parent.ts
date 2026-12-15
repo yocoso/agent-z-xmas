@@ -51,7 +51,7 @@ function answerText(ch: Chapter, p: Puzzle): string {
       return `Missed: ${p.solution.missed.map(name).join(' and ')}. Power on: ${p.solution.must.map(name).join(', ')}. ${name('lights')} may also be on; nothing else fits.`
     }
     case 'tiling':
-      return 'One layout, rows top to bottom (o is the vent): ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL. There are 4 layouts in all.'
+      return 'The long I plate is already down the left side. The only layout, rows top to bottom (o is the vent): ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL.'
     case 'schedule':
       return 'Power crew: Check the generators 12–14, Fill with fuel 14–15, Harbor Field generator 15–17 (take off Cut branches). Tech crew: Radios 12–14, Shield 14–15, then any extra jobs that fit.'
     case 'coverage':

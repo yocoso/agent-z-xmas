@@ -276,7 +276,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 ### 互动
 
 - Task goal: Cover the Compass's control box with all six plates.
-- 5 × 5 的网格，中间一格是通风口不能盖。六块四格的板：I、T、T、L、J、S。
+- 5 × 5 的网格，中间一格是通风口不能盖。六块四格的板：I、T、T、L、J、S。开局时长条 I 已经放在最左一列，作为示范，不能拿起；孩子放剩下五块。这样摆法只有一种。
 - 点一块板，需要时按 Turn ↻ 转，再点网格：板上带点的那一格落在点的格子上。放到格子外或通风口上的不会放下。点已经放好的板可以拿起来重放。
 - 只能转，不能翻（L 和 J 是两块不同的板）。全部用上、不重叠、盖满就通过。
 
@@ -300,8 +300,11 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **开场引导**
 
-- （触发：打开（每次都说））**NOVA**：The Compass's control box needs a shield before the storm. Six metal plates have to cover every square, except the air vent in the middle.
-- **NOVA**：Tap a plate, turn it if you need to, then tap where its dot goes. Tap a placed plate to pick it up again.
+- （触发：打开（每次都说））**NOVA**：This is the Compass's control box. The storm could break it, so we'll cover it with metal plates, like a jigsaw.
+- **NOVA**：Cover every square, but leave the air vent in the middle open, or the box gets too hot. Use all six plates.
+- **NOVA**：Look, I've already put the long I plate down the left side. Five plates are left for you.
+- **NOVA**：Tap a plate, then tap a square on the box. The plate's gold square lands where you tap. Tap Turn first to spin it.
+- **NOVA**：Wrong spot? Tap the plate on the box to pick it up again.
 
 **过程中**
 
@@ -332,9 +335,9 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
-1. Start with the corners. Which plates can fit there?
-2. The long I plate fits along one edge. Count what is left around the vent.
-3. Try turning a plate before you move it somewhere else.
+1. Look at the two corners on the right. Which plates can fill a corner?
+2. Look at the squares around the vent. Which plate can wrap around it without covering it?
+3. Go one empty corner at a time. Try each plate there, in every turn, and keep the one that leaves no single square shut in.
 
 ### 备注
 

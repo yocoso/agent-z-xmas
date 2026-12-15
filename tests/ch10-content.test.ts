@@ -71,7 +71,7 @@ describe('chapter 10 content: every answer tried', () => {
     expect(passing.map(x => x.join())).toEqual(['hospital,water,shelter,radio,harbor', 'hospital,water,shelter,radio,harbor,lights'])
   })
 
-  it('10.3: the six plates cover the board in exactly 4 ways (turning only)', () => {
+  it('10.3: with the I plate given, the other five plates cover the board in exactly one way (turning only)', () => {
     const p = puzzle<TilingPuzzle>('10.3')
     const open = new Set<string>()
     for (let r = 0; r < p.size; r++) for (let c = 0; c < p.size; c++) if (r !== p.vent[0] || c !== p.vent[1]) open.add(`${r}${c}`)
@@ -89,8 +89,15 @@ describe('chapter 10 content: every answer tried', () => {
         }
       }
     }
-    go(p.pieces, new Map())
+    const given = new Map<string, string>()
+    for (const [id, at] of Object.entries(p.given ?? {})) {
+      const piece = p.pieces.find(x => x.id === id)!
+      for (const [a, b] of pieceSquares(piece.cells, at)) { expect(open.has(`${a}${b}`)).toBe(true); given.set(`${a}${b}`, id) }
+    }
+    expect(Object.keys(p.given ?? {})).toEqual(['I'])
+    go(p.pieces.filter(x => !p.given?.[x.id]), given)
     expect(layouts.size).toBe(p.solution.layouts)
+    expect(p.solution.layouts).toBe(1)
     // Turning four times comes back to the start
     for (const x of p.pieces) expect(turnShape(x.cells, 4)).toEqual(turnShape(x.cells, 0))
   })

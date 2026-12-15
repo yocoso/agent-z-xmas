@@ -73,8 +73,8 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await shot(page, 'grid')
   await solve(page, 'Every place that has to stay on, stays on. Anything left over is our spare. It could save us tonight.')
 
-  // 10.3: ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL
-  const plates: [string, number, string][] = [['I', 1, '00'], ['T1', 3, '01'], ['J', 3, '02'], ['T2', 3, '13'], ['S', 0, '31'], ['L', 3, '34']]
+  // 10.3: ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL; the I plate is already down the left side
+  const plates: [string, number, string][] = [['T1', 3, '01'], ['J', 3, '02'], ['T2', 3, '13'], ['S', 0, '31'], ['L', 3, '34']]
   for (const [plate, turns, cell] of plates) {
     await id(page, `piece-${plate}`).click()
     for (let i = 0; i < turns; i++) await id(page, 'turn-piece').click()

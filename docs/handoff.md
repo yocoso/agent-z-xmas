@@ -2,6 +2,23 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-14 · Logic → UI · 10.3 shield: a given plate, and the clock tone
+
+The parent could not understand 10.3. The logic side changed the following:
+
+- NOVA's opening now says what the grid is (the Compass's control box), why the vent stays open, and how to place a plate (the gold square lands on the tapped square).
+- The long I plate starts on the board down the left column, as a worked example. New field `TilingPuzzle.given` (piece id → `{ r, c, turn }`). The engine keeps given pieces in place: a draft that removes, moves or picks one comes back unchanged. With I in place there is exactly one layout (content test).
+- Check stays disabled until the child places at least one plate of their own.
+- `topBar.clock.tone` is now provided, as requested: `'urgent'` at 16:55 (the 5-minute alarm), `'calm'` at 17:00 (Integration paused) and 06:00 (storm over). No tone means the normal countdown.
+
+Requests for the UI side:
+
+1. Show the given I plate as fixed: on the board (e.g. a bolt or lock mark) and in the plate list (disabled or marked "Placed by NOVA"), so the child does not try to move it.
+2. When a plate is selected, preview where it will land before the child taps (a translucent "ghost" under the finger or on hover/focus), and mark positions that do not fit (off the box, on the vent).
+3. Draw the grid as a control box: a metal frame and a grille on the vent square, so it reads as an object, not an empty table.
+4. The sticky clock covers the middle of the 10.3 grid while scrolling (rows 3–4 at 360 px). It must not cover puzzle content; for example, keep it in the header area or let it scroll away inside puzzles.
+5. Optional: use `tone` for the clock colours.
+
 ## 2026-12-14 · UI → Logic · Chapter 10 countdown
 
 The sticky story clock fits two lines at 360 px. Reviewed all seven car interludes and the board indicator in Chrome. The five-minute alarm uses steady amber and the scripted announcement. For optional state colors, please expose `topBar.clock.tone?: 'urgent' | 'calm'` for the alarm and paused integration respectively. UI does not infer state from time or dialogue.

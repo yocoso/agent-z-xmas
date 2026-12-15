@@ -624,7 +624,9 @@ export interface TilingPuzzle extends PuzzleBase {
   size: number
   vent: [number, number]
   pieces: { id: string; label: string; cells: [number, number][] }[]
-  /** How many different layouts work (checked by the content test). */
+  /** Pieces already on the board when the puzzle opens, as a worked example. They stay put: the player cannot pick them up. */
+  given?: Record<string, { r: number; c: number; turn: number }>
+  /** How many different layouts work with the given pieces in place (checked by the content test). */
   solution: { layouts: number }
 }
 
@@ -805,9 +807,10 @@ export interface Chapter {
   nextSteps: { when?: Condition; line: Line }[]
   /**
    * The story clock shown in the top bar (10: the time and how long until NAVIGATOR takes control). The first entry
-   * whose `when` holds is shown; none holding shows no clock.
+   * whose `when` holds is shown; none holding shows no clock. `tone` marks the alarm ('urgent') and the time after the
+   * takeover is stopped ('calm'); no tone is the normal countdown.
    */
-  clock?: { when?: Condition; time: string; text: string }[]
+  clock?: { when?: Condition; time: string; text: string; tone?: 'urgent' | 'calm' }[]
   /** Milestone card shown when the chapter ends. */
   /** `returnLabel`: the button that closes the chapter-end page and goes back to the scene. Default "Back to the office". */
   /**

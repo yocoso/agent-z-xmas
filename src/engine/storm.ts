@@ -18,7 +18,10 @@ export function stormDraft(p: StormPuzzle): unknown {
   switch (p.type) {
     case 'forecast': return { sort: Object.fromEntries(p.cards.map(c => [c.id, null])), picks: [] } satisfies Drafts['forecast']
     case 'power-grid': return { missed: [], on: [...p.plan] } satisfies Drafts['power-grid']
-    case 'tiling': return { placed: Object.fromEntries(p.pieces.map(x => [x.id, null])), turns: Object.fromEntries(p.pieces.map(x => [x.id, 0])), pick: null } satisfies Drafts['tiling']
+    case 'tiling': return {
+      placed: Object.fromEntries(p.pieces.map(x => [x.id, p.given?.[x.id] ?? null])),
+      turns: Object.fromEntries(p.pieces.map(x => [x.id, p.given?.[x.id]?.turn ?? 0])), pick: null,
+    } satisfies Drafts['tiling']
     case 'schedule': return { starts: Object.fromEntries(p.tasks.map(t => [t.id, p.start[t.id] ?? null])), pick: null } satisfies Drafts['schedule']
     case 'coverage': return { sites: [] } satisfies Drafts['coverage']
     case 'views': return { heights: Array.from({ length: p.size }, () => Array(p.size).fill(0)) } satisfies Drafts['views']
@@ -177,7 +180,7 @@ export function stormCanSubmit(p: StormPuzzle, draft: unknown, stage: string | u
       return stage === 'sort' ? Object.values(d.sort).every(Boolean) : d.picks.length > 0
     }
     case 'power-grid': return stage === 'spot' ? (draft as Drafts['power-grid']).missed.length > 0 : true
-    case 'tiling': return Object.values((draft as Drafts['tiling']).placed).some(Boolean)
+    case 'tiling': return Object.entries((draft as Drafts['tiling']).placed).some(([id, at]) => at && !p.given?.[id])
     case 'schedule': return true
     case 'coverage': return (draft as Drafts['coverage']).sites.length > 0
     case 'views': return (draft as Drafts['views']).heights.flat().some(h => h > 0)
@@ -292,10 +295,12 @@ export function stormDraftGuard(p: StormPuzzle, old: unknown, next: unknown, sta
     case 'tiling': {
       const w = next as Drafts['tiling']
       const placed = Object.fromEntries(p.pieces.map(x => {
-        const at = w.placed[x.id]
+        const at = p.given?.[x.id] ?? w.placed[x.id]
         return [x.id, at && tileFits(p, x.cells, at) ? { r: at.r, c: at.c, turn: ((at.turn % 4) + 4) % 4 } : null]
       }))
-      return { placed, turns: Object.fromEntries(p.pieces.map(x => [x.id, (((w.turns[x.id] ?? 0) % 4) + 4) % 4])), pick: p.pieces.some(x => x.id === w.pick) ? w.pick : null }
+      const turns = Object.fromEntries(p.pieces.map(x => [x.id, p.given?.[x.id]?.turn ?? (((w.turns[x.id] ?? 0) % 4) + 4) % 4]))
+      // Given pieces stay where they are, so they cannot be picked up either
+      return { placed, turns, pick: p.pieces.some(x => x.id === w.pick && !p.given?.[x.id]) ? w.pick : null }
     }
     case 'schedule': {
       const w = next as Drafts['schedule']

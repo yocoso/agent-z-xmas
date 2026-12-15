@@ -110,6 +110,12 @@ describe('chapter 10 engine', () => {
     const g = toNight()
     expect(g.v.puzzle?.puzzle.id).toBe('10.8')
     expect(g.v.topBar.clock?.text).toBe('Integration paused. The storm arrives at 18:00.')
+    expect(g.v.topBar.clock?.tone).toBe('calm')
+  })
+
+  it('the clock is marked urgent only for the 5-minute alarm, and calm once the takeover is paused', () => {
+    expect(ch.clock!.filter(c => c.tone === 'urgent').map(c => c.time)).toEqual(['16:55'])
+    expect(ch.clock!.filter(c => c.tone === 'calm').map(c => c.time)).toEqual(['06:00', '17:00'])
   })
 
   it('10.1: sort, then prepare; every wrong pick answers back', () => {
@@ -151,13 +157,19 @@ describe('chapter 10 engine', () => {
 
   it('10.3 to 10.6: each wrong answer, then a right one', () => {
     const g = toBoard(); solveForecast(g).onward(); solveGrid(g).onward()
+    // The I plate starts down the left side and cannot be picked up or moved
+    expect((g.v.puzzle!.draft as Drafts['tiling']).placed.I).toEqual({ r: 0, c: 0, turn: 1 })
+    expect(g.v.puzzle!.submit.enabled).toBe(false)
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, I: null }, pick: 'I' }))
+    expect((g.v.puzzle!.draft as Drafts['tiling']).placed.I).toEqual({ r: 0, c: 0, turn: 1 })
+    expect((g.v.puzzle!.draft as Drafts['tiling']).pick).toBeNull()
     // Plates that would go off the board or onto the vent are not placed
-    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, I: { r: 2, c: 0, turn: 0 } } }))
-    expect((g.v.puzzle!.draft as Drafts['tiling']).placed.I).toBeNull()
-    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, I: { r: 0, c: 0, turn: 0 }, T1: { r: 0, c: 1, turn: 0 } } }))
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: { r: 2, c: 1, turn: 0 } } }))
+    expect((g.v.puzzle!.draft as Drafts['tiling']).placed.T1).toBeNull()
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: { r: 0, c: 0, turn: 0 } } }))
     expect(g.ctx().tiles!.overlap.length).toBeGreaterThan(0)
     expect(g.try()).toBe('Two plates are on the same square. Pick one up and move it.')
-    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: null } }))
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: { r: 0, c: 1, turn: 3 } } }))
     expect(g.try()).toBe('Some squares are still open. Every plate has to be used.')
     expect(solveTiles(g).line()).toBe('SHIELD FITTED. CONTROL BOX PROTECTED.')
     g.onward()
