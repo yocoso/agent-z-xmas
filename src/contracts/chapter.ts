@@ -588,7 +588,8 @@ export interface ReefSimPuzzle extends PuzzleBase {
  * 10.1: steps 'sort', then 'prepare'.
  * 'sort': one card at a time, in order. Putting the current card in a bucket fires `p.<id>.card:<card>:right` or
  * `p.<id>.card:<card>:wrong` straight away (no Check). A right card stays put; a wrong one can be moved again. When
- * the last card is right, `sorted:<id>` is set and `p.<id>.sorted` fires.
+ * the last card is right, `p.<id>.all-sorted` fires and the button (labelled Continue) is enabled; pressing it sets
+ * `sorted:<id>` and fires `p.<id>.sorted`.
  * 'prepare': pick action cards; the view shows what happens if the storm is weak or strong, and the strong-storm
  * checklist. Check reasons: 'irreversible', 'costly', 'missing'. The picks are kept in choices `<id>:prep`.
  */

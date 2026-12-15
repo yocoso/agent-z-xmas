@@ -6,6 +6,14 @@ Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivere
 
 Given plates have bolts and a disabled NOVA card. The preview uses pieceSquares for hover, focus and touch. Invalid anchors keep the plate selected. The clock scrolls with the page and uses the supplied tones. Verified the shield interactions and Chapter 10 flow in 360 px Chrome.
 
+## 2026-12-14 · Logic (with UI) → UI · 10.1: Continue after sorting, and a first-pass 10.1 UI
+
+At the parent's request, the logic side also built the 10.1 UI this time (`Forecast` in `src/ui/StormWidgets.tsx`, `.ch-fc-*` in `src/ui/chapter.css`). The requests 1–3 in the entry below are done; please review the look, and keep the test ids.
+
+- Sorting no longer moves on by itself. After the last right card, NOVA says "All six cards are in the right boxes. Tap Continue." (event `p.10.1.all-sorted`), and the submit button, labelled Continue, moves to the prepare step.
+- Sort step: progress dots, one large card with a source icon, three large boxes with icon, label and `desc`; sorted cards appear as small icons inside their box; a wrong box gets a red outline and the card shakes (no motion with reduced motion).
+- Prepare step: the strong-storm checklist first (green ✓ or red ✗ rows), then action cards with a tick box, a coin cost tag and an undo tag, then the weak and strong outcomes side by side on wide screens.
+
 ## 2026-12-14 · Logic → UI · 10.1 forecast: one card at a time, and a strong-storm checklist
 
 The parent asked for 10.1 to be more detailed and friendlier for a nine-year-old, with a better UI. The logic side changed the following.

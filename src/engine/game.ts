@@ -342,16 +342,14 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     if (walk.at(-1) === q.finish && remaining < q.minimumRemaining) next = fire(ch, next, `p.${p.id}.exit-short`)
   }
   if (p.type === 'forecast' && puzzleStage(ch, s, p.id) === 'sort') {
-    // 10.1: NOVA answers each card as it goes in a bucket; the last right card ends the sorting step
+    // 10.1: NOVA answers each card as it goes in a bucket; after the last right card, Continue ends the sorting step
     const was = forecastSorting(p, (previous as Drafts['forecast']).sort)
     const card = was.current
     const bucket = card ? (draft as Drafts['forecast']).sort[card] : null
     if (card && bucket) {
       const right = bucket === p.solution.bucketOf[card]
       next = fire(ch, next, `p.${p.id}.card:${card}:${right ? 'right' : 'wrong'}`)
-      if (right && forecastSorting(p, (draft as Drafts['forecast']).sort).current === null) {
-        next = fire(ch, { ...next, flags: add(next.flags, `sorted:${p.id}`) }, `p.${p.id}.sorted`)
-      }
+      if (right && forecastSorting(p, (draft as Drafts['forecast']).sort).current === null) next = fire(ch, next, `p.${p.id}.all-sorted`)
     }
   }
   if (p.type === 'tuner') next = tunerHears(ch, next, p, draft as number)

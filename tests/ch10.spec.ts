@@ -56,11 +56,14 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await expect(page.getByText(/^Everyone is talking about the storm/)).toBeVisible()
   await skipDialogue(page)
   const sort = { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'old', strength: 'forecast' }
-  // One card at a time: a wrong box gets a clue at once, the right box moves on; no Check
+  // One card at a time: a wrong box gets a clue at once, the right box moves on; Continue after the last one
   await id(page, 'sort-flare-old').click()
   await expect(page.getByText("Hmm. Did this already happen, or is it about later? Look for 'this morning'.").first()).toBeVisible()
   for (const [card, bucket] of Object.entries(sort)) await id(page, `sort-${card}-${bucket}`).click()
+  await expect(page.getByText('All six cards are in the right boxes. Tap Continue.').first()).toBeVisible()
   await shot(page, 'sort')
+  await skipDialogue(page)
+  await id(page, 'submit').click()
   await expect(page.getByText("Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.").first()).toBeVisible()
   await skipDialogue(page)
   for (const a of ['warn', 'battery', 'off']) await id(page, `act-${a}`).click()

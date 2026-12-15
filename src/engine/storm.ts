@@ -184,8 +184,8 @@ export function stormCanSubmit(p: StormPuzzle, draft: unknown, stage: string | u
   switch (p.type) {
     case 'forecast': {
       const d = draft as Drafts['forecast']
-      // Sorting needs no Check: each card is answered when it is put in a bucket
-      return stage === 'sort' ? false : d.picks.length > 0
+      // Each card is answered when it goes in a box; Continue moves on once all are right
+      return stage === 'sort' ? forecastSorting(p, d.sort).current === null : d.picks.length > 0
     }
     case 'power-grid': return stage === 'spot' ? (draft as Drafts['power-grid']).missed.length > 0 : true
     case 'tiling': return Object.entries((draft as Drafts['tiling']).placed).some(([id, at]) => at && !p.given?.[id])

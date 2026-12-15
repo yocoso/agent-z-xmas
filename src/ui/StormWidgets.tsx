@@ -13,26 +13,67 @@ type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] 
 const toggle = (xs: string[], x: string) => (xs.includes(x) ? xs.filter(y => y !== x) : [...xs, x])
 
 // ---------- 10.1
+/** A picture for who said it, so a nine-year-old can tell the speakers apart at a glance. */
+function sourceIcon(source: string) {
+  if (/satellite/i.test(source)) return '🛰️'
+  if (/station/i.test(source)) return '📡'
+  if (/weather/i.test(source)) return '☀️'
+  if (/NAVIGATOR/.test(source)) return '🖥️'
+  return '🤖'
+}
+const BIN_ICON: Record<string, string> = { seen: '🔍', forecast: '🔮', old: '🕰️' }
+const COINS = { none: 'Free', small: '🪙', big: '🪙🪙🪙' }
+
 export function Forecast({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<ForecastPuzzle>
   const d = view.draft as Drafts['forecast']
   const stage = view.context.stage
-  if (stage === 'sort') return <div className="ch-stack ch-talk ch-storm">
-    {p.cards.map(c => <article key={c.id} className="ch-talk-offer ch-storm-card" data-testid={`card-${c.id}`}>
-      <p><b>{c.source}:</b> {c.text}</p>
-      <div className="ch-storm-choices">{p.buckets.map(b => <button key={b.id} type="button" className="ch-talk-card" data-testid={`sort-${c.id}-${b.id}`}
-        aria-pressed={d.sort[c.id] === b.id} onClick={() => onDraft({ ...d, sort: { ...d.sort, [c.id]: b.id } })}>{b.label}</button>)}</div>
-    </article>)}
-  </div>
+  if (stage === 'sort') {
+    const sorting = view.context.sorting ?? { current: null, right: [], tried: null }
+    const card = p.cards.find(c => c.id === sorting.current)
+    return <div className="ch-stack ch-talk ch-storm ch-fc">
+      <ol className="ch-fc-dots" aria-label={`${sorting.right.length} of ${p.cards.length} cards sorted`}>
+        {p.cards.map(c => <li key={c.id} data-state={sorting.right.includes(c.id) ? 'done' : c.id === sorting.current ? 'now' : undefined} />)}
+      </ol>
+      {card
+        ? <article key={card.id} className="ch-fc-card" data-testid={`card-${card.id}`} data-tried={sorting.tried || undefined}>
+          <p className="ch-fc-from"><span aria-hidden="true">{sourceIcon(card.source)}</span>{card.source} says:</p>
+          <p className="ch-fc-text">“{card.text}”</p>
+          <p className="ch-fc-ask">Which box does it go in?</p>
+        </article>
+        : <article className="ch-fc-card ch-fc-all"><p className="ch-fc-text">All six cards are sorted. Tap Continue.</p></article>}
+      <div className="ch-fc-bins">
+        {p.buckets.map(b => <button key={b.id} type="button" className="ch-fc-bin" data-bin={b.id} disabled={!card}
+          data-testid={card ? `sort-${card.id}-${b.id}` : `bin-${b.id}`} data-tried={sorting.tried === b.id || undefined}
+          onClick={() => card && onDraft({ ...d, sort: { ...d.sort, [card.id]: b.id } })}>
+          <span className="ch-fc-bin-icon" aria-hidden="true">{BIN_ICON[b.id] ?? '📦'}</span>
+          <b>{b.label}</b>
+          <small>{b.desc}</small>
+          <span className="ch-fc-chips">{p.cards.filter(c => sorting.right.includes(c.id) && d.sort[c.id] === b.id)
+            .map(c => <span key={c.id} title={c.text}>{sourceIcon(c.source)}</span>)}</span>
+        </button>)}
+      </div>
+    </div>
+  }
   const f = view.context.forecast
   const done = stage === 'done'
-  return <div className="ch-stack ch-talk ch-storm">
-    <div className="ch-storm-choices ch-storm-actions">{p.actions.map(a => <button key={a.id} type="button" className="ch-talk-card" data-testid={`act-${a.id}`}
+  return <div className="ch-stack ch-talk ch-storm ch-fc">
+    {f && <section className="ch-fc-checks" aria-label="Strong-storm checklist">
+      <h3>⚡ If the storm is strong, are we ready?</h3>
+      <ul>{f.checks.map(c => <li key={c.id} data-ok={c.ok}><span aria-hidden="true">{c.ok ? '✓' : '✗'}</span>{c.text}</li>)}</ul>
+    </section>}
+    <div className="ch-fc-acts">{p.actions.map(a => <button key={a.id} type="button" className="ch-talk-card ch-fc-act" data-testid={`act-${a.id}`}
       aria-pressed={d.picks.includes(a.id)} disabled={done} onClick={() => onDraft({ ...d, picks: toggle(d.picks, a.id) })}>
-      {a.label}<small>Cost: {a.cost} · {a.undo ? 'Can undo' : "Can't undo"}</small></button>)}</div>
-    {f && <section className="ch-storm-board" aria-label="NOVA's table">
-      <h3>If the storm is weak</h3><ul>{f.weak.length ? f.weak.map((x, i) => <li key={i}>{x}</li>) : <li>Nothing picked yet.</li>}</ul>
-      <h3>If the storm is strong</h3><ul>{f.strong.length ? f.strong.map((x, i) => <li key={i}>{x}</li>) : <li>Nothing picked yet.</li>}</ul>
+      <span className="ch-fc-tick" aria-hidden="true">{d.picks.includes(a.id) ? '✓' : ''}</span>
+      <b>{a.label}</b>
+      <span className="ch-fc-tags">
+        <span data-cost={a.cost}>Cost: {COINS[a.cost]}</span>
+        <span data-undo={a.undo}>{a.undo ? '↩ Can undo' : '⛔ Can’t undo'}</span>
+      </span>
+    </button>)}</div>
+    {f && <section className="ch-storm-board ch-fc-both" aria-label="NOVA's table">
+      <div><h3>🌤️ If the storm is weak</h3><ul>{f.weak.length ? f.weak.map((x, i) => <li key={i}>{x}</li>) : <li>Nothing picked yet.</li>}</ul></div>
+      <div><h3>⛈️ If the storm is strong</h3><ul>{f.strong.length ? f.strong.map((x, i) => <li key={i}>{x}</li>) : <li>Nothing picked yet.</li>}</ul></div>
     </section>}
   </div>
 }

@@ -90,7 +90,7 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 ### 互动
 
 - Task goal: Sort what we know about the storm, then choose how to get ready.
-- 第 1 步，分类：六张说法卡一次出一张，下面三个盒子 Measured / Guess / Out of date（各带一句解释）。放进盒子马上有反应：放对，NOVA 说为什么对，下一张卡出来；放错，NOVA 指出卡上的关键词，卡片留着再放。不需要按 Check。
+- 第 1 步，分类：六张说法卡一次出一张，下面三个盒子 Measured / Guess / Out of date（各带一句解释）。放进盒子马上有反应：放对，NOVA 说为什么对，下一张卡出来；放错，NOVA 指出卡上的关键词，卡片留着再放。不需要按 Check。六张都放对后 NOVA 说 All six cards are in the right boxes，按 Continue 进入第 2 步。
 - 第 2 步，准备：七张行动卡，每张写着代价（none / small / big）和能不能撤回。点选几张，下面实时显示"风暴弱"和"风暴强"两种情况的结果，以及一张强风暴准备清单（三行：警报、医院、避难所，做到了变绿，没做到是红）；按 Check。
 - 不需要算概率。规则是：能撤回、代价小的准备都做；不能撤回的、代价很大的不做。
 
@@ -162,6 +162,10 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 **过程中**
 
+- （触发：最后一张放对之后）**NOVA**：All six cards are in the right boxes. Tap Continue.
+
+**过程中**
+
 - （触发：分类全对）**NOVA**：Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.
 - **NAVIGATOR**：The storm will be severe. I recommend full control at 18:00. It is the only safe choice.
 - **NOVA**：Nobody knows yet how strong it will be. So we get ready for both.
@@ -191,7 +195,7 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 ### 完成、退出与衔接
 
-- 第 1 步：最后一张卡放对后自动进入第 2 步。
+- 第 1 步：六张都放对后按 Continue 进入第 2 步。
 - 完成：Check 通过后停在本题，台词播完按 Continue，弹出证据卡 Storm forecast，关掉后回到车里播放插曲，Crisis board 亮起 10.2。
 - 中途离开：已放对的卡和选中的行动都保留。
 

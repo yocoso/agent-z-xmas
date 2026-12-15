@@ -25,6 +25,7 @@ function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { not
   if (p.type === 'cube-key' && stage === 'views') return { note: 'Pick at least one cube.' }
   if (p.type === 'negotiation' && stage === 'offer') return { note: 'Pick one offer first.' }
   if (p.type === 'layer-stack' && (stage === 'order' || stage === 'build')) return { note: 'Put a layer in every slot first.' }
+  if (p.type === 'forecast' && stage === 'sort') return { note: 'Put every card in the right box first.' }
   if (p.type !== 'observation' || stage !== 'card') return {}
   const picks = (draft as Drafts['observation']).picks
   const missing = p.questions.filter(q => !(picks[q.id]?.length)).map(q => q.label)
@@ -38,6 +39,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'rule-table') return stage === 'check' ? 'Sign' : 'Use this rule'
   if (p.type === 'clue-lock') return stage === 'deck' ? 'This deck' : stage === 'board' ? p.board.button : 'Check'
   if (p.type === 'signal-map') return stage === 'settings' ? 'Save' : 'Check'
+  if (p.type === 'forecast' && stage === 'sort') return 'Continue'
   if (p.type === 'compass-repair') return stage === 'plan' ? 'Choose' : stage === 'diagnose' ? 'This one' : stage === 'ready' ? 'Restore from backup' : 'Check'
   if (p.type === 'graph-route' && p.chargers) return 'Send probe'
   if (p.type === 'reef-sim') return stage === 'goal' ? 'Send to NOVA' : 'Update rules'

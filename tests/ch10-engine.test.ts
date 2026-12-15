@@ -48,7 +48,7 @@ function play() {
 const SORTED: [string, string][] = [['flare', 'seen'], ['needles', 'seen'], ['arrive', 'forecast'], ['phones', 'forecast'], ['dec1', 'old'], ['strength', 'forecast']]
 const sortAll = (g: ReturnType<typeof play>) => {
   for (const [card, bucket] of SORTED) g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, [card]: bucket } }))
-  return g.listen()
+  return g.listen().submit().listen()
 }
 const solveForecast = (g: ReturnType<typeof play>, picks = ['warn', 'battery', 'generators']) => sortAll(g)
   .draft<Drafts['forecast']>(d => ({ ...d, picks })).submit()
@@ -126,7 +126,6 @@ describe('chapter 10 engine', () => {
     const g = toBoard()
     expect(g.ctx().stage).toBe('sort')
     expect(g.ctx().sorting).toEqual({ current: 'flare', right: [], tried: null })
-    expect(g.v.puzzle!.submit.enabled).toBe(false)
     // One card at a time: a wrong box gets a clue straight away, and the card stays to be moved again
     g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, flare: 'forecast' } }))
     expect(g.line()).toBe("Hmm. Did this already happen, or is it about later? Look for 'this morning'.")
@@ -146,8 +145,13 @@ describe('chapter 10 engine', () => {
     for (const c of ['flare', 'needles', 'arrive', 'phones', 'dec1', 'strength']) for (const k of ['right', 'wrong']) {
       expect(ch.beats.some(b => b.event === `p.10.1.card:${c}:${k}`)).toBe(true)
     }
-    // The last right card moves on to preparing, with no Check
+    expect(g.v.puzzle!.submit).toMatchObject({ label: 'Continue', enabled: false })
+    // After the last right card, Continue moves on to preparing
     for (const [card, bucket] of SORTED.slice(1)) g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, [card]: bucket } }))
+    expect(g.last()).toBe('All six cards are in the right boxes. Tap Continue.')
+    expect(g.ctx().stage).toBe('sort')
+    expect(g.v.puzzle!.submit).toMatchObject({ label: 'Continue', enabled: true })
+    g.listen().submit()
     expect(g.last()).toBe("Below the cards, I'll play the storm both ways. Try to make every line on the strong-storm list green, without wasting a lot if it turns out weak.")
     expect(g.ctx().stage).toBe('prepare')
     g.listen().draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn'] })).submit()
