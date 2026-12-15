@@ -2,6 +2,15 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · Drag jobs in 10.4, emergency alarm on the Crisis board
+
+At the parent's request the logic side changed these screens. No contract or engine change; please keep the behaviour and the test ids.
+
+- **10.4 Race Against Time:** each crew is a timeline row (12:00–18:00), and each job is a block as wide as its hours. A block is dragged along its own crew's row and snaps to the hour. A job dropped on the other crew's row goes back, with a note naming its crew. Dropping a job in the "Not on the plan" tray (`tray`) takes it off; the new job starts there. Tapping a job and then an hour (`slot-<crew>-<h>`) still works, and tapping a job shows a card with its full details and `job-off`. Jobs with a problem from `context.jobs` get a soft red wash and an icon (⛔ clash, ⏳ order, ⏰ late). Two jobs on the same hours are drawn as two half-height rows. While a job is picked or dragged, its row shows its "by" line and a "wait" area until the job it waits for ends. Icons and short names for the jobs are in `JOB_ICON` in `StormWidgets.tsx`.
+- NOVA's opening line in 10.4 now says to drag (chapter.json, the script and the clip `l.10.4.open.107` are updated).
+- **Car scene:** when the Crisis board hotspot has a new task (`attention`), it shows a blinking ⚠ EMERGENCY / New task alarm with a red glow (`board-alarm`) instead of the small dot. Reduced motion turns the blinking off.
+- The Chapter 10 generator script used earlier lived only in a temporary folder and has been lost. From now on, `content/ch10/chapter.json`, `docs/chapters/ch10-script.md` and `docs/game-script.html` are edited directly and kept in step by hand.
+
 ## 2026-12-14 · Logic (with UI) → UI · Step-by-step 10.1 and 10.2, NOVA first, drag plates in 10.3
 
 At the parent's request the logic side built these screens too. Please keep the behaviour and the test ids; restyling is welcome.

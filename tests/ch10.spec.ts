@@ -34,6 +34,15 @@ async function solve(page: Page, line: string) {
   await page.getByRole('button', { name: /Crisis board/ }).first().click()
   await skipDialogue(page)
 }
+/** Drag one element onto another with the mouse, in small steps like a finger. */
+async function drag(page: Page, from: ReturnType<Page['getByTestId']>, to: ReturnType<Page['getByTestId']>) {
+  await from.evaluate(e => e.scrollIntoView({ block: 'center' }))
+  const a = (await from.boundingBox())!, b = (await to.boundingBox())!
+  await page.mouse.move(a.x + 12, a.y + a.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(b.x + 12, b.y + b.height / 2, { steps: 8 })
+  await page.mouse.up()
+}
 async function check(page: Page, line: string) {
   await id(page, 'submit').click()
   await expect(page.getByText(line).first()).toBeVisible()
@@ -132,10 +141,18 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await shot(page, 'tiles')
   await solve(page, 'SHIELD FITTED. CONTROL BOX PROTECTED.')
 
-  // 10.4: the new job clashes with the branches until they come off
-  await id(page, 'job-harbor-gen').click(); await id(page, 'slot-power-15').click()
+  // 10.4: drag the new job onto the Power crew's row; it clashes with the branches until they are dragged off
+  await drag(page, id(page, 'job-harbor-gen'), id(page, 'slot-power-15'))
+  await expect(id(page, 'job-harbor-gen')).toHaveAttribute('data-bad', 'clash')
+  await shot(page, 'schedule-clash')
+  // Dropped on the other crew's row it goes back
+  await drag(page, id(page, 'job-sirens'), id(page, 'slot-power-12'))
+  await expect(page.getByText('This is a Tech crew job.')).toBeVisible()
   await check(page, 'One crew has two jobs at the same time. A crew can only do one thing at once.')
-  await id(page, 'job-trees').click(); await id(page, 'job-off').click()
+  await drag(page, id(page, 'job-trees'), id(page, 'tray'))
+  await expect(id(page, 'tray').getByTestId('job-trees')).toBeVisible()
+  // Tap works too: tap a job, then an hour on its row
+  await id(page, 'job-sirens').click(); await id(page, 'slot-tech-17').click()
   await shot(page, 'schedule')
   await solve(page, 'Every must-do job is done before the storm. The extra jobs that fit will help tonight too.')
 

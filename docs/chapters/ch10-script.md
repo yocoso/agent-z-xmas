@@ -545,15 +545,17 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - Task goal: Fit every must-do job in before 18:00.
 - 两条时间轴：Power crew 和 Tech crew，每条 12:00–18:00 六个整点格。
 - NOVA 已经排好一份计划，对原来的工作是对的。新来一项必做工作：Bring a generator to Harbor Field（2 小时，要在加油之后）。
-- 点一张工作卡，再点它那支队伍时间轴上的开始时间；点时间轴上的工作可以拿下来。每张卡写明队伍、时长、最晚几点完成、要等哪项工作、必做还是额外。按 Check。
+- 工作是时间轴上的色块，宽度等于时长。把色块沿自己队伍的那一行拖动，松手时对齐到整点；拖到下方的 Not on the plan 区就拿下计划。新工作一开始放在 Not on the plan 区。拖到另一支队伍的行上会弹回，并提示这是哪支队伍的工作。
+- 也可以点：点一个工作，再点它那一行的某个整点。点选的工作下方显示详情卡：全名、队伍、时长、Must do / Extra、最晚几点完成、要等哪项工作，以及当前的问题；已排上的工作在详情卡里可以 Take it off the plan。按 Check。
 
 ### 界面
 
 - 入口：车里的 Crisis board（10.3 完成后的插曲之后亮起）
 - 解锁：10.3 完成
 - 方式：看
-- 两条时间轴，每格写时间；工作占几格，第一格写名字；有问题的格子标红。
-- 下面工作卡列表：NEW 标签、队伍、时长、by 几点、after 哪项、Must do / Extra、当前位置或 not placed，有问题时写原因（Two jobs at once / Starts too early / Too late）。
+- 两条时间轴，顶部写 12 到 18 点，18 点旁画暴风雨。色块上是图标和短名；必做的有 ⭐，额外工作用虚线框；新工作有 NEW 标签并轻轻闪动。
+- 有问题的色块蒙一层淡红，并带图标：⛔ 两项工作重叠、⏳ 开始得太早、⏰ 完成得太晚。
+- 拖动或点选一个工作时，它那一行显示一条红色虚线「by 几点」，前置工作结束前的时间画斜线并写 wait。
 
 ### NOVA 引导与对白
 
@@ -566,7 +568,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 **开场引导**
 
 - （触发：打开（每次都说））**NOVA**：Two crews can work before the storm, from 12:00 to 18:00. I made a plan, and it works for the jobs we had.
-- **NOVA**：But a new job just came in: Harbor Field needs a generator. Fit it in. Tap a job, then tap the hour it starts. Tap a placed job to take it off.
+- **NOVA**：But a new job just came in: Harbor Field needs a generator. Fit it in. Drag a job onto its crew's row. Drag it down to Not on the plan to take it off.
 
 **过程中**
 

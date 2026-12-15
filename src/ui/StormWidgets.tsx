@@ -341,38 +341,138 @@ export function Tiling({ view, onDraft }: Base) {
 }
 
 // ---------- 10.4
+const JOB_ICON: Record<string, [string, string]> = {
+  'gen-check': ['🔍', 'Check gens'], 'gen-fuel': ['⛽', 'Fuel'], 'harbor-gen': ['🚚', 'Gen to Harbor'], trees: ['🌳', 'Branches'],
+  radios: ['📻', 'Radios'], shield: ['🛡️', 'Shield'], dishes: ['📡', 'Dishes'], sirens: ['🔔', 'Sirens'],
+}
+const CREW_ICON: Record<string, string> = { power: '⚡', tech: '🛠️' }
+const JOB_PROBLEM = { clash: ['⛔', 'Two jobs at once'], order: ['⏳', 'Starts too early'], late: ['⏰', 'Finishes too late'] } as const
+type JobDrag = { id: string; grab: number; x: number; y: number; sx: number; sy: number; moved: boolean }
+
 export function Schedule({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<SchedulePuzzle>
   const d = view.draft as Drafts['schedule']
   const jobs = view.context.jobs ?? {}
   const done = view.context.stage === 'done'
-  const hours = Array.from({ length: p.to - p.from }, (_, i) => p.from + i)
-  const at = (crew: string, h: number) => p.tasks.find(t => t.crew === crew && d.starts[t.id] != null && d.starts[t.id]! <= h && h < d.starts[t.id]! + t.hours)
-  const tap = (crew: string, h: number) => {
-    const t = at(crew, h)
-    const pick = d.pick && p.tasks.find(x => x.id === d.pick)
-    if (pick && pick.crew === crew) return onDraft({ ...d, starts: { ...d.starts, [pick.id]: h }, pick: null })
-    if (t) onDraft({ ...d, starts: { ...d.starts, [t.id]: null }, pick: t.id })
+  const [drag, setDrag] = useState<JobDrag | null>(null)
+  const [wrongLane, setWrongLane] = useState<string | null>(null)
+  const span = p.to - p.from
+  const hours = Array.from({ length: span }, (_, i) => p.from + i)
+  const task = (id: string) => p.tasks.find(t => t.id === id)!
+  const crewOf = (id: string) => p.crews.find(c => c.id === task(id).crew)!
+  const clampStart = (id: string, h: number) => Math.min(Math.max(p.from, h), p.to - task(id).hours)
+  const icon = (id: string) => JOB_ICON[id] ?? ['🧰', task(id).label]
+  // Which crew row is under the finger, and the hour the job would start at there
+  const trackAt = (x: number, y: number) => {
+    const el = document.elementFromPoint(x, y)?.closest('[data-track]') as HTMLElement | null
+    if (!el) return null
+    const r = el.getBoundingClientRect()
+    return { crew: el.dataset.track!, hour: (x - r.left) / (r.width / span) + p.from }
   }
-  const problem = { clash: 'Two jobs at once', order: 'Starts too early', late: 'Too late' }
-  return <div className="ch-stack ch-talk ch-storm">
-    {p.crews.map(crew => <section key={crew.id} className="ch-storm-lane" aria-label={crew.label}>
-      <h3>{crew.label}</h3>
-      <div className="ch-storm-hours">{hours.map(h => {
-        const t = at(crew.id, h)
-        return <button key={h} type="button" data-testid={`slot-${crew.id}-${h}`} disabled={done} data-job={t?.id} data-bad={(t && jobs[t.id]) || undefined}
-          onClick={() => tap(crew.id, h)}><small>{h}:00</small>{t && d.starts[t.id] === h ? t.label : t ? '…' : ''}</button>
-      })}</div>
-    </section>)}
-    {!done && <section className="ch-talk-group" aria-label="Jobs">
-      <div className="ch-storm-choices">{p.tasks.map(t => <button key={t.id} type="button" className="ch-talk-card" data-testid={`job-${t.id}`}
-        aria-pressed={d.pick === t.id} onClick={() => onDraft({ ...d, pick: d.pick === t.id ? null : t.id })}>
-        {t.new ? 'NEW · ' : ''}{t.label}
-        <small>{p.crews.find(c => c.id === t.crew)?.label} · {t.hours} h · by {t.by}:00{t.after ? ` · after "${p.tasks.find(x => x.id === t.after)?.label}"` : ''} · {t.must ? 'Must do' : 'Extra'}
-          {d.starts[t.id] != null ? ` · ${d.starts[t.id]}:00` : ' · not placed'}{jobs[t.id] ? ` · ⚠ ${problem[jobs[t.id]!]}` : ''}</small></button>)}</div>
-      {d.pick && d.starts[d.pick] != null && <button type="button" className="ch-talk-card" data-testid="job-off"
-        onClick={() => onDraft({ ...d, starts: { ...d.starts, [d.pick!]: null }, pick: null })}>Take it off the plan</button>}
+  const overTray = (x: number, y: number) => Boolean(document.elementFromPoint(x, y)?.closest('[data-tray]'))
+  const target = (g: JobDrag) => {
+    const t = trackAt(g.x, g.y)
+    if (!t || t.crew !== task(g.id).crew) return null
+    return clampStart(g.id, Math.round(t.hour - g.grab))
+  }
+  const preview = drag?.moved ? target(drag) : null
+  const start = (e: ReactPointerEvent, id: string) => {
+    if (done) return
+    e.preventDefault()
+    ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+    // Where on the job the finger is, in hours from its start, so the job does not jump under the finger
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+    const grab = d.starts[id] != null ? Math.floor(((e.clientX - r.left) / r.width) * task(id).hours) : 0
+    setDrag({ id, grab, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false })
+    setWrongLane(null)
+  }
+  const move = (e: ReactPointerEvent) => {
+    if (!drag) return
+    setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: drag.moved || Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6 })
+  }
+  const end = (e: ReactPointerEvent) => {
+    if (!drag) return
+    setDrag(null)
+    if (!drag.moved) return onDraft({ ...d, pick: d.pick === drag.id ? null : drag.id })
+    const g = { ...drag, x: e.clientX, y: e.clientY }
+    const h = target(g)
+    if (h != null) return onDraft({ ...d, starts: { ...d.starts, [g.id]: h }, pick: null })
+    if (overTray(g.x, g.y)) return onDraft({ ...d, starts: { ...d.starts, [g.id]: null }, pick: null })
+    const t = trackAt(g.x, g.y)
+    if (t) setWrongLane(g.id)
+  }
+  const tapSlot = (crew: string, h: number) => {
+    if (!d.pick || task(d.pick).crew !== crew) return
+    onDraft({ ...d, starts: { ...d.starts, [d.pick]: clampStart(d.pick, h) }, pick: null })
+  }
+  const pct = (h: number) => `${((h - p.from) / span) * 100}%`
+  const focus = drag?.id ?? d.pick
+  const block = (id: string) => {
+    const t = task(id), [ic, short] = icon(id)
+    return <span className="ch-job-face"><b aria-hidden="true">{ic}</b><span>{short}</span>
+      {t.must && <i className="ch-job-must" aria-label="Must do">⭐</i>}{t.new && <i className="ch-job-new">NEW</i>}</span>
+  }
+  const unplaced = p.tasks.filter(t => d.starts[t.id] == null)
+  const sel = d.pick ? task(d.pick) : null
+  return <div className="ch-stack ch-talk ch-storm ch-sched" onPointerMove={move} onPointerUp={end} onPointerCancel={() => setDrag(null)}>
+    <p className="ch-tile-help">Drag a job along its crew's row to move it. Drag it down to “Not on the plan” to take it off.</p>
+    <div className="ch-sched-board" role="group" aria-label="Plan from 12:00 to 18:00">
+      <div className="ch-sched-hours" aria-hidden="true"><span />
+        <div>{[...hours, p.to].map(h => <small key={h} style={{ left: pct(h) }}>{h}{h === p.to ? ' ⛈️' : ''}</small>)}</div></div>
+      {p.crews.map(crew => {
+        const lane = p.tasks.filter(t => t.crew === crew.id && d.starts[t.id] != null)
+        const f = focus ? task(focus) : null
+        const mine = f?.crew === crew.id
+        const waitEnd = mine && f!.after && d.starts[f!.after] != null ? d.starts[f!.after]! + task(f!.after).hours : null
+        return <section key={crew.id} className="ch-sched-lane" aria-label={crew.label}>
+          <h3><b aria-hidden="true">{CREW_ICON[crew.id] ?? '👷'}</b>{crew.label}</h3>
+          <div className="ch-sched-track" data-track={crew.id} data-target={(drag?.moved && mine) || (d.pick && mine) || undefined}>
+            {hours.map(h => <button key={h} type="button" className="ch-sched-slot" data-testid={`slot-${crew.id}-${h}`} disabled={done}
+              data-live={(d.pick && mine && !drag) || undefined} style={{ left: pct(h), width: pct(p.from + 1) }}
+              aria-label={`${crew.label} ${h}:00`} onClick={() => tapSlot(crew.id, h)} />)}
+            {mine && waitEnd != null && waitEnd > p.from && <span className="ch-sched-wait" style={{ left: 0, width: pct(Math.min(waitEnd, p.to)) }}>wait</span>}
+            {mine && f!.by < p.to && <span className="ch-sched-by" style={{ left: pct(f!.by) }}>by {f!.by}:00</span>}
+            {lane.map((t, k) => {
+              const s = d.starts[t.id]!, bad = jobs[t.id]
+              // Two jobs on the same hours are drawn as two half-height rows, so neither hides the other
+              const overlaps = (o: typeof t) => o.id !== t.id && d.starts[o.id]! < s + t.hours && s < d.starts[o.id]! + o.hours
+              const half = lane.some(overlaps) ? (lane.slice(0, k).some(overlaps) ? 'low' : 'high') : undefined
+              const lifted = drag?.moved && drag.id === t.id
+              return <button key={t.id} type="button" className="ch-sched-job" data-testid={`job-${t.id}`} data-job={t.id}
+                data-bad={bad || undefined} data-half={half} data-extra={!t.must || undefined} data-lifted={lifted || undefined} aria-pressed={d.pick === t.id}
+                aria-label={`${t.label}, ${s}:00 to ${s + t.hours}:00${bad ? `, ${JOB_PROBLEM[bad][1]}` : ''}`}
+                style={{ left: pct(s), width: pct(p.from + t.hours) }} disabled={done}
+                onPointerDown={e => start(e, t.id)}>
+                {block(t.id)}{bad && <em className="ch-job-bad" aria-hidden="true">{JOB_PROBLEM[bad][0]}</em>}</button>
+            })}
+            {preview != null && drag && task(drag.id).crew === crew.id && <span className="ch-sched-ghost" style={{ left: pct(preview), width: pct(p.from + task(drag.id).hours) }} />}
+          </div>
+        </section>
+      })}
+    </div>
+    {!done && <section className="ch-sched-tray" data-tray="" data-testid="tray" aria-label="Not on the plan" data-target={(drag?.moved && d.starts[drag.id] != null) || undefined}>
+      <h3>Not on the plan</h3>
+      {unplaced.length ? <div>{unplaced.map(t => <button key={t.id} type="button" className="ch-sched-card" data-testid={`job-${t.id}`}
+        data-new={t.new || undefined} data-extra={!t.must || undefined} data-lifted={(drag?.moved && drag.id === t.id) || undefined}
+        aria-pressed={d.pick === t.id} aria-label={`${t.label}, ${t.hours} hours, not on the plan`} onPointerDown={e => start(e, t.id)}
+        style={{ width: `calc(${t.hours} * var(--hour-w))` }}>{block(t.id)}</button>)}</div>
+        : <p>Drop a job here to take it off the plan.</p>}
     </section>}
+    {wrongLane && <p className="ch-sched-note" role="status">{icon(wrongLane)[0]} This is a {crewOf(wrongLane).label} job. Drop it on the {crewOf(wrongLane).label} row.</p>}
+    {sel && !done && <article className="ch-sched-info" data-testid="job-info">
+      <h3><b aria-hidden="true">{icon(sel.id)[0]}</b> {sel.label}</h3>
+      <ul>
+        <li>{CREW_ICON[sel.crew] ?? '👷'} {crewOf(sel.id).label} · {sel.hours} {sel.hours === 1 ? 'hour' : 'hours'}</li>
+        <li>{sel.must ? '⭐ Must do' : '➕ Extra (nice to have)'}</li>
+        {sel.by < p.to && <li>⏰ Finish by {sel.by}:00</li>}
+        {sel.after && <li>⏳ Start after “{task(sel.after).label}”</li>}
+        {jobs[sel.id] && <li className="ch-sched-problem">{JOB_PROBLEM[jobs[sel.id]!].join(' ')}</li>}
+      </ul>
+      <p>{d.starts[sel.id] != null ? 'Tap an hour on its row to move it there.' : 'Tap an hour on its row to put it there.'}</p>
+      {d.starts[sel.id] != null && <button type="button" className="ch-talk-card" data-testid="job-off"
+        onClick={() => onDraft({ ...d, starts: { ...d.starts, [sel.id]: null }, pick: null })}>Take it off the plan</button>}
+    </article>}
+    {drag?.moved && <div className="ch-sched-float" style={{ left: drag.x, top: drag.y }} aria-hidden="true">{block(drag.id)}</div>}
   </div>
 }
 

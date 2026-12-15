@@ -52,7 +52,9 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
     return <button key={h.id} className={`hotspot hotspot-${h.status} ${h.attention ? 'hotspot-new-lead' : ''} ch-${h.id}`}
       style={style} data-testid={`hotspot-${h.id}`} aria-label={h.label} title={h.label}
       onClick={() => dispatch({ type: 'tapHotspot', id: h.id })}>
-      {labelledScene ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && <span aria-label="New">•</span>}
+      {labelledScene ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && (h.id === 'board' && scene.art === 'art.car'
+        ? <span className="ch-alarm" aria-label="New task" data-testid="board-alarm"><b aria-hidden="true">⚠</b><strong>EMERGENCY</strong><em>New task</em></span>
+        : <span aria-label="New">•</span>)}
     </button>
   }
   return <>
