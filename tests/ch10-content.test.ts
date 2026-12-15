@@ -11,7 +11,7 @@ import type {
   Chapter, CoveragePuzzle, CrisisPuzzle, ForecastPuzzle, OverridePuzzle, PowerGridPuzzle, Puzzle, SchedulePuzzle, TilingPuzzle, ViewsPuzzle,
 } from '../src/contracts/chapter'
 import { check } from '../src/engine/puzzles'
-import { gridUse, pieceSquares, stormDraft, turnShape } from '../src/engine/storm'
+import { gridUse, pieceSquares, reaches, stormDraft, turnShape } from '../src/engine/storm'
 
 const ch = raw as unknown as Chapter
 const puzzle = <T extends Puzzle>(id: string) => ch.puzzles.find(p => p.id === id) as T
@@ -129,14 +129,16 @@ describe('chapter 10 content: every answer tried', () => {
     expect(withBranches).toBe(0)
   })
 
-  it('10.5: 17 sets of up to four boxes pass (15 of them with four); the fewest is three, in exactly two ways', () => {
+  it('10.5: 10 sets of up to five boxes pass (9 of them with five); the fewest is four, in one way', () => {
     const p = puzzle<CoveragePuzzle>('10.5')
     const usable = p.spots.filter(x => !x.flooded).map(x => x.id)
     const passing = subsets(usable).filter(sites => check(p, { sites }, undefined).ok)
-    expect(passing).toHaveLength(17)
-    expect(passing.filter(x => x.length === 4)).toHaveLength(15)
+    expect(passing).toHaveLength(10)
+    expect(passing.filter(x => x.length === 5)).toHaveLength(9)
     expect(Math.min(...passing.map(x => x.length))).toBe(p.solution.fewest)
-    expect(passing.filter(x => x.length === 3).map(x => x.join())).toEqual(['A,B,C', 'B,C,H'])
+    expect(passing.filter(x => x.length === 4).map(x => x.join())).toEqual(['B,C,G,K'])
+    // Greedy play does not find it: the mast that reaches the most places first (E: water plant, shelter and fire station) is not in it
+    expect(reaches(p, 'E')).toHaveLength(3)
   })
 
   it('10.6: exactly two builds match the drawings; the fewest blocks is 9, in one way', () => {

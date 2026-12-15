@@ -165,14 +165,13 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
 
   // 10.5
   // 10.5: drag radio boxes from the tray onto masts; a box dragged back to the tray comes off
-  for (const s of ['A', 'B', 'K']) await drag(page, id(page, 'box-0'), id(page, `spot-${s}`))
-  await expect(id(page, 'radio-K')).toBeVisible()
-  await drag(page, id(page, 'radio-K'), id(page, 'radio-tray'))
-  await expect(id(page, 'radio-K')).toHaveCount(0)
-  await drag(page, id(page, 'box-0'), id(page, 'spot-X'))
-  await expect(page.getByText('Boxes placed: 2 of 4')).toBeVisible()
+  for (const s of ['B', 'C', 'E']) await drag(page, id(page, 'box-0'), id(page, `spot-${s}`))
+  await expect(id(page, 'radio-E')).toBeVisible()
+  await drag(page, id(page, 'radio-E'), id(page, 'radio-tray'))
+  await expect(id(page, 'radio-E')).toHaveCount(0)
+  await expect(page.getByText('Boxes placed: 2 of 5')).toBeVisible()
   await check(page, 'A place on the map has no signal yet.')
-  await drag(page, id(page, 'box-0'), id(page, 'spot-C'))
+  for (const s of ['G', 'K']) await drag(page, id(page, 'box-0'), id(page, `spot-${s}`))
   await shot(page, 'coverage')
   await solve(page, 'Every place has a signal, and the hospital and Harbor Field have two.')
 

@@ -79,7 +79,7 @@ const LAYOUT: Drafts['tiling']['placed'] = {
 const solveTiles = (g: ReturnType<typeof play>) => g.draft<Drafts['tiling']>(d => ({ ...d, placed: LAYOUT })).submit()
 const solveSchedule = (g: ReturnType<typeof play>, extra: Record<string, number | null> = {}) => g
   .draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, trees: null, 'harbor-gen': 15, ...extra } })).submit()
-const solveCover = (g: ReturnType<typeof play>, sites = ['A', 'B', 'C']) => g.draft<Drafts['coverage']>(() => ({ sites })).submit()
+const solveCover = (g: ReturnType<typeof play>, sites = ['B', 'C', 'G', 'K']) => g.draft<Drafts['coverage']>(() => ({ sites })).submit()
 const solveViews = (g: ReturnType<typeof play>, heights = [[1, 0, 2], [0, 3, 1], [1, 1, 0]]) => g.draft<Drafts['views']>(() => ({ heights })).submit()
 const RULES = { goal: 'safe', warn: 'alone', switch: 'ask', log: 'never', more: 'ask', sure: 'say', end: 'over', pause: 'yes' }
 const solveOverride = (g: ReturnType<typeof play>, rules: Record<string, string> = RULES) => g
@@ -319,16 +319,16 @@ describe('chapter 10 engine', () => {
     g.onward()
     expect(g.s.choices['10.4:extras']).toBe('dishes')
     // 10.5
-    g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'B', 'C', 'D', 'E'] }))
-    expect(g.try()).toBe('We only have 4 boxes.')
+    g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'B', 'C', 'D', 'E', 'F'] }))
+    expect(g.try()).toBe('We only have 5 boxes.')
     g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'B'] }))
     expect(g.try()).toBe('A place on the map has no signal yet.')
     g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'C', 'X'] }))
     expect((g.v.puzzle!.draft as Drafts['coverage']).sites).toEqual(['A', 'C'])
-    g.draft<Drafts['coverage']>(() => ({ sites: ['A', 'C', 'K'] }))
+    g.draft<Drafts['coverage']>(() => ({ sites: ['B', 'C', 'K'] }))
     expect(g.try()).toBe('The hospital and Harbor Field need two signals each.')
     solveCover(g).listen()
-    expect(g.s.dialogue.lines.slice(-2).map(l => l.text)).toEqual(['Every place has a signal, and the hospital and Harbor Field have two.', 'And you only used 3. The fourth box is our spare for tonight.'])
+    expect(g.s.dialogue.lines.slice(-2).map(l => l.text)).toEqual(['Every place has a signal, and the hospital and Harbor Field have two.', 'And you only used 4. The fifth box is our spare for tonight.'])
     g.do({ type: 'submit', puzzleId: '10.5' }).do({ type: 'acknowledgeRewards' }).listen().do({ type: 'tapHotspot', id: 'board' })
     // 10.6
     g.draft<Drafts['views']>(() => ({ heights: [[1, 1, 2], [0, 3, 1], [1, 1, 0]] }))
@@ -371,7 +371,7 @@ describe('chapter 10 engine', () => {
     expect(g.v.puzzle?.puzzle.id).toBe('10.8')
     expect(g.ctx().crisis).toMatchObject({ round: null, index: -1, total: 6, last: false })
     expect(g.ctx().crisis!.board).toContainEqual({ label: 'Spare power', value: '1 unit' })
-    expect(g.ctx().crisis!.board).toContainEqual({ label: 'Radio boxes', value: '3 placed, 1 spare' })
+    expect(g.ctx().crisis!.board).toContainEqual({ label: 'Radio boxes', value: '4 placed, 1 spare' })
     g.ev('p.10.8.next')
     expect(g.line()).toBe('18:00. THE STORM HAS ARRIVED. IT IS STRONG.')
     // Next is ignored until this round has a pick
@@ -404,11 +404,11 @@ describe('chapter 10 engine', () => {
     expect(g.s.choices['10.8:answer']).toBe('They decide what the AI is allowed to do.')
   })
 
-  it('10.8 reads what was prepared: no spare power, all four boxes, satellites in safe mode, never asking for more', () => {
-    const g = toNight({ grid: ['hospital', 'water', 'shelter', 'radio', 'harbor', 'lights'], cover: ['A', 'B', 'C', 'D'], picks: ['warn', 'battery', 'generators', 'sats'],
+  it('10.8 reads what was prepared: no spare power, all five boxes, satellites in safe mode, never asking for more', () => {
+    const g = toNight({ grid: ['hospital', 'water', 'shelter', 'radio', 'harbor', 'lights'], cover: ['A', 'B', 'C', 'G', 'K'], picks: ['warn', 'battery', 'generators', 'sats'],
       rules: { ...RULES, more: 'never' } })
     expect(g.ctx().crisis!.board).toEqual(expect.arrayContaining([{ label: 'Spare power', value: 'None (the street lights can be switched off)' },
-      { label: 'Radio boxes', value: 'All 4 placed' }, { label: 'Satellites', value: 'Safe mode during the storm' }]))
+      { label: 'Radio boxes', value: 'All 5 placed' }, { label: 'Satellites', value: 'Safe mode during the storm' }]))
     night(g, 'keep')
     g.ev('p.10.8.next')
     expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['lights', 'wait'])

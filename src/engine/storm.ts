@@ -238,11 +238,12 @@ export function openProblems(p: CrisisPuzzle, d: Drafts['crisis']): string[] {
 }
 export function crisisBoard(s: Save, p: CrisisPuzzle, d: Drafts['crisis'], earlier: Earlier): { label: string; value: string }[] {
   const f = crisisFacts(s, earlier)
+  const boxes = earlier?.radios?.devices ?? 0
   const extras = (s.choices['10.4:extras'] ?? '').split(',').filter(Boolean)
   const kinds = [...new Set(openProblems(p, d).map(k => k.split(':')[1]))]
   return [
     { label: 'Spare power', value: f.spare ? '1 unit' : 'None (the street lights can be switched off)' },
-    { label: 'Radio boxes', value: f.spareBox ? '3 placed, 1 spare' : 'All 4 placed' },
+    { label: 'Radio boxes', value: f.spareBox ? `${boxes - 1} placed, 1 spare` : `All ${boxes} placed` },
     { label: 'Satellites', value: f.satsSafe ? 'Safe mode during the storm' : 'Normal' },
     { label: 'Compass shield', value: 'Fitted' },
     { label: 'Spare antenna stand', value: 'Ready' },

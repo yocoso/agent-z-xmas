@@ -107,7 +107,7 @@ export function Forecast({ view, onDraft }: Base) {
 }
 
 // ---------- 10.2
-const PLACE_ICON: Record<string, string> = { hospital: '🏥', water: '🚰', shelter: '🏠', radio: '📡', harbor: '⛺', mall: '🛍️', lights: '💡' }
+const PLACE_ICON: Record<string, string> = { hospital: '🏥', water: '🚰', shelter: '🏠', radio: '📡', harbor: '⛺', mall: '🛍️', lights: '💡', fire: '🚒' }
 const KIND = { medical: '❤️ People get medical help here', sleep: '🛏️ People sleep here' }
 export function PowerGrid({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<PowerGridPuzzle>
@@ -528,22 +528,23 @@ export function Coverage({ view, onDraft }: Base) {
       {Array.from({ length: p.height }, (_, y) => <line key={`y${y}`} x1={pad} y1={at(y)} x2={at(p.width - 1)} y2={at(y)} stroke="#2c3e57" />)}
       {shown.map(id => ring(id))}
       {over && ring(over, true)}
-      {p.places.map(f => <g key={f.id} data-testid={`place-${f.id}`}>
-        <rect x={at(f.x) - 11} y={at(f.y) - 11} width={22} height={22} rx={4} fill={cover.counts[f.id] >= f.need ? '#3f9b55' : '#b3261e'} />
-        <text x={at(f.x)} y={at(f.y) + 26} textAnchor="middle" fontSize="11" fill="#e8f4f0">{f.label} {cover.counts[f.id]}/{f.need}</text>
-      </g>)}
-      {p.spots.map(s => {
+      {p.places.map(f => {
+        const ok = cover.counts[f.id] >= f.need
+        return <g key={f.id} data-testid={`place-${f.id}`} data-ok={ok || undefined}>
+          <rect x={at(f.x) - 14} y={at(f.y) - 14} width={28} height={28} rx={6} fill={ok ? '#1f4a33' : '#4a1f1c'} stroke={ok ? '#5fd17a' : '#ff8a7a'} strokeWidth={2.5} />
+          <text x={at(f.x)} y={at(f.y) + 6} textAnchor="middle" fontSize="17">{PLACE_ICON[f.id] ?? '📍'}</text>
+          <text x={at(f.x)} y={at(f.y) + 27} textAnchor="middle" fontSize="11" fill="#e8f4f0">{f.label} {cover.counts[f.id]}/{f.need}</text>
+        </g>
+      })}
+      {p.spots.filter(s => !s.flooded).map(s => {
         const x = at(s.x), y = at(s.y), has = shown.includes(s.id)
-        return <g key={s.id} data-testid={`spot-${s.id}`} data-flooded={s.flooded || undefined} data-over={over === s.id || undefined}
-          aria-label={s.flooded ? 'Radio mast under water' : has ? 'Radio mast with a box' : 'Empty radio mast'}
-          className="ch-mast" onPointerDown={has ? grab(s.id) : undefined}>
+        return <g key={s.id} data-testid={`spot-${s.id}`} data-over={over === s.id || undefined}
+          aria-label={has ? 'Radio mast with a box' : 'Empty radio mast'} className="ch-mast" onPointerDown={has ? grab(s.id) : undefined}>
           <circle cx={x} cy={y} r={14} fill="transparent" />
-          {!s.flooded && !has && <circle cx={x} cy={y} r={14} fill="none" stroke={over === s.id ? '#ffd45c' : '#8fb3c9'} strokeWidth={1.5} strokeDasharray="3 3" />}
-          <ellipse cx={x} cy={y + 8} rx={8} ry={3} fill={s.flooded ? '#55606e' : '#7d8fa3'} />
-          <line x1={x} y1={y + 8} x2={x} y2={y - 7} stroke={s.flooded ? '#6d7f94' : '#c9d6e3'} strokeWidth={2.5} strokeLinecap="round" />
-          <circle cx={x} cy={y - 8} r={2.6} fill={s.flooded ? '#6d7f94' : '#ffd45c'} />
-          {s.flooded && <><ellipse cx={x} cy={y + 9} rx={15} ry={5} fill="#3d7fc4" opacity={.85} />
-            <path d={`M${x - 14} ${y + 9} q3.5 -3 7 0 t7 0 t7 0 t7 0`} fill="none" stroke="#9fd0ff" strokeWidth={1.5} /></>}
+          {!has && <circle cx={x} cy={y} r={14} fill="none" stroke={over === s.id ? '#ffd45c' : '#8fb3c9'} strokeWidth={1.5} strokeDasharray="3 3" />}
+          <ellipse cx={x} cy={y + 8} rx={8} ry={3} fill="#7d8fa3" />
+          <line x1={x} y1={y + 8} x2={x} y2={y - 7} stroke="#c9d6e3" strokeWidth={2.5} strokeLinecap="round" />
+          <circle cx={x} cy={y - 8} r={2.6} fill="#ffd45c" />
           {has && <text x={x} y={y + 2} textAnchor="middle" fontSize="18" data-testid={`radio-${s.id}`} style={{ cursor: done ? 'default' : 'grab' }}>📻</text>}
         </g>
       })}
@@ -552,7 +553,7 @@ export function Coverage({ view, onDraft }: Base) {
       <strong>Radio boxes</strong>
       {Array.from({ length: left }, (_, i) => <button type="button" key={i} data-testid={`box-${i}`} aria-label="Radio box"
         data-lifted={moving && !moving.from && i === left - 1 || undefined} onPointerDown={grab(null)}>📻</button>)}
-      {!left && <em>All 4 boxes are on the map.</em>}
+      {!left && <em>All {p.devices} boxes are on the map.</em>}
     </section>}
     <p className="ch-storm-meter">Boxes placed: {d.sites.length} of {p.devices}</p>
     {moving && <div className="ch-radio-carry" style={{ left: moving.x, top: moving.y }}>📻</div>}

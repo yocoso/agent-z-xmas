@@ -746,14 +746,14 @@
    "next": "scene",
    "holdOnSolve": true,
    "hints": [
-    "Which places are far from the others? Cover those first.",
-    "The hospital and Harbor Field need two circles each.",
-    "Look for a mast that reaches two or three places at once."
+    "Which places can only get a signal from a few masts? Start there.",
+    "The hospital and Harbor Field need two signals each. Count the masts that can reach them.",
+    "Put boxes where there is no other choice first. Then see which places still need a signal."
    ],
    "width": 10,
    "height": 8,
    "radius": 3,
-   "devices": 4,
+   "devices": 5,
    "places": [
     {
      "id": "hospital",
@@ -794,59 +794,47 @@
    "spots": [
     {
      "id": "A",
-     "x": 2,
-     "y": 4
+     "x": 1,
+     "y": 2
     },
     {
      "id": "B",
-     "x": 5,
+     "x": 3,
      "y": 2
     },
     {
      "id": "C",
-     "x": 7,
+     "x": 1,
      "y": 4
     },
     {
      "id": "D",
-     "x": 0,
-     "y": 0
+     "x": 3,
+     "y": 5
     },
     {
      "id": "E",
-     "x": 9,
-     "y": 7
+     "x": 4,
+     "y": 6
+    },
+    {
+     "id": "F",
+     "x": 6,
+     "y": 6
     },
     {
      "id": "G",
-     "x": 4,
-     "y": 7
-    },
-    {
-     "id": "H",
-     "x": 0,
-     "y": 4
+     "x": 9,
+     "y": 1
     },
     {
      "id": "K",
      "x": 9,
-     "y": 3
-    },
-    {
-     "id": "X",
-     "x": 5,
-     "y": 6,
-     "flooded": true
-    },
-    {
-     "id": "Y",
-     "x": 4,
-     "y": 0,
-     "flooded": true
+     "y": 4
     }
    ],
    "solution": {
-    "fewest": 3
+    "fewest": 4
    }
   },
   {
@@ -2794,12 +2782,12 @@
     {
      "id": "l.10.5.open.117",
      "speaker": "NOVA",
-     "text": "During the storm, phones and GPS may stop working. We have 4 radio boxes. Each one reaches 3 squares in every direction."
+     "text": "During the storm, phones and GPS may stop working. We have 5 radio boxes. Each one reaches 3 squares in every direction."
     },
     {
      "id": "l.10.5.open.118",
      "speaker": "NOVA",
-     "text": "Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Drag a box onto a radio mast. Masts under water can't be used."
+     "text": "Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Drag a box onto a radio mast. Can you do it with only 4?"
     }
    ],
    "brief": true
@@ -2839,7 +2827,7 @@
     {
      "id": "l.10.5.too-many.121",
      "speaker": "NOVA",
-     "text": "We only have 4 boxes."
+     "text": "We only have 5 boxes."
     }
    ]
   },
@@ -2866,7 +2854,7 @@
     {
      "id": "l.10.5.spare.123",
      "speaker": "NOVA",
-     "text": "And you only used 3. The fourth box is our spare for tonight."
+     "text": "And you only used 4. The fifth box is our spare for tonight."
     }
    ]
   },

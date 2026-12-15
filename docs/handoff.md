@@ -2,6 +2,15 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.5 is harder: 5 boxes, 8 masts, one way with 4
+
+The parent found 10.5 too easy (3 boxes were enough) and asked to drop the flooded masts and draw the places as pictures.
+
+- New map: 8 masts, no flooded ones; 5 boxes. 10 layouts pass (9 with five boxes); only B, C, G, K uses four. The mast E reaches three places but is not in it. `tests/ch10-content.test.ts` proves this.
+- Lines changed: "We have 5 radio boxes", "…Drag a box onto a radio mast. Can you do it with only 4?", "We only have 5 boxes.", "And you only used 4. The fifth box is our spare for tonight." New hints. Four voice clips regenerated.
+- The 10.8 board now reads the box count from the puzzle: "4 placed, 1 spare" or "All 5 placed".
+- The five places are drawn as icons in a framed square (green when covered enough, red otherwise), reusing `PLACE_ICON` from 10.2 with `fire: '🚒'` added.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.5 radio boxes are dragged onto masts
 
 The parent asked for 10.5 Maximum Coverage to be a drag puzzle without letters on the map. `Coverage` in `src/ui/StormWidgets.tsx` now works as follows:

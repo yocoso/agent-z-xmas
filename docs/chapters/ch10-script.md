@@ -621,17 +621,17 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 ### 互动
 
 - Task goal: Give every place a signal, and the hospital and Harbor Field two.
-- 城市地图（10 × 8 的方格），五个地方和十根可以架盒子的天线杆，其中两根泡在水里，不能用。地图上不显示编号。
-- 每个盒子覆盖 3 格以内（直线距离）。地图下方放着 4 个无线电盒子，拖到天线杆上就架好，拖回下方就拿掉，也可以从一根杆拖到另一根。拖到杆旁边时先用虚线画出这根杆的覆盖范围。地图实时画出覆盖圈，每个地方显示被覆盖几次（够了变绿）。
-- 要求：每个地方都有信号；医院和 Harbor Field 要两个；最多 4 个盒子。只用 3 个时，第四个留作 10.8 的备用。
+- 城市地图（10 × 8 的方格），五个地方和八根可以架盒子的天线杆。地图上不显示编号。
+- 每个盒子覆盖 3 格以内（直线距离）。地图下方放着 5 个无线电盒子，拖到天线杆上就架好，拖回下方就拿掉，也可以从一根杆拖到另一根。拖到杆旁边时先用虚线画出这根杆的覆盖范围。地图实时画出覆盖圈，每个地方显示被覆盖几次（够了变绿）。
+- 要求：每个地方都有信号；医院和 Harbor Field 要两个；最多 5 个盒子。只用 4 个时，第五个留作 10.8 的备用。只用 4 个的放法只有一种。
 
 ### 界面
 
 - 入口：车里的 Crisis board（10.4 完成后的插曲之后亮起）
 - 解锁：10.4 完成
 - 方式：看
-- SVG 地图：网格线、覆盖圈、地方方块（够了绿色，不够红色）和名字加 n/需要数、天线杆（架上盒子后显示 📻，被淹的杆是灰色，下面画着水）。地图下方是盒子托盘，放着还没用的盒子。
-- 一行 Boxes placed: n of 4。
+- SVG 地图：网格线、覆盖圈、五个地方画成图标（🏥 医院、⛺ Harbor Field、🚰 水厂、🏠 避难所、🚒 消防站），图标外框够了绿色、不够红色，下面写名字加 n/需要数；天线杆（底座、杆子和黄色信号灯，空杆外有一圈虚线，架上盒子后显示 📻）。地图下方是盒子托盘，放着还没用的盒子。
+- 一行 Boxes placed: n of 5。
 
 ### NOVA 引导与对白
 
@@ -644,8 +644,8 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **开场引导**
 
-- （触发：打开（每次都说））**NOVA**：During the storm, phones and GPS may stop working. We have 4 radio boxes. Each one reaches 3 squares in every direction.
-- **NOVA**：Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Drag a box onto a radio mast. Masts under water can't be used.
+- （触发：打开（每次都说））**NOVA**：During the storm, phones and GPS may stop working. We have 5 radio boxes. Each one reaches 3 squares in every direction.
+- **NOVA**：Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Drag a box onto a radio mast. Can you do it with only 4?
 
 **过程中**
 
@@ -657,7 +657,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **过程中**
 
-- （触发：超过 4 台（每次都说））**NOVA**：We only have 4 boxes.
+- （触发：超过 5 台（每次都说））**NOVA**：We only have 5 boxes.
 
 **完成**
 
@@ -665,7 +665,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **完成**
 
-- （触发：只用了 3 台）**NOVA**：And you only used 3. The fourth box is our spare for tonight.
+- （触发：只用了 4 台）**NOVA**：And you only used 4. The fifth box is our spare for tonight.
 
 ### 完成、退出与衔接
 
@@ -675,22 +675,22 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 ### 谜题数据
 
 - 地方：Hospital (2,2) 需要 2 / Harbor Field (7,2) 需要 2 / Water plant (2,6) 需要 1 / Shelter (7,6) 需要 1 / Fire station (5,4) 需要 1
-- 天线杆（编号只在数据里用，游戏里不显示）：A (2,4) / B (5,2) / C (7,4) / D (0,0) / E (9,7) / G (4,7) / H (0,4) / K (9,3) / X (5,6)（被淹） / Y (4,0)（被淹）
-- 半径 3，最多 4 个。
+- 天线杆（编号只在数据里用，游戏里不显示）：A (1,2) / B (3,2) / C (1,4) / D (3,5) / E (4,6) / F (6,6) / G (9,1) / K (9,4)
+- 半径 3，最多 5 个。
 
 ### 答案
 
-程序穷举：共 17 种放法通过（3 个的 2 种，4 个的 15 种），都接受。最少要 3 个，只有两种：A、B、C 或 B、C、H。
+程序穷举：共 10 种放法通过（4 个的 1 种，5 个的 9 种），都接受。最少要 4 个，只有一种：B、C、G、K。能到 Harbor Field 的杆只有 G 和 K，两根都要用；能到医院的有 A、B、C 三根，要选 B（同时管消防站）和 C（同时管水厂）。
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
-1. Which places are far from the others? Cover those first.
-2. The hospital and Harbor Field need two circles each.
-3. Look for a mast that reaches two or three places at once.
+1. Which places can only get a signal from a few masts? Start there.
+2. The hospital and Harbor Field need two signals each. Count the masts that can reach them.
+3. Put boxes where there is no other choice first. Then see which places still need a signal.
 
 ### 备注
 
-和第 3 章的信号地图不同：这里是选点和圆形覆盖，不是方位线。医院和 Harbor Field 要两个信号，10.8 的 22:00 回合天线倒了时就用得上。
+和第 3 章的信号地图不同：这里是选点和圆形覆盖，不是方位线。难点在于先找出只有少数几根杆能到的地方；中间的 E 一根杆能到三个地方，看起来最好，但用 4 个盒子的放法里没有它。医院和 Harbor Field 要两个信号，10.8 的 22:00 回合天线倒了时就用得上。
 
 ## 10.6 The Invisible Structure
 
