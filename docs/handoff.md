@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.7 simplified: labels on the options
+
+The parent found the card version too busy. Removed: "Rule n of 8", the "NAVIGATOR set … → you changed it to …" line, the help line, card borders and ✓ marks. Now each rule is a heading plus its option buttons: picked = yellow, not picked = grey. Small labels on the buttons say "NAVIGATOR's setting" (the rule's `start`) and "My change" (the picked option, when it differs). The score line and per-rule test results stay. The global `.ch-shell button[aria-pressed=true]` style colours text mint, so the picked option sets its own text colour.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.7 rule cards; the board alarm uses alert words instead of task numbers
 
 - **Board alarm:** the parent wants it to feel like real alarms arriving one after another, not numbered exercises. "Task n of 8" and the title are gone. Each task has its own sign and alert words (`TASK_ALARM` in `ChapterView.tsx`, e.g. ⚡ POWER FAILURE, 📻 SIGNAL LOST) under EMERGENCY. `HotspotView.task` stays; only its id is used.

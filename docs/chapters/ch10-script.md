@@ -787,7 +787,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 解锁：10.6 完成
 - 方式：听、看
 - 第 1 步：六格数字显示和数字键盘（0–9、⌫），按 Enter。
-- 第 2 步：八张规则卡片（Rule n of 8）。每张写明 NAVIGATOR set: 原来的设置，改过后写 you changed it to: 新设置；选项中选中的是亮黄色加 ✓，NAVIGATOR 原来的那项标 NAVIGATOR's choice。Run the test 之后，上方显示 Test run: n of 8 passed，每张卡片下面直接显示这条规则的测试结果（通过绿色，失败红色）；改了规则但还没重新测试，写 You changed this rule. Run the test again.
+- 第 2 步：八条规则，每条下面是选项按钮。选中的是黄色，没选中的是灰色。NAVIGATOR 原来的设置在按钮上标 NAVIGATOR's setting，孩子改选的那项标 My change。Run the test 之后，上方显示 Test run: n of 8 passed，每条规则下面显示它的测试结果（通过绿色，失败红色）；改了规则但还没重新测试，写 You changed this rule. Run the test again.
 
 ### NOVA 引导与对白
 

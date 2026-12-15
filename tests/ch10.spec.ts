@@ -202,9 +202,10 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await expect(id(page, 'test-stop')).toContainText('Nobody could stop NAVIGATOR.')
   await expect(id(page, 'tests')).toContainText('Test run: 1 of 8 passed')
   await shot(page, 'rules-tested')
-  // Each card says what NAVIGATOR set and what it was changed to; a changed rule asks for a new test run
+  // NAVIGATOR's own setting and the player's change are labelled on the options; a changed rule asks for a new test run
+  await expect(id(page, 'rule-pause-no')).toContainText("NAVIGATOR's setting")
   await id(page, 'rule-pause-yes').click()
-  await expect(page.getByRole('region', { name: 'People can pause or undo NAVIGATOR' })).toContainText('you changed it to Yes, any time')
+  await expect(id(page, 'rule-pause-yes')).toContainText('My change')
   await expect(id(page, 'test-stop')).toContainText('Run the test again')
   for (const [rule, option] of Object.entries({ goal: 'safe', switch: 'ask', log: 'never', more: 'ask', sure: 'say', end: 'over', pause: 'yes' })) await id(page, `rule-${rule}-${option}`).click()
   await shot(page, 'rules')

@@ -197,26 +197,16 @@
 @media (prefers-reduced-motion: reduce) { .ch-office .hotspot.ch-board .ch-alarm em { animation: none; } }
 
 /* 10.7 */
-.ch-rules-score { margin: 0; padding: .5rem .8rem; border-radius: .6rem; background: #3a1a17; color: #ffd2cb; font-weight: 800; }
-.ch-rules-score[data-ok] { background: #183d29; color: #bff0cf; }
-.ch-rule { padding: .7rem .8rem; border-radius: .8rem; background: #0f2530; border: 1px solid #2c4a58; display: grid; gap: .45rem; }
-.ch-rule[data-changed] { border-color: #ffd45c; }
-.ch-rule[data-ok="false"] { border-color: #e8786b; }
-.ch-rule header small { color: var(--dim); font-size: .75rem; }
-.ch-rule h3 { margin: 0; font-size: 1.05rem; color: #e8f4f0; letter-spacing: 0; text-transform: none; font-family: inherit; }
-.ch-rule-was { margin: 0; font-size: .88rem; color: #b9cbd1; }
-.ch-rule-was b { color: #e8f4f0; }
-.ch-rule-was span b { color: #ffd45c; }
-.ch-rule-was em { font-style: normal; color: var(--dim); }
+.ch-rules-score { margin: 0; font-weight: 800; color: #f4e7a1; }
+.ch-rule { display: grid; gap: .35rem; }
+.ch-rule h3 { margin: 0; font-size: 1rem; color: #e8f4f0; letter-spacing: 0; text-transform: none; font-family: inherit; }
 .ch-rule-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .4rem; }
-.ch-shell .ch-rules button.ch-rule-opt { min-height: 52px; padding: .45rem .6rem; border-radius: .6rem; text-align: left; display: grid;
-  grid-template-columns: 1.1rem 1fr; align-items: center; column-gap: .3rem; font-weight: 600; line-height: 1.2;
-  background: transparent; color: #cfe0e6; border: 1px solid #4b6672; }
-.ch-shell .ch-rules button.ch-rule-opt small { grid-column: 2; font-size: .68rem; font-weight: 600; color: #8fa9b2; }
-.ch-shell .ch-rules button.ch-rule-opt[aria-checked="true"] { background: #ffd45c; color: #1d1a0c; border: 2px solid #ffe9a6; font-weight: 800;
-  box-shadow: 0 0 0 2px #ffd45c55; }
-.ch-shell .ch-rules button.ch-rule-opt[aria-checked="true"] small { color: #5a4a12; }
-.ch-shell .ch-rules button.ch-rule-opt > span { font-weight: 900; }
-.ch-rule-test { margin: 0; padding: .45rem .6rem; border-radius: .5rem; font-size: .88rem; background: #1b2f36; color: #dfe9e7; }
-.ch-rule-test[data-ok="true"] { background: #173a28; color: #c9f2d6; }
-.ch-rule-test[data-ok="false"] { background: #4a1d19; color: #ffd2cb; }
+.ch-shell .ch-rules button.ch-rule-opt { min-height: 52px; padding: .4rem .6rem; border-radius: .6rem; text-align: left; display: grid; align-content: center;
+  gap: .1rem; line-height: 1.2; font-weight: 600; background: #fffaf0; color: #2a2118; border: 2px solid #c8b48a; opacity: .75; }
+.ch-shell .ch-rules button.ch-rule-opt[aria-checked="true"] { background: #ffd45c; color: #1d1a0c; border-color: #fff3c4; font-weight: 800; opacity: 1; }
+.ch-shell .ch-rules button.ch-rule-opt small { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+.ch-shell .ch-rules button.ch-rule-opt[data-tag=navigator] small { color: #8a3b30; }
+.ch-shell .ch-rules button.ch-rule-opt[data-tag=mine] small { color: #1f5f3a; }
+.ch-shell .ch-rules p.ch-rule-test { margin: 0; padding: 0; border: none; background: none; font-size: .88rem; font-weight: 400; color: #f4e7a1; }
+.ch-shell .ch-rules p.ch-rule-test[data-ok="true"] { color: #a9e8bf; }
+.ch-shell .ch-rules p.ch-rule-test[data-ok="false"] { color: #ffb4a8; }
