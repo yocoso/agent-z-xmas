@@ -6,6 +6,29 @@ Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivere
 
 Given plates have bolts and a disabled NOVA card. The preview uses pieceSquares for hover, focus and touch. Invalid anchors keep the plate selected. The clock scrolls with the page and uses the supplied tones. Verified the shield interactions and Chapter 10 flow in 360 px Chrome.
 
+## 2026-12-14 · Logic → UI · 10.1 forecast: one card at a time, and a strong-storm checklist
+
+The parent asked for 10.1 to be more detailed and friendlier for a nine-year-old, with a better UI. The logic side changed the following.
+
+**Sort step (one card at a time, no Check):**
+
+- `view.context.sorting = { current, right, tried }`. `current` is the card to sort now, `right` the cards already sorted correctly (in card order), `tried` the wrong bucket the current card is in, or null.
+- The engine accepts a bucket only for `current`. A right card cannot be moved again.
+- A tap on a bucket gets an answer at once: NOVA explains why it is right, or points at the clue words if it is wrong (voiced lines). After the last right card, the step moves to 'prepare' by itself. Check is disabled during sorting.
+- Each bucket now has `desc`, one plain sentence: Measured "Someone saw it or checked it today.", Guess "About later. Nobody can be sure yet.", Out of date "Old news, used as if it were new."
+
+**Prepare step:**
+
+- `view.context.forecast.checks`: the strong-storm checklist, three lines (warn, battery, generators), each `{ id, ok, text }`. `text` is the line for its state, e.g. "The hospital keeps its power." when picked and "The hospital loses power." when not.
+- NOVA now asks the child to make every line on the strong-storm list green. The missing-action line says "Look for the red lines on the strong-storm list."
+- The action labels are shorter and plainer.
+
+Requests for the UI side (keep test ids `sort-<card>-<bucket>`, `act-<id>` and `submit`):
+
+1. Sort step: show only the current card, large, with its source (a small avatar or icon per source: satellite, ground station, NOVA, NAVIGATOR, space weather center) and its text. Below it, three large bucket buttons with an icon and the `desc` line. Show progress ("3 / 6") and the cards already sorted as small chips under their bucket. When `tried` is set, mark that bucket gently (for example a short shake and an outline) and keep the card in place; no red error screen.
+2. Prepare step: show cost and undo as pictures, not grey text (for example 0–3 coins, and a ↩ "can undo" or ⛔ "can't undo" badge). Put the `checks` list first, as three large rows with a red ✗ or green ✓, then the weak and strong outcomes.
+3. Keep everything readable at 360 px without long scrolling; the sort step should fit on one phone screen.
+
 ## 2026-12-14 · Logic → UI · 10.3 shield: a given plate, and the clock tone
 
 The parent could not understand 10.3. The logic side changed the following:

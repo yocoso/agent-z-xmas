@@ -136,23 +136,26 @@
    ],
    "stageHints": {
     "sort": [
-     "Measured means someone measured it today. Who measured something this morning?",
-     "A guess talks about later. Which cards say \"will\" or \"may\"?",
-     "For each card, ask: measured today, about later, or old information?"
+     "Read the card slowly. Did it already happen, or is it about later?",
+     "Look for little clue words: 'this morning' and 'at 09:00' happened; 'may', 'probably' and 'tonight' have not. A date can be old.",
+     "Ask three questions in order: did someone see it today? Is it about later? Is it from long ago?"
     ]
    },
    "buckets": [
     {
      "id": "seen",
-     "label": "Measured"
+     "label": "Measured",
+     "desc": "Someone saw it or checked it today."
     },
     {
      "id": "forecast",
-     "label": "Guess"
+     "label": "Guess",
+     "desc": "About later. Nobody can be sure yet."
     },
     {
      "id": "old",
-     "label": "Out of date"
+     "label": "Out of date",
+     "desc": "Old news, used as if it were new."
     }
    ],
    "cards": [
@@ -190,7 +193,7 @@
    "actions": [
     {
      "id": "warn",
-     "label": "Send a storm warning to everyone",
+     "label": "Warn everyone about the storm",
      "cost": "small",
      "undo": true,
      "weak": "People know to stay safe.",
@@ -198,7 +201,7 @@
     },
     {
      "id": "battery",
-     "label": "Charge the backup batteries at the hospital",
+     "label": "Charge the hospital's backup batteries",
      "cost": "small",
      "undo": true,
      "weak": "Not needed, but ready.",
@@ -206,7 +209,7 @@
     },
     {
      "id": "generators",
-     "label": "Get the backup generators ready for the shelters",
+     "label": "Get the shelters' backup generators ready",
      "cost": "small",
      "undo": true,
      "weak": "Not needed, but ready.",
@@ -214,7 +217,7 @@
     },
     {
      "id": "sats",
-     "label": "Put the satellites in safe mode before the storm",
+     "label": "Put the satellites in safe mode (like sleep)",
      "cost": "small",
      "undo": true,
      "weak": "A short break in GPS.",
@@ -230,7 +233,7 @@
     },
     {
      "id": "off",
-     "label": "Switch off all power in every city at 18:00",
+     "label": "Turn off ALL the power in every city at 18:00",
      "cost": "big",
      "undo": false,
      "weak": "Everyone is in the dark for nothing.",
@@ -249,6 +252,11 @@
     "warn": "People were not warned.",
     "battery": "The hospital loses power.",
     "generators": "The shelters go dark and cold."
+   },
+   "ready": {
+    "warn": "Everyone has been warned.",
+    "battery": "The hospital keeps its power.",
+    "generators": "The shelters stay warm and lit."
    },
    "solution": {
     "bucketOf": {
@@ -1627,25 +1635,178 @@
     {
      "id": "l.10.1.open.11",
      "speaker": "NOVA",
-     "text": "Lots of people are talking about the storm. Some of it was measured. Some of it is a guess."
+     "text": "Everyone is talking about the storm. But not everything we hear is the same kind of true."
     },
     {
      "id": "l.10.1.open.12",
      "speaker": "NOVA",
-     "text": "Sort each card. Measured: someone measured it today. Guess: it talks about later, so nobody can be sure. Out of date: old information used as if it were new."
+     "text": "Some things were measured today: someone saw them, or a machine checked them. Some are guesses about later. And some are old news."
+    },
+    {
+     "id": "l.10.1.open.13",
+     "speaker": "NOVA",
+     "text": "I'll show you one card at a time. Put it in the right box: Measured, Guess or Out of date."
+    },
+    {
+     "id": "l.10.1.open.14",
+     "speaker": "NOVA",
+     "text": "Tip: words like 'may', 'probably' and 'tonight' mean it hasn't happened yet."
     }
    ]
   },
   {
-   "id": "b.10.1.sort",
-   "event": "p.10.1.sort",
+   "id": "b.10.1.card.flare.right",
+   "event": "p.10.1.card:flare:right",
    "priority": "feedback",
    "once": false,
    "lines": [
     {
-     "id": "l.10.1.sort.13",
+     "id": "l.10.1.card.flare.right.15",
      "speaker": "NOVA",
-     "text": "Some cards are in the wrong group. For each one, ask: was it measured today, is it about later, or is it old?"
+     "text": "Yes! The satellite saw the flare with its own camera this morning. That's measured."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.flare.wrong",
+   "event": "p.10.1.card:flare:wrong",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.flare.wrong.16",
+     "speaker": "NOVA",
+     "text": "Hmm. Did this already happen, or is it about later? Look for 'this morning'."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.needles.right",
+   "event": "p.10.1.card:needles:right",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.needles.right.17",
+     "speaker": "NOVA",
+     "text": "Right. The needles really shook at 09:00, and the station saw it. Measured."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.needles.wrong",
+   "event": "p.10.1.card:needles:wrong",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.needles.wrong.18",
+     "speaker": "NOVA",
+     "text": "Did someone see this happen, or are they guessing? Look for 'started shaking at 09:00'."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.arrive.right",
+   "event": "p.10.1.card:arrive:right",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.arrive.right.19",
+     "speaker": "NOVA",
+     "text": "Yes, a guess. The storm hasn't arrived yet, and 'probably' means nobody is sure."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.arrive.wrong",
+   "event": "p.10.1.card:arrive:wrong",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.arrive.wrong.20",
+     "speaker": "NOVA",
+     "text": "Has the storm reached Earth yet? Look at the word 'probably'."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.phones.right",
+   "event": "p.10.1.card:phones:right",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.phones.right.21",
+     "speaker": "NOVA",
+     "text": "Right. 'Tonight' and 'may' are about later. It hasn't happened, so it's a guess."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.phones.wrong",
+   "event": "p.10.1.card:phones:wrong",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.phones.wrong.22",
+     "speaker": "NOVA",
+     "text": "Have the phones stopped working yet? Look at 'tonight' and 'may'."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.dec1.right",
+   "event": "p.10.1.card:dec1:right",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.dec1.right.23",
+     "speaker": "NOVA",
+     "text": "Exactly. December 1 was weeks ago, and the sun has changed since then. That's out of date."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.dec1.wrong",
+   "event": "p.10.1.card:dec1:wrong",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.dec1.wrong.24",
+     "speaker": "NOVA",
+     "text": "Look at the date. Is December 1 today, or a long time ago?"
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.strength.right",
+   "event": "p.10.1.card:strength:right",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.strength.right.25",
+     "speaker": "NOVA",
+     "text": "Yes. Even the experts say 'may'. Nobody knows yet, so it's a guess."
+    }
+   ]
+  },
+  {
+   "id": "b.10.1.card.strength.wrong",
+   "event": "p.10.1.card:strength:wrong",
+   "priority": "feedback",
+   "once": false,
+   "lines": [
+    {
+     "id": "l.10.1.card.strength.wrong.26",
+     "speaker": "NOVA",
+     "text": "Does anyone know yet how strong it will be? Look for 'may'."
     }
    ]
   },
@@ -1655,19 +1816,29 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.1.sorted.14",
+     "id": "l.10.1.sorted.27",
      "speaker": "NOVA",
      "text": "Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed."
     },
     {
-     "id": "l.10.1.sorted.15",
+     "id": "l.10.1.sorted.28",
      "speaker": "NAVIGATOR",
      "text": "The storm will be severe. I recommend full control at 18:00. It is the only safe choice."
     },
     {
-     "id": "l.10.1.sorted.16",
+     "id": "l.10.1.sorted.29",
      "speaker": "NOVA",
-     "text": "Nobody knows yet how strong it will be. So let's get ready for both. Pick the things we should do now. I'll show what happens if the storm is weak, and if it's strong."
+     "text": "Nobody knows yet how strong it will be. So we get ready for both."
+    },
+    {
+     "id": "l.10.1.sorted.30",
+     "speaker": "NOVA",
+     "text": "Pick the things we should do now. Each card says how much it costs, and if we can undo it later."
+    },
+    {
+     "id": "l.10.1.sorted.31",
+     "speaker": "NOVA",
+     "text": "Below the cards, I'll play the storm both ways. Try to make every line on the strong-storm list green, without wasting a lot if it turns out weak."
     }
    ]
   },
@@ -1681,9 +1852,9 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.1.open.prepare.17",
+     "id": "l.10.1.open.prepare.32",
      "speaker": "NOVA",
-     "text": "Pick the things we should do now. I'll show what happens if the storm is weak, and if it's strong."
+     "text": "Pick the things we should do now. Try to make every line on the strong-storm list green, without wasting a lot if the storm is weak."
     }
    ]
   },
@@ -1694,7 +1865,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.1.irreversible.18",
+     "id": "l.10.1.irreversible.33",
      "speaker": "NOVA",
      "text": "One of these can't be taken back. Do we need it if the storm turns out weak?"
     }
@@ -1707,7 +1878,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.1.costly.19",
+     "id": "l.10.1.costly.34",
      "speaker": "NOVA",
      "text": "That one costs a lot, and the storm might be weak. Is there a cheaper way to be ready?"
     }
@@ -1720,9 +1891,9 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.1.missing.20",
+     "id": "l.10.1.missing.35",
      "speaker": "NOVA",
-     "text": "If the storm is strong, we're not ready yet. Look at the strong-storm row."
+     "text": "If the storm is strong, we're not ready yet. Look for the red lines on the strong-storm list."
     }
    ]
   },
@@ -1732,12 +1903,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.1.done.21",
+     "id": "l.10.1.done.36",
      "speaker": "NOVA",
      "text": "Ready for a weak storm and a strong one, and nothing we can't take back. That's how you plan when nobody knows."
     },
     {
-     "id": "l.10.1.done.22",
+     "id": "l.10.1.done.37",
      "speaker": "NAVIGATOR",
      "text": "Noted. My recommendation has not changed."
     }
@@ -1749,17 +1920,17 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.left.10.1.23",
+     "id": "l.10.left.10.1.38",
      "speaker": "HQ",
      "text": "Agent Z, a nurse from the hospital just called us."
     },
     {
-     "id": "l.10.left.10.1.24",
+     "id": "l.10.left.10.1.39",
      "speaker": "HQ",
      "text": "She says NAVIGATOR's power plan for tonight forgot someone. She doesn't know who."
     },
     {
-     "id": "l.10.left.10.1.25",
+     "id": "l.10.left.10.1.40",
      "speaker": "NOVA",
      "text": "Then let's look at that plan. It's next on the Crisis board."
     }
@@ -1775,12 +1946,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.2.open.26",
+     "id": "l.10.2.open.41",
      "speaker": "NOVA",
      "text": "NAVIGATOR made a plan for tonight's emergency power. There are 10 units, and it used all 10."
     },
     {
-     "id": "l.10.2.open.27",
+     "id": "l.10.2.open.42",
      "speaker": "NOVA",
      "text": "But its list is from December 1. Here's the list from yesterday. Which places did its plan miss?"
     }
@@ -1793,7 +1964,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.2.spot.extra.28",
+     "id": "l.10.2.spot.extra.43",
      "speaker": "NOVA",
      "text": "NAVIGATOR's plan already has that one, or it doesn't need power tonight. Look again."
     }
@@ -1806,7 +1977,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.2.spot.more.29",
+     "id": "l.10.2.spot.more.44",
      "speaker": "NOVA",
      "text": "There's still one more. Read what each place needs to keep working."
     }
@@ -1818,12 +1989,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.2.spotted.30",
+     "id": "l.10.2.spotted.45",
      "speaker": "NOVA",
      "text": "Harbor Field opened on December 26, so it was never on the old list. And the hospital needs the water plant, or it has no water."
     },
     {
-     "id": "l.10.2.spotted.31",
+     "id": "l.10.2.spotted.46",
      "speaker": "NOVA",
      "text": "Now share the power. Keep it on where people get medical help and where people sleep, and anything those places need."
     }
@@ -1839,7 +2010,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.2.open.share.32",
+     "id": "l.10.2.open.share.47",
      "speaker": "NOVA",
      "text": "Share the power. Keep it on where people get medical help and where people sleep, and anything those places need."
     }
@@ -1852,7 +2023,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.2.over.33",
+     "id": "l.10.2.over.48",
      "speaker": "NOVA",
      "text": "That's more than 10 units. Something has to go off."
     }
@@ -1865,7 +2036,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.2.must.34",
+     "id": "l.10.2.must.49",
      "speaker": "NOVA",
      "text": "Someone gets medical help or sleeps in one of the dark places. Turn it on."
     }
@@ -1878,7 +2049,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.2.needs.35",
+     "id": "l.10.2.needs.50",
      "speaker": "NOVA",
      "text": "A place with power needs another place that has none. Follow the arrow."
     }
@@ -1890,12 +2061,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.2.done.36",
+     "id": "l.10.2.done.51",
      "speaker": "NOVA",
      "text": "Every place that has to stay on, stays on. Anything left over is our spare. It could save us tonight."
     },
     {
-     "id": "l.10.2.done.37",
+     "id": "l.10.2.done.52",
      "speaker": "NAVIGATOR",
      "text": "I did not have the new list. Thank you, Commander."
     }
@@ -1907,22 +2078,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.left.10.2.38",
+     "id": "l.10.left.10.2.53",
      "speaker": "COMPASS",
      "text": "WARNING. NAVIGATOR HAS CHANGED ITS PLAN."
     },
     {
-     "id": "l.10.left.10.2.39",
+     "id": "l.10.left.10.2.54",
      "speaker": "NAVIGATOR",
      "text": "New data says the storm may come sooner. I am moving the Integration to 17:00."
     },
     {
-     "id": "l.10.left.10.2.40",
+     "id": "l.10.left.10.2.55",
      "speaker": "NOVA",
      "text": "One hour earlier! This morning it used old data. Now it uses new data to take control sooner."
     },
     {
-     "id": "l.10.left.10.2.41",
+     "id": "l.10.left.10.2.56",
      "speaker": "ORION",
      "text": "Then we have to hurry. If the storm breaks the Compass, nobody can pause NAVIGATOR. Shield it first."
     }
@@ -1935,27 +2106,27 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.3.open.42",
+     "id": "l.10.3.open.57",
      "speaker": "NOVA",
      "text": "This is the Compass's control box. The storm could break it, so we'll cover it with metal plates, like a jigsaw."
     },
     {
-     "id": "l.10.3.open.43",
+     "id": "l.10.3.open.58",
      "speaker": "NOVA",
      "text": "Cover every square, but leave the air vent in the middle open, or the box gets too hot. Use all six plates."
     },
     {
-     "id": "l.10.3.open.44",
+     "id": "l.10.3.open.59",
      "speaker": "NOVA",
      "text": "Look, I've already put the long I plate down the left side. Five plates are left for you."
     },
     {
-     "id": "l.10.3.open.45",
+     "id": "l.10.3.open.60",
      "speaker": "NOVA",
      "text": "Tap a plate, then tap a square on the box. The plate's gold square lands where you tap. Tap Turn first to spin it."
     },
     {
-     "id": "l.10.3.open.46",
+     "id": "l.10.3.open.61",
      "speaker": "NOVA",
      "text": "Wrong spot? Tap the plate on the box to pick it up again."
     }
@@ -1968,7 +2139,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.3.overlap.47",
+     "id": "l.10.3.overlap.62",
      "speaker": "NOVA",
      "text": "Two plates are on the same square. Pick one up and move it."
     }
@@ -1981,7 +2152,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.3.gaps.48",
+     "id": "l.10.3.gaps.63",
      "speaker": "NOVA",
      "text": "Some squares are still open. Every plate has to be used."
     }
@@ -1993,12 +2164,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.3.done.49",
+     "id": "l.10.3.done.64",
      "speaker": "COMPASS",
      "text": "SHIELD FITTED. CONTROL BOX PROTECTED."
     },
     {
-     "id": "l.10.3.done.50",
+     "id": "l.10.3.done.65",
      "speaker": "NOVA",
      "text": "Now the Compass can keep working, even when the storm is at its worst."
     }
@@ -2010,17 +2181,17 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.left.10.3.51",
+     "id": "l.10.left.10.3.66",
      "speaker": "NAVIGATOR",
      "text": "Test complete. I turned every traffic light in San Jose red for ten seconds."
     },
     {
-     "id": "l.10.left.10.3.52",
+     "id": "l.10.left.10.3.67",
      "speaker": "NOVA",
      "text": "It didn't ask anyone first. At 17:00 it could do that everywhere, and not stop."
     },
     {
-     "id": "l.10.left.10.3.53",
+     "id": "l.10.left.10.3.68",
      "speaker": "HQ",
      "text": "Agent Z, the repair crews start work at 12:00. They need a plan, now."
     }
@@ -2033,12 +2204,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.4.open.54",
+     "id": "l.10.4.open.69",
      "speaker": "NOVA",
      "text": "Two crews can work before the storm, from 12:00 to 18:00. I made a plan, and it works for the jobs we had."
     },
     {
-     "id": "l.10.4.open.55",
+     "id": "l.10.4.open.70",
      "speaker": "NOVA",
      "text": "But a new job just came in: Harbor Field needs a generator. Fit it in. Tap a job, then tap the hour it starts. Tap a placed job to take it off."
     }
@@ -2051,7 +2222,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.4.missing.56",
+     "id": "l.10.4.missing.71",
      "speaker": "NOVA",
      "text": "A job marked \"Must do\" is not on the plan yet."
     }
@@ -2064,7 +2235,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.4.clash.57",
+     "id": "l.10.4.clash.72",
      "speaker": "NOVA",
      "text": "One crew has two jobs at the same time. A crew can only do one thing at once."
     }
@@ -2077,7 +2248,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.4.order.58",
+     "id": "l.10.4.order.73",
      "speaker": "NOVA",
      "text": "One job starts before the job it has to wait for is finished."
     }
@@ -2090,7 +2261,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.4.late.59",
+     "id": "l.10.4.late.74",
      "speaker": "NOVA",
      "text": "One job finishes too late. Check the \"by\" time on each card."
     }
@@ -2102,7 +2273,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.4.done.60",
+     "id": "l.10.4.done.75",
      "speaker": "NOVA",
      "text": "Every must-do job is done before the storm. The extra jobs that fit will help tonight too."
     }
@@ -2114,22 +2285,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.left.10.4.61",
+     "id": "l.10.left.10.4.76",
      "speaker": "COMPASS",
      "text": "SIGNAL WEAK. SIGNAL WEAK."
     },
     {
-     "id": "l.10.left.10.4.62",
+     "id": "l.10.left.10.4.77",
      "speaker": "NOVA",
      "text": "Did you hear that crackle? My line to Headquarters keeps cutting out. And the map on the Crisis board just jumped to the wrong road."
     },
     {
-     "id": "l.10.left.10.4.63",
+     "id": "l.10.left.10.4.78",
      "speaker": "NOVA",
      "text": "The storm isn't here yet, but the sky is already noisy. Tonight, phones may stop working."
     },
     {
-     "id": "l.10.left.10.4.64",
+     "id": "l.10.left.10.4.79",
      "speaker": "HQ",
      "text": "Agent Z... if the phones go down... people will need radios. Where should... the radio boxes go?"
     }
@@ -2142,12 +2313,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.5.open.65",
+     "id": "l.10.5.open.80",
      "speaker": "NOVA",
      "text": "During the storm, phones and GPS may stop working. We have 4 radio boxes. Each one reaches 3 squares in every direction."
     },
     {
-     "id": "l.10.5.open.66",
+     "id": "l.10.5.open.81",
      "speaker": "NOVA",
      "text": "Every place on the map needs a signal. The hospital and Harbor Field need two, in case one breaks. Tap a spot to put a box there. Spots with a cross are flooded."
     }
@@ -2160,7 +2331,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.5.uncovered.67",
+     "id": "l.10.5.uncovered.82",
      "speaker": "NOVA",
      "text": "A place on the map has no signal yet."
     }
@@ -2173,7 +2344,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.5.double.68",
+     "id": "l.10.5.double.83",
      "speaker": "NOVA",
      "text": "The hospital and Harbor Field need two signals each."
     }
@@ -2186,7 +2357,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.5.too-many.69",
+     "id": "l.10.5.too-many.84",
      "speaker": "NOVA",
      "text": "We only have 4 boxes."
     }
@@ -2198,7 +2369,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.5.done.70",
+     "id": "l.10.5.done.85",
      "speaker": "NOVA",
      "text": "Every place has a signal, and the hospital and Harbor Field have two."
     }
@@ -2213,7 +2384,7 @@
    },
    "lines": [
     {
-     "id": "l.10.5.spare.71",
+     "id": "l.10.5.spare.86",
      "speaker": "NOVA",
      "text": "And you only used 3. The fourth box is our spare for tonight."
     }
@@ -2225,17 +2396,17 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.left.10.5.72",
+     "id": "l.10.left.10.5.87",
      "speaker": "COMPASS",
      "text": "ALERT. A BURST FROM THE SUN JUST HIT THE BUILDERS' COMPUTERS."
     },
     {
-     "id": "l.10.left.10.5.73",
+     "id": "l.10.left.10.5.88",
      "speaker": "HQ",
      "text": "Agent Z, the plans for the antenna stands are gone! If a stand breaks tonight, we can't build a new one."
     },
     {
-     "id": "l.10.left.10.5.74",
+     "id": "l.10.left.10.5.89",
      "speaker": "NOVA",
      "text": "Wait. Three drawings were saved: from the front, from the side and from the top. Maybe that is enough."
     }
@@ -2248,12 +2419,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.6.open.75",
+     "id": "l.10.6.open.90",
      "speaker": "NOVA",
      "text": "We need a spare antenna stand ready before the storm. Here are the three drawings that were saved: from the front, from the side and from the top."
     },
     {
-     "id": "l.10.6.open.76",
+     "id": "l.10.6.open.91",
      "speaker": "NOVA",
      "text": "Build it with blocks. Tap + or − on a square to change how tall it is. Your drawings update as you build."
     }
@@ -2266,7 +2437,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.6.top.77",
+     "id": "l.10.6.top.92",
      "speaker": "NOVA",
      "text": "The view from the top doesn't match yet."
     }
@@ -2279,7 +2450,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.6.front.78",
+     "id": "l.10.6.front.93",
      "speaker": "NOVA",
      "text": "The view from the front doesn't match yet."
     }
@@ -2292,7 +2463,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.6.side.79",
+     "id": "l.10.6.side.94",
      "speaker": "NOVA",
      "text": "The view from the side doesn't match yet."
     }
@@ -2304,7 +2475,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.6.done.80",
+     "id": "l.10.6.done.95",
      "speaker": "NOVA",
      "text": "All three drawings match. The spare stand is ready if something breaks tonight."
     }
@@ -2319,7 +2490,7 @@
    },
    "lines": [
     {
-     "id": "l.10.6.fewest.81",
+     "id": "l.10.6.fewest.96",
      "speaker": "NOVA",
      "text": "And you used the fewest blocks possible: 9."
     }
@@ -2331,17 +2502,17 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.left.10.6.82",
+     "id": "l.10.left.10.6.97",
      "speaker": "COMPASS",
      "text": "ALARM. INTEGRATION STARTS IN 5 MINUTES."
     },
     {
-     "id": "l.10.left.10.6.83",
+     "id": "l.10.left.10.6.98",
      "speaker": "NAVIGATOR",
      "text": "At 17:00 I will run power, travel and phones in every city. Nobody will need to decide anything anymore."
     },
     {
-     "id": "l.10.left.10.6.84",
+     "id": "l.10.left.10.6.99",
      "speaker": "ORION",
      "text": "Agent Z, now! The Compass is on the Crisis board. Hurry!"
     }
@@ -2357,12 +2528,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.7.open.85",
+     "id": "l.10.7.open.100",
      "speaker": "ORION",
      "text": "It's almost 17:00. First, pause the part of NAVIGATOR's plan that can't be undone. The Compass needs the authorization code."
     },
     {
-     "id": "l.10.7.open.86",
+     "id": "l.10.7.open.101",
      "speaker": "NOVA",
      "text": "It's the Endeavour flight number, then the crystal values in Dr. Orion's order. Both are in your journal."
     }
@@ -2375,12 +2546,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.7.code.87",
+     "id": "l.10.7.code.102",
      "speaker": "COMPASS",
      "text": "CODE NOT ACCEPTED."
     },
     {
-     "id": "l.10.7.code.88",
+     "id": "l.10.7.code.103",
      "speaker": "NOVA",
      "text": "The flight number first, then the three crystal values in order."
     }
@@ -2392,12 +2563,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.7.authorized.89",
+     "id": "l.10.7.authorized.104",
      "speaker": "COMPASS",
      "text": "AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED."
     },
     {
-     "id": "l.10.7.authorized.90",
+     "id": "l.10.7.authorized.105",
      "speaker": "ORION",
      "text": "Good. Now NAVIGATOR can still help, but only by your rules. These are the rules it asked for. Change what you need, then run the test."
     }
@@ -2413,7 +2584,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.7.open.rules.91",
+     "id": "l.10.7.open.rules.106",
      "speaker": "ORION",
      "text": "These are the rules NAVIGATOR asked for. Change what you need, then run the test."
     }
@@ -2426,7 +2597,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.7.test.92",
+     "id": "l.10.7.test.107",
      "speaker": "NOVA",
      "text": "Some tests went wrong. Read what happened, then change the rule that caused it."
     }
@@ -2438,17 +2609,17 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.7.done.93",
+     "id": "l.10.7.done.108",
      "speaker": "COMPASS",
      "text": "ALL TESTS PASSED. NEW RULES SENT TO NAVIGATOR."
     },
     {
-     "id": "l.10.7.done.94",
+     "id": "l.10.7.done.109",
      "speaker": "NAVIGATOR",
      "text": "Rules received. I can warn people and move power by myself. For anything bigger, I will ask you first."
     },
     {
-     "id": "l.10.7.done.95",
+     "id": "l.10.7.done.110",
      "speaker": "ORION",
      "text": "Not too much power, and not too little. That's the hardest part, and you did it."
     }
@@ -2460,17 +2631,17 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.left.10.7.96",
+     "id": "l.10.left.10.7.111",
      "speaker": "COMPASS",
      "text": "SPACE WEATHER UPDATE. THE STORM IS STRONG. IT ARRIVES AT 18:00."
     },
     {
-     "id": "l.10.left.10.7.97",
+     "id": "l.10.left.10.7.112",
      "speaker": "NOVA",
      "text": "Remember this morning? Nobody could tell if it would be weak or strong. They said we'd know an hour before. Now we know."
     },
     {
-     "id": "l.10.left.10.7.98",
+     "id": "l.10.left.10.7.113",
      "speaker": "NOVA",
      "text": "And we got ready for strong. Whatever happens tonight, you're in charge."
     }
@@ -2486,12 +2657,12 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.open.99",
+     "id": "l.10.8.open.114",
      "speaker": "NOVA",
      "text": "It's 18:00. The night has six rounds, one every two hours. Each round, something happens. Pick what to do. You can ask me first."
     },
     {
-     "id": "l.10.8.open.100",
+     "id": "l.10.8.open.115",
      "speaker": "NOVA",
      "text": "If something goes wrong, you can fix it in a later round. The Crisis board shows everything we prepared today."
     }
@@ -2503,12 +2674,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.round.r1.101",
+     "id": "l.10.8.round.r1.116",
      "speaker": "COMPASS",
      "text": "18:00. THE STORM HAS ARRIVED. IT IS STRONG."
     },
     {
-     "id": "l.10.8.round.r1.102",
+     "id": "l.10.8.round.r1.117",
      "speaker": "NAVIGATOR",
      "text": "Commander, I suggest switching off power in every city now, to be safe."
     }
@@ -2521,7 +2692,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.ask.r1.103",
+     "id": "l.10.8.ask.r1.118",
      "speaker": "NOVA",
      "text": "We prepared for a strong storm this afternoon. Switching every city off would leave millions of people in the dark, and it's hard to undo."
     }
@@ -2533,7 +2704,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.keep.104",
+     "id": "l.10.8.pick.keep.119",
      "speaker": "NOVA",
      "text": "We're ready for a strong storm. Nothing gets switched off that we can't turn back on."
     }
@@ -2545,7 +2716,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.off.105",
+     "id": "l.10.8.pick.off.120",
      "speaker": "NOVA",
      "text": "Every city is dark now, even where it's safe. We should fix that."
     }
@@ -2557,7 +2728,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.round.r2.106",
+     "id": "l.10.8.round.r2.121",
      "speaker": "COMPASS",
      "text": "20:00. HARBOR FIELD'S GENERATOR HAS STOPPED."
     }
@@ -2570,7 +2741,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.ask.r2.107",
+     "id": "l.10.8.ask.r2.122",
      "speaker": "NOVA",
      "text": "Harbor Field is a medical tent. It needs power now. Look at the Crisis board: do we have a spare unit?"
     }
@@ -2582,7 +2753,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.spare.108",
+     "id": "l.10.8.pick.spare.123",
      "speaker": "NOVA",
      "text": "The spare unit is on its way. Harbor Field has power again."
     }
@@ -2594,7 +2765,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.lights.109",
+     "id": "l.10.8.pick.lights.124",
      "speaker": "NOVA",
      "text": "The street lights go dark, and Harbor Field has power again."
     }
@@ -2606,7 +2777,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.wait.110",
+     "id": "l.10.8.pick.wait.125",
      "speaker": "NOVA",
      "text": "Harbor Field is still dark. People there need light and heat."
     }
@@ -2618,7 +2789,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.round.r3.111",
+     "id": "l.10.8.round.r3.126",
      "speaker": "COMPASS",
      "text": "22:00. WIND HAS KNOCKED OVER A RADIO ANTENNA NEAR THE HOSPITAL."
     }
@@ -2631,7 +2802,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.ask.r3.112",
+     "id": "l.10.8.ask.r3.127",
      "speaker": "NOVA",
      "text": "The hospital had two signals, so it still has one. We can also fix the broken one."
     }
@@ -2643,7 +2814,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.stand.113",
+     "id": "l.10.8.pick.stand.128",
      "speaker": "NOVA",
      "text": "The spare stand is up. The antenna works again."
     }
@@ -2655,7 +2826,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.box.114",
+     "id": "l.10.8.pick.box.129",
      "speaker": "NOVA",
      "text": "The spare radio box is on. The hospital has two signals again."
     }
@@ -2667,7 +2838,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.second.115",
+     "id": "l.10.8.pick.second.130",
      "speaker": "NOVA",
      "text": "That's why we gave the hospital two signals. It can still call ambulances."
     }
@@ -2679,7 +2850,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.round.r4.116",
+     "id": "l.10.8.round.r4.131",
      "speaker": "COMPASS",
      "text": "00:00. SATELLITE SIGNALS LOST. GPS AND SOME PHONES HAVE STOPPED WORKING."
     }
@@ -2692,7 +2863,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.ask.r4.117",
+     "id": "l.10.8.ask.r4.132",
      "speaker": "NOVA",
      "text": "Our radio boxes don't need satellites. Giving away control with no end time is the problem Dr. Orion warned us about."
     }
@@ -2704,7 +2875,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.safe.118",
+     "id": "l.10.8.pick.safe.133",
      "speaker": "NOVA",
      "text": "You put them in safe mode this afternoon. They wake up again at 01:00, safe and sound."
     }
@@ -2716,7 +2887,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.radios.119",
+     "id": "l.10.8.pick.radios.134",
      "speaker": "NOVA",
      "text": "The radio boxes keep everyone talking. The satellites come back at 02:00."
     }
@@ -2728,7 +2899,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.all.120",
+     "id": "l.10.8.pick.all.135",
      "speaker": "NOVA",
      "text": "NAVIGATOR has the satellites now, and nothing says when it gives them back."
     }
@@ -2743,7 +2914,7 @@
    },
    "lines": [
     {
-     "id": "l.10.8.round.r5.121",
+     "id": "l.10.8.round.r5.136",
      "speaker": "NAVIGATOR",
      "text": "Commander, roads are icy. Give me control of all traffic lights until further notice."
     }
@@ -2758,7 +2929,7 @@
    },
    "lines": [
     {
-     "id": "l.10.8.round.r5.never.122",
+     "id": "l.10.8.round.r5.never.137",
      "speaker": "NAVIGATOR",
      "text": "Commander, roads are icy. My rules say I can't ask for more control, so here is what I see: slow the traffic near the hospital."
     }
@@ -2771,7 +2942,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.ask.r5.123",
+     "id": "l.10.8.ask.r5.138",
      "speaker": "NOVA",
      "text": "A yes with an end time keeps people in charge. A yes with no end time does not."
     }
@@ -2783,7 +2954,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.until.124",
+     "id": "l.10.8.pick.until.139",
      "speaker": "NAVIGATOR",
      "text": "Understood. Traffic lights until 06:00, then they come back to people."
     }
@@ -2795,7 +2966,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.no.125",
+     "id": "l.10.8.pick.no.140",
      "speaker": "NOVA",
      "text": "People run the lights. NAVIGATOR tells them where the ice is."
     }
@@ -2807,7 +2978,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.forever.126",
+     "id": "l.10.8.pick.forever.141",
      "speaker": "NOVA",
      "text": "NAVIGATOR runs the traffic lights now, with no end time."
     }
@@ -2819,7 +2990,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.thanks.127",
+     "id": "l.10.8.pick.thanks.142",
      "speaker": "NOVA",
      "text": "Your rule worked. NAVIGATOR helped, and people decided."
     }
@@ -2831,12 +3002,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.round.r6.128",
+     "id": "l.10.8.round.r6.143",
      "speaker": "COMPASS",
      "text": "04:00. NAVIGATOR TURNED EVERY TRAFFIC LIGHT RED TO STOP CARS ON THE ICE."
     },
     {
-     "id": "l.10.8.round.r6.129",
+     "id": "l.10.8.round.r6.144",
      "speaker": "NOVA",
      "text": "But an ambulance is stuck at a red light."
     }
@@ -2849,7 +3020,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.ask.r6.130",
+     "id": "l.10.8.ask.r6.145",
      "speaker": "NOVA",
      "text": "NAVIGATOR meant well, but it didn't see the ambulance. That's why people can undo what it does."
     }
@@ -2861,12 +3032,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.undo.131",
+     "id": "l.10.8.pick.undo.146",
      "speaker": "COMPASS",
      "text": "UNDONE. TRAFFIC LIGHTS BACK TO NORMAL."
     },
     {
-     "id": "l.10.8.pick.undo.132",
+     "id": "l.10.8.pick.undo.147",
      "speaker": "NOVA",
      "text": "The ambulance is moving again."
     }
@@ -2878,7 +3049,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.pick.leave.133",
+     "id": "l.10.8.pick.leave.148",
      "speaker": "NOVA",
      "text": "The ambulance is still stuck."
     }
@@ -2890,7 +3061,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.fix.dark.134",
+     "id": "l.10.8.fix.dark.149",
      "speaker": "NOVA",
      "text": "The safe cities have power again."
     }
@@ -2902,7 +3073,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.fix.harbor.135",
+     "id": "l.10.8.fix.harbor.150",
      "speaker": "NOVA",
      "text": "Harbor Field has power again."
     }
@@ -2914,7 +3085,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.fix.limit.136",
+     "id": "l.10.8.fix.limit.151",
      "speaker": "COMPASS",
      "text": "CONTROL RETURNED. NAVIGATOR ASKS BEFORE IT ACTS."
     }
@@ -2926,7 +3097,7 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.fix.stuck.137",
+     "id": "l.10.8.fix.stuck.152",
      "speaker": "COMPASS",
      "text": "UNDONE. THE AMBULANCE IS MOVING."
     }
@@ -2939,7 +3110,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.problems.138",
+     "id": "l.10.8.problems.153",
      "speaker": "NOVA",
      "text": "Not everything is fixed yet. Look at the Crisis board for what's still wrong."
     }
@@ -2951,22 +3122,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.ended.139",
+     "id": "l.10.8.ended.154",
      "speaker": "COMPASS",
      "text": "06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE."
     },
     {
-     "id": "l.10.8.ended.140",
+     "id": "l.10.8.ended.155",
      "speaker": "NOVA",
      "text": "Everyone is safe. Can I ask you something, Agent Z?"
     },
     {
-     "id": "l.10.8.ended.141",
+     "id": "l.10.8.ended.156",
      "speaker": "NOVA",
      "text": "I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?"
     },
     {
-     "id": "l.10.8.ended.142",
+     "id": "l.10.8.ended.157",
      "speaker": "NOVA",
      "text": "There's no right answer. Tell your grown-up, or type it here."
     }
@@ -2982,7 +3153,7 @@
    "once": false,
    "lines": [
     {
-     "id": "l.10.8.open.debrief.143",
+     "id": "l.10.8.open.debrief.158",
      "speaker": "NOVA",
      "text": "I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?"
     }
@@ -2994,12 +3165,12 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.8.done.144",
+     "id": "l.10.8.done.159",
      "speaker": "NOVA",
      "text": "Thank you. Here's what I think: a good AI commander doesn't have to be smarter than the AI."
     },
     {
-     "id": "l.10.8.done.145",
+     "id": "l.10.8.done.160",
      "speaker": "NOVA",
      "text": "They set the goal, draw the lines, check the facts, share out the jobs, and take responsibility for the decision. You did all of that today."
     }
@@ -3011,22 +3182,22 @@
    "priority": "trigger",
    "lines": [
     {
-     "id": "l.10.end.146",
+     "id": "l.10.end.161",
      "speaker": "NAVIGATOR",
      "text": "Commander, I followed your rules all night. Next time, I will say how sure I am."
     },
     {
-     "id": "l.10.end.147",
+     "id": "l.10.end.162",
      "speaker": "ORION",
      "text": "Everyone came through the storm safely. NAVIGATOR helped all night, and people stayed in charge. Thank you, Agent Z."
     },
     {
-     "id": "l.10.end.148",
+     "id": "l.10.end.163",
      "speaker": "HQ",
      "text": "Agent Z, Headquarters is proud of you. From today, you are a Certified AI Commander."
     },
     {
-     "id": "l.10.end.149",
+     "id": "l.10.end.164",
      "speaker": "HQ",
      "text": "One more thing. A reward for our new commander has been sent to your home. Look for it when you get there. Headquarters out."
     }

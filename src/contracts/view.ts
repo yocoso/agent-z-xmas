@@ -89,8 +89,16 @@ export interface PuzzleContext {
    */
   /** 9.2. asked: question ids asked so far. proving: answers can be picked. */
   calls?: { asked: string[]; proving: boolean }
-  /** 10.1 'prepare': what happens with the picked actions if the storm is weak or strong. */
-  forecast?: { weak: string[]; strong: string[]; ready: boolean }
+  /**
+   * 10.1 'sort': `current` is the card to sort now (null when all are done), `right` the cards already in the right
+   * bucket, `tried` the wrong bucket the current card is in (null if none).
+   */
+  sorting?: { current: string | null; right: string[]; tried: string | null }
+  /**
+   * 10.1 'prepare': what happens with the picked actions if the storm is weak or strong. `checks`: the strong-storm
+   * checklist, one line per thing that must be ready, with the text for its state.
+   */
+  forecast?: { weak: string[]; strong: string[]; ready: boolean; checks: { id: string; ok: boolean; text: string }[] }
   /** 10.2 'share': units used and left, and places whose needed place has no power. */
   grid?: { used: number; spare: number; unmet: string[] }
   /** 10.3: square "rc" → pieces on it; overlap: squares with two pieces; open: squares still uncovered. */

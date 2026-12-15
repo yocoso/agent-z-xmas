@@ -90,8 +90,8 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 ### 互动
 
 - Task goal: Sort what we know about the storm, then choose how to get ready.
-- 第 1 步，分类：六张说法卡，每张卡上有三个按钮 Measured / Guess / Out of date，全部放好后按 Check。
-- 第 2 步，准备：七张行动卡，每张写着代价（none / small / big）和能不能撤回。点选几张，下面 NOVA 的表格实时显示"风暴弱"和"风暴强"两种情况的结果；按 Check。
+- 第 1 步，分类：六张说法卡一次出一张，下面三个盒子 Measured / Guess / Out of date（各带一句解释）。放进盒子马上有反应：放对，NOVA 说为什么对，下一张卡出来；放错，NOVA 指出卡上的关键词，卡片留着再放。不需要按 Check。
+- 第 2 步，准备：七张行动卡，每张写着代价（none / small / big）和能不能撤回。点选几张，下面实时显示"风暴弱"和"风暴强"两种情况的结果，以及一张强风暴准备清单（三行：警报、医院、避难所，做到了变绿，没做到是红）；按 Check。
 - 不需要算概率。规则是：能撤回、代价小的准备都做；不能撤回的、代价很大的不做。
 
 ### 界面
@@ -100,29 +100,77 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 - 解锁：章节开始
 - 方式：听、看
 - 入口：车里的 Crisis board（第一次点开）
-- 第 1 步：六张说法卡，卡上写来源和原话，三个分类按钮。
-- 第 2 步：行动卡网格（可多选，选中高亮），下面深色表格两栏：If the storm is weak / If the storm is strong。
+- 第 1 步：一次一张大卡（来源头像、原话），下面三个大盒子；已放好的卡缩小排在各自盒子里；进度 3 / 6。
+- 第 2 步：行动卡（可多选，选中高亮，代价和能否撤回用图标），下面强风暴清单（红/绿三行）和两栏结果：If the storm is weak / If the storm is strong。
 
 ### NOVA 引导与对白
 
 **开场引导**
 
-- （触发：在分类这一步打开（每次都说））**NOVA**：Lots of people are talking about the storm. Some of it was measured. Some of it is a guess.
-- **NOVA**：Sort each card. Measured: someone measured it today. Guess: it talks about later, so nobody can be sure. Out of date: old information used as if it were new.
+- （触发：在分类这一步打开（每次都说））**NOVA**：Everyone is talking about the storm. But not everything we hear is the same kind of true.
+- **NOVA**：Some things were measured today: someone saw them, or a machine checked them. Some are guesses about later. And some are old news.
+- **NOVA**：I'll show you one card at a time. Put it in the right box: Measured, Guess or Out of date.
+- **NOVA**：Tip: words like 'may', 'probably' and 'tonight' mean it hasn't happened yet.
 
 **过程中**
 
-- （触发：分类有错（每次都说））**NOVA**：Some cards are in the wrong group. For each one, ask: was it measured today, is it about later, or is it old?
+- （触发：卡片 flare 放对）**NOVA**：Yes! The satellite saw the flare with its own camera this morning. That's measured.
+
+**过程中**
+
+- （触发：卡片 flare 放错（每次都说），卡片留着重放）**NOVA**：Hmm. Did this already happen, or is it about later? Look for 'this morning'.
+
+**过程中**
+
+- （触发：卡片 needles 放对）**NOVA**：Right. The needles really shook at 09:00, and the station saw it. Measured.
+
+**过程中**
+
+- （触发：卡片 needles 放错（每次都说），卡片留着重放）**NOVA**：Did someone see this happen, or are they guessing? Look for 'started shaking at 09:00'.
+
+**过程中**
+
+- （触发：卡片 arrive 放对）**NOVA**：Yes, a guess. The storm hasn't arrived yet, and 'probably' means nobody is sure.
+
+**过程中**
+
+- （触发：卡片 arrive 放错（每次都说），卡片留着重放）**NOVA**：Has the storm reached Earth yet? Look at the word 'probably'.
+
+**过程中**
+
+- （触发：卡片 phones 放对）**NOVA**：Right. 'Tonight' and 'may' are about later. It hasn't happened, so it's a guess.
+
+**过程中**
+
+- （触发：卡片 phones 放错（每次都说），卡片留着重放）**NOVA**：Have the phones stopped working yet? Look at 'tonight' and 'may'.
+
+**过程中**
+
+- （触发：卡片 dec1 放对）**NOVA**：Exactly. December 1 was weeks ago, and the sun has changed since then. That's out of date.
+
+**过程中**
+
+- （触发：卡片 dec1 放错（每次都说），卡片留着重放）**NOVA**：Look at the date. Is December 1 today, or a long time ago?
+
+**过程中**
+
+- （触发：卡片 strength 放对）**NOVA**：Yes. Even the experts say 'may'. Nobody knows yet, so it's a guess.
+
+**过程中**
+
+- （触发：卡片 strength 放错（每次都说），卡片留着重放）**NOVA**：Does anyone know yet how strong it will be? Look for 'may'.
 
 **过程中**
 
 - （触发：分类全对）**NOVA**：Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.
 - **NAVIGATOR**：The storm will be severe. I recommend full control at 18:00. It is the only safe choice.
-- **NOVA**：Nobody knows yet how strong it will be. So let's get ready for both. Pick the things we should do now. I'll show what happens if the storm is weak, and if it's strong.
+- **NOVA**：Nobody knows yet how strong it will be. So we get ready for both.
+- **NOVA**：Pick the things we should do now. Each card says how much it costs, and if we can undo it later.
+- **NOVA**：Below the cards, I'll play the storm both ways. Try to make every line on the strong-storm list green, without wasting a lot if it turns out weak.
 
 **开场引导**
 
-- （触发：在准备这一步重新打开）**NOVA**：Pick the things we should do now. I'll show what happens if the storm is weak, and if it's strong.
+- （触发：在准备这一步重新打开）**NOVA**：Pick the things we should do now. Try to make every line on the strong-storm list green, without wasting a lot if the storm is weak.
 
 **过程中**
 
@@ -134,7 +182,7 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 **过程中**
 
-- （触发：强风暴下还没准备好（每次都说））**NOVA**：If the storm is strong, we're not ready yet. Look at the strong-storm row.
+- （触发：强风暴下还没准备好（每次都说））**NOVA**：If the storm is strong, we're not ready yet. Look for the red lines on the strong-storm list.
 
 **完成**
 
@@ -143,14 +191,16 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 ### 完成、退出与衔接
 
+- 第 1 步：最后一张卡放对后自动进入第 2 步。
 - 完成：Check 通过后停在本题，台词播完按 Continue，弹出证据卡 Storm forecast，关掉后回到车里播放插曲，Crisis board 亮起 10.2。
-- 中途离开：分类和选中的行动都保留。
+- 中途离开：已放对的卡和选中的行动都保留。
 
 ### 谜题数据
 
 - 说法卡：SUNWATCH satellite："A big flare left the sun at 06:10 this morning." → seen / Ground station："Our magnet needles started shaking at 09:00." → seen / NOVA："The storm will probably reach Earth between 17:00 and 20:00." → forecast / NOVA："Tonight, some phones and GPS may stop working for a few hours." → forecast / NAVIGATOR："My forecast uses data from December 1. I have not looked at anything newer." → old / Space weather center："It may be weak or it may be strong. We'll know about an hour before it arrives." → forecast
-- 行动卡：Send a storm warning to everyone（small，能撤回） / Charge the backup batteries at the hospital（small，能撤回） / Get the backup generators ready for the shelters（small，能撤回） / Put the satellites in safe mode before the storm（small，能撤回） / Close every school and shop for a week（big，能撤回） / Switch off all power in every city at 18:00（big，不能撤回） / Give NAVIGATOR full control now（none，不能撤回）
-- 强风暴下缺少必要准备时，表格里出现：People were not warned. / The hospital loses power. / The shelters go dark and cold.
+- 行动卡：Warn everyone about the storm（small，能撤回） / Charge the hospital's backup batteries（small，能撤回） / Get the shelters' backup generators ready（small，能撤回） / Put the satellites in safe mode (like sleep)（small，能撤回） / Close every school and shop for a week（big，能撤回） / Turn off ALL the power in every city at 18:00（big，不能撤回） / Give NAVIGATOR full control now（none，不能撤回）
+- 强风暴清单：Everyone has been warned.（没做：People were not warned.） / The hospital keeps its power.（没做：The hospital loses power.） / The shelters stay warm and lit.（没做：The shelters go dark and cold.）
+- 每张卡的反馈：flare：对「Yes! The satellite saw the flare with its own camera this morning. That's measured.」错「Hmm. Did this already happen, or is it about later? Look for 'this morning'.」 / needles：对「Right. The needles really shook at 09:00, and the station saw it. Measured.」错「Did someone see this happen, or are they guessing? Look for 'started shaking at 09:00'.」 / arrive：对「Yes, a guess. The storm hasn't arrived yet, and 'probably' means nobody is sure.」错「Has the storm reached Earth yet? Look at the word 'probably'.」 / phones：对「Right. 'Tonight' and 'may' are about later. It hasn't happened, so it's a guess.」错「Have the phones stopped working yet? Look at 'tonight' and 'may'.」 / dec1：对「Exactly. December 1 was weeks ago, and the sun has changed since then. That's out of date.」错「Look at the date. Is December 1 today, or a long time ago?」 / strength：对「Yes. Even the experts say 'may'. Nobody knows yet, so it's a guess.」错「Does anyone know yet how strong it will be? Look for 'may'.」
 
 ### 答案
 
@@ -164,9 +214,9 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 第 sort 步的提示：
 
-1. Measured means someone measured it today. Who measured something this morning?
-2. A guess talks about later. Which cards say "will" or "may"?
-3. For each card, ask: measured today, about later, or old information?
+1. Read the card slowly. Did it already happen, or is it about later?
+2. Look for little clue words: 'this morning' and 'at 09:00' happened; 'may', 'probably' and 'tonight' have not. A date can be old.
+3. Ask three questions in order: did someone see it today? Is it about later? Is it from long ago?
 
 ### 备注
 

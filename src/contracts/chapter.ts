@@ -585,17 +585,23 @@ export interface ReefSimPuzzle extends PuzzleBase {
 // ---------- Chapter 10: the solar storm ----------
 
 /**
- * 10.1: steps 'sort' (put each card in a bucket; Check fails with reason 'sort'; success sets `sorted:<id>` and fires
- * `p.<id>.sorted`), then 'prepare' (pick action cards; the view shows what happens if the storm is weak or strong).
- * Check reasons on 'prepare': 'irreversible', 'costly', 'missing'. The picks are kept in choices `<id>:prep`.
+ * 10.1: steps 'sort', then 'prepare'.
+ * 'sort': one card at a time, in order. Putting the current card in a bucket fires `p.<id>.card:<card>:right` or
+ * `p.<id>.card:<card>:wrong` straight away (no Check). A right card stays put; a wrong one can be moved again. When
+ * the last card is right, `sorted:<id>` is set and `p.<id>.sorted` fires.
+ * 'prepare': pick action cards; the view shows what happens if the storm is weak or strong, and the strong-storm
+ * checklist. Check reasons: 'irreversible', 'costly', 'missing'. The picks are kept in choices `<id>:prep`.
  */
 export interface ForecastPuzzle extends PuzzleBase {
   type: 'forecast'
-  buckets: { id: string; label: string }[]
+  /** `desc`: one plain sentence on what belongs in the bucket. */
+  buckets: { id: string; label: string; desc: string }[]
   cards: { id: string; source: string; text: string }[]
   actions: { id: string; label: string; cost: 'none' | 'small' | 'big'; undo: boolean; weak: string; strong: string }[]
   /** What goes wrong in a strong storm when a needed action is not picked. */
   missing: Record<string, string>
+  /** The strong-storm checklist line for a needed action once it is picked (same keys as `missing`). */
+  ready: Record<string, string>
   solution: { bucketOf: Record<string, string>; need: string[]; irreversible: string[]; costly: string[] }
 }
 

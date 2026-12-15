@@ -45,8 +45,12 @@ function play() {
   }
   return g
 }
-const solveForecast = (g: ReturnType<typeof play>, picks = ['warn', 'battery', 'generators']) => g
-  .draft<Drafts['forecast']>(d => ({ ...d, sort: { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'old', strength: 'forecast' } })).submit().listen()
+const SORTED: [string, string][] = [['flare', 'seen'], ['needles', 'seen'], ['arrive', 'forecast'], ['phones', 'forecast'], ['dec1', 'old'], ['strength', 'forecast']]
+const sortAll = (g: ReturnType<typeof play>) => {
+  for (const [card, bucket] of SORTED) g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, [card]: bucket } }))
+  return g.listen()
+}
+const solveForecast = (g: ReturnType<typeof play>, picks = ['warn', 'battery', 'generators']) => sortAll(g)
   .draft<Drafts['forecast']>(d => ({ ...d, picks })).submit()
 const solveGrid = (g: ReturnType<typeof play>, on = ['hospital', 'water', 'shelter', 'radio', 'harbor']) => g
   .draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor', 'water'] })).submit().listen()
@@ -121,11 +125,39 @@ describe('chapter 10 engine', () => {
   it('10.1: sort, then prepare; every wrong pick answers back', () => {
     const g = toBoard()
     expect(g.ctx().stage).toBe('sort')
-    g.draft<Drafts['forecast']>(d => ({ ...d, sort: Object.fromEntries(Object.keys(d.sort).map(k => [k, 'seen'])) }))
-    expect(g.try()).toBe('Some cards are in the wrong group. For each one, ask: was it measured today, is it about later, or is it old?')
-    solveForecast(g, ['warn'])
-    expect(g.line()).toBe("If the storm is strong, we're not ready yet. Look at the strong-storm row.")
+    expect(g.ctx().sorting).toEqual({ current: 'flare', right: [], tried: null })
+    expect(g.v.puzzle!.submit.enabled).toBe(false)
+    // One card at a time: a wrong box gets a clue straight away, and the card stays to be moved again
+    g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, flare: 'forecast' } }))
+    expect(g.line()).toBe("Hmm. Did this already happen, or is it about later? Look for 'this morning'.")
+    expect(g.ctx().sorting).toEqual({ current: 'flare', right: [], tried: 'forecast' })
+    g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, flare: 'forecast' } }))
+    expect(g.line()).toBe("Hmm. Did this already happen, or is it about later? Look for 'this morning'.")
+    // Only the current card can be sorted
+    g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, arrive: 'forecast' } }))
+    expect((g.v.puzzle!.draft as Drafts['forecast']).sort.arrive).toBeNull()
+    g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, flare: 'seen' } }))
+    expect(g.line()).toBe("Yes! The satellite saw the flare with its own camera this morning. That's measured.")
+    expect(g.ctx().sorting).toEqual({ current: 'needles', right: ['flare'], tried: null })
+    // A right card stays put
+    g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, flare: 'old' } }))
+    expect((g.v.puzzle!.draft as Drafts['forecast']).sort.flare).toBe('seen')
+    // Every card has its own right and wrong line
+    for (const c of ['flare', 'needles', 'arrive', 'phones', 'dec1', 'strength']) for (const k of ['right', 'wrong']) {
+      expect(ch.beats.some(b => b.event === `p.10.1.card:${c}:${k}`)).toBe(true)
+    }
+    // The last right card moves on to preparing, with no Check
+    for (const [card, bucket] of SORTED.slice(1)) g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, [card]: bucket } }))
+    expect(g.last()).toBe("Below the cards, I'll play the storm both ways. Try to make every line on the strong-storm list green, without wasting a lot if it turns out weak.")
+    expect(g.ctx().stage).toBe('prepare')
+    g.listen().draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn'] })).submit()
+    expect(g.line()).toBe("If the storm is strong, we're not ready yet. Look for the red lines on the strong-storm list.")
     expect(g.ctx().forecast).toMatchObject({ ready: false, strong: ['People know to stay safe.', 'The hospital loses power.', 'The shelters go dark and cold.'] })
+    expect(g.ctx().forecast!.checks).toEqual([
+      { id: 'warn', ok: true, text: 'Everyone has been warned.' },
+      { id: 'battery', ok: false, text: 'The hospital loses power.' },
+      { id: 'generators', ok: false, text: 'The shelters go dark and cold.' },
+    ])
     g.draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn', 'battery', 'generators', 'off'] }))
     expect(g.try()).toBe("One of these can't be taken back. Do we need it if the storm turns out weak?")
     g.draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn', 'battery', 'generators', 'close'] }))

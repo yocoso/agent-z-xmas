@@ -53,12 +53,16 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await page.getByRole('button', { name: /Crisis board/ }).first().click()
 
   // 10.1
-  await expect(page.getByText(/^Lots of people are talking about the storm/)).toBeVisible()
+  await expect(page.getByText(/^Everyone is talking about the storm/)).toBeVisible()
   await skipDialogue(page)
   const sort = { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'old', strength: 'forecast' }
+  // One card at a time: a wrong box gets a clue at once, the right box moves on; no Check
+  await id(page, 'sort-flare-old').click()
+  await expect(page.getByText("Hmm. Did this already happen, or is it about later? Look for 'this morning'.").first()).toBeVisible()
   for (const [card, bucket] of Object.entries(sort)) await id(page, `sort-${card}-${bucket}`).click()
   await shot(page, 'sort')
-  await check(page, "Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.")
+  await expect(page.getByText("Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.").first()).toBeVisible()
+  await skipDialogue(page)
   for (const a of ['warn', 'battery', 'off']) await id(page, `act-${a}`).click()
   await check(page, "One of these can't be taken back. Do we need it if the storm turns out weak?")
   await id(page, 'act-off').click(); await id(page, 'act-generators').click(); await id(page, 'act-sats').click()

@@ -34,7 +34,14 @@ export function stormDraft(p: StormPuzzle): unknown {
 export function forecastOutcome(p: ForecastPuzzle, picks: string[]) {
   const chosen = p.actions.filter(a => picks.includes(a.id))
   const missing = p.solution.need.filter(id => !picks.includes(id)).map(id => p.missing[id])
-  return { weak: chosen.map(a => a.weak), strong: [...chosen.map(a => a.strong), ...missing], ready: missing.length === 0 }
+  const checks = p.solution.need.map(id => ({ id, ok: picks.includes(id), text: picks.includes(id) ? p.ready[id] : p.missing[id] }))
+  return { weak: chosen.map(a => a.weak), strong: [...chosen.map(a => a.strong), ...missing], ready: missing.length === 0, checks }
+}
+/** 10.1 'sort': the cards already right, in card order, and the card to sort now. */
+export function forecastSorting(p: ForecastPuzzle, sort: Record<string, string | null>) {
+  const right = p.cards.filter(c => sort[c.id] === p.solution.bucketOf[c.id]).map(c => c.id)
+  const current = p.cards.find(c => !right.includes(c.id))?.id ?? null
+  return { current, right, tried: current ? sort[current] ?? null : null }
 }
 
 // ---------- 10.2
@@ -177,7 +184,8 @@ export function stormCanSubmit(p: StormPuzzle, draft: unknown, stage: string | u
   switch (p.type) {
     case 'forecast': {
       const d = draft as Drafts['forecast']
-      return stage === 'sort' ? Object.values(d.sort).every(Boolean) : d.picks.length > 0
+      // Sorting needs no Check: each card is answered when it is put in a bucket
+      return stage === 'sort' ? false : d.picks.length > 0
     }
     case 'power-grid': return stage === 'spot' ? (draft as Drafts['power-grid']).missed.length > 0 : true
     case 'tiling': return Object.entries((draft as Drafts['tiling']).placed).some(([id, at]) => at && !p.given?.[id])
@@ -255,7 +263,7 @@ export function stormCheck(p: StormPuzzle, draft: unknown, stage: string | undef
 /** What each widget shows (filled into the puzzle context by view.ts). */
 export function stormContext(p: StormPuzzle, s: Save, draft: unknown, stage: string | undefined, earlier: Earlier): Partial<PuzzleContext> {
   switch (p.type) {
-    case 'forecast': return stage === 'sort' ? {} : { forecast: forecastOutcome(p, (draft as Drafts['forecast']).picks) }
+    case 'forecast': return stage === 'sort' ? { sorting: forecastSorting(p, (draft as Drafts['forecast']).sort) } : { forecast: forecastOutcome(p, (draft as Drafts['forecast']).picks) }
     case 'power-grid': return { grid: gridUse(p, (draft as Drafts['power-grid']).on) }
     case 'tiling': return { tiles: tileCover(p, (draft as Drafts['tiling']).placed) }
     case 'schedule': return { jobs: jobProblems(p, (draft as Drafts['schedule']).starts) }
@@ -284,7 +292,12 @@ export function stormDraftGuard(p: StormPuzzle, old: unknown, next: unknown, sta
   switch (p.type) {
     case 'forecast': {
       const d = old as Drafts['forecast'], w = next as Drafts['forecast']
-      if (stage === 'sort') return { ...d, sort: Object.fromEntries(p.cards.map(c => [c.id, p.buckets.some(b => b.id === w.sort[c.id]) ? w.sort[c.id] : null])) }
+      if (stage === 'sort') {
+        // Right cards stay put; only the current card can be moved
+        const { current } = forecastSorting(p, d.sort)
+        const pick = current && p.buckets.some(b => b.id === w.sort[current]) ? w.sort[current] : null
+        return { ...d, sort: Object.fromEntries(p.cards.map(c => [c.id, c.id === current ? pick : d.sort[c.id]])) }
+      }
       return { ...d, picks: p.actions.filter(a => w.picks.includes(a.id)).map(a => a.id) }
     }
     case 'power-grid': {
