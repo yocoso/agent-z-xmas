@@ -2,6 +2,12 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.7 rule cards; the board alarm uses alert words instead of task numbers
+
+- **Board alarm:** the parent wants it to feel like real alarms arriving one after another, not numbered exercises. "Task n of 8" and the title are gone. Each task has its own sign and alert words (`TASK_ALARM` in `ChapterView.tsx`, e.g. ⚡ POWER FAILURE, 📻 SIGNAL LOST) under EMERGENCY. `HotspotView.task` stays; only its id is used.
+- **10.7 rules:** each rule is a card ("Rule n of 8"). It says what NAVIGATOR set (`rule.start`) and, once changed, what the player changed it to. The picked option is bright yellow with ✓; NAVIGATOR's original option is tagged "NAVIGATOR's choice". After Run the test, a score line shows "Test run: n of 8 passed", and each card shows its own test result. A card changed since the run says "Run the test again". The old separate Test run list is gone; `test-<id>` test ids are kept on the per-card results.
+- ORION's two lines that open the rules step now say "Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test." Voice regenerated.
+
 ## 2026-12-15 · Logic (with UI) → UI · Crisis board alarm names the new task
 
 The parent thought the board showed the same task every time, because the alarm was always ⚠. `HotspotView` now has an optional `task: { id, title, n, total }`. It is set while `attention` is on, for a spot that opens puzzle after puzzle (the Crisis board; also the Chapter 1 radio, so `content/ch01/fixtures/views.json` was regenerated). The car alarm in `ChapterView.tsx` shows an icon per task (`TASK_ICON`), EMERGENCY, then "Task n of 8" and the title.

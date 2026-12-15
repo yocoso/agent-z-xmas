@@ -193,4 +193,30 @@
 .ch-office .hotspot.ch-board.hotspot-new-lead .ch-alarm { gap: 0; padding: .15rem; overflow: hidden; }
 .ch-office .hotspot.ch-board .ch-alarm b { font-size: clamp(.95rem, 4vw, 1.6rem); line-height: 1.1; }
 .ch-office .hotspot.ch-board .ch-alarm strong { font-size: clamp(.45rem, 1.9vw, .8rem); }
-.ch-office .hotspot.ch-board .ch-alarm em { font-size: clamp(.46rem, 1.85vw, .78rem); line-height: 1.12; }
+.ch-office .hotspot.ch-board .ch-alarm em { font: 800 clamp(.5rem, 2.1vw, .85rem)/1.1 ui-monospace, monospace; color: #ffe2dc; animation: ch-alarm-blink 1.6s steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) { .ch-office .hotspot.ch-board .ch-alarm em { animation: none; } }
+
+/* 10.7 */
+.ch-rules-score { margin: 0; padding: .5rem .8rem; border-radius: .6rem; background: #3a1a17; color: #ffd2cb; font-weight: 800; }
+.ch-rules-score[data-ok] { background: #183d29; color: #bff0cf; }
+.ch-rule { padding: .7rem .8rem; border-radius: .8rem; background: #0f2530; border: 1px solid #2c4a58; display: grid; gap: .45rem; }
+.ch-rule[data-changed] { border-color: #ffd45c; }
+.ch-rule[data-ok="false"] { border-color: #e8786b; }
+.ch-rule header small { color: var(--dim); font-size: .75rem; }
+.ch-rule h3 { margin: 0; font-size: 1.05rem; color: #e8f4f0; letter-spacing: 0; text-transform: none; font-family: inherit; }
+.ch-rule-was { margin: 0; font-size: .88rem; color: #b9cbd1; }
+.ch-rule-was b { color: #e8f4f0; }
+.ch-rule-was span b { color: #ffd45c; }
+.ch-rule-was em { font-style: normal; color: var(--dim); }
+.ch-rule-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .4rem; }
+.ch-shell .ch-rules button.ch-rule-opt { min-height: 52px; padding: .45rem .6rem; border-radius: .6rem; text-align: left; display: grid;
+  grid-template-columns: 1.1rem 1fr; align-items: center; column-gap: .3rem; font-weight: 600; line-height: 1.2;
+  background: transparent; color: #cfe0e6; border: 1px solid #4b6672; }
+.ch-shell .ch-rules button.ch-rule-opt small { grid-column: 2; font-size: .68rem; font-weight: 600; color: #8fa9b2; }
+.ch-shell .ch-rules button.ch-rule-opt[aria-checked="true"] { background: #ffd45c; color: #1d1a0c; border: 2px solid #ffe9a6; font-weight: 800;
+  box-shadow: 0 0 0 2px #ffd45c55; }
+.ch-shell .ch-rules button.ch-rule-opt[aria-checked="true"] small { color: #5a4a12; }
+.ch-shell .ch-rules button.ch-rule-opt > span { font-weight: 900; }
+.ch-rule-test { margin: 0; padding: .45rem .6rem; border-radius: .5rem; font-size: .88rem; background: #1b2f36; color: #dfe9e7; }
+.ch-rule-test[data-ok="true"] { background: #173a28; color: #c9f2d6; }
+.ch-rule-test[data-ok="false"] { background: #4a1d19; color: #ffd2cb; }

@@ -671,16 +671,27 @@ export function Override({ view, onDraft }: Base) {
   </div>
   const tests = view.context.tests
   const done = stage === 'done'
-  return <div className="ch-stack ch-talk ch-storm">
-    {p.rules.map(r => <section key={r.id} className="ch-talk-group" aria-label={r.label}>
-      <h3>{r.label}</h3>
-      <div className="ch-storm-choices">{r.options.map(o => <button key={o.id} type="button" className="ch-talk-card" data-testid={`rule-${r.id}-${o.id}`}
-        aria-pressed={d.settings[r.id] === o.id} disabled={done} onClick={() => onDraft({ ...d, settings: { ...d.settings, [r.id]: o.id } })}>{o.label}</button>)}</div>
-    </section>)}
-    {tests && <section className="ch-storm-board" aria-label="Test run" data-testid="tests">
-      <h3>Test run</h3>
-      <ul>{tests.map(t => <li key={t.id} data-ok={t.ok} data-testid={`test-${t.id}`}><b>{t.ok ? '✓' : '✗'} {t.label}</b><br />{t.text}</li>)}</ul>
-    </section>}
+  const label = (r: typeof p.rules[number], id: string) => r.options.find(o => o.id === id)?.label ?? id
+  const passed = tests?.filter(t => t.ok).length ?? 0
+  return <div className="ch-stack ch-talk ch-storm ch-rules">
+    <p className="ch-tile-help">Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test.</p>
+    {tests && <p className="ch-rules-score" data-testid="tests" data-ok={passed === tests.length || undefined}>Test run: {passed} of {tests.length} passed</p>}
+    {p.rules.map((r, i) => {
+      const now = d.settings[r.id], changed = now !== r.start
+      const t = tests?.find(x => x.id === p.tests.find(y => y.rule === r.id)?.id)
+      const stale = t && d.ran?.[r.id] !== now
+      return <section key={r.id} className="ch-rule" aria-label={r.label} data-changed={changed || undefined} data-ok={t && !stale ? t.ok : undefined}>
+        <header><small>Rule {i + 1} of {p.rules.length}</small><h3>{r.label}</h3></header>
+        <p className="ch-rule-was">NAVIGATOR set: <b>{label(r, r.start)}</b>
+          {changed ? <> → <span>you changed it to <b>{label(r, now)}</b></span></> : <em> (not changed)</em>}</p>
+        <div className="ch-rule-opts" role="radiogroup" aria-label={r.label}>{r.options.map(o => <button key={o.id} type="button" role="radio"
+          className="ch-rule-opt" data-testid={`rule-${r.id}-${o.id}`} aria-checked={now === o.id} aria-pressed={now === o.id} disabled={done}
+          onClick={() => onDraft({ ...d, settings: { ...d.settings, [r.id]: o.id } })}>
+          <span aria-hidden="true">{now === o.id ? '✓' : ''}</span>{o.label}{o.id === r.start && <small>NAVIGATOR's choice</small>}</button>)}</div>
+        {t && <p className="ch-rule-test" data-testid={`test-${t.id}`} data-ok={stale ? undefined : t.ok}>
+          {stale ? <>You changed this rule. Run the test again.</> : <><b>{t.ok ? '✓' : '✗'} Test: {t.label}</b><br />{t.text}</>}</p>}
+      </section>
+    })}
   </div>
 }
 

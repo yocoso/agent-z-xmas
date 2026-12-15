@@ -15,8 +15,11 @@ import { useDialogueReview } from './dialogueReview'
 import './chapter.css'
 
 const assets = new Map(registry.assets.map(asset => [asset.id, asset]))
-/** The Crisis board's alarm shows what the new task is about, so each new task looks different. */
-const TASK_ICON: Record<string, string> = { '10.1': '🌞', '10.2': '⚡', '10.3': '🛡️', '10.4': '⏱️', '10.5': '📻', '10.6': '🏗️', '10.7': '🔐', '10.8': '🌩️' }
+/** Each new alarm on the Crisis board looks different: its own sign and alert words, like a real alarm system. */
+const TASK_ALARM: Record<string, [string, string]> = {
+  '10.1': ['🌞', 'SOLAR STORM'], '10.2': ['⚡', 'POWER FAILURE'], '10.3': ['🛡️', 'SHIELD ALERT'], '10.4': ['⏱️', 'CREWS WAITING'],
+  '10.5': ['📻', 'SIGNAL LOST'], '10.6': ['🏗️', 'PLANS LOST'], '10.7': ['🔐', 'TAKEOVER ALERT'], '10.8': ['🌩️', 'STORM ARRIVING'],
+}
 const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../assets/ch04/*.webp', '../assets/ch05/*.webp', '../assets/ch06/*.webp', '../assets/ch07/*.webp', '../assets/ch08/*.webp', '../assets/ch10/*.webp', '../office-modern.webp'], {
   eager: true, query: '?url', import: 'default',
 })
@@ -55,9 +58,8 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
       style={style} data-testid={`hotspot-${h.id}`} aria-label={h.label} title={h.label}
       onClick={() => dispatch({ type: 'tapHotspot', id: h.id })}>
       {labelledScene ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && (h.id === 'board' && scene.art === 'art.car'
-        ? <span className="ch-alarm" aria-label={h.task ? `New task ${h.task.n} of ${h.task.total}: ${h.task.title}` : 'New task'} data-testid="board-alarm"
-            data-task={h.task?.id}><b aria-hidden="true">{(h.task && TASK_ICON[h.task.id]) ?? '⚠'}</b><strong>EMERGENCY</strong>
-            <em>{h.task ? <>Task {h.task.n} of {h.task.total}<br />{h.task.title}</> : 'New task'}</em></span>
+        ? (([sign, words]) => <span className="ch-alarm" aria-label={`Emergency: ${words.toLowerCase()}`} data-testid="board-alarm" data-task={h.task?.id}>
+            <b aria-hidden="true">{sign}</b><strong>EMERGENCY</strong><em>{words}</em></span>)((h.task && TASK_ALARM[h.task.id]) ?? ['⚠', 'NEW ALERT'])
         : <span aria-label="New">•</span>)}
     </button>
   }

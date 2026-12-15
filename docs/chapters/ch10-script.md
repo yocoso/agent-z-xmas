@@ -787,7 +787,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 解锁：10.6 完成
 - 方式：听、看
 - 第 1 步：六格数字显示和数字键盘（0–9、⌫），按 Enter。
-- 第 2 步：八组选项按钮；Run the test 之后显示深色的 Test run 列表，失败的标红。改规则后要再按一次 Run the test 才更新结果。
+- 第 2 步：八张规则卡片（Rule n of 8）。每张写明 NAVIGATOR set: 原来的设置，改过后写 you changed it to: 新设置；选项中选中的是亮黄色加 ✓，NAVIGATOR 原来的那项标 NAVIGATOR's choice。Run the test 之后，上方显示 Test run: n of 8 passed，每张卡片下面直接显示这条规则的测试结果（通过绿色，失败红色）；改了规则但还没重新测试，写 You changed this rule. Run the test again.
 
 ### NOVA 引导与对白
 
@@ -810,11 +810,11 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 **过程中**
 
 - （触发：授权码对）**COMPASS**：AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.
-- **ORION**：Good. Now NAVIGATOR can still help, but only by your rules. These are the rules it asked for. Change what you need, then run the test.
+- **ORION**：Good. Now NAVIGATOR can still help, but only by your rules. Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test.
 
 **开场引导**
 
-- （触发：在写规则这一步重新打开）**ORION**：These are the rules NAVIGATOR asked for. Change what you need, then run the test.
+- （触发：在写规则这一步重新打开）**ORION**：Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test.
 
 **过程中**
 

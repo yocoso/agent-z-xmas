@@ -3040,7 +3040,7 @@
     {
      "id": "l.10.7.authorized.142",
      "speaker": "ORION",
-     "text": "Good. Now NAVIGATOR can still help, but only by your rules. These are the rules it asked for. Change what you need, then run the test."
+     "text": "Good. Now NAVIGATOR can still help, but only by your rules. Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test."
     }
    ]
   },
@@ -3056,7 +3056,7 @@
     {
      "id": "l.10.7.open.rules.143",
      "speaker": "ORION",
-     "text": "These are the rules NAVIGATOR asked for. Change what you need, then run the test."
+     "text": "Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test."
     }
    ],
    "brief": true
