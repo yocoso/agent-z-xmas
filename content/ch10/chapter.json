@@ -896,6 +896,11 @@
      1
     ]
    },
+   "steps": {
+    "top": "Top light: put blocks only on the squares inside the yellow outline on the floor. Fill every one.",
+    "front": "Front light: make the shadow on the back wall fill its outline. Taller stacks make taller shadows.",
+    "side": "Left light: make the shadow on the right wall fill its outline. Keep the other two."
+   },
    "solution": {
     "fewest": 9
    }

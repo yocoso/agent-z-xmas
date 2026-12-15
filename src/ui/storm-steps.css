@@ -191,3 +191,5 @@
 .ch-shell .ch-shade-tools button[aria-pressed=true] { background: #f4e7a1; color: #1d2a22; border-color: #f4e7a1; }
 .ch-shade-tools span { margin-left: auto; font-weight: 700; color: #f4e7a1; }
 @media (prefers-reduced-motion: no-preference) { .ch-shade .ch-shadow { transition: fill .25s; } }
+.ch-shade-step { margin: 0; padding: .55rem .8rem; border-radius: .6rem; background: #2a2a12; border-left: 4px solid #ffd45c; color: #f6f0cf; line-height: 1.4; }
+.ch-shade-step b { display: block; color: #ffd45c; font-size: .85rem; }

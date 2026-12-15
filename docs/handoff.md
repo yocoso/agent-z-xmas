@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.6 shows the current step above the room
+
+The parent found that 10.6 gave no instruction once NOVA's opening was over (and none after a pause, when the opening does not replay). `ViewsPuzzle` now has `steps: { top, front, side }` in the content. `Views` shows the current one above the room as "💡 Step n of 3" plus the text, for the whole step (`data-testid="views-step"`).
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.6 as lights and shadows in a room corner, one light at a time
 
 The parent found 10.6 too abstract. `Views` in `src/ui/StormWidgets.tsx` is rebuilt; the answer is unchanged.

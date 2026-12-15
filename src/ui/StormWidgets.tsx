@@ -621,7 +621,9 @@ export function Views({ view, onDraft }: Base) {
     <text x={q[0]} y={q[1]} textAnchor="middle" fontSize="24">💡</text>
     <text x={q[0]} y={q[1] + 15} textAnchor="middle" fontSize="11" className="ch-lamp-name">{label}</text>
   </g>
+  const step = (['top', 'front', 'side'] as const).indexOf(stage as 'top')
   return <div className="ch-stack ch-talk ch-storm ch-shade">
+    {step >= 0 && <p className="ch-shade-step" data-testid="views-step"><b>💡 Step {step + 1} of 3</b> {p.steps[stage as 'top']}</p>}
     <svg viewBox={`${minX - pad} 0 ${maxX} ${h}`} role="img" aria-label="The antenna stand in a corner of the room, with its shadows">
       <polygon points={poly(P(0, -n), P(W, -n), P(W, n), P(0, n))} className="ch-floor" />
       <polygon points={back(0, W, 0, ISO.wall)} className="ch-wall" data-lit={lit.front || undefined} />

@@ -710,6 +710,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 入口：车里的 Crisis board（10.5 完成后的插曲之后亮起）
 - 解锁：10.5 完成
 - 方式：看
+- 房间图上方一直显示这一步的提示（暂停后回来也在）：Step 1 of 3 · Top light: put blocks only on the squares inside the yellow outline on the floor. Fill every one. / Step 2 of 3 · Front light: make the shadow on the back wall fill its outline. Taller stacks make taller shadows. / Step 3 of 3 · Left light: make the shadow on the right wall fill its outline. Keep the other two.
 - SVG 房间一角（斜 45° 视角）：地板、后墙、右墙。支架和墙之间留出一段距离，墙上的影子不会被支架挡住。还没开的灯，对应的墙是暗的，不显示轮廓。
 - 工具按钮 Add / Take；一行 Blocks: n。
 

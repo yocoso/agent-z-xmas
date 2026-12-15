@@ -695,6 +695,8 @@ export interface ViewsPuzzle extends PuzzleBase {
   size: number
   max: number
   target: { top: number[][]; front: number[]; side: number[] }
+  /** What each step asks, shown above the room for the whole step (it is still there after a pause). */
+  steps: { top: string; front: string; side: string }
   solution: { fewest: number }
 }
 
