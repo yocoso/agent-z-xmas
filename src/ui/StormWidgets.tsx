@@ -7,7 +7,7 @@ import type {
 } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { pieceSquares, turnInPlace, turnShape } from '../engine/storm'
+import { laneOrder, packLane, pieceSquares, turnInPlace, turnShape } from '../engine/storm'
 import './storm-steps.css'
 
 type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] }
@@ -347,132 +347,137 @@ const JOB_ICON: Record<string, [string, string]> = {
 }
 const CREW_ICON: Record<string, string> = { power: '⚡', tech: '🛠️' }
 const JOB_PROBLEM = { clash: ['⛔', 'Two jobs at once'], order: ['⏳', 'Starts too early'], late: ['⏰', 'Finishes too late'] } as const
-type JobDrag = { id: string; grab: number; x: number; y: number; sx: number; sy: number; moved: boolean }
+type JobDrag = { id: string; pointer: number; sx: number; sy: number; x: number; y: number; moved: boolean }
 
 export function Schedule({ view, onDraft }: Base) {
-  const p = view.puzzle as PublicPuzzle<SchedulePuzzle>
+  // The engine helpers only read the public schedule fields.
+  const p = view.puzzle as SchedulePuzzle
   const d = view.draft as Drafts['schedule']
   const jobs = view.context.jobs ?? {}
   const done = view.context.stage === 'done'
   const [drag, setDrag] = useState<JobDrag | null>(null)
-  const [wrongLane, setWrongLane] = useState<string | null>(null)
-  const span = p.to - p.from
-  const hours = Array.from({ length: span }, (_, i) => p.from + i)
+  const [wrong, setWrong] = useState('')
   const task = (id: string) => p.tasks.find(t => t.id === id)!
-  const crewOf = (id: string) => p.crews.find(c => c.id === task(id).crew)!
-  const clampStart = (id: string, h: number) => Math.min(Math.max(p.from, h), p.to - task(id).hours)
-  const icon = (id: string) => JOB_ICON[id] ?? ['🧰', task(id).label]
-  // Which crew row is under the finger, and the hour the job would start at there
-  const trackAt = (x: number, y: number) => {
-    const el = document.elementFromPoint(x, y)?.closest('[data-track]') as HTMLElement | null
-    if (!el) return null
-    const r = el.getBoundingClientRect()
-    return { crew: el.dataset.track!, hour: (x - r.left) / (r.width / span) + p.from }
+  const width = Math.max(p.to - p.from, ...p.crews.map(c =>
+    p.tasks.reduce((n, t) => n + (t.crew === c.id ? t.hours : 0), 0)))
+  const pct = (n: number) => n / width * 100 + '%'
+  const order = (crew: string) => laneOrder(p, d.starts, crew)
+  const place = (id: string, index: number | null) => {
+    const crew = task(id).crew
+    const ids = order(crew).filter(key => key !== id)
+    if (index !== null) ids.splice(index, 0, id)
+    return packLane(p, d.starts, crew, ids)
   }
-  const overTray = (x: number, y: number) => Boolean(document.elementFromPoint(x, y)?.closest('[data-tray]'))
-  const target = (g: JobDrag) => {
-    const t = trackAt(g.x, g.y)
-    if (!t || t.crew !== task(g.id).crew) return null
-    return clampStart(g.id, Math.round(t.hour - g.grab))
+  const commit = (starts: typeof d.starts) => {
+    setWrong('')
+    onDraft({ ...d, starts, pick: null })
   }
-  const preview = drag?.moved ? target(drag) : null
-  const start = (e: ReactPointerEvent, id: string) => {
-    if (done) return
-    e.preventDefault()
-    ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
-    // Where on the job the finger is, in hours from its start, so the job does not jump under the finger
-    const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
-    const grab = d.starts[id] != null ? Math.floor(((e.clientX - r.left) / r.width) * task(id).hours) : 0
-    setDrag({ id, grab, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false })
-    setWrongLane(null)
+  const reject = (id: string) => setWrong(p.crews.find(c => c.id === task(id).crew)!.label)
+  const tap = (id: string) => {
+    setWrong('')
+    if (d.pick && d.pick !== id && d.starts[id] != null) {
+      if (task(d.pick).crew !== task(id).crew) return reject(d.pick)
+      return commit(place(d.pick, order(task(id).crew).indexOf(id)))
+    }
+    onDraft({ ...d, pick: d.pick === id ? null : id })
   }
-  const move = (e: ReactPointerEvent) => {
-    if (!drag) return
-    setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: drag.moved || Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6 })
+  // Hit-test against the saved positions so shifting cards cannot move the drop target.
+  const target = (id: string, x: number, y: number) => {
+    const el = document.elementFromPoint(x, y)
+    if (el?.closest('[data-tray]')) return place(id, null)
+    const row = el?.closest<HTMLElement>('[data-track]')
+    if (!row) return
+    const crew = task(id).crew
+    if (row.dataset.track !== crew) return 'wrong'
+    const rect = row.getBoundingClientRect()
+    const h = p.from + width * (x - rect.left) / rect.width
+    const ids = order(crew)
+    const index = ids.findIndex(key => {
+      const start = d.starts[key]!
+      return h < start + task(key).hours * (d.starts[id] == null ? .5 : 1)
+    })
+    return place(id, index < 0 ? ids.length : index)
   }
-  const end = (e: ReactPointerEvent) => {
-    if (!drag) return
-    setDrag(null)
-    if (!drag.moved) return onDraft({ ...d, pick: d.pick === drag.id ? null : drag.id })
-    const g = { ...drag, x: e.clientX, y: e.clientY }
-    const h = target(g)
-    if (h != null) return onDraft({ ...d, starts: { ...d.starts, [g.id]: h }, pick: null })
-    if (overTray(g.x, g.y)) return onDraft({ ...d, starts: { ...d.starts, [g.id]: null }, pick: null })
-    const t = trackAt(g.x, g.y)
-    if (t) setWrongLane(g.id)
+  const moving = drag?.moved ? drag : null
+  const preview = moving && target(moving.id, moving.x, moving.y)
+  const starts = preview && preview !== 'wrong' ? preview : d.starts
+  const focus = moving?.id ?? d.pick
+  const sel = focus && task(focus)
+  const card = (t: SchedulePuzzle['tasks'][number]) => {
+    const id = t.id, start = starts[id], waiting = d.starts[id] == null
+    const bad = !moving && jobs[id]
+    const [icon, name] = JOB_ICON[id] ?? ['🧰', t.label]
+    return <button type="button" key={id} data-crew={t.crew} data-testid={`job-${id}`}
+      className="ch-shift" disabled={done} aria-pressed={d.pick === id}
+      aria-label={`${t.label}, ${start == null ? 'not on the plan' : start + ':00 to ' + (start + t.hours) + ':00'}${bad ? ', ' + JOB_PROBLEM[bad][1] : ''}`}
+      data-bad={bad || undefined} data-lifted={moving?.id === id || undefined}
+      style={waiting ? undefined : { left: pct((start ?? d.starts[id]!) - p.from), width: pct(t.hours) }}
+      onPointerDown={e => {
+        if (!e.isPrimary || e.button !== 0) return
+        e.preventDefault()
+        e.currentTarget.setPointerCapture(e.pointerId)
+        setWrong('')
+        setDrag({ id, pointer: e.pointerId, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, moved: false })
+      }}
+      onClick={e => { e.stopPropagation(); if (!e.detail) tap(id) }}>
+      {bad && <em className="ch-job-bad" aria-hidden="true">{JOB_PROBLEM[bad][0]}</em>}
+      <b>{icon}</b><span>{name}</span>
+      <small>{t.must ? '⭐' : 'Extra'}{t.new && ' NEW'}{waiting && ' · ' + t.hours + 'h'}</small>
+    </button>
   }
-  const tapSlot = (crew: string, h: number) => {
-    if (!d.pick || task(d.pick).crew !== crew) return
-    onDraft({ ...d, starts: { ...d.starts, [d.pick]: clampStart(d.pick, h) }, pick: null })
-  }
-  const pct = (h: number) => `${((h - p.from) / span) * 100}%`
-  const focus = drag?.id ?? d.pick
-  const block = (id: string) => {
-    const t = task(id), [ic, short] = icon(id)
-    return <span className="ch-job-face"><b aria-hidden="true">{ic}</b><span>{short}</span>
-      {t.must && <i className="ch-job-must" aria-label="Must do">⭐</i>}{t.new && <i className="ch-job-new">NEW</i>}</span>
-  }
-  const unplaced = p.tasks.filter(t => d.starts[t.id] == null)
-  const sel = d.pick ? task(d.pick) : null
-  return <div className="ch-stack ch-talk ch-storm ch-sched" onPointerMove={move} onPointerUp={end} onPointerCancel={() => setDrag(null)}>
-    <p className="ch-tile-help">Drag a job along its crew's row to move it. Drag it down to “Not on the plan” to take it off.</p>
-    <div className="ch-sched-board" role="group" aria-label="Plan from 12:00 to 18:00">
-      <div className="ch-sched-hours" aria-hidden="true"><span />
-        <div>{[...hours, p.to].map(h => <small key={h} style={{ left: pct(h) }}>{h}{h === p.to ? ' ⛈️' : ''}</small>)}</div></div>
-      {p.crews.map(crew => {
-        const lane = p.tasks.filter(t => t.crew === crew.id && d.starts[t.id] != null)
-        const f = focus ? task(focus) : null
-        const mine = f?.crew === crew.id
-        const waitEnd = mine && f!.after && d.starts[f!.after] != null ? d.starts[f!.after]! + task(f!.after).hours : null
-        return <section key={crew.id} className="ch-sched-lane" aria-label={crew.label}>
-          <h3><b aria-hidden="true">{CREW_ICON[crew.id] ?? '👷'}</b>{crew.label}</h3>
-          <div className="ch-sched-track" data-track={crew.id} data-target={(drag?.moved && mine) || (d.pick && mine) || undefined}>
-            {hours.map(h => <button key={h} type="button" className="ch-sched-slot" data-testid={`slot-${crew.id}-${h}`} disabled={done}
-              data-live={(d.pick && mine && !drag) || undefined} style={{ left: pct(h), width: pct(p.from + 1) }}
-              aria-label={`${crew.label} ${h}:00`} onClick={() => tapSlot(crew.id, h)} />)}
-            {mine && waitEnd != null && waitEnd > p.from && <span className="ch-sched-wait" style={{ left: 0, width: pct(Math.min(waitEnd, p.to)) }}>wait</span>}
-            {mine && f!.by < p.to && <span className="ch-sched-by" style={{ left: pct(f!.by) }}>by {f!.by}:00</span>}
-            {lane.map((t, k) => {
-              const s = d.starts[t.id]!, bad = jobs[t.id]
-              // Two jobs on the same hours are drawn as two half-height rows, so neither hides the other
-              const overlaps = (o: typeof t) => o.id !== t.id && d.starts[o.id]! < s + t.hours && s < d.starts[o.id]! + o.hours
-              const half = lane.some(overlaps) ? (lane.slice(0, k).some(overlaps) ? 'low' : 'high') : undefined
-              const lifted = drag?.moved && drag.id === t.id
-              return <button key={t.id} type="button" className="ch-sched-job" data-testid={`job-${t.id}`} data-job={t.id}
-                data-bad={bad || undefined} data-half={half} data-extra={!t.must || undefined} data-lifted={lifted || undefined} aria-pressed={d.pick === t.id}
-                aria-label={`${t.label}, ${s}:00 to ${s + t.hours}:00${bad ? `, ${JOB_PROBLEM[bad][1]}` : ''}`}
-                style={{ left: pct(s), width: pct(p.from + t.hours) }} disabled={done}
-                onPointerDown={e => start(e, t.id)}>
-                {block(t.id)}{bad && <em className="ch-job-bad" aria-hidden="true">{JOB_PROBLEM[bad][0]}</em>}</button>
-            })}
-            {preview != null && drag && task(drag.id).crew === crew.id && <span className="ch-sched-ghost" style={{ left: pct(preview), width: pct(p.from + task(drag.id).hours) }} />}
+  return <div className="ch-stack ch-talk ch-storm ch-sched"
+    onPointerCancel={() => setDrag(null)}
+    onPointerMove={e => {
+      if (drag?.pointer === e.pointerId) setDrag({ ...drag, x: e.clientX, y: e.clientY,
+        moved: drag.moved || Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6 })
+    }}
+    onPointerUp={e => {
+      if (!drag || drag.pointer !== e.pointerId) return
+      setDrag(null)
+      if (!drag.moved) return tap(drag.id)
+      const next = target(drag.id, e.clientX, e.clientY)
+      if (next === 'wrong') reject(drag.id)
+      else if (next) commit(next)
+    }}>
+    <p className="ch-tile-help">⭐ Must do · Drag or tap a job, then its spot.</p>
+    <div className="ch-roster" style={{ '--storm': pct(p.to - p.from) } as React.CSSProperties}>
+      <div className="ch-sched-clock" aria-hidden="true">{Array.from({ length: Math.min(width, p.to - p.from) + 1 }, (_, i) =>
+        <span key={i} style={{ left: pct(i) }} data-storm={p.from + i === p.to || undefined}>{p.from + i === p.to ? '⛈️ 18' : p.from + i}</span>)}</div>
+      {p.crews.map(c => {
+        const mine = sel && sel.crew === c.id
+        const lane = p.tasks.filter(t => t.crew === c.id && d.starts[t.id] != null)
+        return <section key={c.id} data-track={c.id} data-crew={c.id} data-active={mine || undefined}>
+          <h3>{CREW_ICON[c.id]} {c.label}
+            {mine && !moving && <button type="button" onClick={() => commit(place(sel.id, lane.length))}>Last →</button>}
+          </h3>
+          <div className="ch-queue">
+            <button type="button" disabled={!mine || done} aria-label={'Last on ' + c.label}
+              onClick={() => d.pick && commit(place(d.pick, lane.length))} />
+            {lane.map(card)}
+            {moving && mine && starts !== d.starts && starts[moving.id] != null &&
+              <i style={{ left: pct(starts[moving.id]! - p.from), width: pct(task(moving.id).hours) }} />}
           </div>
         </section>
       })}
     </div>
-    {!done && <section className="ch-sched-tray" data-tray="" data-testid="tray" aria-label="Not on the plan" data-target={(drag?.moved && d.starts[drag.id] != null) || undefined}>
-      <h3>Not on the plan</h3>
-      {unplaced.length ? <div>{unplaced.map(t => <button key={t.id} type="button" className="ch-sched-card" data-testid={`job-${t.id}`}
-        data-new={t.new || undefined} data-extra={!t.must || undefined} data-lifted={(drag?.moved && drag.id === t.id) || undefined}
-        aria-pressed={d.pick === t.id} aria-label={`${t.label}, ${t.hours} hours, not on the plan`} onPointerDown={e => start(e, t.id)}
-        style={{ width: `calc(${t.hours} * var(--hour-w))` }}>{block(t.id)}</button>)}</div>
-        : <p>Drop a job here to take it off the plan.</p>}
+    {!done && <section data-tray="" data-testid="tray" data-active={focus && d.starts[focus] != null || undefined}
+      data-over={moving && starts[moving.id] == null || undefined}
+      onClick={() => d.pick && commit(place(d.pick, null))}>
+      <button type="button" disabled={!d.pick}>Not on the plan</button>
+      {p.tasks.filter(t => d.starts[t.id] == null).map(card)}
     </section>}
-    {wrongLane && <p className="ch-sched-note" role="status">{icon(wrongLane)[0]} This is a {crewOf(wrongLane).label} job. Drop it on the {crewOf(wrongLane).label} row.</p>}
-    {sel && !done && <article className="ch-sched-info" data-testid="job-info">
-      <h3><b aria-hidden="true">{icon(sel.id)[0]}</b> {sel.label}</h3>
+    {wrong && <p role="status">This is a {wrong} job.</p>}
+    {sel && !moving && !done && <div className="ch-sched-info" data-testid="job-info" data-crew={sel.crew}>
+      <strong>{JOB_ICON[sel.id]?.[0]} {sel.label}</strong>
       <ul>
-        <li>{CREW_ICON[sel.crew] ?? '👷'} {crewOf(sel.id).label} · {sel.hours} {sel.hours === 1 ? 'hour' : 'hours'}</li>
-        <li>{sel.must ? '⭐ Must do' : '➕ Extra (nice to have)'}</li>
+        <li>{sel.must ? '⭐ Must do' : '➕ Extra'} · {sel.hours} {sel.hours === 1 ? 'hour' : 'hours'}</li>
         {sel.by < p.to && <li>⏰ Finish by {sel.by}:00</li>}
-        {sel.after && <li>⏳ Start after “{task(sel.after).label}”</li>}
-        {jobs[sel.id] && <li className="ch-sched-problem">{JOB_PROBLEM[jobs[sel.id]!].join(' ')}</li>}
+        {sel.after && <li>⏳ After “{task(sel.after).label}”</li>}
+        {jobs[sel.id] && <li role="status">{JOB_PROBLEM[jobs[sel.id]!].join(' ')}</li>}
       </ul>
-      <p>{d.starts[sel.id] != null ? 'Tap an hour on its row to move it there.' : 'Tap an hour on its row to put it there.'}</p>
-      {d.starts[sel.id] != null && <button type="button" className="ch-talk-card" data-testid="job-off"
-        onClick={() => onDraft({ ...d, starts: { ...d.starts, [sel.id]: null }, pick: null })}>Take it off the plan</button>}
-    </article>}
-    {drag?.moved && <div className="ch-sched-float" style={{ left: drag.x, top: drag.y }} aria-hidden="true">{block(drag.id)}</div>}
+    </div>}
+    {moving && <div className="ch-carry" data-crew={task(moving.id).crew}
+      style={{ left: moving.x, top: moving.y }}>{JOB_ICON[moving.id]?.join(' ')}</div>}
   </div>
 }
 

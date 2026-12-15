@@ -7,6 +7,7 @@ import raw from '../content/ch10/chapter.json'
 import type { Chapter, SchedulePuzzle, TilingPuzzle } from '../src/contracts/chapter'
 import type { Action, Drafts } from '../src/contracts/view'
 import { reduce, start } from '../src/engine/game'
+const sched = (raw as unknown as Chapter).puzzles.find(x => x.id === '10.4') as SchedulePuzzle
 import { completeChapter, revealAnswer } from '../src/engine/parent'
 import type { Save } from '../src/engine/save'
 import { buildView } from '../src/engine/view'
@@ -300,6 +301,12 @@ describe('chapter 10 engine', () => {
     g.onward()
     // 10.4: NOVA's plan is right for the old jobs; the new one is not on it
     expect(g.try()).toBe('A job marked "Must do" is not on the plan yet.')
+    // A packed row that runs past 18:00 is kept as it is, and the job past 18:00 is late
+    g.draft<Drafts['schedule']>(d => ({ ...d, starts: packLane(sched, d.starts, 'power', ['gen-check', 'gen-fuel', 'harbor-gen', 'trees']) }))
+    expect((g.v.puzzle!.draft as Drafts['schedule']).starts).toMatchObject({ 'harbor-gen': 15, trees: 17 })
+    expect(g.ctx().jobs).toMatchObject({ trees: 'late' })
+    expect(g.try()).toBe('One job finishes too late. Check the "by" time on each card.')
+    g.draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, ...packLane(sched, d.starts, 'power', ['gen-check', 'gen-fuel', 'trees']) } }))
     g.draft<Drafts['schedule']>(d => ({ ...d, starts: { ...d.starts, 'harbor-gen': 15 } }))
     expect(g.ctx().jobs).toMatchObject({ 'harbor-gen': 'clash', trees: 'clash' })
     expect(g.try()).toBe('One crew has two jobs at the same time. A crew can only do one thing at once.')

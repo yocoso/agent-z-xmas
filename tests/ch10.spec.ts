@@ -141,18 +141,20 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await shot(page, 'tiles')
   await solve(page, 'SHIELD FITTED. CONTROL BOX PROTECTED.')
 
-  // 10.4: drag the new job onto the Power crew's row; it clashes with the branches until they are dragged off
-  await drag(page, id(page, 'job-harbor-gen'), id(page, 'slot-power-15'))
-  await expect(id(page, 'job-harbor-gen')).toHaveAttribute('data-bad', 'clash')
-  await shot(page, 'schedule-clash')
+  // 10.4: each crew's row is a queue. The new job dropped before the branches pushes them past 18:00
+  await shot(page, 'schedule-start')
+  await drag(page, id(page, 'job-harbor-gen'), id(page, 'job-trees'))
+  await expect(id(page, 'job-trees')).toHaveAttribute('data-bad', 'late')
+  if (shots) await page.waitForTimeout(400) // let the row finish sliding
+  await shot(page, 'schedule-late')
   // Dropped on the other crew's row it goes back
-  await drag(page, id(page, 'job-sirens'), id(page, 'slot-power-12'))
-  await expect(page.getByText('This is a Tech crew job.')).toBeVisible()
-  await check(page, 'One crew has two jobs at the same time. A crew can only do one thing at once.')
+  await drag(page, id(page, 'job-gen-check'), id(page, 'job-radios'))
+  await expect(page.getByText('This is a Power crew job.')).toBeVisible()
+  await check(page, 'One job finishes too late. Check the "by" time on each card.')
   await drag(page, id(page, 'job-trees'), id(page, 'tray'))
   await expect(id(page, 'tray').getByTestId('job-trees')).toBeVisible()
-  // Tap works too: tap a job, then an hour on its row
-  await id(page, 'job-sirens').click(); await id(page, 'slot-tech-17').click()
+  // Tap works too: tap a job, then another job on its row to take its place
+  await id(page, 'job-sirens').click(); await id(page, 'job-dishes').click()
   await shot(page, 'schedule')
   await solve(page, 'Every must-do job is done before the storm. The extra jobs that fit will help tonight too.')
 

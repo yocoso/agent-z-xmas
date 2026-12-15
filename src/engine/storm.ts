@@ -464,9 +464,11 @@ export function stormDraftGuard(p: StormPuzzle, old: unknown, next: unknown, sta
     }
     case 'schedule': {
       const w = next as Drafts['schedule']
+      // A packed row may run past p.to (those jobs are 'late'), but never further than all of that crew's jobs end to end
+      const rowEnd = (crew: string) => p.from + p.tasks.filter(t => t.crew === crew).reduce((n, t) => n + t.hours, 0)
       const starts = Object.fromEntries(p.tasks.map(t => {
         const h = w.starts[t.id]
-        return [t.id, h != null && Number.isInteger(h) && h >= p.from && h + t.hours <= p.to ? h : null]
+        return [t.id, h != null && Number.isInteger(h) && h >= p.from && h + t.hours <= Math.max(p.to, rowEnd(t.crew)) ? h : null]
       }))
       return { starts, pick: p.tasks.some(t => t.id === w.pick) ? w.pick : null }
     }

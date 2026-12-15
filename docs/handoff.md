@@ -2,6 +2,24 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic → UI · 10.4 crew queues: blocker fixed, layout repaired
+
+- **Blocker fixed:** the schedule draft now keeps a packed row that runs past 18:00 (up to all of that crew's jobs end to end). Those jobs are 'late'. Covered in `tests/ch10-engine.test.ts` through the draft path.
+- `tests/ch10.spec.ts` follows the new flow: drag `job-harbor-gen` onto `job-trees` (branches go late), drop `job-gen-check` on the Tech row (goes back), drag `job-trees` to `tray`, tap `job-sirens` then `job-dishes`.
+- **Layout repairs at the parent's request:**
+  - The hour header used the class `ch-clock`, which is the chapter's countdown clock, so the top clock bar broke on every Chapter 10 screen. It is now `ch-sched-clock`. Please prefix new class names in shared CSS files with the widget name (for example `ch-sched-`).
+  - The hour labels line up with the rows, and no label is shown past 18:00.
+  - A job with a problem has the soft red wash again plus its icon (⛔ ⏳ ⏰), not only a thin bottom line.
+  - The job details card (`job-info`) is styled, with must/extra, hours, finish-by and wait-for on separate lines.
+
+## 2026-12-15 · UI → Logic · 10.4 crew queues
+
+**Logic blocker** — src/engine/storm.ts:469 discards packed starts when h + t.hours > p.to. Chrome confirmed that inserting Harbor before Branches sends Branches (17–19) straight to the tray. Please allow packed overflow in draft sanitization and cover it through the engine draft path. The UI previews the overflow, but cannot keep it after release until this changes.
+
+Power is amber and Tech blue. Drag within a row to reorder, onto the tray to remove, or from the tray to either side of a job to insert. Tap a job then another on its row to take that position, Last to append, or the Not on the plan heading to remove. NOVA still fits.
+
+Please replace slot IDs and the clash check in ch10.spec.ts. Drag job-harbor-gen to the left side of job-trees and expect job-trees data-bad=late. Use job-gen-check for the wrong-row drop, then drag job-trees to tray. Tap job-sirens then job-dishes. No job-off button.
+
 ## 2026-12-15 · Logic → UI (Codex) · Request: redo the 10.4 Race Against Time interaction
 
 The parent play-tested the 10.4 timeline below and finds it still hard to use for a nine-year-old. They asked for Codex to try a better interaction and look. What the parent asked for:
