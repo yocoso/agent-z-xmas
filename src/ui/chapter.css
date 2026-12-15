@@ -1814,13 +1814,66 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-storm-board dd { margin: 0; }
 .ch-storm-rule, .ch-storm-meter { margin: .2rem 0; font-weight: 700; color: #f4e7a1; }
 .ch-shell .ch-talk .ch-storm button.ch-talk-card[data-warn] { border-color: #b3261e; }
-.ch-storm-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 20rem; }
-.ch-storm-tiles button { aspect-ratio: 1; min-height: 44px; border: 1px solid #2c3e57; border-radius: 4px; background: #0f1c2e; color: #fff; font-weight: 800; }
-.ch-storm-tiles button:disabled { background: #2c3e57; color: #9fb3c8; font-size: .75rem; }
-.ch-storm-tiles button[data-piece] { background: #6b8aa6; }
+.ch-storm-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  width: min(100%, 20rem);
+  margin-inline: auto;
+  padding: 4px;
+  border: 8px solid transparent;
+  border-radius: 12px;
+  background: linear-gradient(#14242d, #263d49) padding-box,
+    linear-gradient(135deg, #526575, #d3dfe4 22%, #728693 46%, #bdcbd1 75%, #435566) border-box;
+  box-shadow: 0 3px 0 #3c505c, inset 0 2px 4px #0008;
+}
+.ch-storm-tiles button {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #486174;
+  border-radius: 4px;
+  background: #102332;
+  color: white;
+  font-weight: 800;
+}
+.ch-storm-tiles button[data-piece] { background: #426988; box-shadow: inset 0 2px #ffffff47; }
 .ch-storm-tiles button[data-bad] { background: #b3261e; }
-.ch-shell .ch-talk .ch-storm button.ch-storm-piece { display: flex; align-items: center; gap: .5rem; }
-.ch-shell .ch-talk .ch-storm button.ch-storm-piece[data-placed] { opacity: .55; }
+.ch-storm-tiles button[aria-disabled=true] { cursor: not-allowed; }
+.ch-storm-tiles button[data-fixed] { background: linear-gradient(120deg, #54636b, #34454e); }
+.ch-storm-tiles [data-fixed]::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c8d5d9 41%, #303e46 42% 58%, #9dabb1 59%);
+  box-shadow: 0 1px 2px #000;
+}
+.ch-storm-tiles button[data-vent] {
+  background: repeating-linear-gradient(#76868b 0 2px, #08151c 3px 7px);
+  font-size: .78rem;
+  text-shadow: 0 1px 2px black, 0 0 4px black;
+}
+.ch-storm-tiles [data-blocked]:not([data-preview="plate"])::before { content: "×"; color: #ffb79e; }
+.ch-storm-tiles [data-preview]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #98f3db;
+  background: #76e6da55;
+}
+.ch-storm-tiles [data-preview=gold]::after { border-color: #ffda66; background: #ffc33288; }
+.ch-storm-tiles [data-preview=invalid]::after { border-color: #ff987a; background: #ff704544; }
+.ch-storm-tiles ~ section .ch-storm-choices + button { margin-top: .5rem; }
+.ch-storm-piece:disabled small { display: block; font-size: .78rem; color: #344952; }
+.ch-storm-tiles ~ section .ch-storm-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ch-shell .ch-talk.ch-storm button.ch-storm-piece[data-placed]:disabled { opacity: 1; background: #e2e7e8; }
+.ch-shell .ch-talk.ch-storm button.ch-storm-piece { display: flex; align-items: center; gap: .5rem; }
+.ch-shell .ch-talk.ch-storm button.ch-storm-piece[data-placed][aria-pressed=false]:enabled { opacity: .7; }
 .ch-storm-lane h3 { margin: .3rem 0; color: #f4e7a1; font-size: 1rem; }
 .ch-storm-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
 .ch-storm-hours button { min-height: 56px; border: 1px solid #c8b48a; border-radius: 4px; background: #fffaf0; color: #2a2118; font-size: .8rem; font-weight: 700; padding: 2px; }
@@ -1846,18 +1899,16 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 .ch-storm-answer { display: grid; gap: .35rem; color: #e8f4f0; font-weight: 700; }
 .ch-storm-answer textarea { font: inherit; font-weight: 400; padding: .5rem; border-radius: 4px; }
 
-/* Keep the story clock in view while long puzzles scroll. */
+/* Keep the countdown in normal flow above puzzle controls. */
 .ch-clock {
-  position: sticky;
-  top: 0;
-  z-index: 8;
+  --clock-accent: var(--amber);
   display: flex;
   align-items: center;
   gap: .6rem;
   margin: 0 .75rem .65rem;
   padding: .45rem .6rem;
   border: 1px solid #48605f;
-  border-left: 3px solid var(--amber);
+  border-left: 3px solid var(--clock-accent);
   border-radius: .5rem;
   background: #142c31;
   color: var(--ink);
@@ -1870,7 +1921,7 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
   gap: .35rem;
   padding-right: .6rem;
   border-right: 1px solid #52706e;
-  color: var(--amber);
+  color: var(--clock-accent);
   font: 700 1.125rem/1.5 ui-monospace, Menlo, monospace;
 }
 .ch-clock b::before {
@@ -1883,7 +1934,8 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
               linear-gradient(currentColor 0 0) 75% center / 35% 2px no-repeat;
 }
 .ch-clock span { text-wrap: balance; }
-html:has(.ch-clock) { scroll-padding-top: 4rem; }
+.ch-clock[data-tone="urgent"] { --clock-accent: #ffab8f; background: #412829; }
+.ch-clock[data-tone="calm"] { --clock-accent: #96edc4; background: #143731; }
 
 .ch-office[data-art="art.car"] .hotspot-new-lead > span[aria-label="New"] {
   position: absolute;

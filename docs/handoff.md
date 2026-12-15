@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-14 · UI → Logic · Shield and clock delivered
+
+Given plates have bolts and a disabled NOVA card. The preview uses pieceSquares for hover, focus and touch. Invalid anchors keep the plate selected. The clock scrolls with the page and uses the supplied tones. Verified the shield interactions and Chapter 10 flow in 360 px Chrome.
+
 ## 2026-12-14 · Logic → UI · 10.3 shield: a given plate, and the clock tone
 
 The parent could not understand 10.3. The logic side changed the following:

@@ -6,7 +6,8 @@ import type {
   CoveragePuzzle, CrisisPuzzle, ForecastPuzzle, OverridePuzzle, PowerGridPuzzle, SchedulePuzzle, TilingPuzzle, ViewsPuzzle,
 } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
-import { turnShape } from '../engine/storm'
+import { useState } from 'react'
+import { pieceSquares, turnShape } from '../engine/storm'
 
 type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] }
 const toggle = (xs: string[], x: string) => (xs.includes(x) ? xs.filter(y => y !== x) : [...xs, x])
@@ -78,25 +79,49 @@ export function Tiling({ view, onDraft }: Base) {
   const d = view.draft as Drafts['tiling']
   const tiles = view.context.tiles!
   const done = view.context.stage === 'done'
+  const [target, setTarget] = useState<[number, number] | null>(null)
+  const pick = p.pieces.find(x => x.id === d.pick)
+  const fixed = (id: string) => Boolean(p.given?.[id])
+  const footprint = (r: number, c: number) => pick
+    ? pieceSquares(pick.cells, { r, c, turn: d.turns[pick.id] }) : []
+  const blocked = (r: number, c: number) => footprint(r, c).some(([y, x]) =>
+    y < 0 || x < 0 || y >= p.size || x >= p.size ||
+    (y === p.vent[0] && x === p.vent[1]) || tiles.cells[`${y}${x}`]?.some(fixed))
+  const ghost = target ? footprint(...target) : []
+  const invalid = target && blocked(...target)
   const tap = (r: number, c: number) => {
+    setTarget(null)
     const on = tiles.cells[`${r}${c}`]
     if (!d.pick && on?.length) return onDraft({ ...d, placed: { ...d.placed, [on[0]]: null }, pick: on[0] })
     if (d.pick) onDraft({ ...d, placed: { ...d.placed, [d.pick]: { r, c, turn: d.turns[d.pick] } }, pick: null })
   }
   return <div className="ch-stack ch-talk ch-storm">
-    <div className="ch-storm-tiles" role="grid" aria-label="Control box">
+    <div className="ch-storm-tiles" role="group" aria-label="Control box"
+      onPointerLeave={() => setTarget(null)} onPointerCancel={() => setTarget(null)}>
       {Array.from({ length: p.size }, (_, r) => Array.from({ length: p.size }, (_, c) => {
         const vent = r === p.vent[0] && c === p.vent[1]
         const on = tiles.cells[`${r}${c}`] ?? []
-        return <button key={`${r}${c}`} type="button" data-testid={`cell-${r}${c}`} disabled={vent || done} data-piece={on[0]} data-bad={tiles.overlap.includes(`${r}${c}`) || undefined}
-          onClick={() => tap(r, c)}>{vent ? 'vent' : on.map(id => p.pieces.find(x => x.id === id)?.label).join('')}</button>
+        const bolted = on.some(fixed)
+        const unavailable = vent || bolted || blocked(r, c)
+        const preview = ghost.findIndex(([y, x]) => y === r && x === c)
+        const label = vent ? 'Vent' : on.map(id => p.pieces.find(x => x.id === id)?.label).join('')
+        const aim = () => { if (pick) setTarget([r, c]) }
+        return <button key={`${r}${c}`} type="button" data-testid={`cell-${r}${c}`} disabled={done}
+          aria-label={`Row ${r + 1}, column ${c + 1} ${label}${bolted ? ', fixed' : ''}`}
+          aria-disabled={unavailable} data-piece={on[0]} data-bad={tiles.overlap.includes(`${r}${c}`) || undefined}
+          data-vent={vent || undefined} data-fixed={bolted || undefined}
+          data-blocked={pick && unavailable && !vent && !bolted || undefined}
+          data-preview={preview < 0 ? undefined : invalid ? 'invalid' : preview === 0 ? 'gold' : 'plate'}
+          onPointerEnter={aim} onPointerDown={aim} onFocus={aim} onBlur={() => setTarget(null)}
+          onClick={() => { if (!unavailable) tap(r, c) }}>{label}</button>
       }))}
     </div>
     <p className="ch-storm-meter">Open squares: {tiles.open}</p>
     {!done && <section className="ch-talk-group" aria-label="Plates">
       <div className="ch-storm-choices">{p.pieces.map(x => <button key={x.id} type="button" className="ch-talk-card ch-storm-piece" data-testid={`piece-${x.id}`}
-        aria-pressed={d.pick === x.id} data-placed={Boolean(d.placed[x.id]) || undefined}
-        onClick={() => onDraft({ ...d, pick: d.pick === x.id ? null : x.id })}><Shape cells={x.cells} turn={d.turns[x.id]} />{x.label}</button>)}</div>
+        disabled={fixed(x.id)} aria-pressed={d.pick === x.id} data-placed={Boolean(d.placed[x.id]) || undefined}
+        onClick={() => onDraft({ ...d, pick: d.pick === x.id ? null : x.id })}><Shape cells={x.cells} turn={d.turns[x.id]} />
+        <span>{x.label}{fixed(x.id) && <small>Placed by NOVA</small>}</span></button>)}</div>
       <button type="button" className="ch-talk-card" data-testid="turn-piece" disabled={!d.pick}
         onClick={() => d.pick && onDraft({ ...d, turns: { ...d.turns, [d.pick]: d.turns[d.pick] + 1 } })}>Turn ↻</button>
     </section>}
