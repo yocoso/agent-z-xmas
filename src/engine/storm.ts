@@ -16,8 +16,8 @@ const fail = (reason: string): Result => ({ ok: false, reason })
 
 export function stormDraft(p: StormPuzzle): unknown {
   switch (p.type) {
-    case 'forecast': return { sort: Object.fromEntries(p.cards.map(c => [c.id, null])), picks: [] } satisfies Drafts['forecast']
-    case 'power-grid': return { missed: [], on: [...p.plan] } satisfies Drafts['power-grid']
+    case 'forecast': return { sort: Object.fromEntries(p.cards.map(c => [c.id, null])), picks: [], skip: [] } satisfies Drafts['forecast']
+    case 'power-grid': return { missed: [], on: [], tried: null } satisfies Drafts['power-grid']
     case 'tiling': return {
       placed: Object.fromEntries(p.pieces.map(x => [x.id, p.given?.[x.id] ?? null])),
       turns: Object.fromEntries(p.pieces.map(x => [x.id, p.given?.[x.id]?.turn ?? 0])), pick: null,
@@ -44,7 +44,46 @@ export function forecastSorting(p: ForecastPuzzle, sort: Record<string, string |
   return { current, right, tried: current ? sort[current] ?? null : null }
 }
 
+/** 10.1 'prepare': is this action answered right? Needed ones are done, costly and irreversible ones wait, the rest either way. */
+function decidedRight(p: ForecastPuzzle, id: string, picks: string[], skip: string[]) {
+  const done = picks.includes(id) && !skip.includes(id), wait = skip.includes(id) && !picks.includes(id)
+  if (p.solution.need.includes(id)) return done
+  if (p.solution.costly.includes(id) || p.solution.irreversible.includes(id)) return wait
+  return done || wait
+}
+/** 10.1 'prepare': the actions already answered right, in order, the one to decide now, and a wrong answer on it. */
+export function forecastDeciding(p: ForecastPuzzle, picks: string[], skip: string[]) {
+  const done = p.actions.filter(a => decidedRight(p, a.id, picks, skip)).map(a => a.id)
+  const current = p.actions.find(a => !done.includes(a.id))?.id ?? null
+  const tried = !current ? null : picks.includes(current) ? 'do' as const : skip.includes(current) ? 'skip' as const : null
+  return { current, done, tried }
+}
+
 // ---------- 10.2
+/** 10.2 'share': which part of the sharing the child is on, from the places switched on. */
+export function gridStep(p: PowerGridPuzzle, on: string[]): 'must' | 'needs' | 'spare' {
+  if (p.places.some(x => x.kind && !on.includes(x.id))) return 'must'
+  return gridUse(p, on).unmet.length ? 'needs' : 'spare'
+}
+/** 10.2 'share': what one tap on a place does. A tap the step does not allow changes nothing and says why. */
+export function gridTap(p: PowerGridPuzzle, d: Drafts['power-grid'], id: string): { draft: Drafts['power-grid']; say: string[] } {
+  const place = p.places.find(x => x.id === id)
+  if (!place) return { draft: d, say: [] }
+  const step = gridStep(p, d.on)
+  const turningOn = !d.on.includes(id)
+  const no = (why: string) => ({ draft: { ...d, tried: id }, say: [why] })
+  if (!turningOn) {
+    // In 'must' and 'needs' everything on has to stay on; in 'spare' only the extras can go off
+    if (step !== 'spare' || p.solution.must.includes(id)) return no('keep')
+    return { draft: { ...d, on: d.on.filter(x => x !== id), tried: null }, say: [] }
+  }
+  if (step === 'must' && !place.kind) return no('not-must')
+  if (step === 'needs' && !gridUse(p, d.on).unmet.some(u => p.places.find(x => x.id === u)!.needs === id)) return no('not-needed')
+  if (step === 'spare' && place.units > gridUse(p, d.on).spare) return no('full')
+  const on = p.places.filter(x => x.id === id || d.on.includes(x.id)).map(x => x.id)
+  const now = gridStep(p, on)
+  return { draft: { ...d, on, tried: null }, say: [`on:${id}`, ...(now !== step ? [`step:${now}`] : [])] }
+}
 export function gridUse(p: PowerGridPuzzle, on: string[]) {
   const used = p.places.filter(x => on.includes(x.id)).reduce((n, x) => n + x.units, 0)
   const unmet = p.places.filter(x => on.includes(x.id) && x.needs && !on.includes(x.needs)).map(x => x.id)
@@ -65,8 +104,18 @@ export function pieceSquares(cells: [number, number][], at: { r: number; c: numb
   const [ar, ac] = shape[0]
   return shape.map(([r, c]) => [at.r + r - ar, at.c + c - ac])
 }
-export function tileFits(p: TilingPuzzle, cells: [number, number][], at: { r: number; c: number; turn: number }): boolean {
-  return pieceSquares(cells, at).every(([r, c]) => r >= 0 && c >= 0 && r < p.size && c < p.size && !(r === p.vent[0] && c === p.vent[1]))
+/** Every square of the plate is on the board (it may still cover the vent or another plate: shown red until moved). */
+export function tileOnBoard(p: TilingPuzzle, cells: [number, number][], at: { r: number; c: number; turn: number }): boolean {
+  return pieceSquares(cells, at).every(([r, c]) => r >= 0 && c >= 0 && r < p.size && c < p.size)
+}
+/** A plate turned where it lies: same first square, one more quarter turn, pushed back onto the board if it sticks out. */
+export function turnInPlace(p: Pick<TilingPuzzle, 'size'>, cells: [number, number][], at: { r: number; c: number; turn: number }) {
+  const next = { ...at, turn: (at.turn + 1) % 4 }
+  const sq = pieceSquares(cells, next)
+  const push = (lo: number, hi: number) => (lo < 0 ? -lo : hi > p.size - 1 ? p.size - 1 - hi : 0)
+  const dr = push(Math.min(...sq.map(x => x[0])), Math.max(...sq.map(x => x[0])))
+  const dc = push(Math.min(...sq.map(x => x[1])), Math.max(...sq.map(x => x[1])))
+  return { r: next.r + dr, c: next.c + dc, turn: next.turn }
 }
 export function tileCover(p: TilingPuzzle, placed: Drafts['tiling']['placed']) {
   const cells: Record<string, string[]> = {}
@@ -75,8 +124,11 @@ export function tileCover(p: TilingPuzzle, placed: Drafts['tiling']['placed']) {
     if (at) for (const [r, c] of pieceSquares(piece.cells, at)) (cells[`${r}${c}`] ??= []).push(piece.id)
   }
   const overlap = Object.keys(cells).filter(k => cells[k].length > 1)
-  const open = p.size * p.size - 1 - Object.keys(cells).length
-  return { cells, overlap, open }
+  const vent = `${p.vent[0]}${p.vent[1]}`
+  const open = p.size * p.size - 1 - Object.keys(cells).filter(k => k !== vent).length
+  // Plates that cannot stay like this: on another plate or on the vent
+  const clash = p.pieces.filter(x => overlap.some(k => cells[k].includes(x.id)) || cells[vent]?.includes(x.id)).map(x => x.id)
+  return { cells, overlap, open, clash }
 }
 
 // ---------- 10.4
@@ -185,9 +237,13 @@ export function stormCanSubmit(p: StormPuzzle, draft: unknown, stage: string | u
     case 'forecast': {
       const d = draft as Drafts['forecast']
       // Each card is answered when it goes in a box; Continue moves on once all are right
-      return stage === 'sort' ? forecastSorting(p, d.sort).current === null : d.picks.length > 0
+      return stage === 'sort' ? forecastSorting(p, d.sort).current === null : forecastDeciding(p, d.picks, d.skip).current === null
     }
-    case 'power-grid': return stage === 'spot' ? (draft as Drafts['power-grid']).missed.length > 0 : true
+    case 'power-grid': {
+      const d = draft as Drafts['power-grid']
+      // Each place is answered when it is tapped; the button waits for the end of the step
+      return stage === 'spot' ? p.solution.missed.every(id => d.missed.includes(id)) : stage === 'done' || gridStep(p, d.on) === 'spare'
+    }
     case 'tiling': return Object.entries((draft as Drafts['tiling']).placed).some(([id, at]) => at && !p.given?.[id])
     case 'schedule': return true
     case 'coverage': return (draft as Drafts['coverage']).sites.length > 0
@@ -226,6 +282,7 @@ export function stormCheck(p: StormPuzzle, draft: unknown, stage: string | undef
       const d = draft as Drafts['tiling']
       const cover = tileCover(p, d.placed)
       if (cover.overlap.length) return fail('overlap')
+      if (cover.cells[`${p.vent[0]}${p.vent[1]}`]) return fail('vent')
       return cover.open === 0 && Object.values(d.placed).every(Boolean) ? { ok: true } : fail('gaps')
     }
     case 'schedule': {
@@ -263,8 +320,15 @@ export function stormCheck(p: StormPuzzle, draft: unknown, stage: string | undef
 /** What each widget shows (filled into the puzzle context by view.ts). */
 export function stormContext(p: StormPuzzle, s: Save, draft: unknown, stage: string | undefined, earlier: Earlier): Partial<PuzzleContext> {
   switch (p.type) {
-    case 'forecast': return stage === 'sort' ? { sorting: forecastSorting(p, (draft as Drafts['forecast']).sort) } : { forecast: forecastOutcome(p, (draft as Drafts['forecast']).picks) }
-    case 'power-grid': return { grid: gridUse(p, (draft as Drafts['power-grid']).on) }
+    case 'forecast': {
+      const d = draft as Drafts['forecast']
+      return stage === 'sort' ? { step: 'sort', sorting: forecastSorting(p, d.sort) }
+        : { step: 'prepare', forecast: forecastOutcome(p, d.picks), deciding: forecastDeciding(p, d.picks, d.skip) }
+    }
+    case 'power-grid': {
+      const on = (draft as Drafts['power-grid']).on
+      return { grid: gridUse(p, on), step: stage === 'spot' ? 'spot' : stage === 'done' ? 'spare' : gridStep(p, on) }
+    }
     case 'tiling': return { tiles: tileCover(p, (draft as Drafts['tiling']).placed) }
     case 'schedule': return { jobs: jobProblems(p, (draft as Drafts['schedule']).starts) }
     case 'coverage': return { cover: { counts: coverCounts(p, (draft as Drafts['coverage']).sites), reach: Object.fromEntries(p.spots.map(x => [x.id, reaches(p, x.id)])) } }
@@ -287,6 +351,54 @@ export function stormContext(p: StormPuzzle, s: Save, draft: unknown, stage: str
   }
 }
 
+/** 10.1 'prepare': what the widget asked for the current action: Do it now, Not now, or nothing. */
+function forecastChoice(w: Drafts['forecast'], current: string): 'do' | 'skip' | null {
+  const picks = w.picks ?? [], skip = w.skip ?? []
+  return picks.includes(current) && !skip.includes(current) ? 'do' : skip.includes(current) && !picks.includes(current) ? 'skip' : null
+}
+/** 10.2: the one place a tap added to or removed from a list. */
+function tappedPlace(before: string[], after: string[]) {
+  return after.find(x => !before.includes(x)) ?? before.find(x => !after.includes(x)) ?? null
+}
+
+/**
+ * What NOVA answers to one move of the widget (event names after `p.<id>.`), worked out from the draft before the
+ * move, the widget's request and the guarded result. A wrong move changes nothing, so it is read from the request:
+ * the same wrong tap again gets the same line again.
+ */
+export function stormSays(p: StormPuzzle, old: unknown, asked: unknown, kept: unknown, stage: string | undefined): string[] {
+  if (p.type === 'forecast' && stage === 'sort') {
+    const d = old as Drafts['forecast'], w = asked as Drafts['forecast']
+    const { current } = forecastSorting(p, d.sort)
+    const bucket = current ? w.sort?.[current] : null
+    if (!current || !bucket || !p.buckets.some(b => b.id === bucket)) return []
+    const right = bucket === p.solution.bucketOf[current]
+    const allDone = right && forecastSorting(p, (kept as Drafts['forecast']).sort).current === null
+    return [`card:${current}:${right ? 'right' : 'wrong'}`, ...(allDone ? ['all-sorted'] : [])]
+  }
+  if (p.type === 'forecast' && stage === 'prepare') {
+    const d = old as Drafts['forecast'], w = asked as Drafts['forecast'], k = kept as Drafts['forecast']
+    const { current } = forecastDeciding(p, d.picks, d.skip ?? [])
+    if (!current || !forecastChoice(w, current)) return []
+    const right = decidedRight(p, current, k.picks, k.skip)
+    const allDone = right && forecastDeciding(p, k.picks, k.skip).current === null
+    return [`act:${current}:${right ? 'right' : 'wrong'}`, ...(allDone ? ['all-decided'] : [])]
+  }
+  if (p.type === 'power-grid' && stage === 'spot') {
+    const d = old as Drafts['power-grid'], w = asked as Drafts['power-grid'], k = kept as Drafts['power-grid']
+    const id = tappedPlace(d.missed, w.missed ?? [])
+    if (!id || d.missed.includes(id)) return []
+    if (!p.solution.missed.includes(id)) return ['spot-in-plan']
+    return [`spot:${id}`, ...(p.solution.missed.every(x => k.missed.includes(x)) ? ['all-spotted'] : [])]
+  }
+  if (p.type === 'power-grid' && stage === 'share') {
+    const d = old as Drafts['power-grid'], w = asked as Drafts['power-grid']
+    const id = tappedPlace(d.on, w.on ?? [])
+    return id ? gridTap(p, d, id).say : []
+  }
+  return []
+}
+
 /** The widget's draft, checked before it is saved: only moves the puzzle allows on this step. */
 export function stormDraftGuard(p: StormPuzzle, old: unknown, next: unknown, stage: string | undefined): unknown {
   switch (p.type) {
@@ -298,18 +410,32 @@ export function stormDraftGuard(p: StormPuzzle, old: unknown, next: unknown, sta
         const pick = current && p.buckets.some(b => b.id === w.sort[current]) ? w.sort[current] : null
         return { ...d, sort: Object.fromEntries(p.cards.map(c => [c.id, c.id === current ? pick : d.sort[c.id]])) }
       }
-      return { ...d, picks: p.actions.filter(a => w.picks.includes(a.id)).map(a => a.id) }
+      // Answered actions stay put; only the current one can be decided
+      const { current } = forecastDeciding(p, d.picks, d.skip ?? [])
+      if (!current) return d
+      const choice = forecastChoice(w, current)
+      if (!choice) return d
+      const keep = (ids: string[], add: boolean) => p.actions.filter(a => a.id === current ? add : ids.includes(a.id)).map(a => a.id)
+      return { ...d, picks: keep(d.picks, choice === 'do'), skip: keep(d.skip ?? [], choice === 'skip') }
     }
     case 'power-grid': {
       const d = old as Drafts['power-grid'], w = next as Drafts['power-grid']
-      const known = (ids: string[]) => p.places.filter(x => ids.includes(x.id)).map(x => x.id)
-      return stage === 'spot' ? { ...d, missed: known(w.missed) } : { ...d, on: known(w.on) }
+      const id = tappedPlace(d[stage === 'spot' ? 'missed' : 'on'], w[stage === 'spot' ? 'missed' : 'on'])
+      if (!id || stage === 'done') return d
+      if (stage === 'spot') {
+        // A place the plan missed is marked and stays marked; a place in the plan is shown as a wrong tap
+        if (d.missed.includes(id)) return d
+        return p.solution.missed.includes(id)
+          ? { ...d, missed: p.places.filter(x => x.id === id || d.missed.includes(x.id)).map(x => x.id), tried: null }
+          : { ...d, tried: id }
+      }
+      return gridTap(p, d, id).draft
     }
     case 'tiling': {
       const w = next as Drafts['tiling']
       const placed = Object.fromEntries(p.pieces.map(x => {
         const at = p.given?.[x.id] ?? w.placed[x.id]
-        return [x.id, at && tileFits(p, x.cells, at) ? { r: at.r, c: at.c, turn: ((at.turn % 4) + 4) % 4 } : null]
+        return [x.id, at && tileOnBoard(p, x.cells, at) ? { r: at.r, c: at.c, turn: ((at.turn % 4) + 4) % 4 } : null]
       }))
       const turns = Object.fromEntries(p.pieces.map(x => [x.id, p.given?.[x.id]?.turn ?? (((w.turns[x.id] ?? 0) % 4) + 4) % 4]))
       // Given pieces stay where they are, so they cannot be picked up either

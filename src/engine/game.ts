@@ -7,7 +7,7 @@ import type { Beat, CallerCheckPuzzle, Chapter, CrisisPuzzle, Condition, Hotspot
 import type { Action, Drafts } from '../contracts/view'
 import { applyRule, canSubmit, check, emptyDraft, movePose, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, stackChecks, stackCounts, talkStep, turnCube } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
-import { crisisOptions, earlierOf, forecastSorting, isStorm, stormDraftGuard, type StormPuzzle } from './storm'
+import { crisisOptions, earlierOf, isStorm, stormDraftGuard, stormSays, type StormPuzzle } from './storm'
 
 /** The opening call and the ending call (Chapter.ending: `chapter.end`) use the full-screen call layout. */
 const FULL_SCREEN_EVENTS = /^(chapter\.start|chapter\.end$|choice:b\.open:)/
@@ -340,17 +340,6 @@ function draftEvents(ch: Chapter, s: Save, p: Puzzle, draft: unknown, previous?:
     // A route with chargers starts with little power, so it warns only when nearly empty
     if (remaining < (q.chargers ? 2 : 5) && walk.at(-1) !== q.finish) next = fire(ch, next, `p.${p.id}.low-energy`)
     if (walk.at(-1) === q.finish && remaining < q.minimumRemaining) next = fire(ch, next, `p.${p.id}.exit-short`)
-  }
-  if (p.type === 'forecast' && puzzleStage(ch, s, p.id) === 'sort') {
-    // 10.1: NOVA answers each card as it goes in a bucket; after the last right card, Continue ends the sorting step
-    const was = forecastSorting(p, (previous as Drafts['forecast']).sort)
-    const card = was.current
-    const bucket = card ? (draft as Drafts['forecast']).sort[card] : null
-    if (card && bucket) {
-      const right = bucket === p.solution.bucketOf[card]
-      next = fire(ch, next, `p.${p.id}.card:${card}:${right ? 'right' : 'wrong'}`)
-      if (right && forecastSorting(p, (draft as Drafts['forecast']).sort).current === null) next = fire(ch, next, `p.${p.id}.all-sorted`)
-    }
   }
   if (p.type === 'tuner') next = tunerHears(ch, next, p, draft as number)
   if (p.type === 'signal-match' && puzzleStage(ch, s, p.id) === 'selftest' && p.tests.every(t => (draft as Drafts['signal-match']).ran.includes(t.id))) {
@@ -874,7 +863,8 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
         const old = s.drafts[p.id] ?? emptyDraft(p)
         const guarded = stormDraftGuard(p, old, a.draft, puzzleStage(ch, s, p.id))
         const kept = { ...s, drafts: { ...s.drafts, [p.id]: guarded } }
-        return p.type === 'forecast' ? draftEvents(ch, kept, p, guarded, old) : kept
+        // 10.1 and 10.2: NOVA answers each tap straight away
+        return stormSays(p, old, a.draft, guarded, puzzleStage(ch, s, p.id)).reduce((n, e) => fire(ch, n, `p.${p.id}.${e}`), kept)
       }
       // 9.1 and 9.2: the widget sets only its own fields; poses, checks, questions and the key are the engine's
       if (p.type === 'layer-stack') {

@@ -4,12 +4,13 @@
  */
 import { describe, expect, it } from 'vitest'
 import raw from '../content/ch10/chapter.json'
-import type { Chapter } from '../src/contracts/chapter'
+import type { Chapter, TilingPuzzle } from '../src/contracts/chapter'
 import type { Action, Drafts } from '../src/contracts/view'
 import { reduce, start } from '../src/engine/game'
 import { completeChapter, revealAnswer } from '../src/engine/parent'
 import type { Save } from '../src/engine/save'
 import { buildView } from '../src/engine/view'
+import { turnInPlace } from '../src/engine/storm'
 
 const ch = raw as unknown as Chapter
 
@@ -50,11 +51,26 @@ const sortAll = (g: ReturnType<typeof play>) => {
   for (const [card, bucket] of SORTED) g.draft<Drafts['forecast']>(d => ({ ...d, sort: { ...d.sort, [card]: bucket } }))
   return g.listen().submit().listen()
 }
-const solveForecast = (g: ReturnType<typeof play>, picks = ['warn', 'battery', 'generators']) => sortAll(g)
-  .draft<Drafts['forecast']>(d => ({ ...d, picks })).submit()
-const solveGrid = (g: ReturnType<typeof play>, on = ['hospital', 'water', 'shelter', 'radio', 'harbor']) => g
-  .draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor', 'water'] })).submit().listen()
-  .draft<Drafts['power-grid']>(d => ({ ...d, on })).submit()
+/** 10.1 'prepare': tap Do it now or Not now on one action. */
+const decide = (g: ReturnType<typeof play>, id: string, choice: 'do' | 'skip') => g.draft<Drafts['forecast']>(d => ({
+  ...d, picks: [...d.picks.filter(x => x !== id), ...(choice === 'do' ? [id] : [])], skip: [...d.skip.filter(x => x !== id), ...(choice === 'skip' ? [id] : [])],
+}))
+const ACTIONS = ['warn', 'battery', 'generators', 'sats', 'close', 'off', 'navigator']
+const solveForecast = (g: ReturnType<typeof play>, picks = ['warn', 'battery', 'generators']) => {
+  sortAll(g)
+  for (const id of ACTIONS) decide(g, id, picks.includes(id) ? 'do' : 'skip')
+  return g.listen().submit()
+}
+/** 10.2: tap one place (on the new list in 'spot', a switch in 'share'). */
+const tapPlace = (g: ReturnType<typeof play>, id: string) => g.draft<Drafts['power-grid']>(d => g.ctx().stage === 'spot'
+  ? { ...d, missed: d.missed.includes(id) ? d.missed.filter(x => x !== id) : [...d.missed, id] }
+  : { ...d, on: d.on.includes(id) ? d.on.filter(x => x !== id) : [...d.on, id] })
+const PLACE_ORDER = ['hospital', 'harbor', 'shelter', 'water', 'radio', 'lights', 'mall']
+const solveGrid = (g: ReturnType<typeof play>, on = ['hospital', 'water', 'shelter', 'radio', 'harbor']) => {
+  tapPlace(g, 'harbor'); tapPlace(g, 'water'); g.listen().submit().listen()
+  for (const id of PLACE_ORDER.filter(x => on.includes(x))) tapPlace(g, id)
+  return g.listen().submit()
+}
 const LAYOUT: Drafts['tiling']['placed'] = {
   // ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL (first cell, turn)
   I: { r: 0, c: 0, turn: 1 }, T1: { r: 0, c: 1, turn: 3 }, J: { r: 0, c: 2, turn: 3 }, T2: { r: 1, c: 3, turn: 3 }, S: { r: 3, c: 1, turn: 0 }, L: { r: 3, c: 4, turn: 3 },
@@ -152,42 +168,106 @@ describe('chapter 10 engine', () => {
     expect(g.ctx().stage).toBe('sort')
     expect(g.v.puzzle!.submit).toMatchObject({ label: 'Continue', enabled: true })
     g.listen().submit()
-    expect(g.last()).toBe("Below the cards, I'll play the storm both ways. Try to make every line on the strong-storm list green, without wasting a lot if it turns out weak.")
     expect(g.ctx().stage).toBe('prepare')
-    g.listen().draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn'] })).submit()
-    expect(g.line()).toBe("If the storm is strong, we're not ready yet. Look for the red lines on the strong-storm list.")
-    expect(g.ctx().forecast).toMatchObject({ ready: false, strong: ['People know to stay safe.', 'The hospital loses power.', 'The shelters go dark and cold.'] })
+    // NOVA explains first: the actions appear after her last line
+    expect(g.v.puzzle!.listening).toBe(true)
+    expect(g.v.puzzle!.submit.enabled).toBe(false)
+    g.listen()
+    expect(g.v.puzzle!.listening).toBeUndefined()
+    expect(g.ctx().step).toBe('prepare')
+    expect(g.ctx().deciding).toEqual({ current: 'warn', done: [], tried: null })
+    expect(g.v.puzzle!.submit).toMatchObject({ label: 'Check', enabled: false, note: 'Decide every idea first.' })
+    // A wrong answer is said every time and stays changeable
+    decide(g, 'warn', 'skip')
+    expect(g.line()).toBe('If the storm is strong and nobody was warned, people could get hurt. And a warning costs very little.')
+    expect(g.ctx().deciding).toEqual({ current: 'warn', done: [], tried: 'skip' })
+    decide(g, 'warn', 'skip')
+    expect(g.line()).toBe('If the storm is strong and nobody was warned, people could get hurt. And a warning costs very little.')
+    decide(g, 'warn', 'do')
+    expect(g.line()).toBe('Yes! A warning costs almost nothing, and it helps if the storm is weak or strong.')
+    expect(g.ctx().deciding).toEqual({ current: 'battery', done: ['warn'], tried: null })
+    // Only the current action can be decided, and a right answer stays put
+    decide(g, 'off', 'do'); decide(g, 'warn', 'skip')
+    expect(g.v.puzzle!.draft).toMatchObject({ picks: ['warn'], skip: [] })
     expect(g.ctx().forecast!.checks).toEqual([
       { id: 'warn', ok: true, text: 'Everyone has been warned.' },
       { id: 'battery', ok: false, text: 'The hospital loses power.' },
       { id: 'generators', ok: false, text: 'The shelters go dark and cold.' },
     ])
-    g.draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn', 'battery', 'generators', 'off'] }))
-    expect(g.try()).toBe("One of these can't be taken back. Do we need it if the storm turns out weak?")
-    g.draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn', 'battery', 'generators', 'close'] }))
-    expect(g.try()).toBe('That one costs a lot, and the storm might be weak. Is there a cheaper way to be ready?')
-    g.draft<Drafts['forecast']>(d => ({ ...d, picks: ['warn', 'battery', 'generators', 'sats'] }))
+    decide(g, 'battery', 'do'); decide(g, 'generators', 'do')
+    // Safe mode may go either way
+    decide(g, 'sats', 'do')
+    expect(g.line()).toBe('Either answer is OK. Safe mode is cheap and can be undone, but the satellites might be fine without it.')
+    decide(g, 'close', 'do')
+    expect(g.line()).toBe("A whole week with no school and no shops! If the storm is weak, that's all for nothing. Look at the cost.")
+    decide(g, 'close', 'skip'); decide(g, 'off', 'skip')
+    decide(g, 'navigator', 'do')
+    expect(g.line()).toBe("Look at the red tag: we can't undo it. If NAVIGATOR makes a mistake, who could stop it?")
+    decide(g, 'navigator', 'skip')
+    expect(g.last()).toBe('Every idea is decided, and the strong-storm list is all green. Tap Check.')
+    expect(g.ctx().forecast).toMatchObject({ ready: true })
+    expect(g.v.puzzle!.submit).toMatchObject({ label: 'Check', enabled: true })
     expect(g.try()).toBe("Ready for a weak storm and a strong one, and nothing we can't take back. That's how you plan when nobody knows.")
     g.onward()
     expect(g.s.choices['10.1:prep']).toBe('warn,battery,generators,sats')
     expect(g.v.puzzle?.puzzle.id).toBe('10.2')
   })
 
-  it('10.2: spot what the old plan missed, then share the power', () => {
+  it('10.2: spot what the old plan missed, then share the power one step at a time', () => {
     const g = toBoard(); solveForecast(g).onward()
-    expect((g.v.puzzle!.draft as Drafts['power-grid']).on).toEqual(['hospital', 'shelter', 'radio', 'mall', 'lights'])
-    g.draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor', 'mall'] }))
-    expect(g.try()).toBe("NAVIGATOR's plan already has that one, or it doesn't need power tonight. Look again.")
-    g.draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor'] }))
-    expect(g.try()).toBe("There's still one more. Read what each place needs to keep working.")
-    g.draft<Drafts['power-grid']>(d => ({ ...d, missed: ['harbor', 'water'] })).submit().listen()
+    expect(g.v.puzzle!.listening).toBe(true)
+    g.listen()
+    expect(g.ctx().step).toBe('spot')
+    expect(g.v.puzzle!.submit).toMatchObject({ label: 'Continue', enabled: false })
+    // A place already in the plan is not marked, and is answered every time
+    tapPlace(g, 'mall')
+    expect(g.line()).toBe("That one is already in NAVIGATOR's plan. Look for a place that isn't.")
+    expect(g.v.puzzle!.draft).toMatchObject({ missed: [], tried: 'mall' })
+    tapPlace(g, 'mall')
+    expect(g.line()).toBe("That one is already in NAVIGATOR's plan. Look for a place that isn't.")
+    tapPlace(g, 'harbor')
+    expect(g.line()).toBe('Found one! The Harbor Field medical tent opened on December 26. The old list was made before it existed.')
+    // A found place stays marked
+    tapPlace(g, 'harbor')
+    expect(g.v.puzzle!.draft).toMatchObject({ missed: ['harbor'], tried: null })
+    tapPlace(g, 'water')
+    expect(g.last()).toBe("That's both missing places. Tap Continue.")
+    expect(g.v.puzzle!.submit).toMatchObject({ label: 'Continue', enabled: true })
+    g.listen().submit()
     expect(g.ctx().stage).toBe('share')
-    g.draft<Drafts['power-grid']>(d => ({ ...d, on: ['hospital', 'water', 'shelter', 'radio', 'harbor', 'mall'] }))
-    expect(g.ctx().grid).toEqual({ used: 12, spare: -2, unmet: [] })
-    expect(g.try()).toBe("That's more than 10 units. Something has to go off.")
-    g.draft<Drafts['power-grid']>(d => ({ ...d, on: ['hospital', 'water', 'radio', 'harbor'] }))
-    expect(g.try()).toBe('Someone gets medical help or sleeps in one of the dark places. Turn it on.')
-    g.draft<Drafts['power-grid']>(d => ({ ...d, on: ['hospital', 'water', 'shelter', 'harbor', 'lights', 'radio'] }))
+    expect(g.v.puzzle!.listening).toBe(true)
+    g.listen()
+    expect(g.ctx().step).toBe('must')
+    expect(g.ctx().grid).toEqual({ used: 0, spare: 10, unmet: [] })
+    expect(g.v.puzzle!.submit.enabled).toBe(false)
+    // Step 'must': only places where people get medical help or sleep
+    tapPlace(g, 'water')
+    expect(g.line()).toBe('Does anyone get medical help or sleep there tonight? Look for a place where they do.')
+    expect(g.v.puzzle!.draft).toMatchObject({ on: [], tried: 'water' })
+    tapPlace(g, 'hospital')
+    expect(g.line()).toBe("Hospital on. Doctors and nurses work there all night. That's 3 units.")
+    tapPlace(g, 'hospital')
+    expect(g.line()).toBe('Keep that one on. People need it tonight.')
+    tapPlace(g, 'harbor'); tapPlace(g, 'shelter')
+    expect(g.ctx().step).toBe('needs')
+    expect(g.v.puzzle!.listening).toBe(true)
+    g.listen()
+    // Step 'needs': only what the powered places need
+    tapPlace(g, 'mall')
+    expect(g.line()).toBe("The places with power don't need that one. Read what the hospital and the tent need.")
+    tapPlace(g, 'water'); tapPlace(g, 'radio')
+    expect(g.ctx().step).toBe('spare')
+    g.listen()
+    expect(g.ctx().grid).toEqual({ used: 9, spare: 1, unmet: [] })
+    // Step 'spare': whatever fits
+    tapPlace(g, 'mall')
+    expect(g.line()).toBe('That needs more units than we have left.')
+    tapPlace(g, 'lights')
+    expect(g.line()).toBe("Street lights on. That uses the last unit. You can switch them off again to keep it spare.")
+    tapPlace(g, 'lights')
+    expect(g.ctx().grid).toEqual({ used: 9, spare: 1, unmet: [] })
+    tapPlace(g, 'radio')
+    expect(g.line()).toBe('Keep that one on. People need it tonight.')
     expect(g.try()).toBe("Every place that has to stay on, stays on. Anything left over is our spare. It could save us tonight.")
   })
 
@@ -199,12 +279,21 @@ describe('chapter 10 engine', () => {
     g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, I: null }, pick: 'I' }))
     expect((g.v.puzzle!.draft as Drafts['tiling']).placed.I).toEqual({ r: 0, c: 0, turn: 1 })
     expect((g.v.puzzle!.draft as Drafts['tiling']).pick).toBeNull()
-    // Plates that would go off the board or onto the vent are not placed
-    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: { r: 2, c: 1, turn: 0 } } }))
+    // A plate that would stick out of the box is not placed
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: { r: 4, c: 1, turn: 0 } } }))
     expect((g.v.puzzle!.draft as Drafts['tiling']).placed.T1).toBeNull()
+    // One on the vent stays (turned where it lay), drawn red, and Check says why
+    g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: { r: 2, c: 1, turn: 0 } } }))
+    expect(g.ctx().tiles!.clash).toEqual(['T1'])
+    expect(g.try()).toBe('A plate is covering the air vent. Turn it or move it.')
+    // Turning in place keeps the first square and pushes the plate back onto the box
+    expect(turnInPlace(ch.puzzles.find(x => x.id === '10.3') as TilingPuzzle, [[0, 0], [0, 1], [0, 2], [1, 1]], { r: 0, c: 3, turn: 0 }))
+      .toEqual({ r: 0, c: 3, turn: 1 })
+    expect(turnInPlace(ch.puzzles.find(x => x.id === '10.3') as TilingPuzzle, [[0, 0], [0, 1], [0, 2], [0, 3]], { r: 4, c: 0, turn: 0 }))
+      .toEqual({ r: 1, c: 0, turn: 1 })
     g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: { r: 0, c: 0, turn: 0 } } }))
     expect(g.ctx().tiles!.overlap.length).toBeGreaterThan(0)
-    expect(g.try()).toBe('Two plates are on the same square. Pick one up and move it.')
+    expect(g.try()).toBe('Two plates are on the same square. Drag one off the box.')
     g.draft<Drafts['tiling']>(d => ({ ...d, placed: { ...d.placed, T1: { r: 0, c: 1, turn: 3 } } }))
     expect(g.try()).toBe('Some squares are still open. Every plate has to be used.')
     expect(solveTiles(g).line()).toBe('SHIELD FITTED. CONTROL BOX PROTECTED.')

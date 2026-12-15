@@ -64,29 +64,71 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await shot(page, 'sort')
   await skipDialogue(page)
   await id(page, 'submit').click()
-  await expect(page.getByText("Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.").first()).toBeVisible()
+  // NOVA explains the next step before it appears
+  await expect(id(page, 'listen-first')).toBeVisible()
+  await expect(page.getByText("Look at NAVIGATOR's card. Its whole plan uses data from December 1.").first()).toBeVisible()
   await skipDialogue(page)
-  for (const a of ['warn', 'battery', 'off']) await id(page, `act-${a}`).click()
-  await check(page, "One of these can't be taken back. Do we need it if the storm turns out weak?")
-  await id(page, 'act-off').click(); await id(page, 'act-generators').click(); await id(page, 'act-sats').click()
-  await shot(page, 'prepare')
+  await expect(id(page, 'listen-first')).toHaveCount(0)
+  // One idea at a time: a wrong answer is answered at once and can be changed
+  await id(page, 'skip-warn').click()
+  await expect(page.getByText('If the storm is strong and nobody was warned, people could get hurt. And a warning costs very little.').first()).toBeVisible()
+  const ideas: [string, 'do' | 'skip'][] = [['warn', 'do'], ['battery', 'do'], ['generators', 'do'], ['sats', 'do'], ['close', 'skip'], ['off', 'skip'], ['navigator', 'skip']]
+  for (const [idea, choice] of ideas) {
+    if (idea === 'off') await shot(page, 'prepare')
+    await id(page, `${choice}-${idea}`).click()
+  }
+  await expect(page.getByText('Every idea is decided, and the strong-storm list is all green. Tap Check.').first()).toBeVisible()
+  await skipDialogue(page)
   await solve(page, "Ready for a weak storm and a strong one, and nothing we can't take back. That's how you plan when nobody knows.")
 
-  // 10.2
+  // 10.2: step by step, each tap answered at once
+  await id(page, 'missed-mall').click()
+  await expect(page.getByText("That one is already in NAVIGATOR's plan. Look for a place that isn't.").first()).toBeVisible()
   await id(page, 'missed-harbor').click(); await id(page, 'missed-water').click()
-  await check(page, 'Harbor Field opened on December 26, so it was never on the old list. And the hospital needs the water plant, or it has no water.')
-  await id(page, 'on-mall').click(); await id(page, 'on-harbor').click(); await id(page, 'on-water').click()
-  await expect(id(page, 'grid-meter')).toHaveText('Used 10 of 10 · Spare 0')
+  await shot(page, 'spot')
+  await skipDialogue(page)
+  await id(page, 'submit').click()
+  await expect(id(page, 'listen-first')).toBeVisible()
+  await skipDialogue(page)
+  await id(page, 'on-mall').click()
+  await expect(page.getByText('Does anyone get medical help or sleep there tonight? Look for a place where they do.').first()).toBeVisible()
+  for (const place of ['hospital', 'harbor', 'shelter']) await id(page, `on-${place}`).click()
+  await skipDialogue(page)
+  for (const place of ['water', 'radio']) await id(page, `on-${place}`).click()
+  await skipDialogue(page)
+  await expect(id(page, 'grid-meter')).toContainText('Used 9 of 10 · Left 1')
+  // Using the last unit on the street lights leaves no spare power for tonight (checked at 20:00)
+  await id(page, 'on-lights').click()
+  await expect(id(page, 'grid-meter')).toContainText('Used 10 of 10 · Left 0')
   await shot(page, 'grid')
   await solve(page, 'Every place that has to stay on, stays on. Anything left over is our spare. It could save us tonight.')
 
-  // 10.3: ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL; the I plate is already down the left side
+  // 10.3: ITJJJ / ITTTJ / IToTT / ISSTL / SSLLL; the I plate is already down the left side.
+  // The first plate is dragged; the rest are tapped, then placed with a tap (the fallback for players who cannot drag)
   const plates: [string, number, string][] = [['T1', 3, '01'], ['J', 3, '02'], ['T2', 3, '13'], ['S', 0, '31'], ['L', 3, '34']]
   for (const [plate, turns, cell] of plates) {
+    for (let i = 0; i < turns; i++) await id(page, `turn-${plate}`).click()
+    if (plate === 'T1') {
+      // Grab the plate by its first square (top of the T after three turns) and drop it on the square
+      // The box and the plates beside it are on screen together
+      await id(page, 'cell-00').evaluate(e => e.scrollIntoView({ block: 'center' }))
+      const box = (await id(page, `piece-${plate}`).locator('svg rect').first().boundingBox())!
+      const to = (await id(page, `cell-${cell}`).boundingBox())!
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await page.mouse.down()
+      await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 })
+      await page.mouse.up()
+      continue
+    }
     await id(page, `piece-${plate}`).click()
-    for (let i = 0; i < turns; i++) await id(page, 'turn-piece').click()
     await id(page, `cell-${cell}`).click()
   }
+  // A plate on the box turns where it lies; when it no longer fits it goes red, and turning on brings it back
+  await id(page, 'turn-T1').click()
+  await expect(id(page, 'cell-01')).toHaveAttribute('data-bad', 'true')
+  await shot(page, 'tiles-red')
+  for (let i = 0; i < 3; i++) await id(page, 'turn-T1').click()
+  await expect(page.locator('[data-bad]')).toHaveCount(0)
   await shot(page, 'tiles')
   await solve(page, 'SHIELD FITTED. CONTROL BOX PROTECTED.')
 

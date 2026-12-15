@@ -6,8 +6,9 @@ import type {
   CoveragePuzzle, CrisisPuzzle, ForecastPuzzle, OverridePuzzle, PowerGridPuzzle, SchedulePuzzle, TilingPuzzle, ViewsPuzzle,
 } from '../contracts/chapter'
 import type { Drafts, PublicPuzzle, PuzzleWidgetProps } from '../contracts/view'
-import { useState } from 'react'
-import { pieceSquares, turnShape } from '../engine/storm'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { pieceSquares, turnInPlace, turnShape } from '../engine/storm'
+import './storm-steps.css'
 
 type Base = Omit<PuzzleWidgetProps, 'view'> & { view: PuzzleWidgetProps['view'] }
 const toggle = (xs: string[], x: string) => (xs.includes(x) ? xs.filter(y => y !== x) : [...xs, x])
@@ -24,6 +25,15 @@ function sourceIcon(source: string) {
 const BIN_ICON: Record<string, string> = { seen: '🔍', forecast: '🔮', old: '🕰️' }
 const COINS = { none: 'Free', small: '🪙', big: '🪙🪙🪙' }
 
+/** "Step 2 of 4" and the step's title, from the puzzle's steps and the step the engine says the child is on. */
+function StepBar({ steps, step }: { steps: { id: string; title: string }[]; step?: string }) {
+  const at = Math.max(0, steps.findIndex(x => x.id === step))
+  return <header className="ch-steps" data-testid="step-bar">
+    <ol aria-hidden="true">{steps.map((x, i) => <li key={x.id} data-state={i < at ? 'done' : i === at ? 'now' : undefined} />)}</ol>
+    <p><b>Step {at + 1} of {steps.length}</b> {steps[at]?.title}</p>
+  </header>
+}
+
 export function Forecast({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<ForecastPuzzle>
   const d = view.draft as Drafts['forecast']
@@ -32,6 +42,7 @@ export function Forecast({ view, onDraft }: Base) {
     const sorting = view.context.sorting ?? { current: null, right: [], tried: null }
     const card = p.cards.find(c => c.id === sorting.current)
     return <div className="ch-stack ch-talk ch-storm ch-fc">
+      <StepBar steps={p.steps} step="sort" />
       <ol className="ch-fc-dots" aria-label={`${sorting.right.length} of ${p.cards.length} cards sorted`}>
         {p.cards.map(c => <li key={c.id} data-state={sorting.right.includes(c.id) ? 'done' : c.id === sorting.current ? 'now' : undefined} />)}
       </ol>
@@ -56,116 +67,276 @@ export function Forecast({ view, onDraft }: Base) {
     </div>
   }
   const f = view.context.forecast
-  const done = stage === 'done'
+  const deciding = view.context.deciding ?? { current: null, done: [], tried: null }
+  const act = p.actions.find(a => a.id === deciding.current)
+  const choose = (id: string, choice: 'do' | 'skip') => onDraft({
+    ...d, picks: [...d.picks.filter(x => x !== id), ...(choice === 'do' ? [id] : [])],
+    skip: [...(d.skip ?? []).filter(x => x !== id), ...(choice === 'skip' ? [id] : [])],
+  })
+  const pile = (ids: string[]) => p.actions.filter(a => deciding.done.includes(a.id) && ids.includes(a.id))
   return <div className="ch-stack ch-talk ch-storm ch-fc">
+    <StepBar steps={p.steps} step="prepare" />
+    <ol className="ch-fc-dots" aria-label={`${deciding.done.length} of ${p.actions.length} ideas decided`}>
+      {p.actions.map(a => <li key={a.id} data-state={deciding.done.includes(a.id) ? 'done' : a.id === deciding.current ? 'now' : undefined} />)}
+    </ol>
+    {act
+      ? <article key={act.id} className="ch-fc-card ch-fc-idea" data-testid={`idea-${act.id}`} data-tried={deciding.tried || undefined}>
+        <p className="ch-fc-from"><span aria-hidden="true">💡</span>Idea {deciding.done.length + 1} of {p.actions.length}</p>
+        <p className="ch-fc-text">{act.label}</p>
+        <p className="ch-fc-tags">
+          <span data-cost={act.cost}>Cost: {COINS[act.cost]}</span>
+          <span data-undo={act.undo}>{act.undo ? '↩ Can undo' : '⛔ Can’t undo'}</span>
+        </p>
+        <div className="ch-fc-decide">
+          <button type="button" data-testid={`do-${act.id}`} data-choice="do" data-tried={deciding.tried === 'do' || undefined}
+            onClick={() => choose(act.id, 'do')}><span aria-hidden="true">✅</span>Do it now</button>
+          <button type="button" data-testid={`skip-${act.id}`} data-choice="skip" data-tried={deciding.tried === 'skip' || undefined}
+            onClick={() => choose(act.id, 'skip')}><span aria-hidden="true">✋</span>Not now</button>
+        </div>
+      </article>
+      : <article className="ch-fc-card ch-fc-all"><p className="ch-fc-text">{stage === 'done' ? 'All ready.' : 'Every idea is decided. Tap Check.'}</p></article>}
+    <div className="ch-fc-piles">
+      <section aria-label="Doing now"><h3>✅ Doing now</h3><ul>{pile(d.picks).map(a => <li key={a.id}>{a.label}</li>)}</ul></section>
+      <section aria-label="Not now"><h3>✋ Not now</h3><ul>{pile(d.skip ?? []).map(a => <li key={a.id}>{a.label}</li>)}</ul></section>
+    </div>
     {f && <section className="ch-fc-checks" aria-label="Strong-storm checklist">
       <h3>⚡ If the storm is strong, are we ready?</h3>
       <ul>{f.checks.map(c => <li key={c.id} data-ok={c.ok}><span aria-hidden="true">{c.ok ? '✓' : '✗'}</span>{c.text}</li>)}</ul>
-    </section>}
-    <div className="ch-fc-acts">{p.actions.map(a => <button key={a.id} type="button" className="ch-talk-card ch-fc-act" data-testid={`act-${a.id}`}
-      aria-pressed={d.picks.includes(a.id)} disabled={done} onClick={() => onDraft({ ...d, picks: toggle(d.picks, a.id) })}>
-      <span className="ch-fc-tick" aria-hidden="true">{d.picks.includes(a.id) ? '✓' : ''}</span>
-      <b>{a.label}</b>
-      <span className="ch-fc-tags">
-        <span data-cost={a.cost}>Cost: {COINS[a.cost]}</span>
-        <span data-undo={a.undo}>{a.undo ? '↩ Can undo' : '⛔ Can’t undo'}</span>
-      </span>
-    </button>)}</div>
-    {f && <section className="ch-storm-board ch-fc-both" aria-label="NOVA's table">
-      <div><h3>🌤️ If the storm is weak</h3><ul>{f.weak.length ? f.weak.map((x, i) => <li key={i}>{x}</li>) : <li>Nothing picked yet.</li>}</ul></div>
-      <div><h3>⛈️ If the storm is strong</h3><ul>{f.strong.length ? f.strong.map((x, i) => <li key={i}>{x}</li>) : <li>Nothing picked yet.</li>}</ul></div>
     </section>}
   </div>
 }
 
 // ---------- 10.2
+const PLACE_ICON: Record<string, string> = { hospital: '🏥', water: '🚰', shelter: '🏠', radio: '📡', harbor: '⛺', mall: '🛍️', lights: '💡' }
+const KIND = { medical: '❤️ People get medical help here', sleep: '🛏️ People sleep here' }
 export function PowerGrid({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<PowerGridPuzzle>
   const d = view.draft as Drafts['power-grid']
   const stage = view.context.stage
   const grid = view.context.grid
   const name = (id: string) => p.places.find(x => x.id === id)?.label ?? id
-  return <div className="ch-stack ch-talk ch-storm">
-    <section className="ch-storm-board" aria-label="NAVIGATOR's plan">
-      <h3>NAVIGATOR's plan (list from {p.planDate})</h3>
-      <ul>{p.plan.map(id => <li key={id}>{name(id)}</li>)}</ul>
+  const short = (id: string) => name(id).replace(/ \(.*\)$/, '')
+  const icon = (id: string) => <span className="ch-pg-icon" aria-hidden="true">{PLACE_ICON[id] ?? '🏢'}</span>
+  if (stage === 'spot') return <div className="ch-stack ch-talk ch-storm ch-pg">
+    <StepBar steps={p.steps} step="spot" />
+    <div className="ch-pg-lists">
+      <section className="ch-pg-plan" aria-label="NAVIGATOR's plan">
+        <h3>🖥️ NAVIGATOR's plan<small>Old list · {p.planDate}</small></h3>
+        <ul>{p.plan.map(id => <li key={id}>{icon(id)}{name(id)}</li>)}</ul>
+      </section>
+      <section className="ch-pg-new" aria-label="New list">
+        <h3>📋 New list<small>{p.listDate}</small></h3>
+        <div>{p.places.map(x => <button key={x.id} type="button" data-testid={`missed-${x.id}`}
+          aria-pressed={d.missed.includes(x.id)} data-tried={d.tried === x.id || undefined}
+          onClick={() => onDraft({ ...d, missed: toggle(d.missed, x.id) })}>
+          {icon(x.id)}<span>{name(x.id)}</span>
+          {d.missed.includes(x.id) && <em>Not in the plan!</em>}</button>)}</div>
+      </section>
+    </div>
+  </div>
+  const used = grid?.used ?? 0
+  const cells = p.places.filter(x => d.on.includes(x.id)).flatMap(x => Array.from({ length: x.units }, () => x.id))
+  return <div className="ch-stack ch-talk ch-storm ch-pg">
+    <StepBar steps={p.steps} step={view.context.step} />
+    <section className="ch-pg-battery" aria-label={`Power used: ${used} of ${p.total}`} data-testid="grid-meter">
+      <p><b>🔋 Power</b> Used {used} of {p.total} · Left {grid?.spare ?? p.total}</p>
+      <ol>{Array.from({ length: p.total }, (_, i) => <li key={i} data-on={cells[i] ? true : undefined} title={cells[i] ? short(cells[i]) : 'Free'}>
+        {cells[i] ? PLACE_ICON[cells[i]] : ''}</li>)}</ol>
     </section>
-    {stage === 'spot' ? <section className="ch-talk-group" aria-label="New list">
-      <h3>New list ({p.listDate}): which places did the plan miss?</h3>
-      <div className="ch-storm-choices">{p.places.map(x => <button key={x.id} type="button" className="ch-talk-card" data-testid={`missed-${x.id}`}
-        aria-pressed={d.missed.includes(x.id)} onClick={() => onDraft({ ...d, missed: toggle(d.missed, x.id) })}>
-        {x.label}<small>{x.units} unit{x.units > 1 ? 's' : ''}{x.needs ? ` · needs ${name(x.needs)}` : ''}</small></button>)}</div>
-    </section> : <section className="ch-talk-group" aria-label="Emergency power">
-      <p className="ch-storm-rule">{p.rule}</p>
-      {grid && <p className="ch-storm-meter" data-testid="grid-meter">Used {grid.used} of {p.total} · Spare {grid.spare}</p>}
-      <div className="ch-storm-choices">{p.places.map(x => <button key={x.id} type="button" className="ch-talk-card" data-testid={`on-${x.id}`}
-        aria-pressed={d.on.includes(x.id)} disabled={stage === 'done'} data-warn={grid?.unmet.includes(x.id) || undefined}
+    <div className="ch-pg-places">{p.places.map(x => {
+      const on = d.on.includes(x.id)
+      return <button key={x.id} type="button" data-testid={`on-${x.id}`} aria-pressed={on}
+        disabled={stage === 'done'} data-tried={d.tried === x.id || undefined}
         onClick={() => onDraft({ ...d, on: toggle(d.on, x.id) })}>
-        {d.on.includes(x.id) ? '⚡ ' : ''}{x.label}<small>{x.units} unit{x.units > 1 ? 's' : ''}{x.needs ? ` · needs ${name(x.needs)}` : ''}{grid?.unmet.includes(x.id) ? ' · ⚠ needs power there' : ''}</small></button>)}</div>
-    </section>}
+        {icon(x.id)}
+        <span className="ch-pg-name">{name(x.id)}</span>
+        <span className="ch-pg-switch" aria-hidden="true">{on ? 'ON' : 'OFF'}</span>
+        <span className="ch-pg-units">{'⚡'.repeat(x.units)} {x.units} unit{x.units > 1 ? 's' : ''}</span>
+        {x.kind && <span className="ch-pg-kind">{KIND[x.kind]}</span>}
+        {x.needs && <span className="ch-pg-needs" data-ok={d.on.includes(x.needs) || undefined}>Needs: {PLACE_ICON[x.needs]} {short(x.needs)}</span>}
+      </button>
+    })}</div>
   </div>
 }
 
 // ---------- 10.3
-function Shape({ cells, turn }: { cells: [number, number][]; turn: number }) {
+const PLATE_COLOR = ['#5b8fb9', '#d98a3d', '#c4674f', '#6aa56e', '#9b7cc4', '#c9a43b']
+/** Gap between the squares of the box (px), as in .ch-storm-tiles. */
+const GAP = 3
+/** Plates lying beside the box are drawn this much smaller than on the box. */
+const MINI = 0.55
+function Shape({ cells, turn, size, color }: { cells: [number, number][]; turn: number; size: number; color: string }) {
   const shape = turnShape(cells, turn)
   const rows = Math.max(...shape.map(x => x[0])) + 1, cols = Math.max(...shape.map(x => x[1])) + 1
-  return <svg width={cols * 14} height={rows * 14} aria-hidden="true">
-    {shape.map(([r, c], i) => <rect key={i} x={c * 14 + 1} y={r * 14 + 1} width={12} height={12} rx={2} fill={i === 0 ? '#a67c00' : '#6b8aa6'} />)}
-    <circle cx={shape[0][1] * 14 + 7} cy={shape[0][0] * 14 + 7} r={3} fill="#fff" />
+  return <svg width={cols * size} height={rows * size} aria-hidden="true">
+    {shape.map(([r, c], i) => <rect key={i} x={c * size + 1} y={r * size + 1} width={size - 2} height={size - 2} rx={3} fill={color}
+      stroke="#0006" />)}
   </svg>
 }
+type Drag = { id: string; grab: number; x: number; y: number; moved: boolean; sx: number; sy: number }
+type Spot = { x: number; y: number }
+/**
+ * 10.3: the plates lie beside the box. Drag one anywhere: onto the box it snaps into place when it fits, beside the
+ * box it stays where it is dropped, and a drop where it does not fit sends it back. Each plate has its own turn
+ * button. A tap (no drag) picks a plate up and a tap on a square puts it down, for players who cannot drag.
+ */
 export function Tiling({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<TilingPuzzle>
   const d = view.draft as Drafts['tiling']
   const tiles = view.context.tiles!
   const done = view.context.stage === 'done'
-  const [target, setTarget] = useState<[number, number] | null>(null)
-  const pick = p.pieces.find(x => x.id === d.pick)
+  const [drag, setDrag] = useState<Drag | null>(null)
+  const [spots, setSpots] = useState<Record<string, Spot>>({})
+  const [pitch, setPitch] = useState(44)
+  const [sideW, setSideW] = useState(160)
+  const board = useRef<HTMLDivElement>(null)
+  const side = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // The size of one square of the box, so a dragged plate is drawn at the size it will have on the box
+    const measure = () => {
+      const w = board.current?.querySelector('[data-cell]')?.getBoundingClientRect().width
+      if (w) setPitch(w + GAP)
+      if (side.current) setSideW(side.current.clientWidth)
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
   const fixed = (id: string) => Boolean(p.given?.[id])
-  const footprint = (r: number, c: number) => pick
-    ? pieceSquares(pick.cells, { r, c, turn: d.turns[pick.id] }) : []
-  const blocked = (r: number, c: number) => footprint(r, c).some(([y, x]) =>
-    y < 0 || x < 0 || y >= p.size || x >= p.size ||
-    (y === p.vent[0] && x === p.vent[1]) || tiles.cells[`${y}${x}`]?.some(fixed))
-  const ghost = target ? footprint(...target) : []
-  const invalid = target && blocked(...target)
-  const tap = (r: number, c: number) => {
-    setTarget(null)
-    const on = tiles.cells[`${r}${c}`]
-    if (!d.pick && on?.length) return onDraft({ ...d, placed: { ...d.placed, [on[0]]: null }, pick: on[0] })
-    if (d.pick) onDraft({ ...d, placed: { ...d.placed, [d.pick]: { r, c, turn: d.turns[d.pick] } }, pick: null })
+  const color = (id: string) => PLATE_COLOR[p.pieces.findIndex(x => x.id === id) % PLATE_COLOR.length]
+  const piece = (id: string) => p.pieces.find(x => x.id === id)!
+  const loose = p.pieces.filter(x => !fixed(x.id))
+  const mini = Math.round(pitch * MINI)
+  // Where each plate lies beside (or, on a phone, below) the box until it is moved: as many columns as fit, top to bottom
+  const cols = Math.min(loose.length, Math.max(1, Math.floor((sideW - 6) / (3 * mini + 22))))
+  const rows = (id: string) => Math.max(...turnShape(piece(id).cells, d.turns[id]).map(c => c[0])) + 1
+  const stackY = (k: number) => loose.filter((_, j) => j % cols === k % cols && j < k).reduce((n, x) => n + rows(x.id) * mini + 18, 10)
+  const home = (id: string): Spot => {
+    if (spots[id]) return spots[id]
+    const k = loose.findIndex(x => x.id === id)
+    return { x: 6 + (k % cols) * (3 * mini + 22), y: stackY(k) }
   }
-  return <div className="ch-stack ch-talk ch-storm">
-    <div className="ch-storm-tiles" role="group" aria-label="Control box"
-      onPointerLeave={() => setTarget(null)} onPointerCancel={() => setTarget(null)}>
-      {Array.from({ length: p.size }, (_, r) => Array.from({ length: p.size }, (_, c) => {
-        const vent = r === p.vent[0] && c === p.vent[1]
-        const on = tiles.cells[`${r}${c}`] ?? []
-        const bolted = on.some(fixed)
-        const unavailable = vent || bolted || blocked(r, c)
-        const preview = ghost.findIndex(([y, x]) => y === r && x === c)
-        const label = vent ? 'Vent' : on.map(id => p.pieces.find(x => x.id === id)?.label).join('')
-        const aim = () => { if (pick) setTarget([r, c]) }
-        return <button key={`${r}${c}`} type="button" data-testid={`cell-${r}${c}`} disabled={done}
-          aria-label={`Row ${r + 1}, column ${c + 1} ${label}${bolted ? ', fixed' : ''}`}
-          aria-disabled={unavailable} data-piece={on[0]} data-bad={tiles.overlap.includes(`${r}${c}`) || undefined}
-          data-vent={vent || undefined} data-fixed={bolted || undefined}
-          data-blocked={pick && unavailable && !vent && !bolted || undefined}
-          data-preview={preview < 0 ? undefined : invalid ? 'invalid' : preview === 0 ? 'gold' : 'plate'}
-          onPointerEnter={aim} onPointerDown={aim} onFocus={aim} onBlur={() => setTarget(null)}
-          onClick={() => { if (!unavailable) tap(r, c) }}>{label}</button>
-      }))}
+  const lying = loose.filter(x => !d.placed[x.id])
+  const sideH = lying.length ? Math.max(...lying.map(x => (spots[x.id]?.y ?? stackY(loose.indexOf(x))) + rows(x.id) * mini + 8)) : 0
+  // Where the plate's first square goes when its `grab`-th square is over the square r, c
+  const anchorFor = (id: string, grab: number, r: number, c: number) => {
+    const shape = turnShape(piece(id).cells, d.turns[id])
+    return { r: r - (shape[grab][0] - shape[0][0]), c: c - (shape[grab][1] - shape[0][1]), turn: d.turns[id] }
+  }
+  const fits = (id: string, at: { r: number; c: number; turn: number }) => pieceSquares(piece(id).cells, at).every(([y, x]) =>
+    y >= 0 && x >= 0 && y < p.size && x < p.size && !(y === p.vent[0] && x === p.vent[1]) &&
+    (tiles.cells[`${y}${x}`] ?? []).every(o => o === id))
+  const cellAt = (x: number, y: number): [number, number] | null => {
+    const el = document.elementFromPoint(x, y)?.closest('[data-cell]') as HTMLElement | null
+    if (!el || !board.current?.contains(el)) return null
+    const [r, c] = el.dataset.cell!.split(',').map(Number)
+    return [r, c]
+  }
+  const over = drag?.moved ? cellAt(drag.x, drag.y) : null
+  const ghost = drag && over ? pieceSquares(piece(drag.id).cells, anchorFor(drag.id, drag.grab, ...over)) : []
+  const ghostOk = drag && over ? fits(drag.id, anchorFor(drag.id, drag.grab, ...over)) : false
+  const start = (e: ReactPointerEvent, id: string, grab: number) => {
+    if (done || fixed(id)) return
+    e.preventDefault()
+    ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+    setDrag({ id, grab, x: e.clientX, y: e.clientY, moved: false, sx: e.clientX, sy: e.clientY })
+  }
+  const move = (e: ReactPointerEvent) => {
+    if (!drag) return
+    setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: drag.moved || Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6 })
+  }
+  const end = (e: ReactPointerEvent) => {
+    if (!drag) return
+    setDrag(null)
+    // A tap: pick the plate up (or put it down again)
+    if (!drag.moved) return onDraft({ ...d, pick: d.pick === drag.id ? null : drag.id })
+    const cell = cellAt(e.clientX, e.clientY)
+    if (cell) {
+      const at = anchorFor(drag.id, drag.grab, ...cell)
+      if (fits(drag.id, at)) onDraft({ ...d, placed: { ...d.placed, [drag.id]: at }, pick: null })
+      return
+    }
+    // Beside the box: the plate stays where it was dropped (its grabbed square under the finger)
+    const area = side.current?.getBoundingClientRect()
+    if (!area || e.clientX < area.left || e.clientX > area.right || e.clientY < area.top || e.clientY > area.bottom) return
+    const shape = turnShape(piece(drag.id).cells, d.turns[drag.id])
+    const w = (Math.max(...shape.map(c => c[1])) + 1) * mini, h = (Math.max(...shape.map(c => c[0])) + 1) * mini
+    const x = Math.min(Math.max(0, e.clientX - area.left - (shape[drag.grab][1] + .5) * mini), area.width - w)
+    const y = Math.min(Math.max(0, e.clientY - area.top - (shape[drag.grab][0] + .5) * mini), area.height - h)
+    setSpots({ ...spots, [drag.id]: { x, y } })
+    if (d.placed[drag.id]) onDraft({ ...d, placed: { ...d.placed, [drag.id]: null }, pick: null })
+  }
+  const tapCell = (r: number, c: number) => {
+    if (!d.pick) return
+    const at = { r, c, turn: d.turns[d.pick] }
+    if (fits(d.pick, at)) onDraft({ ...d, placed: { ...d.placed, [d.pick]: at }, pick: null })
+  }
+  // A plate on the box turns where it lies, even if it then does not fit (it goes red until moved or turned again)
+  const turn = (id: string) => {
+    const at = d.placed[id]
+    if (!at) return onDraft({ ...d, turns: { ...d.turns, [id]: d.turns[id] + 1 } })
+    const next = turnInPlace(p, piece(id).cells, at)
+    onDraft({ ...d, placed: { ...d.placed, [id]: next }, turns: { ...d.turns, [id]: next.turn } })
+  }
+  // Where the turn button of a plate on the box goes: the top-right corner of its top row
+  const turnSpot = (id: string) => {
+    const sq = pieceSquares(piece(id).cells, d.placed[id]!)
+    const top = Math.min(...sq.map(x => x[0]))
+    const right = Math.max(...sq.filter(x => x[0] === top).map(x => x[1]))
+    return { left: 4 + (right + 1) * pitch - GAP - 25, top: 4 + top * pitch + 3 }
+  }
+  return <div className="ch-stack ch-talk ch-storm ch-tile" onPointerMove={move} onPointerUp={end} onPointerCancel={() => setDrag(null)}>
+    <p className="ch-tile-help">Drag the plates onto the box. Drag one off the box to move it back.</p>
+    <div className="ch-tile-table">
+      <div ref={board} className="ch-storm-tiles" role="group" aria-label="Control box">
+        {Array.from({ length: p.size }, (_, r) => Array.from({ length: p.size }, (_, c) => {
+          const vent = r === p.vent[0] && c === p.vent[1]
+          const on = (tiles.cells[`${r}${c}`] ?? []).find(id => !(drag?.moved && id === drag.id))
+          const bolted = Boolean(on && fixed(on))
+          const preview = ghost.some(([y, x]) => y === r && x === c)
+          const label = vent ? 'Vent' : on ? `plate ${piece(on).label}` : 'empty'
+          return <button key={`${r}${c}`} type="button" data-testid={`cell-${r}${c}`} data-cell={`${r},${c}`} disabled={done}
+            aria-label={`Row ${r + 1}, column ${c + 1}, ${label}${bolted ? ', fixed' : ''}`}
+            data-piece={on} data-vent={vent || undefined} data-fixed={bolted || undefined}
+            data-bad={(tiles.cells[`${r}${c}`] ?? []).some(id => tiles.clash.includes(id) && !(drag?.moved && id === drag.id)) || undefined}
+            data-preview={preview ? (ghostOk ? 'plate' : 'invalid') : undefined}
+            style={on && !bolted ? { background: color(on) } : undefined}
+            onPointerDown={e => { if (on && !bolted) start(e, on, pieceSquares(piece(on).cells, d.placed[on]!).findIndex(([y, x]) => y === r && x === c)) }}
+            onClick={() => { if (!on) tapCell(r, c) }}>{vent && !on ? 'Vent' : ''}</button>
+        }))}
+        {!done && loose.filter(x => d.placed[x.id] && !(drag?.moved && drag.id === x.id)).map(x =>
+          <button key={x.id} type="button" className="ch-tile-turn" data-testid={`turn-${x.id}`} aria-label={`Turn plate ${x.label}`}
+            style={turnSpot(x.id)} onClick={() => turn(x.id)}>↻</button>)}
+      </div>
+      {!done && <div ref={side} className="ch-tile-side" role="group" aria-label="Plates" style={{ minHeight: sideH }}>
+        {!lying.length && <p className="ch-tile-empty">All plates are on the box.</p>}
+        {loose.filter(x => !d.placed[x.id] && !(drag?.moved && drag.id === x.id)).map(x => {
+          const at = home(x.id)
+          return <div key={x.id} className="ch-tile-loose" style={{ left: at.x, top: at.y }}>
+            <button type="button" className="ch-tile-plate" data-testid={`piece-${x.id}`} aria-pressed={d.pick === x.id} aria-label={`Plate ${x.label}`}
+              onPointerDown={e => {
+                // Which square of the plate the finger is on
+                const box = e.currentTarget.querySelector('svg')!.getBoundingClientRect()
+                const r = Math.floor((e.clientY - box.top) / mini), c = Math.floor((e.clientX - box.left) / mini)
+                const grab = turnShape(x.cells, d.turns[x.id]).findIndex(([y, z]) => y === r && z === c)
+                start(e, x.id, grab < 0 ? 0 : grab)
+              }}>
+              <Shape cells={x.cells} turn={d.turns[x.id]} size={mini} color={color(x.id)} />
+            </button>
+            <button type="button" className="ch-tile-turn" data-testid={`turn-${x.id}`} aria-label={`Turn plate ${x.label}`}
+              onClick={() => turn(x.id)}>↻</button>
+          </div>
+        })}
+      </div>}
     </div>
     <p className="ch-storm-meter">Open squares: {tiles.open}</p>
-    {!done && <section className="ch-talk-group" aria-label="Plates">
-      <div className="ch-storm-choices">{p.pieces.map(x => <button key={x.id} type="button" className="ch-talk-card ch-storm-piece" data-testid={`piece-${x.id}`}
-        disabled={fixed(x.id)} aria-pressed={d.pick === x.id} data-placed={Boolean(d.placed[x.id]) || undefined}
-        onClick={() => onDraft({ ...d, pick: d.pick === x.id ? null : x.id })}><Shape cells={x.cells} turn={d.turns[x.id]} />
-        <span>{x.label}{fixed(x.id) && <small>Placed by NOVA</small>}</span></button>)}</div>
-      <button type="button" className="ch-talk-card" data-testid="turn-piece" disabled={!d.pick}
-        onClick={() => d.pick && onDraft({ ...d, turns: { ...d.turns, [d.pick]: d.turns[d.pick] + 1 } })}>Turn ↻</button>
-    </section>}
+    {drag?.moved && (() => {
+      const shape = turnShape(piece(drag.id).cells, d.turns[drag.id])
+      return <div className="ch-tile-float" aria-hidden="true"
+        style={{ left: drag.x - (shape[drag.grab][1] + .5) * pitch, top: drag.y - (shape[drag.grab][0] + .5) * pitch }}>
+        <Shape cells={piece(drag.id).cells} turn={d.turns[drag.id]} size={pitch} color={color(drag.id)} />
+      </div>
+    })()}
   </div>
 }
 

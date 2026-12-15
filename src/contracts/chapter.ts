@@ -590,8 +590,11 @@ export interface ReefSimPuzzle extends PuzzleBase {
  * `p.<id>.card:<card>:wrong` straight away (no Check). A right card stays put; a wrong one can be moved again. When
  * the last card is right, `p.<id>.all-sorted` fires and the button (labelled Continue) is enabled; pressing it sets
  * `sorted:<id>` and fires `p.<id>.sorted`.
- * 'prepare': pick action cards; the view shows what happens if the storm is weak or strong, and the strong-storm
- * checklist. Check reasons: 'irreversible', 'costly', 'missing'. The picks are kept in choices `<id>:prep`.
+ * 'prepare': one action card at a time, in order. The player taps Do it now (the action goes in `picks`) or Not now
+ * (it goes in `skip`); NOVA answers straight away with `p.<id>.act:<action>:right` or `:wrong`. Needed actions must be
+ * done, costly and irreversible ones must wait, the rest may go either way. A right answer stays put; a wrong one can be
+ * changed. When the last card is right, `p.<id>.all-decided` fires and Check is enabled. Check reasons (kept as a
+ * safety net): 'irreversible', 'costly', 'missing'. The picks are kept in choices `<id>:prep`.
  */
 export interface ForecastPuzzle extends PuzzleBase {
   type: 'forecast'
@@ -604,12 +607,21 @@ export interface ForecastPuzzle extends PuzzleBase {
   /** The strong-storm checklist line for a needed action once it is picked (same keys as `missing`). */
   ready: Record<string, string>
   solution: { bucketOf: Record<string, string>; need: string[]; irreversible: string[]; costly: string[] }
+  /** The steps, in order, with a short title for the step banner ('sort', 'prepare'). */
+  steps: { id: string; title: string }[]
 }
 
 /**
- * 10.2: steps 'spot' (tap the places NAVIGATOR's old plan missed; reasons 'spot-extra', 'spot-more'; success sets
- * `spotted:<id>`), then 'share' (switch places on and off; the draft starts with NAVIGATOR's plan). Reasons 'over',
- * 'must', 'needs'. Every allocation that keeps the must-stay-on places and what they need, within the total, passes.
+ * 10.2: steps 'spot', then 'share' (split into 'must', 'needs', 'spare'). Each tap is answered straight away.
+ * 'spot': tap the places on the new list that NAVIGATOR's plan does not have. A right one is marked
+ * (`p.<id>.spot:<place>`); a place already in the plan is not (`p.<id>.spot-in-plan`). When all are found,
+ * `p.<id>.all-spotted` fires and Continue sets `spotted:<id>` (`p.<id>.spotted`).
+ * 'share' starts with every switch off. 'must': turn on the places where people get medical help or sleep (`kind`).
+ * 'needs': turn on what those places need. 'spare': anything that fits in what is left. A right tap fires
+ * `p.<id>.on:<place>`; moving to the next step fires `p.<id>.step:needs` or `p.<id>.step:spare`. A tap the step does
+ * not allow changes nothing and fires `p.<id>.not-must`, `not-needed`, `keep` (switching off a place that must stay
+ * on) or `full` (not enough units left). Check is enabled in 'spare'; reasons 'over', 'must', 'needs' stay as a
+ * safety net. Every allocation that keeps the must-stay-on places and what they need, within the total, passes.
  */
 export interface PowerGridPuzzle extends PuzzleBase {
   type: 'power-grid'
@@ -620,11 +632,15 @@ export interface PowerGridPuzzle extends PuzzleBase {
   listDate: string
   rule: string
   solution: { missed: string[]; must: string[] }
+  /** The steps, in order, with a short title for the step banner ('spot', 'must', 'needs', 'spare'). */
+  steps: { id: string; title: string }[]
 }
 
 /**
  * 10.3: cover a square board (except the vent) with every piece. A piece is placed with its first cell (top row,
- * leftmost) on the tapped square after `turn` quarter turns clockwise. Reasons 'overlap', 'gaps'.
+ * leftmost) on the given square after `turn` quarter turns clockwise. A placed piece must be fully on the board, but
+ * may cover the vent or another piece (it is drawn red: a plate turned where it lies may not fit). Reasons, in this
+ * order: 'overlap', 'vent', 'gaps'.
  */
 export interface TilingPuzzle extends PuzzleBase {
   type: 'tiling'
@@ -771,6 +787,11 @@ export interface Beat {
    */
   once?: boolean
   priority: 'feedback' | 'trigger' | 'guide'
+  /**
+   * NOVA explains the puzzle or its next step. While any line of such a beat is still to play, the puzzle's widget
+   * stays hidden (`PuzzleView.listening`), so the child hears the step before seeing it.
+   */
+  brief?: boolean
   /** More events that play this beat (5.2: the same "which clue?" question after any wrong pick). */
   alsoOn?: string[]
   lines: Line[]

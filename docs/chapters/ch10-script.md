@@ -91,7 +91,7 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 - Task goal: Sort what we know about the storm, then choose how to get ready.
 - 第 1 步，分类：六张说法卡一次出一张，下面三个盒子 Measured / Guess / Out of date（各带一句解释）。放进盒子马上有反应：放对，NOVA 说为什么对，下一张卡出来；放错，NOVA 指出卡上的关键词，卡片留着再放。不需要按 Check。六张都放对后 NOVA 说 All six cards are in the right boxes，按 Continue 进入第 2 步。
-- 第 2 步，准备：七张行动卡，每张写着代价（none / small / big）和能不能撤回。点选几张，下面实时显示"风暴弱"和"风暴强"两种情况的结果，以及一张强风暴准备清单（三行：警报、医院、避难所，做到了变绿，没做到是红）；按 Check。
+- 第 2 步，准备：NOVA 先讲完怎么判断（对强风暴有没有用、风暴弱时是不是大浪费、能不能撤回），讲完才出现行动卡。七张行动卡一次出一张，写着代价和能不能撤回，下面两个大按钮 Do it now / Not now。点了马上有反应：答对，NOVA 说为什么，卡片收进"现在做"或"以后再说"，下一张出来；答错，NOVA 指出要看的地方，可以改。卫星安全模式两种答案都算对。七张都答对后 NOVA 说 Tap Check，按 Check 完成。旁边的强风暴准备清单（警报、医院、避难所三行）随着答题由红变绿。
 - 不需要算概率。规则是：能撤回、代价小的准备都做；不能撤回的、代价很大的不做。
 
 ### 界面
@@ -101,7 +101,7 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 - 方式：听、看
 - 入口：车里的 Crisis board（第一次点开）
 - 第 1 步：一次一张大卡（来源头像、原话），下面三个大盒子；已放好的卡缩小排在各自盒子里；进度 3 / 6。
-- 第 2 步：行动卡（可多选，选中高亮，代价和能否撤回用图标），下面强风暴清单（红/绿三行）和两栏结果：If the storm is weak / If the storm is strong。
+- 第 2 步：顶部步骤条 Step 2 of 2；一张大行动卡（代价金币、能否撤回的标签）和两个大按钮；答错的按钮变红，卡片轻晃；下面是两堆已答的卡和强风暴清单（红/绿三行）。
 
 ### NOVA 引导与对白
 
@@ -166,27 +166,83 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 **过程中**
 
-- （触发：分类全对）**NOVA**：Look at NAVIGATOR's card. Its whole plan uses data from December 1, and it treats it as if nothing has changed.
+- （触发：分类全对，按 Continue 之后）**NOVA**：Look at NAVIGATOR's card. Its whole plan uses data from December 1.
 - **NAVIGATOR**：The storm will be severe. I recommend full control at 18:00. It is the only safe choice.
-- **NOVA**：Nobody knows yet how strong it will be. So we get ready for both.
-- **NOVA**：Pick the things we should do now. Each card says how much it costs, and if we can undo it later.
-- **NOVA**：Below the cards, I'll play the storm both ways. Try to make every line on the strong-storm list green, without wasting a lot if it turns out weak.
+- **NOVA**：Nobody knows yet if the storm will be weak or strong. So we get ready for both.
+- **NOVA**：I'll show you one idea at a time. Ask: does it help if the storm is strong? Is it a big waste if it's weak? Can we undo it?
+- **NOVA**：Then tap Do it now, or Not now.
 
 **开场引导**
 
-- （触发：在准备这一步重新打开）**NOVA**：Pick the things we should do now. Try to make every line on the strong-storm list green, without wasting a lot if the storm is weak.
+- （触发：在准备这一步重新打开）**NOVA**：One idea at a time. Does it help if the storm is strong? Is it a waste if it's weak? Can we undo it? Then tap Do it now, or Not now.
 
 **过程中**
 
-- （触发：选了不能撤回的行动（每次都说））**NOVA**：One of these can't be taken back. Do we need it if the storm turns out weak?
+- （触发：行动 warn 答对）**NOVA**：Yes! A warning costs almost nothing, and it helps if the storm is weak or strong.
 
 **过程中**
 
-- （触发：选了代价很大的行动（每次都说））**NOVA**：That one costs a lot, and the storm might be weak. Is there a cheaper way to be ready?
+- （触发：行动 warn 答错（每次都说），可以改）**NOVA**：If the storm is strong and nobody was warned, people could get hurt. And a warning costs very little.
 
 **过程中**
 
-- （触发：强风暴下还没准备好（每次都说））**NOVA**：If the storm is strong, we're not ready yet. Look for the red lines on the strong-storm list.
+- （触发：行动 battery 答对）**NOVA**：Good. If the power goes out, the hospital keeps going. If the storm is weak, the batteries just wait.
+
+**过程中**
+
+- （触发：行动 battery 答错（每次都说），可以改）**NOVA**：What happens to the hospital if the storm is strong and the power goes out?
+
+**过程中**
+
+- （触发：行动 generators 答对）**NOVA**：Yes. If the storm is strong, the shelters stay warm and lit. If it's weak, we just switch them off.
+
+**过程中**
+
+- （触发：行动 generators 答错（每次都说），可以改）**NOVA**：Families will sleep in the shelters tonight. What if the power goes out?
+
+**过程中**
+
+- （触发：行动 sats 答对）**NOVA**：Either answer is OK. Safe mode is cheap and can be undone, but the satellites might be fine without it.
+
+**过程中**
+
+- （触发：行动 close 答对）**NOVA**：Good call. If the storm is weak, a whole week would be wasted. Warnings and shelters keep people safe for much less.
+
+**过程中**
+
+- （触发：行动 close 答错（每次都说），可以改）**NOVA**：A whole week with no school and no shops! If the storm is weak, that's all for nothing. Look at the cost.
+
+**过程中**
+
+- （触发：行动 off 答对）**NOVA**：Right. We can't take that back, and if the storm is weak, everyone sits in the dark for nothing.
+
+**过程中**
+
+- （触发：行动 off 答错（每次都说），可以改）**NOVA**：Look at the red tag: we can't undo it. And if the storm is weak, everyone is in the dark for nothing.
+
+**过程中**
+
+- （触发：行动 navigator 答对）**NOVA**：Yes. Once NAVIGATOR has full control, nobody can stop it. The Commander stays in charge.
+
+**过程中**
+
+- （触发：行动 navigator 答错（每次都说），可以改）**NOVA**：Look at the red tag: we can't undo it. If NAVIGATOR makes a mistake, who could stop it?
+
+**过程中**
+
+- （触发：最后一张行动卡答对之后）**NOVA**：Every idea is decided, and the strong-storm list is all green. Tap Check.
+
+**过程中**
+
+- （触发：保底：选了不能撤回的行动（逐张作答时不会出现））**NOVA**：One of these can't be taken back. Do we need it if the storm turns out weak?
+
+**过程中**
+
+- （触发：保底：选了代价很大的行动）**NOVA**：That one costs a lot, and the storm might be weak. Is there a cheaper way to be ready?
+
+**过程中**
+
+- （触发：保底：强风暴下还没准备好）**NOVA**：If the storm is strong, we're not ready yet. Look for the red lines on the strong-storm list.
 
 **完成**
 
@@ -195,6 +251,7 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 ### 完成、退出与衔接
 
+- 每一步开始时，NOVA 先说完这一步做什么，最后一句播完（或点 ›）才出现题目。
 - 第 1 步：六张都放对后按 Continue 进入第 2 步。
 - 完成：Check 通过后停在本题，台词播完按 Continue，弹出证据卡 Storm forecast，关掉后回到车里播放插曲，Crisis board 亮起 10.2。
 - 中途离开：已放对的卡和选中的行动都保留。
@@ -216,6 +273,12 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 2. Look at each action: can you undo it later? Does it cost a lot?
 3. Do the small steps you can undo. Think twice about anything big, or anything you can't take back.
 
+第 prepare 步的提示：
+
+1. Does this idea help if the storm is strong?
+2. Look at the tags. Does it cost a lot? Can we undo it?
+3. Do it now if it helps, is cheap and can be undone. Wait if it costs a lot or can't be undone.
+
 第 sort 步的提示：
 
 1. Read the card slowly. Did it already happen, or is it about later?
@@ -233,18 +296,20 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 ### 互动
 
 - Task goal: Find what the old plan missed, then share out the emergency power.
-- 上方是 NAVIGATOR 的方案（12/1 的旧名单），共 10 个单位，全部用完。
-- 第 1 步，找遗漏：新名单（12/27）上七个地方，点出旧方案漏掉的地方，按 Check。
-- 第 2 步，分电：每个地方一个开关，显示要几个单位、需要哪里先有电；上方实时显示已用和剩余。规则写在上面：有人看病和睡觉的地方必须有电，再加上它们需要的地方。按 Check。
+- 共四步，每一步开始时 NOVA 先说完要做什么，说完才出现这一步的题目。每点一下 NOVA 马上回应，点错的不会生效。
+- 第 1 步，找遗漏：左边 NAVIGATOR 的方案（12/1 的旧名单，五个地方），右边新名单（12/27，七个地方）。点新名单上方案里没有的地方：点对了标上"漏掉"，NOVA 说为什么重要；点到方案里已有的，NOVA 提醒，不标记。两个都找到后按 Continue。
+- 第 2 步，先保人：所有开关先关掉，10 个单位的电池格全空。只能打开有人看病或睡觉的地方（医院、Harbor Field 帐篷、避难所），点别的地方 NOVA 提醒。三个都开了自动进入第 3 步。
+- 第 3 步，再保它们需要的：每个有电的地方写着它需要哪里。只能打开医院和帐篷需要的地方（水厂、无线电塔）。两个都开了进入第 4 步。
+- 第 4 步，剩下的电：已用 9 个，剩 1 个。可以留作备用，也可以开路灯；商场要 3 个，开不下。按 Check 完成。
 
 ### 界面
 
 - 入口：车里的 Crisis board（10.1 完成后的插曲之后亮起）
 - 解锁：10.1 完成
 - 方式：听、看
-- NAVIGATOR 的方案卡（列出五个地方和日期）。
-- 第 1 步：七个地方的按钮，可多选。
-- 第 2 步：规则一句；Used n of 10 · Spare n；七个开关，有电的显示 ⚡，依赖没满足时标红并写 needs power there。
+- 顶部步骤条：Step n of 4 和这一步的标题。
+- 第 1 步：两张名单并排，旧方案上的地方打勾；新名单每个地方一个大按钮，找到的标"漏掉"，点错的变红轻晃。
+- 第 2 到 4 步：10 格电池条（开了的地方占几格）；七个开关卡片，写单位数和"需要哪里"，有人看病的标 ❤️、有人睡觉的标 🛏️；点错的变红轻晃。
 
 ### NOVA 引导与对白
 
@@ -256,37 +321,106 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 **开场引导**
 
-- （触发：在找遗漏这一步打开（每次都说））**NOVA**：NAVIGATOR made a plan for tonight's emergency power. There are 10 units, and it used all 10.
-- **NOVA**：But its list is from December 1. Here's the list from yesterday. Which places did its plan miss?
+- （触发：在找遗漏这一步打开（每次都说））**NOVA**：NAVIGATOR made a plan for tonight's emergency power. We only have 10 units of power.
+- **NOVA**：But NAVIGATOR used an old list of places, from December 1. Here is the new list, from yesterday.
+- **NOVA**：Tap each place on the new list that is NOT in NAVIGATOR's plan.
 
 **过程中**
 
-- （触发：点了计划里已有或不需要的地方（每次都说））**NOVA**：NAVIGATOR's plan already has that one, or it doesn't need power tonight. Look again.
+- （触发：找到 Harbor Field）**NOVA**：Found one! The Harbor Field medical tent opened on December 26. The old list was made before it existed.
 
 **过程中**
 
-- （触发：还没找全（每次都说））**NOVA**：There's still one more. Read what each place needs to keep working.
+- （触发：找到水厂）**NOVA**：Found one! The water plant isn't in the plan. But the hospital needs water to work!
 
 **过程中**
 
-- （触发：找全了）**NOVA**：Harbor Field opened on December 26, so it was never on the old list. And the hospital needs the water plant, or it has no water.
-- **NOVA**：Now share the power. Keep it on where people get medical help and where people sleep, and anything those places need.
+- （触发：点了方案里已有的地方（每次都说），不会标记）**NOVA**：That one is already in NAVIGATOR's plan. Look for a place that isn't.
+
+**过程中**
+
+- （触发：两个都找到之后）**NOVA**：That's both missing places. Tap Continue.
+
+**过程中**
+
+- （触发：保底：按 Continue 时标了方案里已有的地方（逐个作答时不会出现））**NOVA**：NAVIGATOR's plan already has that one. Look again.
+
+**过程中**
+
+- （触发：保底：还没找全）**NOVA**：There's still one more. Read what each place needs to keep working.
+
+**过程中**
+
+- （触发：找全后按 Continue）**NOVA**：NAVIGATOR's plan forgot two places. Let's make a better one.
+- **NOVA**：I've switched everything off. You have 10 units to share.
+- **NOVA**：First, give power to the places where people get medical help, or sleep tonight.
 
 **开场引导**
 
-- （触发：在分电这一步重新打开）**NOVA**：Share the power. Keep it on where people get medical help and where people sleep, and anything those places need.
+- （触发：在分电这一步重新打开）**NOVA**：Share the 10 units. First the places where people get medical help or sleep, then what they need. Then use what's left.
 
 **过程中**
 
-- （触发：超过 10 个单位（每次都说））**NOVA**：That's more than 10 units. Something has to go off.
+- （触发：打开 hospital）**NOVA**：Hospital on. Doctors and nurses work there all night. That's 3 units.
 
 **过程中**
 
-- （触发：必须保的地方没电（每次都说））**NOVA**：Someone gets medical help or sleeps in one of the dark places. Turn it on.
+- （触发：打开 harbor）**NOVA**：Harbor Field tent on. People get medical help there too. 1 unit.
 
 **过程中**
 
-- （触发：依赖没满足（每次都说））**NOVA**：A place with power needs another place that has none. Follow the arrow.
+- （触发：打开 shelter）**NOVA**：Storm shelter on. Families will sleep there tonight. 2 units.
+
+**过程中**
+
+- （触发：打开 water）**NOVA**：Water plant on. Now the hospital has water.
+
+**过程中**
+
+- （触发：打开 radio）**NOVA**：Radio tower on. Now the tent can call an ambulance.
+
+**过程中**
+
+- （触发：打开 lights）**NOVA**：Street lights on. That uses the last unit. You can switch them off again to keep it spare.
+
+**过程中**
+
+- （触发：第 1 组还没开完时点了别的地方（每次都说），不会打开）**NOVA**：Does anyone get medical help or sleep there tonight? Look for a place where they do.
+
+**过程中**
+
+- （触发：三个必须保的地方都开了）**NOVA**：All three are on. 6 units used, 4 left.
+- **NOVA**：But some places need another place to keep working. Read what each one needs.
+- **NOVA**：Turn on what the hospital and the Harbor Field tent need.
+
+**过程中**
+
+- （触发：第 2 组时点了不需要的地方（每次都说），不会打开）**NOVA**：The places with power don't need that one. Read what the hospital and the tent need.
+
+**过程中**
+
+- （触发：想关掉必须有电的地方（每次都说），不会关）**NOVA**：Keep that one on. People need it tonight.
+
+**过程中**
+
+- （触发：依赖都满足之后）**NOVA**：Everything that must stay on has power. That is 9 units, so 1 is left.
+- **NOVA**：Keep the last unit spare for emergencies, or use it for something small. Then tap Check.
+
+**过程中**
+
+- （触发：剩下的电不够（每次都说），不会打开）**NOVA**：That needs more units than we have left.
+
+**过程中**
+
+- （触发：保底：超过 10 个单位）**NOVA**：That's more than 10 units. Something has to go off.
+
+**过程中**
+
+- （触发：保底：必须保的地方没电）**NOVA**：Someone gets medical help or sleeps in one of the dark places. Turn it on.
+
+**过程中**
+
+- （触发：保底：依赖没满足）**NOVA**：A place with power needs another place that has none. Read what it needs.
 
 **完成**
 
@@ -295,8 +429,9 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 ### 完成、退出与衔接
 
-- 完成：Continue 后弹出证据卡 Emergency power，回到车里播放插曲，Crisis board 亮起 10.3。
-- 中途离开：点选和开关都保留。
+- 第 1 步找全后按 Continue 进入第 2 步；第 2、3 步做完自动进入下一步，NOVA 先说完下一步再出现题目。
+- 完成：Check 后弹出证据卡 Emergency power，回到车里播放插曲，Crisis board 亮起 10.3。
+- 中途离开：找到的地方和开关都保留，回来时停在原来那一步。
 
 ### 谜题数据
 
@@ -309,9 +444,9 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 ### 提示（由浅到深，第三级不直接给答案；游戏里不显示）
 
-1. Check the list's date. Is any place missing from the old plan?
-2. Some places need another place to keep working. Follow the arrows.
-3. Turn on what must stay on first, then the places they need. Then see what is left.
+1. Who gets medical help or sleeps somewhere tonight?
+2. Read what each place needs. Is that place on too?
+3. Turn on the must-stay-on places first, then the places they need. Then see what is left.
 
 第 spot 步的提示：
 
@@ -331,7 +466,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 - Task goal: Cover the Compass's control box with all six plates.
 - 5 × 5 的网格，中间一格是通风口不能盖。六块四格的板：I、T、T、L、J、S。开局时长条 I 已经放在最左一列，作为示范，不能拿起；孩子放剩下五块。这样摆法只有一种。
-- 点一块板，需要时按 Turn ↻ 转，再点网格：板上带点的那一格落在点的格子上。放到格子外或通风口上的不会放下。点已经放好的板可以拿起来重放。
+- 控制箱在左，五块板散放在右边的桌面上，可以随意拖动、摆在桌面任何地方。拖到控制箱上，放得下就卡进格子；放不下（出界、压到通风口或别的板）松手后回到原处。把箱子上的板拖回桌面，它停在松手的地方。每块板一直带着自己的 ↻ 按钮，在桌面上和箱子上都能转；在箱子上转到放不下的位置时整块变红，挪开或再转就好（按 Check 时 NOVA 说明是重叠还是压住通风口）。不会拖的可以先点板、再点格子。
 - 只能转，不能翻（L 和 J 是两块不同的板）。全部用上、不重叠、盖满就通过。
 
 ### 界面
@@ -339,9 +474,9 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 入口：车里的 Crisis board（10.2 完成后的插曲之后亮起）
 - 解锁：10.2 完成
 - 方式：看
-- 网格格子至少 44 px；已盖的格子显示板的字母，两块重叠的格子标红。
-- 下方板的托盘：每块板画出当前朝向，第一格是黄色并带白点；已放好的板变淡。Turn ↻ 按钮。
-- 一行 Open squares: n。
+- 左边控制箱，右边桌面（虚线框）。格子上不显示字母或 ×；每块板一种颜色，固定的 I 板带螺丝；放不下的板整块变红。
+- 桌面上的板画小一号，拖起来时变成和格子一样大，跟着手指走，箱子上预览落点（放得下是绿色，放不下是橙色）。
+- 每块板右上角一个 ↻（在箱子上也有）。下面一行 Open squares: n。
 
 ### NOVA 引导与对白
 
@@ -357,12 +492,16 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - （触发：打开（每次都说））**NOVA**：This is the Compass's control box. The storm could break it, so we'll cover it with metal plates, like a jigsaw.
 - **NOVA**：Cover every square, but leave the air vent in the middle open, or the box gets too hot. Use all six plates.
 - **NOVA**：Look, I've already put the long I plate down the left side. Five plates are left for you.
-- **NOVA**：Tap a plate, then tap a square on the box. The plate's gold square lands where you tap. Tap Turn first to spin it.
-- **NOVA**：Wrong spot? Tap the plate on the box to pick it up again.
+- **NOVA**：Drag a plate onto the box. To spin a plate, tap the round arrow next to it first.
+- **NOVA**：Wrong spot? Drag the plate off the box, and it goes back.
 
 **过程中**
 
-- （触发：两块板重叠（每次都说））**NOVA**：Two plates are on the same square. Pick one up and move it.
+- （触发：两块板重叠（每次都说））**NOVA**：Two plates are on the same square. Drag one off the box.
+
+**过程中**
+
+- （触发：有板压住通风口（每次都说））**NOVA**：A plate is covering the air vent. Turn it or move it.
 
 **过程中**
 

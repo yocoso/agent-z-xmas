@@ -385,9 +385,12 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           <h2>{puzzle.puzzle.title}</h2>
           {puzzle.puzzle.goal && <p className="ch-goal">{puzzle.puzzle.goal}</p>}
           {puzzle.context.recap && <p className="ch-solved-banner" role="status" data-testid="solved-banner"><b aria-hidden="true">✓</b> {puzzle.context.recap}</p>}
-          <Widgets key={puzzleId} view={puzzle} mode={topBar.mode} onDraft={draft => dispatch({ type: 'draft', puzzleId: puzzle.puzzle.id, draft })}
+          {/* NOVA explains the step first; the puzzle appears after her last line */}
+          {puzzle.listening ? <div className="ch-listen-first" data-testid="listen-first" role="status">
+            <span aria-hidden="true">🎧</span><p>Listen to NOVA first.</p><small>Tap › for her next line. The puzzle appears when she is done.</small>
+          </div> : <Widgets key={puzzleId} view={puzzle} mode={topBar.mode} onDraft={draft => dispatch({ type: 'draft', puzzleId: puzzle.puzzle.id, draft })}
             onSubmit={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}
-            onEvent={name => dispatch({ type: 'event', name })} onSound={setSound} preview={preview} />
+            onEvent={name => dispatch({ type: 'event', name })} onSound={setSound} preview={preview} />}
         </section> : <Office scene={scene} dispatch={dispatch} />}
       </main>
       {/* 2.3's later steps have their own controls (Ask NOVA, hold to sign, the Compass ring) */}

@@ -26,6 +26,8 @@ function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { not
   if (p.type === 'negotiation' && stage === 'offer') return { note: 'Pick one offer first.' }
   if (p.type === 'layer-stack' && (stage === 'order' || stage === 'build')) return { note: 'Put a layer in every slot first.' }
   if (p.type === 'forecast' && stage === 'sort') return { note: 'Put every card in the right box first.' }
+  if (p.type === 'forecast' && stage === 'prepare') return { note: 'Decide every idea first.' }
+  if (p.type === 'power-grid') return { note: stage === 'spot' ? 'Find every missing place first.' : 'Give power to the places that need it first.' }
   if (p.type !== 'observation' || stage !== 'card') return {}
   const picks = (draft as Drafts['observation']).picks
   const missing = p.questions.filter(q => !(picks[q.id]?.length)).map(q => q.label)
@@ -40,6 +42,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'clue-lock') return stage === 'deck' ? 'This deck' : stage === 'board' ? p.board.button : 'Check'
   if (p.type === 'signal-map') return stage === 'settings' ? 'Save' : 'Check'
   if (p.type === 'forecast' && stage === 'sort') return 'Continue'
+  if (p.type === 'power-grid' && stage === 'spot') return 'Continue'
   if (p.type === 'compass-repair') return stage === 'plan' ? 'Choose' : stage === 'diagnose' ? 'This one' : stage === 'ready' ? 'Restore from backup' : 'Check'
   if (p.type === 'graph-route' && p.chargers) return 'Send probe'
   if (p.type === 'reef-sim') return stage === 'goal' ? 'Send to NOVA' : 'Update rules'
@@ -294,6 +297,9 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
 
   const d = s.dialogue
   const line = d.ended && !d.lines[d.index]?.choices ? null : d.lines[d.index] ?? null
+  // NOVA is still explaining the puzzle or its next step: the widget waits for her last line
+  const listening = Boolean(p) && stage !== 'done' && !d.ended &&
+    d.lines.slice(d.index).some(l => ch.beats.find(b => b.id === l.beat)?.brief)
 
   return {
     chapterId: ch.id,
@@ -319,7 +325,10 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
               label: s.milestone && !s.milestoneClosed && !(hasEnding(ch) && !s.firedEvents.includes('chapter.end')) ? 'See the mission report' : 'Continue',
               ...(d0.ended || d0.index >= d0.lines.length - 1 ? { enabled: true } : { enabled: false, note: 'Listen to the rest first. Tap › to go on.' }),
             }
-          : { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage), ...submitNote(p, draft, stage) },
+          : listening
+            ? { label: submitLabel(p, stage), enabled: false }
+            : { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage), ...submitNote(p, draft, stage) },
+      ...(listening ? { listening: true } : {}),
     } : null,
     review: reviewCard(ch, s),
     closeup,

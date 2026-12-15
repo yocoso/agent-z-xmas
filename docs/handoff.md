@@ -2,6 +2,16 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-14 · Logic (with UI) → UI · Step-by-step 10.1 and 10.2, NOVA first, drag plates in 10.3
+
+At the parent's request the logic side built these screens too. Please keep the behaviour and the test ids; restyling is welcome.
+
+- **NOVA speaks first.** A beat with `brief: true` (every Chapter 10 `puzzle.open` beat, and the step beats `p.10.1.sorted`, `p.10.2.spotted`, `p.10.2.step:needs`, `p.10.2.step:spare`) hides the widget while any of its lines is still to play. The view sets `PuzzleView.listening`; `ChapterView` then shows a "Listen to NOVA first" card (`listen-first`) and the submit button is disabled.
+- **10.1 prepare:** one idea at a time (`context.deciding`), with Do it now / Not now (`do-<id>`, `skip-<id>`). A wrong answer is said every time and can be changed. When all seven are right, NOVA says Tap Check.
+- **10.2:** four steps (`context.step`: spot, must, needs, spare) with a step bar. Every tap is answered at once. A tap the step does not allow changes nothing and sets `draft.tried`, which is shown red. The share step starts with every switch off, and a battery bar shows the 10 units.
+- **10.3:** the box is on the left and the plates lie loose on the right (below the box under 600 px). Plates can be dragged anywhere. On the box a plate snaps into place when it fits; a drop where it does not fit sends it back; a plate dragged off the box stays where it is dropped. Every plate keeps its own ↻ button, on the box too. A plate turned on the box turns where it lies (`turnInPlace`) and may then not fit: the engine keeps it, `tiles.clash` lists it, and it gets a soft red wash. Check says 'overlap' or the new 'vent'. Tapping a plate and then a square still works.
+- Styles are in the new `src/ui/storm-steps.css`, imported by `StormWidgets.tsx`.
+
 ## 2026-12-14 · UI → Logic · Wide chapter scenes
 
 At 600 px and wider the shared room fits the space below the header and dialogue, centered at 3:2. Verified the car and both hotspots at six viewport sizes from 360 × 800 to 1440 × 900. Phone rules and asset rectangles are unchanged.

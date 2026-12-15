@@ -53,6 +53,8 @@ export interface PuzzleView<T extends Puzzle = Puzzle> {
   /** Primary button in the bottom bar. */
   /** `note`: why the button cannot be pressed yet, shown next to it (a solved puzzle waiting for NOVA's last line). */
   submit: { label: string; enabled: boolean; note?: string }
+  /** NOVA is still explaining this puzzle or its next step: show a "listen first" card instead of the widget. */
+  listening?: boolean
 }
 
 export interface PuzzleContext {
@@ -94,6 +96,10 @@ export interface PuzzleContext {
    * bucket, `tried` the wrong bucket the current card is in (null if none).
    */
   sorting?: { current: string | null; right: string[]; tried: string | null }
+  /** 10.1 'prepare': the action to decide now (null when all are decided), the ones decided right, and a wrong answer on the current one. */
+  deciding?: { current: string | null; done: string[]; tried: 'do' | 'skip' | null }
+  /** 10.1 and 10.2: the step the child is on (an id from the puzzle's `steps`). */
+  step?: string
   /**
    * 10.1 'prepare': what happens with the picked actions if the storm is weak or strong. `checks`: the strong-storm
    * checklist, one line per thing that must be ready, with the text for its state.
@@ -101,8 +107,11 @@ export interface PuzzleContext {
   forecast?: { weak: string[]; strong: string[]; ready: boolean; checks: { id: string; ok: boolean; text: string }[] }
   /** 10.2 'share': units used and left, and places whose needed place has no power. */
   grid?: { used: number; spare: number; unmet: string[] }
-  /** 10.3: square "rc" → pieces on it; overlap: squares with two pieces; open: squares still uncovered. */
-  tiles?: { cells: Record<string, string[]>; overlap: string[]; open: number }
+  /**
+   * 10.3: square "rc" → pieces on it; overlap: squares with two pieces; open: squares (not the vent) still uncovered;
+   * clash: plates on another plate or on the vent (drawn red).
+   */
+  tiles?: { cells: Record<string, string[]>; overlap: string[]; open: number; clash: string[] }
   /** 10.4: job → what is wrong with it now. */
   jobs?: Record<string, 'clash' | 'order' | 'late' | null>
   /** 10.5: place → how many boxes reach it; reach: spot → places it reaches. */
@@ -294,10 +303,10 @@ export interface Drafts {
   'layer-stack': { order: (string | null)[]; pick: string | null; poses: Record<string, { turn: number; flip: boolean }>; checked: Record<string, number> | null }
   /** 9.2. asked is the engine's (ask events). pick: the caller picked as Dr. Orion (the widget submits right after). */
   'caller-check': { asked: string[]; pick: string | null }
-  /** 10.1. sort: card → bucket. picks: action ids. */
-  forecast: { sort: Record<string, string | null>; picks: string[] }
-  /** 10.2. missed: places tapped as missing from the old plan. on: places with power. */
-  'power-grid': { missed: string[]; on: string[] }
+  /** 10.1. sort: card → bucket. picks: actions done now; skip: actions left for later. */
+  forecast: { sort: Record<string, string | null>; picks: string[]; skip: string[] }
+  /** 10.2. missed: places found missing from the old plan. on: places with power. tried: the last tap the step did not allow, or null. */
+  'power-grid': { missed: string[]; on: string[]; tried: string | null }
   /** 10.3. placed: piece → where its first cell is and its turn. turns: each piece's turn in the tray. pick: the piece picked. */
   tiling: { placed: Record<string, { r: number; c: number; turn: number } | null>; turns: Record<string, number>; pick: string | null }
   /** 10.4. starts: job → start hour, or null when not on the plan. pick: the job picked. */

@@ -38,9 +38,17 @@ describe('chapter 10 content: references', () => {
     for (const id of ['art.car', 'art.crisisboard', 'hs.board', 'hs.carwindow', 'art.compass.life']) expect(known.has(id), id).toBe(true)
     for (const b of ch.beats.filter(x => x.priority === 'feedback')) expect(b.once, b.id).toBe(false)
     const reasons: Record<string, string[]> = {
-      '10.1': ['irreversible', 'costly', 'missing', ...['flare', 'needles', 'arrive', 'phones', 'dec1', 'strength'].map(c => `card:${c}:wrong`)], '10.2': ['spot-extra', 'spot-more', 'over', 'must', 'needs'], '10.3': ['overlap', 'gaps'],
+      '10.1': ['irreversible', 'costly', 'missing', ...['flare', 'needles', 'arrive', 'phones', 'dec1', 'strength'].map(c => `card:${c}:wrong`),
+        ...['warn', 'battery', 'generators', 'close', 'off', 'navigator'].map(x => `act:${x}:wrong`)],
+      '10.2': ['spot-extra', 'spot-more', 'over', 'must', 'needs', 'spot-in-plan', 'not-must', 'not-needed', 'keep', 'full'], '10.3': ['overlap', 'vent', 'gaps'],
       '10.4': ['missing', 'clash', 'order', 'late'], '10.5': ['too-many', 'uncovered', 'double'], '10.6': ['top', 'front', 'side'], '10.7': ['code', 'test'], '10.8': ['problems'],
     }
+    // Every right answer told straight away has its line too, and every step NOVA explains hides the widget until she is done
+    for (const e of [...['warn', 'battery', 'generators', 'sats', 'close', 'off', 'navigator'].map(x => `10.1.act:${x}:right`),
+      ...['hospital', 'harbor', 'shelter', 'water', 'radio', 'lights'].map(x => `10.2.on:${x}`), '10.2.spot:harbor', '10.2.spot:water']) {
+      expect(ch.beats.find(b => b.event === `p.${e}`)?.priority, e).toBe('feedback')
+    }
+    for (const e of ['p.10.1.sorted', 'p.10.2.spotted', 'p.10.2.step:needs', 'p.10.2.step:spare']) expect(ch.beats.find(b => b.event === e)?.brief, e).toBe(true)
     for (const [id, rs] of Object.entries(reasons)) for (const r of rs) expect(ch.beats.find(b => b.event === `p.${id}.${r}`)?.priority, `${id} ${r}`).toBe('feedback')
   })
 
