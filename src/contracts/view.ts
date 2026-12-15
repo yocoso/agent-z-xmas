@@ -20,6 +20,8 @@ export interface HotspotView {
   asset: string
   /** True when something new is available here (show the dot). */
   attention: boolean
+  /** While `attention` is on, for a spot that opens puzzle after puzzle (the Crisis board): the puzzle it opens now, so the board can say what is new. */
+  task?: { id: string; title: string; n: number; total: number }
 }
 
 export interface DialogueView {

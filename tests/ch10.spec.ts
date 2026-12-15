@@ -31,6 +31,10 @@ async function solve(page: Page, line: string) {
   // Back in the car: the story between puzzles, the clock, then the next puzzle from the Crisis board
   await expect(id(page, 'clock')).toBeVisible()
   await skipDialogue(page)
+  // The alarm names the new task, so each one looks different
+  const alarm = await id(page, 'board-alarm').getAttribute('data-task')
+  await expect(id(page, 'board-alarm')).toContainText(`Task ${alarm!.split('.')[1]} of 8`)
+  await shot(page, `car-alarm-${alarm}`)
   await page.getByRole('button', { name: /Crisis board/ }).first().click()
   await skipDialogue(page)
 }

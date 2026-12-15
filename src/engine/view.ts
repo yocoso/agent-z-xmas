@@ -258,9 +258,12 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
   const scene = currentScene(ch, s)
   const hotspotView = (h: Chapter['scenes'][number]['hotspots'][number]): HotspotView => {
     const { state, index } = hotspotState(h, s)
+    const attention = state.status === 'available' && !s.openedStates.includes(`${h.id}#${index}`)
+    // Only for a spot that opens puzzle after puzzle (the Crisis board)
+    const task = attention && state.puzzle && h.states.filter(x => x.puzzle).length > 1 ? ch.puzzles.findIndex(x => x.id === state.puzzle) : -1
     return {
-      id: h.id, label: h.label, status: state.status, asset: h.asset,
-      attention: state.status === 'available' && !s.openedStates.includes(`${h.id}#${index}`),
+      id: h.id, label: h.label, status: state.status, asset: h.asset, attention,
+      ...(task >= 0 ? { task: { id: ch.puzzles[task].id, title: ch.puzzles[task].title, n: task + 1, total: ch.puzzles.length } } : {}),
     }
   }
   const hotspots = scene.hotspots.filter(h => !h.inside).map(hotspotView)

@@ -190,3 +190,7 @@
 .ch-shell .ch-shade-tools button { min-height: 48px; padding: .3rem 1rem; border-radius: .6rem; background: #102328; color: #e8f4f0; border: 1px solid #658189; font-weight: 700; }
 .ch-shell .ch-shade-tools button[aria-pressed=true] { background: #f4e7a1; color: #1d2a22; border-color: #f4e7a1; }
 .ch-shade-tools span { margin-left: auto; font-weight: 700; color: #f4e7a1; }
+.ch-office .hotspot.ch-board.hotspot-new-lead .ch-alarm { gap: 0; padding: .15rem; overflow: hidden; }
+.ch-office .hotspot.ch-board .ch-alarm b { font-size: clamp(.95rem, 4vw, 1.6rem); line-height: 1.1; }
+.ch-office .hotspot.ch-board .ch-alarm strong { font-size: clamp(.45rem, 1.9vw, .8rem); }
+.ch-office .hotspot.ch-board .ch-alarm em { font-size: clamp(.46rem, 1.85vw, .78rem); line-height: 1.12; }

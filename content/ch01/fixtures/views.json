@@ -1128,7 +1128,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -1325,7 +1331,13 @@
       "label": "Computer",
       "status": "available",
       "asset": "hs.computer",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.3",
+       "title": "Project Investigation",
+       "n": 3,
+       "total": 9
+      }
      },
      {
       "id": "wallscreen",
@@ -1339,7 +1351,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -1619,7 +1637,13 @@
       "label": "Computer",
       "status": "available",
       "asset": "hs.computer",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.3",
+       "title": "Project Investigation",
+       "n": 3,
+       "total": 9
+      }
      },
      {
       "id": "wallscreen",
@@ -1633,7 +1657,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -1926,7 +1956,13 @@
       "label": "Computer",
       "status": "available",
       "asset": "hs.computer",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.3",
+       "title": "Project Investigation",
+       "n": 3,
+       "total": 9
+      }
      },
      {
       "id": "wallscreen",
@@ -1940,7 +1976,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -2220,7 +2262,13 @@
       "label": "Computer",
       "status": "available",
       "asset": "hs.computer",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.3",
+       "title": "Project Investigation",
+       "n": 3,
+       "total": 9
+      }
      },
      {
       "id": "wallscreen",
@@ -2234,7 +2282,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -2521,14 +2575,26 @@
       "label": "Wall screen",
       "status": "available",
       "asset": "hs.wallscreen",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.4",
+       "title": "The Backup Run",
+       "n": 4,
+       "total": 9
+      }
      },
      {
       "id": "radio",
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -2701,14 +2767,26 @@
       "label": "Wall screen",
       "status": "available",
       "asset": "hs.wallscreen",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.4",
+       "title": "The Backup Run",
+       "n": 4,
+       "total": 9
+      }
      },
      {
       "id": "radio",
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -2906,7 +2984,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -3090,7 +3174,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -3404,14 +3494,26 @@
       "label": "Wall screen",
       "status": "available",
       "asset": "hs.wallscreen",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.5",
+       "title": "Rebuild the Note",
+       "n": 5,
+       "total": 9
+      }
      },
      {
       "id": "radio",
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -3643,7 +3745,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -3882,7 +3990,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -4093,7 +4207,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -4305,7 +4425,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.7",
+       "title": "Radio Frequency",
+       "n": 7,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -4774,7 +4900,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.8",
+       "title": "Signal Reconstruction",
+       "n": 8,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -5055,7 +5187,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.9",
+       "title": "Radio Decryption",
+       "n": 9,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -5366,7 +5504,13 @@
       "label": "Radio",
       "status": "available",
       "asset": "hs.radio",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.9",
+       "title": "Radio Decryption",
+       "n": 9,
+       "total": 9
+      }
      },
      {
       "id": "door",
@@ -5663,7 +5807,13 @@
       "label": "Computer",
       "status": "available",
       "asset": "hs.computer",
-      "attention": true
+      "attention": true,
+      "task": {
+       "id": "1.2",
+       "title": "Computer Access",
+       "n": 2,
+       "total": 9
+      }
      },
      {
       "id": "wallscreen",

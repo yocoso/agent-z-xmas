@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · Crisis board alarm names the new task
+
+The parent thought the board showed the same task every time, because the alarm was always ⚠. `HotspotView` now has an optional `task: { id, title, n, total }`. It is set while `attention` is on, for a spot that opens puzzle after puzzle (the Crisis board; also the Chapter 1 radio, so `content/ch01/fixtures/views.json` was regenerated). The car alarm in `ChapterView.tsx` shows an icon per task (`TASK_ICON`), EMERGENCY, then "Task n of 8" and the title.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.6: all three lights on from the start (steps removed)
 
 The parent prefers all three shadows at once. The 'top' / 'front' / 'side' steps, their flags and the two step beats (with their voice clips) are removed, and so is `ViewsPuzzle.steps`. One Check tests floor, back wall, right wall in that order and names the first that does not fit. `Views` keeps a one-line help above the room. The second opening line now says to fill all three outlines (voice regenerated). The shadow fill no longer animates: the transition showed a yellow flash on every tap.

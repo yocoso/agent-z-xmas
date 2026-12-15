@@ -113,6 +113,8 @@ describe('chapter 10 engine', () => {
     expect(g.v.puzzle).toBeNull()
     expect(g.line()).toBe('Agent Z, a nurse from the hospital just called us.')
     expect(g.v.scene.hotspots.find(h => h.id === 'board')?.attention).toBe(true)
+    // The board says which task is new, so each new task looks different
+    expect(g.v.scene.hotspots.find(h => h.id === 'board')?.task).toEqual({ id: '10.2', title: 'Emergency Power Grid', n: 2, total: 8 })
     expect(g.v.topBar.clock?.time).toBe('11:20')
     g.listen().do({ type: 'tapHotspot', id: 'board' })
     expect(g.v.puzzle?.puzzle.id).toBe('10.2')

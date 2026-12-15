@@ -15,6 +15,8 @@ import { useDialogueReview } from './dialogueReview'
 import './chapter.css'
 
 const assets = new Map(registry.assets.map(asset => [asset.id, asset]))
+/** The Crisis board's alarm shows what the new task is about, so each new task looks different. */
+const TASK_ICON: Record<string, string> = { '10.1': '🌞', '10.2': '⚡', '10.3': '🛡️', '10.4': '⏱️', '10.5': '📻', '10.6': '🏗️', '10.7': '🔐', '10.8': '🌩️' }
 const pictures = import.meta.glob<string>(['../assets/ch01/*.webp', '../assets/ch02/*.webp', '../assets/ch03/*.webp', '../assets/ch04/*.webp', '../assets/ch05/*.webp', '../assets/ch06/*.webp', '../assets/ch07/*.webp', '../assets/ch08/*.webp', '../assets/ch10/*.webp', '../office-modern.webp'], {
   eager: true, query: '?url', import: 'default',
 })
@@ -53,7 +55,9 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
       style={style} data-testid={`hotspot-${h.id}`} aria-label={h.label} title={h.label}
       onClick={() => dispatch({ type: 'tapHotspot', id: h.id })}>
       {labelledScene ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && (h.id === 'board' && scene.art === 'art.car'
-        ? <span className="ch-alarm" aria-label="New task" data-testid="board-alarm"><b aria-hidden="true">⚠</b><strong>EMERGENCY</strong><em>New task</em></span>
+        ? <span className="ch-alarm" aria-label={h.task ? `New task ${h.task.n} of ${h.task.total}: ${h.task.title}` : 'New task'} data-testid="board-alarm"
+            data-task={h.task?.id}><b aria-hidden="true">{(h.task && TASK_ICON[h.task.id]) ?? '⚠'}</b><strong>EMERGENCY</strong>
+            <em>{h.task ? <>Task {h.task.n} of {h.task.total}<br />{h.task.title}</> : 'New task'}</em></span>
         : <span aria-label="New">•</span>)}
     </button>
   }
