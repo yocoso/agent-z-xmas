@@ -669,29 +669,38 @@ export function Override({ view, onDraft }: Base) {
       onClick={() => onDraft({ ...d, code: (d.code + k).slice(0, p.code.length) })}>{k}</button>)}
       <button type="button" className="ch-talk-card" data-testid="key-back" onClick={() => onDraft({ ...d, code: d.code.slice(0, -1) })}>⌫</button></div>
   </div>
-  const tests = view.context.tests
+  const tests = view.context.tests ?? []
   const done = stage === 'done'
-  const passed = tests?.filter(t => t.ok).length ?? 0
+  // One rule at a time: the engine keeps which rule is shown (draft `at`) and moves on after a pass
+  const at = Math.min(d.at ?? 0, p.rules.length - 1)
+  const r = done ? null : p.rules[at]
+  const passedIds = new Set(p.rules.filter(x => {
+    const t = tests.find(y => y.id === p.tests.find(z => z.rule === x.id)?.id)
+    return t?.ok && d.ran?.[x.id] === d.settings[x.id]
+  }).map(x => x.id))
+  const progress = <ol className="ch-rule-dots" aria-label={done ? 'All rules passed' : `Rule ${at + 1} of ${p.rules.length}`}>
+    {p.rules.map((x, i) => <li key={x.id} data-ok={passedIds.has(x.id) || undefined} data-now={!done && i === at || undefined} />)}
+    {!done && <span>Rule {at + 1} of {p.rules.length}</span>}</ol>
+  if (!r) return <div className="ch-stack ch-talk ch-storm ch-rules">{progress}</div>
+  const now = d.settings[r.id]
+  const test = p.tests.find(x => x.rule === r.id)!
+  const result = d.ran?.[r.id] === now ? tests.find(x => x.id === test.id) : undefined
   return <div className="ch-stack ch-talk ch-storm ch-rules">
-    {tests && <p className="ch-rules-score" data-testid="tests">Test run: {passed} of {tests.length} passed</p>}
-    {p.rules.map(r => {
-      const now = d.settings[r.id]
-      const t = tests?.find(x => x.id === p.tests.find(y => y.rule === r.id)?.id)
-      const stale = t && d.ran?.[r.id] !== now
-      return <section key={r.id} className="ch-rule" aria-label={r.label}>
-        <h3>{r.label}</h3>
-        <div className="ch-rule-opts" role="radiogroup" aria-label={r.label}>{r.options.map(o => {
-          // The label says whose setting it is: NAVIGATOR's own, or the player's change
-          const tag = o.id === r.start ? '🤖 NAVIGATOR' : now === o.id ? '✋ YOUR CHANGE' : ''
-          return <button key={o.id} type="button" role="radio" className="ch-rule-opt" data-testid={`rule-${r.id}-${o.id}`}
-            aria-checked={now === o.id} aria-pressed={now === o.id} disabled={done} data-tag={tag ? (o.id === r.start ? 'navigator' : 'mine') : undefined}
-            onClick={() => onDraft({ ...d, settings: { ...d.settings, [r.id]: o.id } })}>
-            {tag && <small className="ch-rule-tag">{tag}</small>}{o.label}</button>
-        })}</div>
-        {t && <p className="ch-rule-test" data-testid={`test-${t.id}`} data-ok={stale ? undefined : t.ok}>
-          {stale ? <>You changed this rule. Run the test again.</> : <><b>{t.ok ? '✓' : '✗'} Test: {t.label}</b><br />{t.text}</>}</p>}
-      </section>
-    })}
+    {progress}
+    <section key={r.id} className="ch-rule" aria-label={r.label}>
+      <h3>{r.label}</h3>
+      <p className="ch-rule-about">{r.about}</p>
+      <div className="ch-rule-opts" role="radiogroup" aria-label={r.label}>{r.options.map(o => {
+        // The badge says whose setting it is: NAVIGATOR's own, or the player's change
+        const tag = o.id === r.start ? '🤖 NAVIGATOR' : now === o.id ? '✋ YOUR CHANGE' : ''
+        return <button key={o.id} type="button" role="radio" className="ch-rule-opt" data-testid={`rule-${r.id}-${o.id}`}
+          aria-checked={now === o.id} aria-pressed={now === o.id} data-tag={tag ? (o.id === r.start ? 'navigator' : 'mine') : undefined}
+          disabled={Boolean(result?.ok)} onClick={() => onDraft({ ...d, settings: { ...d.settings, [r.id]: o.id } })}>
+          {tag && <small className="ch-rule-tag">{tag}</small>}{o.label}</button>
+      })}</div>
+      <p className="ch-rule-case">🧪 <b>Test:</b> {test.label}</p>
+      {result && <p className="ch-rule-test" data-testid={`test-${test.id}`} data-ok={result.ok}><b>{result.ok ? '✓ Passed.' : '✗ Failed.'}</b> {result.text}</p>}
+    </section>
   </div>
 }
 

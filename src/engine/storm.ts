@@ -25,7 +25,7 @@ export function stormDraft(p: StormPuzzle): unknown {
     case 'schedule': return { starts: Object.fromEntries(p.tasks.map(t => [t.id, p.start[t.id] ?? null])), pick: null } satisfies Drafts['schedule']
     case 'coverage': return { sites: [] } satisfies Drafts['coverage']
     case 'views': return { heights: Array.from({ length: p.size }, () => Array(p.size).fill(0)) } satisfies Drafts['views']
-    case 'override': return { code: '', settings: Object.fromEntries(p.rules.map(r => [r.id, r.start])), ran: null } satisfies Drafts['override']
+    case 'override': return { code: '', settings: Object.fromEntries(p.rules.map(r => [r.id, r.start])), ran: null, at: 0 } satisfies Drafts['override']
     case 'crisis': return { round: -1, picks: {}, fixed: [], answer: '' } satisfies Drafts['crisis']
   }
 }
@@ -190,6 +190,13 @@ export function viewsOf(heights: number[][]) {
 }
 
 // ---------- 10.7
+/** The shown rule (draft `at`), its test and whether its setting now has been tested and passed. */
+export function overrideStep(p: OverridePuzzle, d: Drafts['override']) {
+  const at = Math.min(d.at ?? 0, p.rules.length - 1), rule = p.rules[at]
+  const test = p.tests.find(t => t.rule === rule.id)!
+  const tested = d.ran?.[rule.id] === d.settings[rule.id]
+  return { at, rule, test, tested, passed: tested && test.outcomes[d.settings[rule.id]]?.[0] === true, last: at === p.rules.length - 1 }
+}
 export function runTests(p: OverridePuzzle, settings: Record<string, string>) {
   return p.tests.map(t => {
     const [ok, text] = t.outcomes[settings[t.rule]] ?? [false, '']
@@ -357,7 +364,8 @@ export function stormContext(p: StormPuzzle, s: Save, draft: unknown, stage: str
     case 'views': return { built: viewsOf((draft as Drafts['views']).heights) }
     case 'override': {
       const d = draft as Drafts['override']
-      return stage === 'code' ? {} : { tests: d.ran ? runTests(p, d.ran) : null }
+      // Results for the rules tested so far, each with the option it was tested with
+      return stage === 'code' ? {} : { tests: d.ran ? runTests(p, d.ran).filter(t => d.ran![p.tests.find(x => x.id === t.id)!.rule] !== undefined) : null }
     }
     case 'crisis': {
       const d = draft as Drafts['crisis']
@@ -484,7 +492,9 @@ export function stormDraftGuard(p: StormPuzzle, old: unknown, next: unknown, sta
     case 'override': {
       const d = old as Drafts['override'], w = next as Drafts['override']
       if (stage === 'code') return { ...d, code: w.code.replace(/\D/g, '').slice(0, p.code.length) }
-      return { ...d, settings: Object.fromEntries(p.rules.map(r => [r.id, r.options.some(o => o.id === w.settings[r.id]) ? w.settings[r.id] : d.settings[r.id]])) }
+      // Only the rule on screen can change; rules already passed stay as they were tested
+      const shown = p.rules[d.at ?? 0]?.id
+      return { ...d, settings: Object.fromEntries(p.rules.map(r => [r.id, r.id === shown && r.options.some(o => o.id === w.settings[r.id]) ? w.settings[r.id] : d.settings[r.id]])) }
     }
     case 'crisis': {
       // Only the debrief answer is the widget's; rounds, picks and fixes change through events

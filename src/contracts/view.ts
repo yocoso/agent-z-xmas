@@ -318,7 +318,8 @@ export interface Drafts {
   /** 10.6. heights: rows back to front, columns left to right. */
   views: { heights: number[][] }
   /** 10.7. code typed; settings: rule → option; ran: the settings of the last test run (the engine sets it on Check). */
-  override: { code: string; settings: Record<string, string>; ran: Record<string, string> | null }
+  /** 10.7. at: the rule shown now (engine's); ran: rule → the option last tested for it (engine's). Only the shown rule's setting can change. */
+  override: { code: string; settings: Record<string, string>; ran: Record<string, string> | null; at: number }
   /** 10.8. round: index of the current round (-1 before the night starts). picks: round → option. fixed: problem keys fixed. answer: the debrief. All but answer are the engine's. */
   crisis: { round: number; picks: Record<string, string>; fixed: string[]; answer: string }
   /** played: card ids in the order played (the engine sets this on card events). */

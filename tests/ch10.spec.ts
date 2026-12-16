@@ -198,16 +198,24 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   // 10.7
   for (const k of '134387') await id(page, `key-${k}`).click()
   await check(page, 'AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.')
-  await check(page, 'Some tests went wrong. Read what happened, then change the rule that caused it.')
-  await expect(id(page, 'test-stop')).toContainText('Nobody could stop NAVIGATOR.')
-  await expect(id(page, 'tests')).toContainText('Test run: 1 of 8 passed')
-  await shot(page, 'rules-tested')
-  // NAVIGATOR's own setting and the player's change are labelled on the options; a changed rule asks for a new test run
-  await expect(id(page, 'rule-pause-no')).toContainText('NAVIGATOR')
+  // One rule at a time: NAVIGATOR's own goal fails its test, a better one passes, then Next rule
+  await expect(id(page, 'rule-goal-plan')).toContainText('NAVIGATOR')
+  await check(page, 'That test went wrong. Read what happened, then pick a different setting and test it again.')
+  await expect(id(page, 'test-harbor')).toContainText('Harbor Field waited.')
+  await id(page, 'rule-goal-safe').click()
+  await expect(id(page, 'rule-goal-safe')).toContainText('YOUR CHANGE')
+  await id(page, 'submit').click()
+  await expect(id(page, 'test-harbor')).toContainText('Passed')
+  await shot(page, 'rules-passed')
+  await expect(id(page, 'submit')).toHaveText('Next rule')
+  await id(page, 'submit').click()
+  for (const [rule, option] of Object.entries({ warn: 'alone', switch: 'ask', log: 'never', more: 'ask', sure: 'say', end: 'over' })) {
+    await id(page, `rule-${rule}-${option}`).click()
+    await id(page, 'submit').click()
+    await expect(id(page, 'submit')).toHaveText('Next rule')
+    await id(page, 'submit').click()
+  }
   await id(page, 'rule-pause-yes').click()
-  await expect(id(page, 'rule-pause-yes')).toContainText('YOUR CHANGE')
-  await expect(id(page, 'test-stop')).toContainText('Run the test again')
-  for (const [rule, option] of Object.entries({ goal: 'safe', switch: 'ask', log: 'never', more: 'ask', sure: 'say', end: 'over', pause: 'yes' })) await id(page, `rule-${rule}-${option}`).click()
   await shot(page, 'rules')
   await solve(page, 'ALL TESTS PASSED. NEW RULES SENT TO NAVIGATOR.')
 

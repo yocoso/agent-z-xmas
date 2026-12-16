@@ -2,6 +2,14 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.7 rules one at a time
+
+The parent asked for the eight rules to appear one by one, each explained for a nine-year-old.
+
+- **Content:** each rule has `about` (what it means). The opening lines now say "We'll check its rules one at a time: pick a setting, then test it." The fail line is "That test went wrong. Read what happened, then pick a different setting and test it again." Hint 3 is reworded. Three voice clips regenerated.
+- **Engine:** `Drafts['override']` has `at` (the rule shown). `ran` now records, per rule, the option last tested. Check in 'rules' tests only the shown rule (fails with reason 'test'). Once it has passed, the next Check moves `at` on; the last rule passing solves. The draft guard lets only the shown rule change. The submit label is "Test this rule", then "Next rule", and "Finish" on the last. `overrideStep()` in `storm.ts` gives the shown rule and whether it has passed.
+- **UI:** progress dots plus "Rule n of 8"; then the rule name, its `about`, the options (with the NAVIGATOR / YOUR CHANGE badges), "🧪 Test:" with the scenario, and after a test the result (✓ Passed / ✗ Failed plus what happened). A passed rule's options are locked.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.7 option labels are badges
 
 The labels are now pill badges over the top-left edge of the option (`.ch-rule-tag`): "🤖 NAVIGATOR" (slate) on NAVIGATOR's own setting, "✋ YOUR CHANGE" (green) on the player's pick when it differs. Nothing else is written inside the option.

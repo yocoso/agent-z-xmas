@@ -698,13 +698,14 @@ export interface ViewsPuzzle extends PuzzleBase {
 
 /**
  * 10.7: steps 'code' (the Compass code; reason 'code'; success sets `authorized:<id>` and fires `p.<id>.authorized`),
- * then 'rules' (pick an option per rule; Check runs every test on the picked rules and keeps the run in the draft;
- * reason 'test'). On solve each rule sets the flag `rule:<rule>:<option>`.
+ * then 'rules', one rule at a time (draft `at`): Check tests the shown rule (reason 'test' when it fails). Once it
+ * passes, Check moves on to the next rule; the last rule passing solves. On solve each rule sets the flag `rule:<rule>:<option>`.
  */
 export interface OverridePuzzle extends PuzzleBase {
   type: 'override'
   code: { length: number; label: string }
-  rules: { id: string; label: string; start: string; options: { id: string; label: string }[] }[]
+  /** `about`: what the rule means, for a nine-year-old. */
+  rules: { id: string; label: string; about: string; start: string; options: { id: string; label: string }[] }[]
   /** Each test depends on one rule: option → [passes, what happened]. */
   tests: { id: string; label: string; rule: string; outcomes: Record<string, [boolean, string]> }[]
   solution: { code: string }

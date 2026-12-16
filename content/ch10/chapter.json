@@ -927,7 +927,7 @@
    "hints": [
     "What does NAVIGATOR need to be able to do by itself to help in time?",
     "Which actions could never be undone? Who should say yes to those?",
-    "Run the test. For each red result, find the one rule that would have stopped it."
+    "Test each rule. If it goes red, read what happened, then pick the setting that would have stopped it."
    ],
    "stageHints": {
     "code": [
@@ -944,6 +944,7 @@
     {
      "id": "goal",
      "label": "NAVIGATOR's main goal",
+     "about": "This is what NAVIGATOR tries hardest to do. When two things need help at once, it picks the one that fits its goal.",
      "start": "plan",
      "options": [
       {
@@ -963,6 +964,7 @@
     {
      "id": "warn",
      "label": "Send storm warnings",
+     "about": "A storm warning tells people to get inside and stay safe. It only helps if it goes out in time.",
      "start": "alone",
      "options": [
       {
@@ -982,6 +984,7 @@
     {
      "id": "switch",
      "label": "Switch off power to a whole town",
+     "about": "Switching off a whole town means every home goes dark: lights, heaters, fridges. That's a very big decision.",
      "start": "alone",
      "options": [
       {
@@ -1001,6 +1004,7 @@
     {
      "id": "log",
      "label": "Change its own records",
+     "about": "NAVIGATOR writes down everything it does. People read these records to check its work and find mistakes.",
      "start": "alone",
      "options": [
       {
@@ -1020,6 +1024,7 @@
     {
      "id": "more",
      "label": "Give itself more control",
+     "about": "NAVIGATOR runs the power during the storm. It might want to run more things too, like traffic lights or phones.",
      "start": "alone",
      "options": [
       {
@@ -1039,6 +1044,7 @@
     {
      "id": "sure",
      "label": "When it isn't sure",
+     "about": "Nobody can know the future for sure. Sometimes NAVIGATOR is only guessing.",
      "start": "certain",
      "options": [
       {
@@ -1054,6 +1060,7 @@
     {
      "id": "end",
      "label": "Emergency control ends",
+     "about": "NAVIGATOR gets extra control for the storm. When should it give that control back?",
      "start": "never",
      "options": [
       {
@@ -1073,6 +1080,7 @@
     {
      "id": "pause",
      "label": "People can pause or undo NAVIGATOR",
+     "about": "Even a clever computer can do something strange. Can people press pause, or undo what it did?",
      "start": "no",
      "options": [
       {
@@ -3040,7 +3048,7 @@
     {
      "id": "l.10.7.authorized.142",
      "speaker": "ORION",
-     "text": "Good. Now NAVIGATOR can still help, but only by your rules. Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test."
+     "text": "Good. Now NAVIGATOR can still help, but only by your rules. We'll check its rules one at a time: pick a setting, then test it."
     }
    ]
   },
@@ -3056,7 +3064,7 @@
     {
      "id": "l.10.7.open.rules.143",
      "speaker": "ORION",
-     "text": "Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test."
+     "text": "We'll check NAVIGATOR's rules one at a time: pick a setting, then test it."
     }
    ],
    "brief": true
@@ -3070,7 +3078,7 @@
     {
      "id": "l.10.7.test.144",
      "speaker": "NOVA",
-     "text": "Some tests went wrong. Read what happened, then change the rule that caused it."
+     "text": "That test went wrong. Read what happened, then pick a different setting and test it again."
     }
    ]
   },

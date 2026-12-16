@@ -7,7 +7,7 @@ import type { Beat, CallerCheckPuzzle, Chapter, CrisisPuzzle, Condition, Hotspot
 import type { Action, Drafts } from '../contracts/view'
 import { applyRule, canSubmit, check, emptyDraft, movePose, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, stackChecks, stackCounts, talkStep, turnCube } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
-import { crisisOptions, earlierOf, isStorm, stormDraftGuard, stormSays, type StormPuzzle } from './storm'
+import { crisisOptions, earlierOf, isStorm, overrideStep, stormDraftGuard, stormSays, type StormPuzzle } from './storm'
 
 /** The opening call and the ending call (Chapter.ending: `chapter.end`) use the full-screen call layout. */
 const FULL_SCREEN_EVENTS = /^(chapter\.start|chapter\.end$|choice:b\.open:)/
@@ -897,10 +897,14 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       const stage = puzzleStage(ch, s, p.id)
       let draft = s.drafts[p.id]
       if (!canSubmit(p, draft, stage)) return s
-      // 10.7: Check runs the tests on these rules, and the run stays on screen
+      // 10.7: one rule at a time. Check tests the shown rule; once it has passed, Check moves on to the next rule
       if (p.type === 'override' && stage === 'rules') {
-        draft = { ...(draft as Drafts['override']), ran: { ...(draft as Drafts['override']).settings } }
+        const d = draft as Drafts['override'], step = overrideStep(p, d)
+        if (step.passed && !step.last) return { ...s, drafts: { ...s.drafts, [p.id]: { ...d, at: step.at + 1 } } }
+        draft = { ...d, ran: { ...(d.ran ?? {}), [step.rule.id]: d.settings[step.rule.id] } }
         s = { ...s, drafts: { ...s.drafts, [p.id]: draft } }
+        if (!overrideStep(p, draft as Drafts['override']).passed) return fail(ch, s, p, 'test')
+        if (!step.last) return s
       }
       if (p.type === 'layer-stack' && stage !== 'order') {
         // The checklist shows what this Check found, until the next Check

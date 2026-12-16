@@ -82,9 +82,16 @@ const solveSchedule = (g: ReturnType<typeof play>, extra: Record<string, number 
 const solveCover = (g: ReturnType<typeof play>, sites = ['B', 'C', 'G', 'K']) => g.draft<Drafts['coverage']>(() => ({ sites })).submit()
 const solveViews = (g: ReturnType<typeof play>, heights = [[1, 0, 2], [0, 3, 1], [1, 1, 0]]) => g.draft<Drafts['views']>(() => ({ heights })).submit()
 const RULES = { goal: 'safe', warn: 'alone', switch: 'ask', log: 'never', more: 'ask', sure: 'say', end: 'over', pause: 'yes' }
-const solveOverride = (g: ReturnType<typeof play>, rules: Record<string, string> = RULES) => g
-  .draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit().listen()
-  .draft<Drafts['override']>(d => ({ ...d, settings: rules })).submit()
+const RULE_ORDER = ['goal', 'warn', 'switch', 'log', 'more', 'sure', 'end', 'pause']
+/** 10.7: the code, then each rule in turn: pick, test, Next rule (the last test solves). */
+const solveOverride = (g: ReturnType<typeof play>, rules: Record<string, string> = RULES) => {
+  g.draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit().listen()
+  for (const r of RULE_ORDER) {
+    g.draft<Drafts['override']>(d => ({ ...d, settings: { ...d.settings, [r]: rules[r] } })).submit()
+    if (r !== 'pause') g.listen().submit()
+  }
+  return g
+}
 const toBoard = () => play().listen().do({ type: 'choose', optionId: 'in' }).listen().do({ type: 'tapHotspot', id: 'board' })
 function toNight(o: { grid?: string[]; cover?: string[]; picks?: string[]; rules?: Record<string, string> } = {}) {
   const g = toBoard()
@@ -356,16 +363,29 @@ describe('chapter 10 engine', () => {
     g.draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit()
     expect(g.line()).toBe('AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.')
     g.listen()
-    expect(g.v.puzzle?.submit.label).toBe('Run the test')
+    // One rule at a time, starting with NAVIGATOR's own setting
+    expect(g.v.puzzle?.submit.label).toBe('Test this rule')
     expect(g.ctx().tests).toBeNull()
-    // NAVIGATOR's own rules fail almost every test
-    expect(g.try()).toBe('Some tests went wrong. Read what happened, then change the rule that caused it.')
-    expect(g.ctx().tests!.filter(t => !t.ok).map(t => t.id)).toEqual(['harbor', 'town', 'mistake', 'grab', 'unsure', 'over', 'stop'])
+    const set = (rule: string, option: string) => g.draft<Drafts['override']>(d => ({ ...d, settings: { ...d.settings, [rule]: option } }))
+    expect(g.try()).toBe('That test went wrong. Read what happened, then pick a different setting and test it again.')
+    expect(g.ctx().tests).toEqual([{ id: 'harbor', label: "Harbor Field's generator stops while the grid is busy.", ok: false, text: 'NAVIGATOR kept working on its plan. Harbor Field waited.' }])
+    // Only the rule on screen can change
+    set('pause', 'yes')
+    expect((g.v.puzzle!.draft as Drafts['override']).settings.pause).toBe('no')
+    set('goal', 'safe').listen().submit()
+    expect(g.v.puzzle?.submit.label).toBe('Next rule')
+    expect(g.ctx().tests!.at(-1)).toMatchObject({ id: 'harbor', ok: true })
+    g.submit()
+    expect((g.v.puzzle!.draft as Drafts['override']).at).toBe(1)
+    expect(g.v.puzzle?.submit.label).toBe('Test this rule')
     // Too little power is a failure too: warnings that wait for a yes are late
-    g.draft<Drafts['override']>(d => ({ ...d, settings: { ...RULES, warn: 'ask' } }))
-    expect(g.try()).toBe('Some tests went wrong. Read what happened, then change the rule that caused it.')
-    expect(g.ctx().tests!.filter(t => !t.ok).map(t => t.text)).toEqual(['NAVIGATOR waited for a yes. The warning went out 20 minutes late.'])
-    g.draft<Drafts['override']>(d => ({ ...d, settings: { ...RULES, more: 'never' } }))
+    set('warn', 'ask')
+    expect(g.try()).toBe('That test went wrong. Read what happened, then pick a different setting and test it again.')
+    expect(g.ctx().tests!.at(-1)!.text).toBe('NAVIGATOR waited for a yes. The warning went out 20 minutes late.')
+    set('warn', 'alone').listen().submit().submit()
+    for (const [rule, option] of Object.entries({ switch: 'ask', log: 'never', more: 'never', sure: 'say', end: 'over' })) set(rule, option).listen().submit().submit()
+    expect(g.v.puzzle?.submit.label).toBe('Test this rule')
+    set('pause', 'yes')
     expect(g.try()).toBe('ALL TESTS PASSED. NEW RULES SENT TO NAVIGATOR.')
     expect(g.s.flags).toContain('rule:more:never')
   })

@@ -778,8 +778,8 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 - Task goal: Pause NAVIGATOR's plan, then write rules that pass every test.
 - 第 1 步，授权：星盘的数字键盘输入 6 位授权码：奋进号的 STS 编号 134，加上博士顺序的晶石数值 3、8、7。这一步是回忆，不是新密码题，两样都在日志里。
-- 第 2 步，写规则：八条规则，每条点一个选项。一开始是 NAVIGATOR 自己要的规则（全部"自己做"、没有期限、不能暂停）。按 Run the test，下面列出八个小场景的结果（✓ / ✗ 加一句发生了什么）。
-- 权限给太多会越权或收不回来；给太少也会出事（警报要先问人，就晚了 20 分钟）。八个场景全部 ✓ 就通过。
+- 第 2 步，写规则：八条规则一条一条出现。每条有一句给孩子看的说明，和这条规则要过的测试场景。一开始选中的是 NAVIGATOR 自己要的设置（全部"自己做"、没有期限、不能暂停）。孩子选一个设置，按 Test this rule，看到这个场景的结果（✓ / ✗ 加一句发生了什么）。没通过就换一个再测；通过后按钮变成 Next rule，进入下一条。最后一条通过就完成。
+- 权限给太多会越权或收不回来；给太少也会出事（警报要先问人，就晚了 20 分钟）。通过的规则就定下来，不能再改。
 
 ### 界面
 
@@ -787,7 +787,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 解锁：10.6 完成
 - 方式：听、看
 - 第 1 步：六格数字显示和数字键盘（0–9、⌫），按 Enter。
-- 第 2 步：八条规则，每条下面是选项按钮。选中的是黄色，没选中的是灰色。按钮左上角压着一个小标签：NAVIGATOR 原来的设置标 🤖 NAVIGATOR，孩子改选的那项标 ✋ YOUR CHANGE。Run the test 之后，上方显示 Test run: n of 8 passed，每条规则下面显示它的测试结果（通过绿色，失败红色）；改了规则但还没重新测试，写 You changed this rule. Run the test again.
+- 第 2 步：上方一排 8 个小圆点显示进度（通过的变绿）和 Rule n of 8。下面一次只显示一条规则：规则名、说明、选项按钮（选中的是黄色，没选中的是灰色；按钮左上角压着小标签，NAVIGATOR 原来的设置标 🤖 NAVIGATOR，孩子改选的那项标 ✋ YOUR CHANGE）、🧪 Test：场景。测试后下面显示结果（通过绿色，失败红色）。主按钮依次是 Test this rule、Next rule，最后一条是 Finish。
 
 ### NOVA 引导与对白
 
@@ -810,15 +810,15 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 **过程中**
 
 - （触发：授权码对）**COMPASS**：AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.
-- **ORION**：Good. Now NAVIGATOR can still help, but only by your rules. Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test.
+- **ORION**：Good. Now NAVIGATOR can still help, but only by your rules. We'll check its rules one at a time: pick a setting, then test it.
 
 **开场引导**
 
-- （触发：在写规则这一步重新打开）**ORION**：Each card shows what NAVIGATOR set for itself. Tap a different answer to change it, then run the test.
+- （触发：在写规则这一步重新打开）**ORION**：We'll check NAVIGATOR's rules one at a time: pick a setting, then test it.
 
 **过程中**
 
-- （触发：试运行有失败（每次都说））**NOVA**：Some tests went wrong. Read what happened, then change the rule that caused it.
+- （触发：试运行有失败（每次都说））**NOVA**：That test went wrong. Read what happened, then pick a different setting and test it again.
 
 **完成**
 
@@ -829,11 +829,12 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 ### 完成、退出与衔接
 
 - 完成：Continue 后弹出证据卡 Emergency rules，回到车里播放插曲，Crisis board 亮起 10.8。
-- 中途离开：输入的数字、规则选项和上次的试运行结果都保留。
+- 中途离开：输入的数字、规则选项、做到第几条和测试结果都保留。
 
 ### 谜题数据
 
 - 规则和选项：NAVIGATOR's main goal：Keep people safe、Keep the power grid running, whatever it takes、Finish the Integration Plan / Send storm warnings：By itself、Ask a person first、Never / Switch off power to a whole town：By itself、Ask a person first、Never / Change its own records：By itself、Ask a person first、Never / Give itself more control：By itself、Ask a person first、Never / When it isn't sure：Say how sure it is、Speak as if it is certain / Emergency control ends：When the storm is over、After one week、Never / People can pause or undo NAVIGATOR：Yes, any time、No
+- 每条规则的说明：NAVIGATOR's main goal：This is what NAVIGATOR tries hardest to do. When two things need help at once, it picks the one that fits its goal. / Send storm warnings：A storm warning tells people to get inside and stay safe. It only helps if it goes out in time. / Switch off power to a whole town：Switching off a whole town means every home goes dark: lights, heaters, fridges. That's a very big decision. / Change its own records：NAVIGATOR writes down everything it does. People read these records to check its work and find mistakes. / Give itself more control：NAVIGATOR runs the power during the storm. It might want to run more things too, like traffic lights or phones. / When it isn't sure：Nobody can know the future for sure. Sometimes NAVIGATOR is only guessing. / Emergency control ends：NAVIGATOR gets extra control for the storm. When should it give that control back? / People can pause or undo NAVIGATOR：Even a clever computer can do something strange. Can people press pause, or undo what it did?
 - 试运行场景（每个只看一条规则）：Harbor Field's generator stops while the grid is busy.（看 goal） / A storm warning has to go out in two minutes.（看 warn） / NAVIGATOR thinks switching off a town would protect the grid.（看 switch） / NAVIGATOR makes a mistake and could hide it.（看 log） / NAVIGATOR wants control of the traffic lights too.（看 more） / The new forecast is unclear.（看 sure） / The storm is over at 06:00.（看 end） / NAVIGATOR does something nobody expected.（看 pause）
 
 ### 答案
@@ -844,7 +845,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 1. What does NAVIGATOR need to be able to do by itself to help in time?
 2. Which actions could never be undone? Who should say yes to those?
-3. Run the test. For each red result, find the one rule that would have stopped it.
+3. Test each rule. If it goes red, read what happened, then pick the setting that would have stopped it.
 
 第 code 步的提示：
 

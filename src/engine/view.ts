@@ -7,7 +7,7 @@ import type { Drafts, HotspotView, PublicPuzzle, PuzzleContext, ViewModel } from
 import { currentScene, findPuzzle, hasEnding, hintSet, holds, hotspotState, itemTarget, puzzleStage, ringing } from './game'
 import { applyRule, canSubmit, clueFits, emptyDraft, fillPattern, matchFits, poseCells, reefBelow, routeWalk, sameCell, stackChecks, stackMisses, stackProblems, stackTarget, talkStep, traceLine } from './puzzles'
 import type { Save } from './save'
-import { earlierOf, isStorm, stormContext } from './storm'
+import { earlierOf, isStorm, overrideStep, stormContext } from './storm'
 
 const SUBMIT_LABEL: Record<Puzzle['type'], string> = {
   'code-entry': 'Open', 'text-compare': 'Check', 'rule-table': 'Use this rule',
@@ -34,7 +34,7 @@ function submitNote(p: Puzzle, draft: unknown, stage: string | undefined): { not
   return { note: `Pick an answer for: ${missing.join(' / ')}` }
 }
 
-function submitLabel(p: Puzzle, stage: string | undefined): string {
+function submitLabel(p: Puzzle, stage: string | undefined, draft?: unknown): string {
   if (stage === 'done') return 'Continue'
   if (p.type === 'code-entry') return p.submitLabel
   if (stage === 'followUp' || stage === 'guess') return 'Choose'
@@ -50,6 +50,7 @@ function submitLabel(p: Puzzle, stage: string | undefined): string {
   if (p.type === 'layer-stack' && stage === 'order') return 'Check order'
   if (p.type === 'cube-key') return stage === 'pairs' ? 'Check pairs' : stage === 'turn' ? 'Lock the key' : 'Check'
   if (p.type === 'override' && stage === 'code') return 'Enter'
+  if (p.type === 'override' && draft) { const step = overrideStep(p, draft as Drafts['override']); return step.passed ? (step.last ? 'Finish' : 'Next rule') : 'Test this rule' }
   if (p.type === 'crisis' && stage === 'debrief') return 'Send to NOVA'
   if (p.type === 'record-auth') return { claim: 'Try this year', report: 'Send report', restore: 'Restore records', decode: 'Unlock TIME crystal' }[stage ?? ''] ?? 'Check'
   return SUBMIT_LABEL[p.type]
@@ -320,7 +321,7 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
       hintsUsed: s.hintsUsed[hintSet(ch, s, p).key] ?? 0,
       context: puzzleContext!,
       submit: waiting
-        ? { label: submitLabel(p, stage), enabled: false }
+        ? { label: submitLabel(p, stage, draft), enabled: false }
         : stage === 'done'
           // Continue waits for the last line of what NOVA is saying about this puzzle
           ? {
@@ -329,8 +330,8 @@ export function buildView(ch: Chapter, s: Save, now = new Date()): ViewModel {
               ...(d0.ended || d0.index >= d0.lines.length - 1 ? { enabled: true } : { enabled: false, note: 'Listen to the rest first. Tap › to go on.' }),
             }
           : listening
-            ? { label: submitLabel(p, stage), enabled: false }
-            : { label: submitLabel(p, stage), enabled: canSubmit(p, draft, stage), ...submitNote(p, draft, stage) },
+            ? { label: submitLabel(p, stage, draft), enabled: false }
+            : { label: submitLabel(p, stage, draft), enabled: canSubmit(p, draft, stage), ...submitNote(p, draft, stage) },
       ...(listening ? { listening: true } : {}),
     } : null,
     review: reviewCard(ch, s),
