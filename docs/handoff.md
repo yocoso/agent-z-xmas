@@ -2,6 +2,16 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · Logic → UI (Codex) · Request: draw the reward picture for Chapter 10's complete page
+
+The parent wants Codex to make this picture. The current one is a placeholder SVG.
+
+- **Where:** `RewardCard` in `src/ui/MissionComplete.tsx`. It shows in the right column of the complete page when there is no next chapter (only Chapter 10). Replace the inline `<svg className="ch-briefing-art">` with your illustration (for example a `.webp` in `src/assets/ch10/`), in the same size and frame as the other mission-briefing pictures.
+- **What to draw:** one wrapped present (box, ribbon, bow) with a small tag "For Agent Z". Nothing else: no desk, no room. The present stays wrapped; do not show what is inside (the real gift is a LEGO globe with a satellite, kept as a surprise).
+- **Mood:** the warm "everyone is safe" morning after the storm night; it should feel like a reward from Headquarters. Keep the existing complete-page style.
+- **Keep:** `data-testid="reward-card"`, the header "Your reward · From HQ", and the text fields below the picture (Reward: A gift from Headquarters / Where: the `nextMission` hint). The hint about where the gift is lives in the text, not the picture.
+- If you animate it (the placeholder has slow sparkles), keep it slow and turn it off under reduced motion.
+
 ## 2026-12-16 · Logic (with UI) → UI · 10.8 ending in two parts (05:00, then 06:00 by hand); reward card on the last complete page
 
 - **05:00 / 06:00:** `p.10.8.ended` now has only the 05:00 lines. The widget shows a grey 05:00 panel (`five`) and, after NOVA, "☀️ Wait for morning ⏩" (`wait-morning`). That button sends the event `p.10.8.dawn`, which sets draft `dawn`, flag `dawn:10.8` and fires the new brief beat `b.10.8.dawn` (06:00, reports, relief, the lead-up and the question). The answer (Send to NOVA) waits for `dawn`. The story clock shows 05:00 "The wind is dropping. Almost morning." until then. The debrief opening on reopening needs `dawn:10.8`.
