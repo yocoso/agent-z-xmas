@@ -286,8 +286,9 @@ export function stormCanSubmit(p: StormPuzzle, draft: unknown, stage: string | u
     case 'views': return (draft as Drafts['views']).heights.flat().some(h => h > 0)
     case 'override': return stage === 'code' ? (draft as Drafts['override']).code.length === p.code.length : ((draft as Drafts['override']).at ?? 0) >= 0
     case 'crisis': {
-      if (stage === 'debrief') return true
       const d = draft as Drafts['crisis']
+      // The answer waits for the morning (06:00), after the player leaves 05:00
+      if (stage === 'debrief') return d.dawn === true
       const last = p.rounds.at(-1)!
       return d.round === p.rounds.length - 1 && Boolean(d.picks[last.id])
     }

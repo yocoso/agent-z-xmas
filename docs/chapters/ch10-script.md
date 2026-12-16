@@ -39,7 +39,8 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 - 16:55　NAVIGATOR takes control at 17:00 · 5 min left
 - 17:00　Integration paused. The storm arrives at 18:00.
 - 18:00 到 04:00（风暴夜每个紧急情况开始时）　STORM NIGHT · 12 / 10 / 8 / 6 / 4 / 2 h until dawn
-- 06:00（风暴夜结束）　The storm is over. Everyone is safe.
+- 05:00（风暴夜结束后，孩子还没按 Wait for morning）　The wind is dropping. Almost morning.
+- 06:00（按了 Wait for morning 之后）　The storm is over. Everyone is safe.
 - 06:00（10.8 完成后）　Storm over. People are in charge.
 
 ### 物件台词
@@ -870,7 +871,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 风暴夜六个紧急情况：18:00、20:00、22:00、00:00、02:00、04:00。按 Start the night 开始，每个紧急情况先播事件，屏幕上出现一张红色的 EMERGENCY 警报卡（图标、标题、一两句说明现在发生了什么），再从两三个选项里选一个；可以先按 Ask NOVA first 听分析。选完按 Next emergency。顶部的故事时钟跟着走（STORM NIGHT · n h until dawn）。
 - 上方一直显示 Crisis board：备用电、无线电盒子、卫星、防护罩、备用支架、额外工作、NAVIGATOR 的规则、还没解决的问题。前面各题的结果决定有哪些选项（例如没有备用电时，20:00 回合的选项是关掉路灯）。
 - 选了会出问题的选项（例如把城市全关掉、给 NAVIGATOR 不设期限的权限），问题会留在 Crisis board 上，之后任何时候都可以按 Fix 补救。没有需要整章重来的失败。
-- 04:00 回合选完后按 End the night：还有没补救的问题时 NOVA 提醒；都解决了就进入天亮：风渐渐停了，06:00 风暴结束，各地报平安，大家松一口气，NOVA 再慢慢引出她的问题。
+- 04:00 回合选完后按 End the night：还有没补救的问题时 NOVA 提醒；都解决了就到 05:00：风渐渐停了，天色发灰，孩子按 Wait for morning 才进入 06:00：风暴结束，各地报平安，大家松一口气，NOVA 再慢慢引出她的问题。
 - 最后一步：NOVA 的问题，孩子可以说给家长听，也可以打字，然后按 Send to NOVA。不评分、没有选项。
 
 ### 界面
@@ -884,7 +885,8 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 有问题时一块红色虚线框 ⚠ Still wrong，里面是 🔧 补救按钮。
 - Next emergency ⏩（第一次是 ⛈️ Start the night）；最后一个紧急情况处理完后提示按 End the night。
 - 下方 Crisis board 改成小方块：图标、名称、数值；最后一行 Problems。
-- 天亮：天空从夜色慢慢变成日出，太阳升起，06:00 The storm is over，然后 Hospital、Harbor Field、Shelters、Ambulances、Radios、Cities 逐个出现 ✓ Safe。NOVA 说完最后一句后，才出现她的问题和文本框（可以不写）。
+- 05:00：灰蓝色的面板、很淡的雨，大字 05:00、进度条 18 到 04 都是绿色，一张 05:00 · THE WIND IS DROPPING / Almost morning 的卡片，NOVA 说完后出现 ☀️ Wait for morning ⏩。
+- 06:00 天亮：天空从夜色慢慢变成日出，太阳升起，06:00 The storm is over，然后 Hospital、Harbor Field、Shelters、Ambulances、Radios、Cities 逐个出现 ✓ Safe。NOVA 说完最后一句后，才出现她的问题和文本框（可以不写）。
 
 ### NOVA 引导与对白
 
@@ -1045,9 +1047,12 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **过程中**
 
-- （触发：风暴夜结束（天亮动画同时播放；问题和文本框在最后一句之后出现））**COMPASS**：05:00. THE WIND IS DROPPING.
+- （触发：风暴夜结束（05:00 画面：天色发灰、雨变小；NOVA 说完后出现 ☀️ Wait for morning 按钮））**COMPASS**：05:00. THE WIND IS DROPPING.
 - **NOVA**：Listen... the rain is getting softer.
-- **COMPASS**：06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.
+
+**过程中**
+
+- （触发：按 Wait for morning（06:00 天亮动画同时播放；问题和文本框在最后一句之后出现））**COMPASS**：06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.
 - **HQ**：Agent Z, reports are coming in. The hospital: everyone safe. Harbor Field: everyone safe. The shelters: everyone safe.
 - **NOVA**：Everyone is safe. We made it through the night!
 - **ORION**：Phew. You can breathe now, Agent Z. Look, the sun is coming up.

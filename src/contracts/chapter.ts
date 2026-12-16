@@ -715,7 +715,8 @@ export interface OverridePuzzle extends PuzzleBase {
 export type CrisisFact = 'spare' | 'noSpare' | 'spareBox' | 'satsSafe' | 'canAsk' | 'cannotAsk'
 
 /**
- * 10.8: steps 'night' (rounds; events `p.<id>.next` starts the next round, sets `hour:<round>:<id>` and fires `p.<id>.round:<round>`,
+ * 10.8: (after the night, 05:00 waits for the event `p.<id>.dawn`, which sets draft `dawn`, flag `dawn:<id>` and fires `p.<id>.dawn`; the answer waits for it.)
+ * Steps 'night' (rounds; events `p.<id>.next` starts the next round, sets `hour:<round>:<id>` and fires `p.<id>.round:<round>`,
  * `p.<id>.ask` fires `p.<id>.ask:<round>`, `p.<id>.pick:<option>` picks for the current round, `p.<id>.fix:<problem>`
  * fixes every open problem of that kind; Check after the last round fails with 'problems' while any is open, else sets
  * `night:<id>` and fires `p.<id>.ended`), then 'debrief' (any answer, even none, is right).

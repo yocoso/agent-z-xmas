@@ -251,7 +251,11 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await id(page, 'fix-dark').click(); await skipDialogue(page)
   await id(page, 'submit').click()
   await expect(page.getByText('05:00. THE WIND IS DROPPING.').first()).toBeVisible()
-  // The dawn plays while NOVA talks; the answer box appears after her last line
+  // 05:00 waits for the player; then the dawn plays while NOVA talks, and the answer box appears after her last line
+  await skipDialogue(page)
+  await expect(id(page, 'five')).toBeVisible()
+  await shot(page, 'five')
+  await id(page, 'wait-morning').click()
   await expect(id(page, 'dawn')).toBeVisible()
   await expect(id(page, 'answer')).toHaveCount(0)
   await page.waitForTimeout(shots ? 5000 : 0)
@@ -273,6 +277,8 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await id(page, 'open-report').click()
   await expect(page.getByRole('heading', { name: /Mission 10 complete/ })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Back to the car' })).toBeVisible()
+  // No next mission: the reward card shows a wrapped present and where to look
+  await expect(id(page, 'reward-card')).toContainText('where you work hard every day')
   await shot(page, 'complete')
   // Back in the car the Crisis board stops flashing and says all is well
   await page.getByRole('button', { name: 'Back to the car' }).click()

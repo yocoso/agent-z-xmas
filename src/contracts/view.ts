@@ -324,7 +324,7 @@ export interface Drafts {
   /** 10.7. at: the rule shown now (engine's; -1 right after the code, until `p.<id>.next`); ran: rule → the option last tested for it (engine's). Only the shown rule's setting can change. */
   override: { code: string; settings: Record<string, string>; ran: Record<string, string> | null; at: number }
   /** 10.8. round: index of the current round (-1 before the night starts). picks: round → option. fixed: problem keys fixed. answer: the debrief. All but answer are the engine's. */
-  crisis: { round: number; picks: Record<string, string>; fixed: string[]; answer: string }
+  crisis: { round: number; picks: Record<string, string>; fixed: string[]; answer: string; /** Morning has come (06:00): set by `p.<id>.dawn` after 05:00 (engine's). */ dawn?: boolean }
   /** played: card ids in the order played (the engine sets this on card events). */
   /** 8.1: cards played so far; `pick`: the offer chosen in step 'offer', sent with the Confirm button. */
   negotiation: { played: string[]; pick?: string | null }

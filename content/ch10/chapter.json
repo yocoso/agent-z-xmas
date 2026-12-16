@@ -3632,7 +3632,15 @@
      "id": "l.10.8.ended.192",
      "speaker": "NOVA",
      "text": "Listen... the rain is getting softer."
-    },
+    }
+   ],
+   "brief": true
+  },
+  {
+   "id": "b.10.8.dawn",
+   "event": "p.10.8.dawn",
+   "priority": "trigger",
+   "lines": [
     {
      "id": "l.10.8.ended.193",
      "speaker": "COMPASS",
@@ -3681,7 +3689,14 @@
    "event": "puzzle.open:10.8",
    "priority": "guide",
    "when": {
-    "flag": "night:10.8"
+    "all": [
+     {
+      "flag": "night:10.8"
+     },
+     {
+      "flag": "dawn:10.8"
+     }
+    ]
    },
    "once": false,
    "lines": [
@@ -3854,11 +3869,18 @@
   },
   {
    "when": {
-    "flag": "night:10.8"
+    "flag": "dawn:10.8"
    },
    "time": "06:00",
    "text": "The storm is over. Everyone is safe.",
    "tone": "calm"
+  },
+  {
+   "when": {
+    "flag": "night:10.8"
+   },
+   "time": "05:00",
+   "text": "The wind is dropping. Almost morning."
   },
   {
    "when": {

@@ -734,7 +734,20 @@ export function Crisis({ view, onDraft, onEvent }: Base) {
   const d = view.draft as Drafts['crisis']
   const stage = view.context.stage
   const c = view.context.crisis!
-  // Dawn: the sky lightens and every place reports in while NOVA talks; then her question and the answer box
+  // 05:00: the wind drops, still grey; the player moves on to the morning
+  if (stage === 'debrief' && !d.dawn) return <div className="ch-stack ch-talk ch-storm ch-night ch-five" data-testid="five">
+    <div className="ch-night-rain" aria-hidden="true" />
+    <header className="ch-night-top"><b className="ch-night-clock">05:00</b>
+      <ol className="ch-night-hours" aria-label="The night">{['18', '20', '22', '00', '02', '04', '06'].map((h, i) =>
+        <li key={h} data-past={i < 6 || undefined}>{h}</li>)}</ol></header>
+    <section className="ch-alert ch-alert-wait" aria-label="05:00">
+      <p className="ch-alert-tag"><span aria-hidden="true">🌬️</span> 05:00 · THE WIND IS DROPPING</p>
+      <h3><span aria-hidden="true">🌧️</span>Almost morning</h3>
+      <p className="ch-alert-about">The rain is getting softer. Everyone is still inside, waiting for the storm to pass.</p>
+    </section>
+    {!view.listening && <button type="button" className="ch-night-next" data-testid="wait-morning" onClick={() => onEvent(`p.${p.id}.dawn`)}>☀️ Wait for morning ⏩</button>}
+  </div>
+  // 06:00: the sky lightens and every place reports in while NOVA talks; then her question and the answer box
   if (stage === 'debrief' || stage === 'done') return <div className="ch-stack ch-talk ch-storm ch-dawn" data-testid="dawn">
     <div className="ch-dawn-sky" aria-hidden="true"><span className="ch-dawn-sun">☀️</span></div>
     <p className="ch-dawn-head"><b>06:00</b> The storm is over</p>

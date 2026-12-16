@@ -523,8 +523,12 @@ function stormKeep(p: StormPuzzle, s: Save, draft: unknown): Save {
 
 /** 10.8's buttons: next round, ask NOVA, pick an option for this round, fix an open problem. */
 function crisisEvent(ch: Chapter, s: Save, p: CrisisPuzzle, what: string): Save {
-  if (puzzleStage(ch, s, p.id) !== 'night') return s
   const d = (s.drafts[p.id] ?? emptyDraft(p)) as Drafts['crisis']
+  // 05:00 → 06:00: the player moves on to the morning; the flag `dawn:<id>` lets the question replay on reopening
+  if (what === 'dawn') return puzzleStage(ch, s, p.id) === 'debrief' && !d.dawn
+    ? fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `dawn:${p.id}`), drafts: { ...s.drafts, [p.id]: { ...d, dawn: true } } }), `p.${p.id}.dawn`)
+    : s
+  if (puzzleStage(ch, s, p.id) !== 'night') return s
   const round = p.rounds[d.round]
   const put = (next: Drafts['crisis']): Save => ({ ...s, drafts: { ...s.drafts, [p.id]: next } })
   if (what === 'next') {

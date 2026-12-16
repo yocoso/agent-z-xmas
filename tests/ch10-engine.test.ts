@@ -440,6 +440,14 @@ describe('chapter 10 engine', () => {
     expect(g.try()).toBe('05:00. THE WIND IS DROPPING.')
     expect(g.ctx().stage).toBe('debrief')
     expect(g.v.puzzle!.listening).toBe(true)
+    g.listen()
+    // 05:00 waits; the player moves on to the morning
+    expect(g.s.dialogue.lines.at(-1)!.text).toBe('Listen... the rain is getting softer.')
+    expect(g.v.topBar.clock?.time).toBe('05:00')
+    expect(g.v.puzzle!.submit.enabled).toBe(false)
+    g.ev('p.10.8.dawn')
+    expect(g.line()).toBe('06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.')
+    expect((g.v.puzzle!.draft as Drafts['crisis']).dawn).toBe(true)
     expect(g.v.topBar.clock?.time).toBe('06:00')
     g.listen()
     expect(g.s.dialogue.lines.slice(-3).map(l => l.text)).toEqual(["All night I've been wondering about something. Can I ask you a question?",
@@ -474,7 +482,7 @@ describe('chapter 10 engine', () => {
 
   it('the ending call, the report, and the debug path', () => {
     const g = toNight()
-    night(g, 'keep', 'spare', 'stand', 'radios', 'until', 'undo').listen().submit().listen().submit()
+    night(g, 'keep', 'spare', 'stand', 'radios', 'until', 'undo').listen().submit().listen().ev('p.10.8.dawn').listen().submit()
     g.onward()
     expect(g.v.puzzle).toBeNull()
     expect(g.v.dialogue).toMatchObject({ fullScreen: true })

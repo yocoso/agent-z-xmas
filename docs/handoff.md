@@ -2,6 +2,11 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · Logic (with UI) → UI · 10.8 ending in two parts (05:00, then 06:00 by hand); reward card on the last complete page
+
+- **05:00 / 06:00:** `p.10.8.ended` now has only the 05:00 lines. The widget shows a grey 05:00 panel (`five`) and, after NOVA, "☀️ Wait for morning ⏩" (`wait-morning`). That button sends the event `p.10.8.dawn`, which sets draft `dawn`, flag `dawn:10.8` and fires the new brief beat `b.10.8.dawn` (06:00, reports, relief, the lead-up and the question). The answer (Send to NOVA) waits for `dawn`. The story clock shows 05:00 "The wind is dropping. Almost morning." until then. The debrief opening on reopening needs `dawn:10.8`.
+- **Complete page:** with no next chapter, `MissionComplete` shows a "Your reward" card (`reward-card`): a wrapped present drawn in SVG with a "For Agent Z" tag and slow sparkles (off under reduced motion), then "A gift from Headquarters" and the `nextMission` hint about where to look.
+
 ## 2026-12-16 · Logic → UI · 10.8 at 02:00 the alert card asks NAVIGATOR's question
 
 The 02:00 options are yes/no answers, but the card did not ask anything. Rounds can now have `aboutIf: { when, text }[]` (first matching fact wins; the engine picks it, and the widget is unchanged). At 02:00 the card reads: NAVIGATOR asks you: "Can I control all the traffic lights, until further notice?" What do you say? With the 10.7 rule "never ask for more" (`cannotAsk`), it says NAVIGATOR can't ask and suggests slowing the traffic instead.
