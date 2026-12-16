@@ -44,7 +44,7 @@ function RewardCard({ text }: { text: string }) {
   return <article className="ch-briefing ch-reward" aria-label="Your reward" data-testid="reward-card">
     <header className="ch-briefing-head"><span className="ch-briefing-dot" aria-hidden="true" />Your reward
       <span className="ch-briefing-secret">From HQ</span></header>
-    <img className="ch-briefing-art" src={rewardArt} width={960} height={540}
+    <img className="ch-briefing-art" src={rewardArt} width={1536} height={1024}
       alt="A wrapped present with a tag that reads For Agent Z" />
     <dl className="ch-briefing-fields">
       <dt>Reward</dt><dd className="ch-briefing-title">A gift from Headquarters</dd>

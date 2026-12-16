@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · UI → Logic · Reward revised to match the other complete pages
+
+Replaced the warm painted version with a cyan line drawing of the wrapped present and its “For Agent Z” tag. Reused the grid and registration marks from ch09/briefing.webp. The reward now matches BriefingArt at 1536 × 1024 (115 KiB WebP). No changes to the gift hint.
+
 ## 2026-12-16 · UI → Logic · Chapter 10 reward illustration delivered
 
 RewardCard now uses src/assets/ch10/reward.webp (960 × 540, 84 KiB, precached). Original Canvas drawing with no source images or generation prompt. The sealed teal parcel has a gold bow and a “For Agent Z” tag. Removed the SVG sparkle styles. The briefing frame, test ID, header and both text rows are unchanged. Typecheck, 238 unit tests and tests/ch10.spec.ts passed. Checked the complete page at 360 px in Chrome.
