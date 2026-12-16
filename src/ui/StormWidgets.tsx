@@ -23,7 +23,7 @@ function sourceIcon(source: string) {
   return '🤖'
 }
 const BIN_ICON: Record<string, string> = { seen: '🔍', forecast: '🔮', old: '🕰️' }
-const COINS = { none: 'Free', small: '🪙', big: '🪙🪙🪙' }
+const COINS = { none: 'None', small: 'Low', big: 'High' }
 
 /** "Step 2 of 4" and the step's title, from the puzzle's steps and the step the engine says the child is on. */
 function StepBar({ steps, step }: { steps: { id: string; title: string }[]; step?: string }) {
