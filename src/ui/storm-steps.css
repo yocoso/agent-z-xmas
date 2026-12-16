@@ -325,10 +325,3 @@
 .ch-night.ch-five { background: linear-gradient(#2c3650, #4a5570 60%, #6b6a80); border-color: #8a93a8; }
 .ch-five .ch-night-rain { opacity: .18; }
 @media (prefers-reduced-motion: no-preference) { .ch-five .ch-night-rain { animation-duration: 6s; } }
-/* Chapter 10's complete page: the reward card */
-@media (prefers-reduced-motion: no-preference) {
-  .ch-reward .ch-reward-sparks path { animation: ch-spark 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .ch-reward .ch-reward-sparks path:nth-child(2) { animation-delay: .9s; }
-  .ch-reward .ch-reward-sparks path:nth-child(3) { animation-delay: 1.7s; }
-}
-@keyframes ch-spark { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }

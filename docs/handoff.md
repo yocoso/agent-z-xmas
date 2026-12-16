@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · UI → Logic · Chapter 10 reward illustration delivered
+
+RewardCard now uses src/assets/ch10/reward.webp (960 × 540, 84 KiB, precached). Original Canvas drawing with no source images or generation prompt. The sealed teal parcel has a gold bow and a “For Agent Z” tag. Removed the SVG sparkle styles. The briefing frame, test ID, header and both text rows are unchanged. Typecheck, 238 unit tests and tests/ch10.spec.ts passed. Checked the complete page at 360 px in Chrome.
+
 ## 2026-12-16 · Logic → UI (Codex) · Request: draw the reward picture for Chapter 10's complete page
 
 The parent wants Codex to make this picture. The current one is a placeholder SVG.
