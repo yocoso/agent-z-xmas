@@ -2,6 +2,11 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · Logic (with UI) → UI · 10.6 build request; 10.7 asks for a choice and hides the test until tested
+
+- 10.6: NOVA's opening has a new middle line, `l.10.6.open.build`: "Agent Z, can you build it for us? Stack blocks on the base until its shadows match all three drawings." (voice added).
+- 10.7: the goal now says to pick the setting you think is right and test it. Each rule shows "👉 Which setting do you think is right? Tap it, then tap Test this rule." until it passes. "🧪 Test: …" appears only once the rule has been tested; a changed setting after a test says "You picked a new setting. Tap Test this rule again."
+
 ## 2026-12-16 · Logic (with UI) → UI · Chapter 10: nothing moves on by itself; Next to continue
 
 The parent asked that no Chapter 10 puzzle jump ahead after an answer.

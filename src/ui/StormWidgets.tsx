@@ -707,6 +707,7 @@ export function Override({ view, onDraft, onEvent }: Base) {
     <section key={r.id} className="ch-rule" aria-label={r.label}>
       <h3>{r.label}</h3>
       <p className="ch-rule-about">{r.about}</p>
+      {!result?.ok && <p className="ch-rule-ask">👉 Which setting do you think is right? Tap it, then tap <b>Test this rule</b>.</p>}
       <div className="ch-rule-opts" role="radiogroup" aria-label={r.label}>{r.options.map(o => {
         // The badge says whose setting it is: NAVIGATOR's own, or the player's change
         const tag = o.id === r.start ? '🤖 NAVIGATOR' : now === o.id ? '✋ YOUR CHANGE' : ''
@@ -715,8 +716,10 @@ export function Override({ view, onDraft, onEvent }: Base) {
           disabled={Boolean(result?.ok)} onClick={() => onDraft({ ...d, settings: { ...d.settings, [r.id]: o.id } })}>
           {tag && <small className="ch-rule-tag">{tag}</small>}{o.label}</button>
       })}</div>
-      <p className="ch-rule-case">🧪 <b>Test:</b> {test.label}</p>
+      {/* The test is only shown once this rule has been tested */}
+      {d.ran?.[r.id] !== undefined && <p className="ch-rule-case">🧪 <b>Test:</b> {test.label}</p>}
       {result && <p className="ch-rule-test" data-testid={`test-${test.id}`} data-ok={result.ok}><b>{result.ok ? '✓ Passed.' : '✗ Failed.'}</b> {result.text}</p>}
+      {d.ran?.[r.id] !== undefined && !result && <p className="ch-rule-test">You picked a new setting. Tap <b>Test this rule</b> again.</p>}
     </section>
   </div>
 }

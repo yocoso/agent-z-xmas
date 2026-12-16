@@ -915,7 +915,7 @@
    "requires": {
     "solved": "10.6"
    },
-   "goal": "Pause NAVIGATOR's plan, then write rules that pass every test.",
+   "goal": "Pause NAVIGATOR's plan. Then go through its rules: pick the setting you think is right, and test it.",
    "recap": "You paused the Integration Plan and wrote rules that passed every test.",
    "reward": {
     "evidence": [
@@ -2904,6 +2904,11 @@
      "id": "l.10.6.open.127",
      "speaker": "NOVA",
      "text": "We need a spare antenna stand before the storm. The three saved drawings are like its shadows: from the top, from the front and from the side."
+    },
+    {
+     "id": "l.10.6.open.build",
+     "speaker": "NOVA",
+     "text": "Agent Z, can you build it for us? Stack blocks on the base until its shadows match all three drawings."
     },
     {
      "id": "l.10.6.open.128",

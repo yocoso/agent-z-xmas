@@ -727,6 +727,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 **开场引导**
 
 - （触发：打开（每次都说））**NOVA**：We need a spare antenna stand before the storm. The three saved drawings are like its shadows: from the top, from the front and from the side.
+- **NOVA**：Agent Z, can you build it for us? Stack blocks on the base until its shadows match all three drawings.
 - **NOVA**：Tap a square to add a block. Pick Take to remove one. Make each shadow fill its yellow outline: on the floor, on the back wall and on the right wall.
 
 **过程中**
@@ -778,9 +779,9 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 互动
 
-- Task goal: Pause NAVIGATOR's plan, then write rules that pass every test.
+- Task goal: Pause NAVIGATOR's plan. Then go through its rules: pick the setting you think is right, and test it.
 - 第 1 步，授权：星盘的数字键盘输入 6 位授权码：奋进号的 STS 编号 134，加上博士顺序的晶石数值 3、8、7。这一步是回忆，不是新密码题，两样都在日志里。输对后出现 🔓 AUTHORIZED（NAVIGATOR's plan is paused. Next, check its rules.），按 Next 才进入规则。
-- 第 2 步，写规则：八条规则一条一条出现。每条有一句给孩子看的说明，和这条规则要过的测试场景。一开始选中的是 NAVIGATOR 自己要的设置（全部"自己做"、没有期限、不能暂停）。孩子选一个设置，按 Test this rule，看到这个场景的结果（✓ / ✗ 加一句发生了什么）。没通过就换一个再测；通过后按钮变成 Next rule，进入下一条。最后一条通过就完成。
+- 第 2 步，写规则：八条规则一条一条出现。每条有一句给孩子看的说明，下面一行提示：Which setting do you think is right? Tap it, then tap Test this rule. 测试场景（🧪 Test）先不显示，按了 Test this rule 才和结果一起出现。一开始选中的是 NAVIGATOR 自己要的设置（全部"自己做"、没有期限、不能暂停）。孩子选一个设置，按 Test this rule，看到这个场景的结果（✓ / ✗ 加一句发生了什么）。没通过就换一个再测；通过后按钮变成 Next rule，进入下一条。最后一条通过就完成。
 - 权限给太多会越权或收不回来；给太少也会出事（警报要先问人，就晚了 20 分钟）。通过的规则就定下来，不能再改。
 
 ### 界面
@@ -789,7 +790,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 解锁：10.6 完成
 - 方式：听、看
 - 第 1 步：六格数字显示和数字键盘（0–9、⌫），按 Enter。
-- 第 2 步：上方一排 8 个小圆点显示进度（通过的变绿）和 Rule n of 8。下面一次只显示一条规则：规则名、说明、选项按钮（选中的是黄色，没选中的是灰色；按钮左上角压着小标签，NAVIGATOR 原来的设置标 🤖 NAVIGATOR，孩子改选的那项标 ✋ YOUR CHANGE）、🧪 Test：场景。测试后下面显示结果（通过绿色，失败红色）。主按钮依次是 Test this rule、Next rule，最后一条是 Finish。
+- 第 2 步：上方一排 8 个小圆点显示进度（通过的变绿）和 Rule n of 8。下面一次只显示一条规则：规则名、说明、选项按钮（选中的是黄色，没选中的是灰色；按钮左上角压着小标签，NAVIGATOR 原来的设置标 🤖 NAVIGATOR，孩子改选的那项标 ✋ YOUR CHANGE）。测试后才显示 🧪 Test：场景和结果（通过绿色，失败红色）；改了设置还没重测时，提示 You picked a new setting. Tap Test this rule again.主按钮依次是 Test this rule、Next rule，最后一条是 Finish。
 
 ### NOVA 引导与对白
 
