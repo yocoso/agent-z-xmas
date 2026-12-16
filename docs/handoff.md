@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · Logic → UI · 10.8 at 02:00 the alert card asks NAVIGATOR's question
+
+The 02:00 options are yes/no answers, but the card did not ask anything. Rounds can now have `aboutIf: { when, text }[]` (first matching fact wins; the engine picks it, and the widget is unchanged). At 02:00 the card reads: NAVIGATOR asks you: "Can I control all the traffic lights, until further notice?" What do you say? With the 10.7 rule "never ask for more" (`cannotAsk`), it says NAVIGATOR can't ask and suggests slowing the traffic instead.
+
 ## 2026-12-16 · Logic (with UI) → UI · 10.6 build request; 10.7 asks for a choice and hides the test until tested
 
 - 10.6: NOVA's opening has a new middle line, `l.10.6.open.build`: "Agent Z, can you build it for us? Stack blocks on the base until its shadows match all three drawings." (voice added).

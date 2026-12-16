@@ -722,8 +722,8 @@ export type CrisisFact = 'spare' | 'noSpare' | 'spareBox' | 'satsSafe' | 'canAsk
  */
 export interface CrisisPuzzle extends PuzzleBase {
   type: 'crisis'
-  /** `about`: what is happening in this emergency, for the alert card. */
-  rounds: { id: string; time: string; title: string; about: string; options: { id: string; label: string; when?: CrisisFact; problem?: string }[] }[]
+  /** `about`: what is happening in this emergency, for the alert card; `aboutIf`: other wording when a fact holds (first match wins). */
+  rounds: { id: string; time: string; title: string; about: string; aboutIf?: { when: CrisisFact; text: string }[]; options: { id: string; label: string; when?: CrisisFact; problem?: string }[] }[]
   fixes: Record<string, string>
   problems: Record<string, string>
   question: string

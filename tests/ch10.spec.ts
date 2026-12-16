@@ -243,6 +243,8 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await shot(page, 'night')
   for (const pick of ['lights', 'stand', 'radios', 'until', 'undo']) {
     await id(page, 'next-round').click(); await skipDialogue(page)
+    // 02:00: the alert card asks NAVIGATOR's question, so the yes/no options make sense
+    if (pick === 'until') await expect(page.getByText('"Can I control all the traffic lights, until further notice?"')).toBeVisible()
     await id(page, `opt-${pick}`).click(); await skipDialogue(page)
   }
   await check(page, "Not everything is fixed yet. Look at the Crisis board for what's still wrong.")

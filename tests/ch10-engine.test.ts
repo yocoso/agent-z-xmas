@@ -466,6 +466,7 @@ describe('chapter 10 engine', () => {
     expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['safe', 'radios', 'all'])
     g.ev('p.10.8.pick:safe').ev('p.10.8.next')
     expect(g.line()).toMatch(/^Commander, roads are icy\. My rules say I can't ask for more control/)
+    expect(g.ctx().crisis!.round!.about).toMatch(/Your rule says NAVIGATOR can't ask for more control/)
     expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['thanks'])
     night(g, 'thanks', 'undo')
     expect(g.try()).toBe('05:00. THE WIND IS DROPPING.')
