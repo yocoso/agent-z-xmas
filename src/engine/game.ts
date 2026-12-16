@@ -530,7 +530,9 @@ function crisisEvent(ch: Chapter, s: Save, p: CrisisPuzzle, what: string): Save 
   if (what === 'next') {
     // The night starts, or the next round once this one has a pick
     if (d.round >= p.rounds.length - 1 || (round && !d.picks[round.id])) return s
-    return fire(ch, dropUnplayed(put({ ...d, round: d.round + 1 })), `p.${p.id}.round:${p.rounds[d.round + 1].id}`)
+    // The flag `hour:<round>:<id>` moves the story clock through the night
+    const next = p.rounds[d.round + 1].id
+    return fire(ch, dropUnplayed({ ...put({ ...d, round: d.round + 1 }), flags: add(s.flags, `hour:${next}:${p.id}`) }), `p.${p.id}.round:${next}`)
   }
   if (what === 'ask') return round ? fire(ch, dropUnplayed(s), `p.${p.id}.ask:${round.id}`) : s
   if (what.startsWith('pick:')) {

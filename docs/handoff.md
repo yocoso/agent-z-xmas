@@ -2,6 +2,14 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · Logic (with UI) → UI · 10.8 storm night and dawn; ALL CLEAR board; reward hint
+
+- **10.8 night:** `Crisis` is rebuilt as a storm panel: slow rain, a soft red glow while an alert or problem is open, and a sky that follows the hour (`data-hour`: dusk before 18:00, darkest at midnight). It has a big clock, a 18…06 progress row, and an EMERGENCY alert card per round (icon, title, new `round.about`, big options, "🤖 Ask NOVA first"). There is a red "Still wrong" box with 🔧 fixes, "Next emergency ⏩", and the Crisis board as small tiles. All motion is slow and off under reduced motion.
+- **Engine:** `crisis.round.about`; the 'next' event also sets `hour:<round>:<id>`, which drives new story-clock entries ("STORM NIGHT · n h until dawn", urgent; "The storm is over. Everyone is safe." at 06:00).
+- **Dawn:** the `p.10.8.ended` beat is now brief and longer: the wind drops, 06:00, HQ's safety reports, relief, then NOVA leads up to her question. `ChapterView` lets the crisis widget render during that brief. It shows the dawn (sky lightens, sun rises, six places get ✓ Safe one by one); the question and answer box appear after NOVA's last line.
+- **Board after everything is done:** `Office` gets `allDone`; the car's Crisis board shows a calm green "✅ ALL CLEAR · Everyone is safe" (`board-clear`) instead of an alarm.
+- **Reward hint:** HQ's last line, the final next step and `ending.nextMission` hint that the gift is where Agent Z works hard every day (the homework desk). The gift note in the script says to put it there.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.7 rules one at a time
 
 The parent asked for the eight rules to appear one by one, each explained for a nine-year-old.

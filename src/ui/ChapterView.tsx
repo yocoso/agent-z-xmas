@@ -44,7 +44,7 @@ function AssetCard({ id, title, text, asset }: Card) {
   </figure>
 }
 
-function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: Action) => void }) {
+function Office({ scene, dispatch, allDone }: Pick<ViewModel, 'scene'> & { dispatch: (a: Action) => void; allDone?: boolean }) {
   const labelledScene = ['art.hall', 'art.port', 'art.cabin', 'art.harbour', 'art.oldtown', 'art.bay'].includes(scene.art)
   const hotspots = scene.hotspots.filter(h => h.status !== 'hidden' && h.id !== 'summary')
   function control(h: typeof hotspots[number]) {
@@ -54,10 +54,14 @@ function Office({ scene, dispatch }: Pick<ViewModel, 'scene'> & { dispatch: (a: 
       '--spot-x': `${rect.x + rect.w / 2}%`, '--spot-y': `${rect.y + rect.h / 2}%`,
       '--spot-w': `${rect.w}%`, '--spot-h': `${rect.h}%`,
     } as CSSProperties
-    return <button key={h.id} className={`hotspot hotspot-${h.status} ${h.attention ? 'hotspot-new-lead' : ''} ch-${h.id}`}
+    // The car's Crisis board: an alarm for each new emergency; once every task is done it shows ALL CLEAR and stops flashing
+    const crisisBoard = h.id === 'board' && scene.art === 'art.car'
+    const clear = crisisBoard && allDone
+    return <button key={h.id} className={`hotspot hotspot-${h.status} ${h.attention && !clear ? 'hotspot-new-lead' : ''} ${clear ? 'hotspot-clear' : ''} ch-${h.id}`}
       style={style} data-testid={`hotspot-${h.id}`} aria-label={h.label} title={h.label}
       onClick={() => dispatch({ type: 'tapHotspot', id: h.id })}>
-      {labelledScene ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{h.attention && (h.id === 'board' && scene.art === 'art.car'
+      {labelledScene ? <span className="ch-hall-label">{h.label}</span> : h.label}{h.status === 'done' && <span aria-label="Done">✓</span>}{clear ? <span className="ch-clear" data-testid="board-clear" aria-label="All clear"><b aria-hidden="true">✅</b><strong>ALL CLEAR</strong><em>Everyone is safe</em></span>
+        : h.attention && (crisisBoard
         ? (([sign, words]) => <span className="ch-alarm" aria-label={`Emergency: ${words.toLowerCase()}`} data-testid="board-alarm" data-task={h.task?.id}>
             <b aria-hidden="true">{sign}</b><strong>EMERGENCY</strong><em>{words}</em></span>)((h.task && TASK_ALARM[h.task.id]) ?? ['⚠', 'NEW ALERT'])
         : <span aria-label="New">•</span>)}
@@ -394,12 +398,13 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           {puzzle.puzzle.goal && <p className="ch-goal">{puzzle.puzzle.goal}</p>}
           {puzzle.context.recap && <p className="ch-solved-banner" role="status" data-testid="solved-banner"><b aria-hidden="true">✓</b> {puzzle.context.recap}</p>}
           {/* NOVA explains the step first; the puzzle appears after her last line */}
-          {puzzle.listening ? <div className="ch-listen-first" data-testid="listen-first" role="status">
+          {/* 10.8's dawn plays while NOVA talks; the answer box waits for her last line */}
+          {puzzle.listening && !(puzzle.puzzle.type === 'crisis' && puzzle.context.stage === 'debrief') ? <div className="ch-listen-first" data-testid="listen-first" role="status">
             <span aria-hidden="true">🎧</span><p>Listen to NOVA first.</p><small>Tap › for her next line. The puzzle appears when she is done.</small>
           </div> : <Widgets key={puzzleId} view={puzzle} mode={topBar.mode} onDraft={draft => dispatch({ type: 'draft', puzzleId: puzzle.puzzle.id, draft })}
             onSubmit={() => dispatch({ type: 'submit', puzzleId: puzzle.puzzle.id })}
             onEvent={name => dispatch({ type: 'event', name })} onSound={setSound} preview={preview} />}
-        </section> : <Office scene={scene} dispatch={dispatch} />}
+        </section> : <Office scene={scene} dispatch={dispatch} allDone={topBar.progress.total > 0 && topBar.progress.solved >= topBar.progress.total} />}
       </main>
       {/* 2.3's later steps have their own controls (Ask NOVA, hold to sign, the Compass ring) */}
       {!panel && puzzle && !closeup && !rewardCards.length && !milestone && <footer className="ch-bottom">

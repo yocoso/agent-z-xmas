@@ -705,33 +705,60 @@ export function Override({ view, onDraft }: Base) {
 }
 
 // ---------- 10.8
+const ROUND_ICON: Record<string, string> = { r1: '🌩️', r2: '⛺', r3: '📡', r4: '🛰️', r5: '🧊', r6: '🚑' }
+const BOARD_ICON: Record<string, string> = { 'Spare power': '🔋', 'Radio boxes': '📻', Satellites: '🛰️', 'Compass shield': '🛡️',
+  'Spare antenna stand': '🏗️', 'Extra jobs done': '🧰', NAVIGATOR: '🤖' }
+const SAFE_NOW = [['🏥', 'Hospital'], ['⛺', 'Harbor Field'], ['🏠', 'Shelters'], ['🚑', 'Ambulances'], ['📡', 'Radios'], ['🏙️', 'Cities']]
 export function Crisis({ view, onDraft, onEvent }: Base) {
   const p = view.puzzle as PublicPuzzle<CrisisPuzzle>
   const d = view.draft as Drafts['crisis']
   const stage = view.context.stage
   const c = view.context.crisis!
-  const board = <section className="ch-storm-board" aria-label="Crisis board" data-testid="crisis-board">
-    <h3>Crisis board</h3>
-    <dl>{c.board.map(x => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>
-  </section>
-  if (stage === 'debrief' || stage === 'done') return <div className="ch-stack ch-talk ch-storm">
-    <article className="ch-talk-offer"><p><b>NOVA:</b> {p.question}</p></article>
-    <label className="ch-storm-answer">Your answer (you can also just say it out loud)
-      <textarea data-testid="answer" value={d.answer} disabled={stage === 'done'} rows={4} onChange={e => onDraft({ ...d, answer: e.target.value })} /></label>
+  // Dawn: the sky lightens and every place reports in while NOVA talks; then her question and the answer box
+  if (stage === 'debrief' || stage === 'done') return <div className="ch-stack ch-talk ch-storm ch-dawn" data-testid="dawn">
+    <div className="ch-dawn-sky" aria-hidden="true"><span className="ch-dawn-sun">☀️</span></div>
+    <p className="ch-dawn-head"><b>06:00</b> The storm is over</p>
+    <ul className="ch-dawn-safe" aria-label="Everyone is safe">{SAFE_NOW.map(([icon, name], i) =>
+      <li key={name} style={{ animationDelay: `${1.2 + i * .7}s` }}><span aria-hidden="true">{icon}</span>{name}<b>✓ Safe</b></li>)}</ul>
+    {!view.listening && <>
+      <article className="ch-talk-offer"><p><b>NOVA:</b> {p.question}</p></article>
+      <label className="ch-storm-answer">Your answer (you can also just say it out loud)
+        <textarea data-testid="answer" value={d.answer} disabled={stage === 'done'} rows={4} onChange={e => onDraft({ ...d, answer: e.target.value })} /></label>
+    </>}
   </div>
-  return <div className="ch-stack ch-talk ch-storm">
-    {board}
-    {c.round ? <section className="ch-talk-group" aria-label={`${c.round.time} ${c.round.title}`}>
-      <h3>{c.round.time} · {c.round.title} <small>(round {c.index + 1} of {c.total})</small></h3>
-      <div className="ch-storm-choices">{c.round.options.map(o => <button key={o.id} type="button" className="ch-talk-card" data-testid={`opt-${o.id}`}
+  const r = c.round
+  const problems = c.board.find(x => x.label === 'Problems')
+  return <div className="ch-stack ch-talk ch-storm ch-night" data-hour={c.index} data-alarm={c.open.length > 0 || (r && !c.picked) || undefined}>
+    <div className="ch-night-rain" aria-hidden="true" />
+    <header className="ch-night-top">
+      <b className="ch-night-clock">{r?.time ?? '17:00'}</b>
+      <ol className="ch-night-hours" aria-label="The night">{['18', '20', '22', '00', '02', '04', '06'].map((h, i) =>
+        <li key={h} data-past={i < c.index || (i === c.index && Boolean(c.picked)) || undefined} data-now={i === c.index || undefined}>{h}</li>)}</ol>
+    </header>
+    {r ? <section className="ch-alert" aria-label={`${r.time} ${r.title}`} data-picked={c.picked ? true : undefined} key={r.id}>
+      <p className="ch-alert-tag"><span aria-hidden="true">⚠</span> EMERGENCY · {r.time}</p>
+      <h3><span aria-hidden="true">{ROUND_ICON[r.id] ?? '⚠️'}</span>{r.title}</h3>
+      <p className="ch-alert-about">{r.about}</p>
+      <div className="ch-alert-opts">{r.options.map(o => <button key={o.id} type="button" data-testid={`opt-${o.id}`}
         aria-pressed={c.picked === o.id} disabled={Boolean(c.picked)} onClick={() => onEvent(`p.${p.id}.pick:${o.id}`)}>{o.label}</button>)}</div>
-      {!c.picked && <button type="button" className="ch-talk-card" data-testid="ask-nova" onClick={() => onEvent(`p.${p.id}.ask`)}>Ask NOVA</button>}
-    </section> : null}
-    {c.open.length > 0 && <section className="ch-talk-group" aria-label="Fix">
-      <h3>Fix a problem</h3>
-      <div className="ch-storm-choices">{c.open.map(k => <button key={k} type="button" className="ch-talk-card" data-testid={`fix-${k}`} onClick={() => onEvent(`p.${p.id}.fix:${k}`)}>{p.fixes[k]}</button>)}</div>
+      {!c.picked && <button type="button" className="ch-alert-ask" data-testid="ask-nova" onClick={() => onEvent(`p.${p.id}.ask`)}>🤖 Ask NOVA first</button>}
+    </section> : <section className="ch-alert ch-alert-wait" aria-label="Before the storm">
+      <p className="ch-alert-tag"><span aria-hidden="true">⛈️</span> STORM WARNING</p>
+      <h3>The storm arrives at 18:00</h3>
+      <p className="ch-alert-about">Six emergencies are coming tonight, one every two hours. Everything we prepared today is on the Crisis board below.</p>
     </section>}
-    {!c.last && (!c.round || c.picked) && <button type="button" className="ch-talk-card ch-storm-next" data-testid="next-round" onClick={() => onEvent(`p.${p.id}.next`)}>
-      {c.round ? 'Next round' : 'Start the night'}</button>}
+    {c.open.length > 0 && <section className="ch-night-problems" aria-label="Still wrong">
+      <h3>⚠ Still wrong: {problems?.value}</h3>
+      <div>{c.open.map(k => <button key={k} type="button" data-testid={`fix-${k}`} onClick={() => onEvent(`p.${p.id}.fix:${k}`)}>🔧 {p.fixes[k]}</button>)}</div>
+    </section>}
+    {!c.last && (!r || c.picked) && <button type="button" className="ch-night-next" data-testid="next-round" onClick={() => onEvent(`p.${p.id}.next`)}>
+      {r ? 'Next emergency ⏩' : '⛈️ Start the night'}</button>}
+    {c.last && c.picked && !c.open.length && <p className="ch-night-end">Last emergency done. Hold on until morning: press End the night.</p>}
+    <section className="ch-night-board" aria-label="Crisis board" data-testid="crisis-board">
+      <h3>Crisis board</h3>
+      <ul>{c.board.filter(x => x.label !== 'Problems').map(x => <li key={x.label}><span aria-hidden="true">{BOARD_ICON[x.label] ?? '•'}</span>
+        <b>{x.label}</b><small>{x.value}</small></li>)}</ul>
+      <p data-bad={c.open.length > 0 || undefined}>Problems: {problems?.value}</p>
+    </section>
   </div>
 }

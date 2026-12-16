@@ -127,7 +127,7 @@ export interface PuzzleContext {
    * open: problems not fixed yet; board: the Crisis board lines; last: every round has been played.
    */
   crisis?: {
-    round: { id: string; time: string; title: string; options: { id: string; label: string }[] } | null
+    round: { id: string; time: string; title: string; about: string; options: { id: string; label: string }[] } | null
     index: number; total: number; picked: string | null; open: string[]; board: { label: string; value: string }[]; last: boolean
   }
   /** Stage 'done' (a puzzle with holdOnSolve, just solved): what was found, shown above the puzzle. */

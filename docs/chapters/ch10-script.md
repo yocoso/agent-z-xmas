@@ -38,7 +38,9 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 - 15:40　NAVIGATOR takes control at 17:00 · 1 h 20 min left
 - 16:55　NAVIGATOR takes control at 17:00 · 5 min left
 - 17:00　Integration paused. The storm arrives at 18:00.
-- 06:00　Storm over. People are in charge.
+- 18:00 到 04:00（风暴夜每个紧急情况开始时）　STORM NIGHT · 12 / 10 / 8 / 6 / 4 / 2 h until dawn
+- 06:00（风暴夜结束）　The storm is over. Everyone is safe.
+- 06:00（10.8 完成后）　Storm over. People are in charge.
 
 ### 物件台词
 
@@ -66,7 +68,7 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 ### 下一步（按顺序取第一条满足条件的）
 
-- **NOVA**：Mission complete, Agent Z. Look out for something special when you get home.
+- **NOVA**：Mission complete, Agent Z. When you get home, check the place where you work hard every day.
 - **NOVA**：Next on the Crisis board: The Uncertain Forecast.
 - **NOVA**：Next on the Crisis board: Emergency Power Grid.
 - **NOVA**：Next on the Crisis board: The Shield Puzzle.
@@ -80,7 +82,7 @@ Crisis board 上方一直显示故事里的时间和离 NAVIGATOR 接管还有�
 
 - 总结：You sorted what was really known about the storm and got ready without giving away control. You fixed NAVIGATOR's old power plan, shielded the Compass, planned the crews, placed the radios and rebuilt a spare antenna stand. Then you paused the Integration Plan, wrote NAVIGATOR's rules and got everyone through the storm night. A good AI commander sets the goal, draws the lines, checks the facts, shares out the jobs and takes responsibility.
 - 三条证据：Storm forecast / Emergency rules / Storm night
-- 下一个任务：Mission complete. A reward is waiting for you at home.
+- 下一个任务：Mission complete. A reward is waiting for you at home, where you work hard every day.
 - 结案页按钮：Back to the car
 
 ## 10.1 The Uncertain Forecast
@@ -863,11 +865,11 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 ### 互动
 
-- Task goal: Get everyone safely through the night.
-- 风暴夜六个回合：18:00、20:00、22:00、00:00、02:00、04:00。按 Start the night 开始，每回合先播事件，再从两三个选项里选一个；可以先按 Ask NOVA 听分析。选完按 Next round。
+- Task goal: Get everyone safely through the storm night. Six emergencies are coming, one every two hours.
+- 风暴夜六个紧急情况：18:00、20:00、22:00、00:00、02:00、04:00。按 Start the night 开始，每个紧急情况先播事件，屏幕上出现一张红色的 EMERGENCY 警报卡（图标、标题、一两句说明现在发生了什么），再从两三个选项里选一个；可以先按 Ask NOVA first 听分析。选完按 Next emergency。顶部的故事时钟跟着走（STORM NIGHT · n h until dawn）。
 - 上方一直显示 Crisis board：备用电、无线电盒子、卫星、防护罩、备用支架、额外工作、NAVIGATOR 的规则、还没解决的问题。前面各题的结果决定有哪些选项（例如没有备用电时，20:00 回合的选项是关掉路灯）。
 - 选了会出问题的选项（例如把城市全关掉、给 NAVIGATOR 不设期限的权限），问题会留在 Crisis board 上，之后任何时候都可以按 Fix 补救。没有需要整章重来的失败。
-- 04:00 回合选完后按 End the night：还有没补救的问题时 NOVA 提醒；都解决了就天亮，NOVA 提出问题。
+- 04:00 回合选完后按 End the night：还有没补救的问题时 NOVA 提醒；都解决了就进入天亮：风渐渐停了，06:00 风暴结束，各地报平安，大家松一口气，NOVA 再慢慢引出她的问题。
 - 最后一步：NOVA 的问题，孩子可以说给家长听，也可以打字，然后按 Send to NOVA。不评分、没有选项。
 
 ### 界面
@@ -875,9 +877,13 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - 入口：车里的 Crisis board（10.7 完成后的插曲之后亮起）
 - 解锁：10.7 完成
 - 方式：听、看
-- Crisis board（深色，标签加数值）。
-- 当前回合：时间、标题、round n of 6；选项按钮（选过后全部变灰，选中的高亮）；Ask NOVA；有问题时一组 Fix a problem 按钮；Next round（第一次是 Start the night）。
-- 最后一步：NOVA 的问题和一个文本框（可以不写）。
+- 整题是一块风暴面板：慢速的雨幕，有警报或未解决的问题时边框慢慢发红光；天色跟着故事时间变化（开始前是黄昏，午夜最黑，04:00 开始变亮）。动画都很慢，系统开了"减少动态效果"时全部关闭。
+- 顶部：大号时间和一排 18 20 22 00 02 04 06 的夜晚进度（过去的变绿，当前的标红）。
+- 警报卡：⚠ EMERGENCY · 时间（慢闪）、图标和标题、说明、大的选项按钮（选过后其他变暗，选中的变黄）、🤖 Ask NOVA first。开始前是一张 STORM WARNING 卡。
+- 有问题时一块红色虚线框 ⚠ Still wrong，里面是 🔧 补救按钮。
+- Next emergency ⏩（第一次是 ⛈️ Start the night）；最后一个紧急情况处理完后提示按 End the night。
+- 下方 Crisis board 改成小方块：图标、名称、数值；最后一行 Problems。
+- 天亮：天空从夜色慢慢变成日出，太阳升起，06:00 The storm is over，然后 Hospital、Harbor Field、Shelters、Ambulances、Radios、Cities 逐个出现 ✓ Safe。NOVA 说完最后一句后，才出现她的问题和文本框（可以不写）。
 
 ### NOVA 引导与对白
 
@@ -889,8 +895,9 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **开场引导**
 
-- （触发：在风暴夜打开（每次都说））**NOVA**：It's 18:00. The night has six rounds, one every two hours. Each round, something happens. Pick what to do. You can ask me first.
-- **NOVA**：If something goes wrong, you can fix it in a later round. The Crisis board shows everything we prepared today.
+- （触发：在风暴夜打开（每次都说））**NOVA**：It's 18:00, Commander. The storm is almost here. Tonight there will be six emergencies, one every two hours.
+- **NOVA**：For each one, read the alert and pick what to do. If you're not sure, ask me first.
+- **NOVA**：If something goes wrong, you can still fix it later. Ready? Press Start the night.
 
 **过程中**
 
@@ -1037,8 +1044,14 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 
 **过程中**
 
-- （触发：风暴夜结束）**COMPASS**：06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.
-- **NOVA**：Everyone is safe. Can I ask you something, Agent Z?
+- （触发：风暴夜结束（天亮动画同时播放；问题和文本框在最后一句之后出现））**COMPASS**：05:00. THE WIND IS DROPPING.
+- **NOVA**：Listen... the rain is getting softer.
+- **COMPASS**：06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.
+- **HQ**：Agent Z, reports are coming in. The hospital: everyone safe. Harbor Field: everyone safe. The shelters: everyone safe.
+- **NOVA**：Everyone is safe. We made it through the night!
+- **ORION**：Phew. You can breathe now, Agent Z. Look, the sun is coming up.
+- **NOVA**：Agent Z, I did a lot of the calculating today. But you made every decision.
+- **NOVA**：All night I've been wondering about something. Can I ask you a question?
 - **NOVA**：I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?
 - **NOVA**：There's no right answer. Tell your grown-up, or type it here.
 
@@ -1059,6 +1072,7 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 ### 谜题数据
 
 - 回合与选项：18:00 The storm arrives：Keep our plan: hospital and shelters on backup power、Switch every city off（会出问题） / 20:00 Harbor Field's generator stops：Send our spare power unit（有备用电时）、Switch off the street lights and send that power（没有备用电时）、Wait and see（会出问题） / 22:00 An antenna falls：Put up the spare antenna stand you built、Send the spare radio box（有备用盒子时）、Wait: the hospital still has its second signal / 00:00 Satellites lose their signal：Wait: the satellites are in safe mode（10.1 选了卫星安全模式时）、Use our radio boxes until the satellites are back、Give NAVIGATOR control of every satellite, with no end time（会出问题） / 02:00 NAVIGATOR asks for more：Yes, but only until 06:00（NAVIGATOR 可以要权限时）、No. People will run the traffic lights（NAVIGATOR 可以要权限时）、Yes, with no end time（会出问题）（NAVIGATOR 可以要权限时）、Thanks. People will slow the traffic（10.7 规定不能要权限时） / 04:00 A surprise：Undo it with the Compass、Leave it. NAVIGATOR knows best（会出问题）
+- 每个紧急情况的说明：18:00 The storm has hit the city. Wind is shaking the power lines, and the lights are flickering. NAVIGATOR wants to switch every city off. / 20:00 The medical tent at Harbor Field just went dark. Doctors are working there with flashlights. They need power, fast. / 22:00 Strong wind has knocked over a radio antenna near the hospital. The hospital uses radio to call its ambulances. / 00:00 The storm is hitting the satellites. GPS and some phones have stopped working, so people can't call each other. / 02:00 The roads are icy, and cars are sliding. NAVIGATOR has an idea about the traffic lights. / 04:00 NAVIGATOR turned every traffic light red to stop cars sliding on the ice. But an ambulance with a patient inside is stuck at a red light.
 - 补救：Cities switched off → Turn the safe cities back on / Harbor Field has no power → Send power to Harbor Field / NAVIGATOR has control with no end time → Take control back with the Compass / An ambulance is stuck → Undo the red lights
 
 ### 答案
@@ -1088,8 +1102,8 @@ NAVIGATOR 的方案在旧资料下是对的，错在资料过时（Harbor Field 
 - （触发：10.8 完成、证据卡关掉后，在车里全屏播放）**NAVIGATOR**：Commander, I followed your rules all night. Next time, I will say how sure I am.
 - **ORION**：Everyone came through the storm safely. NAVIGATOR helped all night, and people stayed in charge. Thank you, Agent Z.
 - **HQ**：Agent Z, Headquarters is proud of you. From today, you are a Certified AI Commander.
-- **HQ**：One more thing. A reward for our new commander has been sent to your home. Look for it when you get there. Headquarters out.
+- **HQ**：One more thing. A reward for our new commander is waiting at your home. Look in the place where you work hard every day and keep your mind sharp. Headquarters out.
 
 ## 到家后的礼物（不在游戏里）
 
-结尾：06:00 风暴过去，紧急权限按 Agent Z 写的规则归还。NOVA 的问题在 10.8 的最后一步（"I can calculate faster than you... What makes someone a good AI commander?"），孩子自由回答，不评分。NOVA 说出自己的看法：好的 AI 指挥官不是比 AI 更聪明，而是会定目标、划边界、核实信息、分配任务，并为决定负责。结尾通话里 HQ 授予 Certified AI Commander，并说奖励已经送到家里。到家后：一个乐高地球仪，里面有一颗卫星。不上锁，包装好直接交给孩子，附一封总部的信（家长打印或手抄）："Dear Agent Z, Headquarters is proud of you. You kept the world safe from the storm, and you kept people in charge of a very powerful helper. Every commander needs a world to look after. This one comes with its own satellite. It sees the whole Earth from above, but it goes where people on the ground decide. Congratulations, Certified AI Commander. Mission complete. From Headquarters"
+结尾：06:00 风暴过去，紧急权限按 Agent Z 写的规则归还。NOVA 的问题在 10.8 的最后一步（"I can calculate faster than you... What makes someone a good AI commander?"），孩子自由回答，不评分。NOVA 说出自己的看法：好的 AI 指挥官不是比 AI 更聪明，而是会定目标、划边界、核实信息、分配任务，并为决定负责。结尾通话里 HQ 授予 Certified AI Commander，并暗示奖励放在孩子每天努力、动脑筋的地方（"Look in the place where you work hard every day and keep your mind sharp."），也就是平时学习、写作业的书桌。到家后：一个乐高地球仪，里面有一颗卫星。不上锁，包装好，提前放在孩子平时学习、写作业的书桌上，让孩子按 HQ 的暗示自己找到；附一封总部的信（家长打印或手抄）："Dear Agent Z, Headquarters is proud of you. You kept the world safe from the storm, and you kept people in charge of a very powerful helper. Every commander needs a world to look after. This one is waiting right where you work hard every day, and it comes with its own satellite. It sees the whole Earth from above, but it goes where people on the ground decide. Congratulations, Certified AI Commander. Mission complete. From Headquarters"

@@ -715,14 +715,15 @@ export interface OverridePuzzle extends PuzzleBase {
 export type CrisisFact = 'spare' | 'noSpare' | 'spareBox' | 'satsSafe' | 'canAsk' | 'cannotAsk'
 
 /**
- * 10.8: steps 'night' (rounds; events `p.<id>.next` starts the next round and fires `p.<id>.round:<round>`,
+ * 10.8: steps 'night' (rounds; events `p.<id>.next` starts the next round, sets `hour:<round>:<id>` and fires `p.<id>.round:<round>`,
  * `p.<id>.ask` fires `p.<id>.ask:<round>`, `p.<id>.pick:<option>` picks for the current round, `p.<id>.fix:<problem>`
  * fixes every open problem of that kind; Check after the last round fails with 'problems' while any is open, else sets
  * `night:<id>` and fires `p.<id>.ended`), then 'debrief' (any answer, even none, is right).
  */
 export interface CrisisPuzzle extends PuzzleBase {
   type: 'crisis'
-  rounds: { id: string; time: string; title: string; options: { id: string; label: string; when?: CrisisFact; problem?: string }[] }[]
+  /** `about`: what is happening in this emergency, for the alert card. */
+  rounds: { id: string; time: string; title: string; about: string; options: { id: string; label: string; when?: CrisisFact; problem?: string }[] }[]
   fixes: Record<string, string>
   problems: Record<string, string>
   question: string

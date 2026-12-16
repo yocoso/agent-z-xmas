@@ -372,7 +372,7 @@ export function stormContext(p: StormPuzzle, s: Save, draft: unknown, stage: str
       const r = p.rounds[d.round]
       return {
         crisis: {
-          round: r ? { id: r.id, time: r.time, title: r.title, options: crisisOptions(p, s, d.round, earlier).map(o => ({ id: o.id, label: o.label })) } : null,
+          round: r ? { id: r.id, time: r.time, title: r.title, about: r.about, options: crisisOptions(p, s, d.round, earlier).map(o => ({ id: o.id, label: o.label })) } : null,
           index: d.round, total: p.rounds.length, picked: r ? d.picks[r.id] ?? null : null,
           open: [...new Set(openProblems(p, d).map(k => k.split(':')[1]))], board: crisisBoard(s, p, d, earlier), last: d.round === p.rounds.length - 1,
         },

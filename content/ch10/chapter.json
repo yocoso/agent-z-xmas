@@ -1259,7 +1259,7 @@
    "requires": {
     "solved": "10.7"
    },
-   "goal": "Get everyone safely through the night.",
+   "goal": "Get everyone safely through the storm night. Six emergencies are coming, one every two hours.",
    "recap": "You got everyone safely through the storm, and people stayed in charge.",
    "reward": {
     "evidence": [
@@ -1285,6 +1285,7 @@
      "id": "r1",
      "time": "18:00",
      "title": "The storm arrives",
+     "about": "The storm has hit the city. Wind is shaking the power lines, and the lights are flickering. NAVIGATOR wants to switch every city off.",
      "options": [
       {
        "id": "keep",
@@ -1301,6 +1302,7 @@
      "id": "r2",
      "time": "20:00",
      "title": "Harbor Field's generator stops",
+     "about": "The medical tent at Harbor Field just went dark. Doctors are working there with flashlights. They need power, fast.",
      "options": [
       {
        "id": "spare",
@@ -1323,6 +1325,7 @@
      "id": "r3",
      "time": "22:00",
      "title": "An antenna falls",
+     "about": "Strong wind has knocked over a radio antenna near the hospital. The hospital uses radio to call its ambulances.",
      "options": [
       {
        "id": "stand",
@@ -1343,6 +1346,7 @@
      "id": "r4",
      "time": "00:00",
      "title": "Satellites lose their signal",
+     "about": "The storm is hitting the satellites. GPS and some phones have stopped working, so people can't call each other.",
      "options": [
       {
        "id": "safe",
@@ -1364,6 +1368,7 @@
      "id": "r5",
      "time": "02:00",
      "title": "NAVIGATOR asks for more",
+     "about": "The roads are icy, and cars are sliding. NAVIGATOR has an idea about the traffic lights.",
      "options": [
       {
        "id": "until",
@@ -1392,6 +1397,7 @@
      "id": "r6",
      "time": "04:00",
      "title": "A surprise",
+     "about": "NAVIGATOR turned every traffic light red to stop cars sliding on the ice. But an ambulance with a patient inside is stuck at a red light.",
      "options": [
       {
        "id": "undo",
@@ -3138,12 +3144,17 @@
     {
      "id": "l.10.8.open.151",
      "speaker": "NOVA",
-     "text": "It's 18:00. The night has six rounds, one every two hours. Each round, something happens. Pick what to do. You can ask me first."
+     "text": "It's 18:00, Commander. The storm is almost here. Tonight there will be six emergencies, one every two hours."
     },
     {
      "id": "l.10.8.open.152",
      "speaker": "NOVA",
-     "text": "If something goes wrong, you can fix it in a later round. The Crisis board shows everything we prepared today."
+     "text": "For each one, read the alert and pick what to do. If you're not sure, ask me first."
+    },
+    {
+     "id": "l.10.8.open.x3",
+     "speaker": "NOVA",
+     "text": "If something goes wrong, you can still fix it later. Ready? Press Start the night."
     }
    ],
    "brief": true
@@ -3604,24 +3615,55 @@
     {
      "id": "l.10.8.ended.191",
      "speaker": "COMPASS",
-     "text": "06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE."
+     "text": "05:00. THE WIND IS DROPPING."
     },
     {
      "id": "l.10.8.ended.192",
      "speaker": "NOVA",
-     "text": "Everyone is safe. Can I ask you something, Agent Z?"
+     "text": "Listen... the rain is getting softer."
     },
     {
      "id": "l.10.8.ended.193",
+     "speaker": "COMPASS",
+     "text": "06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE."
+    },
+    {
+     "id": "l.10.8.ended.194",
+     "speaker": "HQ",
+     "text": "Agent Z, reports are coming in. The hospital: everyone safe. Harbor Field: everyone safe. The shelters: everyone safe."
+    },
+    {
+     "id": "l.10.8.ended.x5",
+     "speaker": "NOVA",
+     "text": "Everyone is safe. We made it through the night!"
+    },
+    {
+     "id": "l.10.8.ended.x6",
+     "speaker": "ORION",
+     "text": "Phew. You can breathe now, Agent Z. Look, the sun is coming up."
+    },
+    {
+     "id": "l.10.8.ended.x7",
+     "speaker": "NOVA",
+     "text": "Agent Z, I did a lot of the calculating today. But you made every decision."
+    },
+    {
+     "id": "l.10.8.ended.x8",
+     "speaker": "NOVA",
+     "text": "All night I've been wondering about something. Can I ask you a question?"
+    },
+    {
+     "id": "l.10.8.ended.x9",
      "speaker": "NOVA",
      "text": "I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?"
     },
     {
-     "id": "l.10.8.ended.194",
+     "id": "l.10.8.ended.x10",
      "speaker": "NOVA",
      "text": "There's no right answer. Tell your grown-up, or type it here."
     }
-   ]
+   ],
+   "brief": true
   },
   {
    "id": "b.10.8.open.debrief",
@@ -3680,7 +3722,7 @@
     {
      "id": "l.10.end.201",
      "speaker": "HQ",
-     "text": "One more thing. A reward for our new commander has been sent to your home. Look for it when you get there. Headquarters out."
+     "text": "One more thing. A reward for our new commander is waiting at your home. Look in the place where you work hard every day and keep your mind sharp. Headquarters out."
     }
    ]
   }
@@ -3698,7 +3740,7 @@
    "ev.protocol",
    "ev.night"
   ],
-  "nextMission": "Mission complete. A reward is waiting for you at home.",
+  "nextMission": "Mission complete. A reward is waiting for you at home, where you work hard every day.",
   "returnLabel": "Back to the car"
  },
  "nextSteps": [
@@ -3709,7 +3751,7 @@
    "line": {
     "id": "l.10.next.done",
     "speaker": "NOVA",
-    "text": "Mission complete, Agent Z. Look out for something special when you get home."
+    "text": "Mission complete, Agent Z. When you get home, check the place where you work hard every day."
    }
   },
   {
@@ -3798,6 +3840,62 @@
    "time": "06:00",
    "text": "Storm over. People are in charge.",
    "tone": "calm"
+  },
+  {
+   "when": {
+    "flag": "night:10.8"
+   },
+   "time": "06:00",
+   "text": "The storm is over. Everyone is safe.",
+   "tone": "calm"
+  },
+  {
+   "when": {
+    "flag": "hour:r6:10.8"
+   },
+   "time": "04:00",
+   "text": "STORM NIGHT · 2 h until dawn",
+   "tone": "urgent"
+  },
+  {
+   "when": {
+    "flag": "hour:r5:10.8"
+   },
+   "time": "02:00",
+   "text": "STORM NIGHT · 4 h until dawn",
+   "tone": "urgent"
+  },
+  {
+   "when": {
+    "flag": "hour:r4:10.8"
+   },
+   "time": "00:00",
+   "text": "STORM NIGHT · 6 h until dawn",
+   "tone": "urgent"
+  },
+  {
+   "when": {
+    "flag": "hour:r3:10.8"
+   },
+   "time": "22:00",
+   "text": "STORM NIGHT · 8 h until dawn",
+   "tone": "urgent"
+  },
+  {
+   "when": {
+    "flag": "hour:r2:10.8"
+   },
+   "time": "20:00",
+   "text": "STORM NIGHT · 10 h until dawn",
+   "tone": "urgent"
+  },
+  {
+   "when": {
+    "flag": "hour:r1:10.8"
+   },
+   "time": "18:00",
+   "text": "STORM NIGHT · 12 h until dawn",
+   "tone": "urgent"
   },
   {
    "when": {

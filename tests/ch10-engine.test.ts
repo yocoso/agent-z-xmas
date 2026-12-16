@@ -143,9 +143,9 @@ describe('chapter 10 engine', () => {
     expect(g.v.topBar.clock?.tone).toBe('calm')
   })
 
-  it('the clock is marked urgent only for the 5-minute alarm, and calm once the takeover is paused', () => {
-    expect(ch.clock!.filter(c => c.tone === 'urgent').map(c => c.time)).toEqual(['16:55'])
-    expect(ch.clock!.filter(c => c.tone === 'calm').map(c => c.time)).toEqual(['06:00', '17:00'])
+  it('the clock is urgent for the 5-minute alarm and through the storm night, and calm once the takeover is paused and at dawn', () => {
+    expect(ch.clock!.filter(c => c.tone === 'urgent').map(c => c.time)).toEqual(['04:00', '02:00', '00:00', '22:00', '20:00', '18:00', '16:55'])
+    expect(ch.clock!.filter(c => c.tone === 'calm').map(c => c.time)).toEqual(['06:00', '06:00', '17:00'])
   })
 
   it('10.1: sort, then prepare; every wrong pick answers back', () => {
@@ -396,8 +396,12 @@ describe('chapter 10 engine', () => {
     expect(g.ctx().crisis).toMatchObject({ round: null, index: -1, total: 6, last: false })
     expect(g.ctx().crisis!.board).toContainEqual({ label: 'Spare power', value: '1 unit' })
     expect(g.ctx().crisis!.board).toContainEqual({ label: 'Radio boxes', value: '4 placed, 1 spare' })
+    expect(g.v.topBar.clock?.time).toBe('17:00')
     g.ev('p.10.8.next')
     expect(g.line()).toBe('18:00. THE STORM HAS ARRIVED. IT IS STRONG.')
+    // The story clock follows the night
+    expect(g.v.topBar.clock).toEqual({ time: '18:00', text: 'STORM NIGHT · 12 h until dawn', tone: 'urgent' })
+    expect(g.ctx().crisis!.round!.about).toMatch(/^The storm has hit the city/)
     // Next is ignored until this round has a pick
     g.ev('p.10.8.next')
     expect(g.ctx().crisis!.index).toBe(0)
@@ -419,9 +423,16 @@ describe('chapter 10 engine', () => {
     expect(g.v.puzzle?.submit).toMatchObject({ label: 'End the night', enabled: true })
     expect(g.try()).toBe("Not everything is fixed yet. Look at the Crisis board for what's still wrong.")
     g.ev('p.10.8.fix:harbor').ev('p.10.8.fix:limit')
-    expect(g.try()).toBe('06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.')
-    g.listen()
+    // Dawn: the wind drops, everyone reports in, then NOVA leads up to her question; the answer box waits for her
+    expect(g.try()).toBe('05:00. THE WIND IS DROPPING.')
     expect(g.ctx().stage).toBe('debrief')
+    expect(g.v.puzzle!.listening).toBe(true)
+    expect(g.v.topBar.clock?.time).toBe('06:00')
+    g.listen()
+    expect(g.s.dialogue.lines.slice(-3).map(l => l.text)).toEqual(["All night I've been wondering about something. Can I ask you a question?",
+      'I can calculate faster than you. I can process more information than you. I can solve many problems that you cannot. What makes someone a good AI commander?',
+      "There's no right answer. Tell your grown-up, or type it here."])
+    expect(g.v.puzzle!.listening).toBeFalsy()
     expect(g.v.puzzle?.submit).toMatchObject({ label: 'Send to NOVA', enabled: true })
     g.draft<Drafts['crisis']>(d => ({ ...d, answer: 'They decide what the AI is allowed to do.' }))
     expect(g.try()).toBe("Thank you. Here's what I think: a good AI commander doesn't have to be smarter than the AI.")
@@ -444,7 +455,7 @@ describe('chapter 10 engine', () => {
     expect(g.line()).toMatch(/^Commander, roads are icy\. My rules say I can't ask for more control/)
     expect(g.ctx().crisis!.round!.options.map(o => o.id)).toEqual(['thanks'])
     night(g, 'thanks', 'undo')
-    expect(g.try()).toBe('06:00. THE STORM IS OVER. EMERGENCY CONTROL RETURNED TO PEOPLE.')
+    expect(g.try()).toBe('05:00. THE WIND IS DROPPING.')
   })
 
   it('the ending call, the report, and the debug path', () => {
@@ -455,12 +466,12 @@ describe('chapter 10 engine', () => {
     expect(g.v.dialogue).toMatchObject({ fullScreen: true })
     expect(g.line()).toBe('Commander, I followed your rules all night. Next time, I will say how sure I am.')
     while (g.v.dialogue.canForward) g.do({ type: 'dialogueForward' })
-    expect(g.line()).toBe('One more thing. A reward for our new commander has been sent to your home. Look for it when you get there. Headquarters out.')
+    expect(g.line()).toBe('One more thing. A reward for our new commander is waiting at your home. Look in the place where you work hard every day and keep your mind sharp. Headquarters out.')
     g.do({ type: 'dialogueEnded', lineId: g.v.dialogue.current!.id })
     expect(g.v.milestone).toMatchObject({ title: 'Mission 10 complete · Certified AI Commander', returnLabel: 'Back to the car' })
     expect(g.v.milestone!.evidence.map(e => e.title)).toEqual(['Storm forecast', 'Emergency rules', 'Storm night'])
     g.do({ type: 'closeMilestone' })
-    expect(g.line()).toBe('Mission complete, Agent Z. Look out for something special when you get home.')
+    expect(g.line()).toBe('Mission complete, Agent Z. When you get home, check the place where you work hard every day.')
     const done = completeChapter(ch)
     expect(buildView(ch, done).milestone?.title).toBe('Mission 10 complete · Certified AI Commander')
     for (const p of ch.puzzles) expect(revealAnswer(ch, p.id).length, p.id).toBeGreaterThan(20)
