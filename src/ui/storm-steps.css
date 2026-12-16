@@ -200,13 +200,14 @@
 .ch-rules-score { margin: 0; font-weight: 800; color: #f4e7a1; }
 .ch-rule { display: grid; gap: .35rem; }
 .ch-rule h3 { margin: 0; font-size: 1rem; color: #e8f4f0; letter-spacing: 0; text-transform: none; font-family: inherit; }
-.ch-rule-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .4rem; }
-.ch-shell .ch-rules button.ch-rule-opt { min-height: 52px; padding: .4rem .6rem; border-radius: .6rem; text-align: left; display: grid; align-content: center;
-  gap: .1rem; line-height: 1.2; font-weight: 600; background: #fffaf0; color: #2a2118; border: 2px solid #c8b48a; opacity: .75; }
-.ch-shell .ch-rules button.ch-rule-opt[aria-checked="true"] { background: #ffd45c; color: #1d1a0c; border-color: #fff3c4; font-weight: 800; opacity: 1; }
-.ch-shell .ch-rules button.ch-rule-opt small { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
-.ch-shell .ch-rules button.ch-rule-opt[data-tag=navigator] small { color: #8a3b30; }
-.ch-shell .ch-rules button.ch-rule-opt[data-tag=mine] small { color: #1f5f3a; }
+.ch-rule-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .9rem .5rem; padding-top: .55rem; }
+.ch-shell .ch-rules button.ch-rule-opt { position: relative; overflow: visible; min-height: 52px; padding: .5rem .6rem; border-radius: .6rem;
+  text-align: left; line-height: 1.2; font-weight: 600; background: #d9d6cc; color: #2a2118; border: 2px solid #a99c7c; }
+.ch-shell .ch-rules button.ch-rule-opt[aria-checked="true"] { background: #ffd45c; color: #1d1a0c; border-color: #fff3c4; font-weight: 800; }
+.ch-rule-tag { position: absolute; top: 0; left: .5rem; transform: translateY(-55%); padding: .12rem .45rem; border-radius: 999px;
+  font: 800 .62rem/1.2 system-ui, sans-serif; letter-spacing: .03em; white-space: nowrap; pointer-events: none; }
+.ch-rule-opt[data-tag=navigator] .ch-rule-tag { background: #3b4a6b; color: #e3ebff; border: 1px solid #8fa3d6; }
+.ch-rule-opt[data-tag=mine] .ch-rule-tag { background: #1f7a45; color: #f0fff5; border: 1px solid #9be3b5; }
 .ch-shell .ch-rules p.ch-rule-test { margin: 0; padding: 0; border: none; background: none; font-size: .88rem; font-weight: 400; color: #f4e7a1; }
 .ch-shell .ch-rules p.ch-rule-test[data-ok="true"] { color: #a9e8bf; }
 .ch-shell .ch-rules p.ch-rule-test[data-ok="false"] { color: #ffb4a8; }

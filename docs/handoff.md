@@ -2,6 +2,10 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-15 · Logic (with UI) → UI · 10.7 option labels are badges
+
+The labels are now pill badges over the top-left edge of the option (`.ch-rule-tag`): "🤖 NAVIGATOR" (slate) on NAVIGATOR's own setting, "✋ YOUR CHANGE" (green) on the player's pick when it differs. Nothing else is written inside the option.
+
 ## 2026-12-15 · Logic (with UI) → UI · 10.7 simplified: labels on the options
 
 The parent found the card version too busy. Removed: "Rule n of 8", the "NAVIGATOR set … → you changed it to …" line, the help line, card borders and ✓ marks. Now each rule is a heading plus its option buttons: picked = yellow, not picked = grey. Small labels on the buttons say "NAVIGATOR's setting" (the rule's `start`) and "My change" (the picked option, when it differs). The score line and per-rule test results stay. The global `.ch-shell button[aria-pressed=true]` style colours text mint, so the picked option sets its own text colour.

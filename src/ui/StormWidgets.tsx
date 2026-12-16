@@ -682,11 +682,11 @@ export function Override({ view, onDraft }: Base) {
         <h3>{r.label}</h3>
         <div className="ch-rule-opts" role="radiogroup" aria-label={r.label}>{r.options.map(o => {
           // The label says whose setting it is: NAVIGATOR's own, or the player's change
-          const tag = o.id === r.start ? "NAVIGATOR's setting" : now === o.id ? 'My change' : ''
+          const tag = o.id === r.start ? '🤖 NAVIGATOR' : now === o.id ? '✋ YOUR CHANGE' : ''
           return <button key={o.id} type="button" role="radio" className="ch-rule-opt" data-testid={`rule-${r.id}-${o.id}`}
             aria-checked={now === o.id} aria-pressed={now === o.id} disabled={done} data-tag={tag ? (o.id === r.start ? 'navigator' : 'mine') : undefined}
             onClick={() => onDraft({ ...d, settings: { ...d.settings, [r.id]: o.id } })}>
-            {tag && <small>{tag}</small>}{o.label}</button>
+            {tag && <small className="ch-rule-tag">{tag}</small>}{o.label}</button>
         })}</div>
         {t && <p className="ch-rule-test" data-testid={`test-${t.id}`} data-ok={stale ? undefined : t.ok}>
           {stale ? <>You changed this rule. Run the test again.</> : <><b>{t.ok ? '✓' : '✗'} Test: {t.label}</b><br />{t.text}</>}</p>}
