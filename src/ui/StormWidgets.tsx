@@ -38,25 +38,30 @@ export function Forecast({ view, onDraft }: Base) {
   const p = view.puzzle as PublicPuzzle<ForecastPuzzle>
   const d = view.draft as Drafts['forecast']
   const stage = view.context.stage
+  // A card answered right stays on screen with its result until the player taps Next
+  const [held, setHeld] = useState<string | null>(null)
+  const next = <button type="button" className="ch-fc-next" data-testid="fc-next" onClick={() => setHeld(null)}>Next ⏩</button>
   if (stage === 'sort') {
     const sorting = view.context.sorting ?? { current: null, right: [], tried: null }
-    const card = p.cards.find(c => c.id === sorting.current)
+    const done = held && sorting.right.includes(held) ? held : null
+    const card = p.cards.find(c => c.id === (done ?? sorting.current))
     return <div className="ch-stack ch-talk ch-storm ch-fc">
       <StepBar steps={p.steps} step="sort" />
       <ol className="ch-fc-dots" aria-label={`${sorting.right.length} of ${p.cards.length} cards sorted`}>
         {p.cards.map(c => <li key={c.id} data-state={sorting.right.includes(c.id) ? 'done' : c.id === sorting.current ? 'now' : undefined} />)}
       </ol>
       {card
-        ? <article key={card.id} className="ch-fc-card" data-testid={`card-${card.id}`} data-tried={sorting.tried || undefined}>
+        ? <article key={card.id} className="ch-fc-card" data-testid={`card-${card.id}`} data-tried={(!done && sorting.tried) || undefined} data-right={done ? true : undefined}>
           <p className="ch-fc-from"><span aria-hidden="true">{sourceIcon(card.source)}</span>{card.source} says:</p>
           <p className="ch-fc-text">“{card.text}”</p>
-          <p className="ch-fc-ask">Which box does it go in?</p>
+          {done ? <p className="ch-fc-ask">✓ Right: {p.buckets.find(b => b.id === d.sort[done])?.label}</p> : <p className="ch-fc-ask">Which box does it go in?</p>}
+          {done && next}
         </article>
         : <article className="ch-fc-card ch-fc-all"><p className="ch-fc-text">All six cards are sorted. Tap Continue.</p></article>}
       <div className="ch-fc-bins">
-        {p.buckets.map(b => <button key={b.id} type="button" className="ch-fc-bin" data-bin={b.id} disabled={!card}
-          data-testid={card ? `sort-${card.id}-${b.id}` : `bin-${b.id}`} data-tried={sorting.tried === b.id || undefined}
-          onClick={() => card && onDraft({ ...d, sort: { ...d.sort, [card.id]: b.id } })}>
+        {p.buckets.map(b => <button key={b.id} type="button" className="ch-fc-bin" data-bin={b.id} disabled={!card || Boolean(done)}
+          data-testid={card ? `sort-${card.id}-${b.id}` : `bin-${b.id}`} data-tried={(!done && sorting.tried === b.id) || undefined}
+          onClick={() => { if (!card) return; setHeld(card.id); onDraft({ ...d, sort: { ...d.sort, [card.id]: b.id } }) }}>
           <span className="ch-fc-bin-icon" aria-hidden="true">{BIN_ICON[b.id] ?? '📦'}</span>
           <b>{b.label}</b>
           <small>{b.desc}</small>
@@ -68,11 +73,15 @@ export function Forecast({ view, onDraft }: Base) {
   }
   const f = view.context.forecast
   const deciding = view.context.deciding ?? { current: null, done: [], tried: null }
-  const act = p.actions.find(a => a.id === deciding.current)
-  const choose = (id: string, choice: 'do' | 'skip') => onDraft({
-    ...d, picks: [...d.picks.filter(x => x !== id), ...(choice === 'do' ? [id] : [])],
-    skip: [...(d.skip ?? []).filter(x => x !== id), ...(choice === 'skip' ? [id] : [])],
-  })
+  const decided = held && deciding.done.includes(held) ? held : null
+  const act = p.actions.find(a => a.id === (decided ?? deciding.current))
+  const choose = (id: string, choice: 'do' | 'skip') => {
+    setHeld(id)
+    onDraft({
+      ...d, picks: [...d.picks.filter(x => x !== id), ...(choice === 'do' ? [id] : [])],
+      skip: [...(d.skip ?? []).filter(x => x !== id), ...(choice === 'skip' ? [id] : [])],
+    })
+  }
   const pile = (ids: string[]) => p.actions.filter(a => deciding.done.includes(a.id) && ids.includes(a.id))
   return <div className="ch-stack ch-talk ch-storm ch-fc">
     <StepBar steps={p.steps} step="prepare" />
@@ -80,19 +89,20 @@ export function Forecast({ view, onDraft }: Base) {
       {p.actions.map(a => <li key={a.id} data-state={deciding.done.includes(a.id) ? 'done' : a.id === deciding.current ? 'now' : undefined} />)}
     </ol>
     {act
-      ? <article key={act.id} className="ch-fc-card ch-fc-idea" data-testid={`idea-${act.id}`} data-tried={deciding.tried || undefined}>
-        <p className="ch-fc-from"><span aria-hidden="true">💡</span>Idea {deciding.done.length + 1} of {p.actions.length}</p>
+      ? <article key={act.id} className="ch-fc-card ch-fc-idea" data-testid={`idea-${act.id}`} data-tried={(!decided && deciding.tried) || undefined} data-right={decided ? true : undefined}>
+        <p className="ch-fc-from"><span aria-hidden="true">💡</span>Idea {p.actions.findIndex(a => a.id === act.id) + 1} of {p.actions.length}</p>
         <p className="ch-fc-text">{act.label}</p>
         <p className="ch-fc-tags">
           <span data-cost={act.cost}>Cost: {COINS[act.cost]}</span>
           <span data-undo={act.undo}>{act.undo ? '↩ Can undo' : '⛔ Can’t undo'}</span>
         </p>
-        <div className="ch-fc-decide">
+        {decided ? <><p className="ch-fc-ask">✓ {d.picks.includes(decided) ? 'Doing it now' : 'Not now'}</p>{next}</>
+          : <div className="ch-fc-decide">
           <button type="button" data-testid={`do-${act.id}`} data-choice="do" data-tried={deciding.tried === 'do' || undefined}
             onClick={() => choose(act.id, 'do')}><span aria-hidden="true">✅</span>Do it now</button>
           <button type="button" data-testid={`skip-${act.id}`} data-choice="skip" data-tried={deciding.tried === 'skip' || undefined}
             onClick={() => choose(act.id, 'skip')}><span aria-hidden="true">✋</span>Not now</button>
-        </div>
+        </div>}
       </article>
       : <article className="ch-fc-card ch-fc-all"><p className="ch-fc-text">{stage === 'done' ? 'All ready.' : 'Every idea is decided. Tap Check.'}</p></article>}
     <div className="ch-fc-piles">
@@ -109,7 +119,7 @@ export function Forecast({ view, onDraft }: Base) {
 // ---------- 10.2
 const PLACE_ICON: Record<string, string> = { hospital: '🏥', water: '🚰', shelter: '🏠', radio: '📡', harbor: '⛺', mall: '🛍️', lights: '💡', fire: '🚒' }
 const KIND = { medical: '❤️ People get medical help here', sleep: '🛏️ People sleep here' }
-export function PowerGrid({ view, onDraft }: Base) {
+export function PowerGrid({ view, onDraft, onEvent }: Base) {
   const p = view.puzzle as PublicPuzzle<PowerGridPuzzle>
   const d = view.draft as Drafts['power-grid']
   const stage = view.context.stage
@@ -138,6 +148,8 @@ export function PowerGrid({ view, onDraft }: Base) {
   const cells = p.places.filter(x => d.on.includes(x.id)).flatMap(x => Array.from({ length: x.units }, () => x.id))
   return <div className="ch-stack ch-talk ch-storm ch-pg">
     <StepBar steps={p.steps} step={view.context.step} />
+    {view.context.stepDone && <div className="ch-step-done" role="status"><p>✓ This step is done.</p>
+      <button type="button" className="ch-fc-next" data-testid="grid-next" onClick={() => onEvent(`p.${p.id}.next`)}>Next step ⏩</button></div>}
     <section className="ch-pg-battery" aria-label={`Power used: ${used} of ${p.total}`} data-testid="grid-meter">
       <p><b>🔋 Power</b> Used {used} of {p.total} · Left {grid?.spare ?? p.total}</p>
       <ol>{Array.from({ length: p.total }, (_, i) => <li key={i} data-on={cells[i] ? true : undefined} title={cells[i] ? short(cells[i]) : 'Free'}>
@@ -659,7 +671,7 @@ export function Views({ view, onDraft }: Base) {
 }
 
 // ---------- 10.7
-export function Override({ view, onDraft }: Base) {
+export function Override({ view, onDraft, onEvent }: Base) {
   const p = view.puzzle as PublicPuzzle<OverridePuzzle>
   const d = view.draft as Drafts['override']
   const stage = view.context.stage
@@ -669,10 +681,15 @@ export function Override({ view, onDraft }: Base) {
       onClick={() => onDraft({ ...d, code: (d.code + k).slice(0, p.code.length) })}>{k}</button>)}
       <button type="button" className="ch-talk-card" data-testid="key-back" onClick={() => onDraft({ ...d, code: d.code.slice(0, -1) })}>⌫</button></div>
   </div>
+  // Right after the code: the plan is paused; the rules wait until Next
+  if ((d.at ?? 0) < 0) return <div className="ch-stack ch-talk ch-storm">
+    <div className="ch-step-done ch-authorized" role="status"><p>🔓 AUTHORIZED</p><small>NAVIGATOR's plan is paused. Next, check its rules.</small>
+      <button type="button" className="ch-fc-next" data-testid="rules-start" onClick={() => onEvent(`p.${p.id}.next`)}>Next ⏩</button></div>
+  </div>
   const tests = view.context.tests ?? []
   const done = stage === 'done'
   // One rule at a time: the engine keeps which rule is shown (draft `at`) and moves on after a pass
-  const at = Math.min(d.at ?? 0, p.rules.length - 1)
+  const at = Math.max(0, Math.min(d.at ?? 0, p.rules.length - 1))
   const r = done ? null : p.rules[at]
   const passedIds = new Set(p.rules.filter(x => {
     const t = tests.find(y => y.id === p.tests.find(z => z.rule === x.id)?.id)

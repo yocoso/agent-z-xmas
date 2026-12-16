@@ -311,3 +311,12 @@
 .ch-clear b { font-size: clamp(.95rem, 4vw, 1.6rem); }
 .ch-clear strong { font: 800 clamp(.5rem, 2.1vw, .85rem)/1.1 ui-monospace, monospace; color: #a9f0c2; }
 .ch-clear em { font: 700 clamp(.46rem, 1.85vw, .78rem)/1.1 system-ui, sans-serif; font-style: normal; }
+
+/* Chapter 10: an answer stays on screen until Next */
+.ch-fc-card[data-right] { border-color: #3f9b55; background: #f0fbf2; animation: none; }
+.ch-fc-card[data-right] .ch-fc-ask { color: #1f7a45; font-weight: 800; font-size: 1rem; }
+.ch-shell .ch-storm button.ch-fc-next { margin-top: .6rem; min-height: 48px; width: 100%; border-radius: .6rem; background: #ffd45c; color: #1d1a0c; border: none; font-weight: 800; font-size: 1.05rem; }
+.ch-step-done { padding: .6rem .8rem; border-radius: .7rem; background: #183d29; border: 2px solid #5fd17a; }
+.ch-step-done p { margin: 0; color: #c9f2d6; font-weight: 800; }
+.ch-authorized p { font-size: 1.4rem; letter-spacing: .06em; }
+.ch-authorized small { display: block; margin-top: .2rem; color: #c9f2d6; }

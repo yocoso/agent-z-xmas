@@ -102,6 +102,8 @@ export interface PuzzleContext {
   deciding?: { current: string | null; done: string[]; tried: 'do' | 'skip' | null }
   /** 10.1 and 10.2: the step the child is on (an id from the puzzle's `steps`). */
   step?: string
+  /** 10.2: this sharing step is complete; the widget offers Next. */
+  stepDone?: boolean
   /**
    * 10.1 'prepare': what happens with the picked actions if the storm is weak or strong. `checks`: the strong-storm
    * checklist, one line per thing that must be ready, with the text for its state.
@@ -308,7 +310,8 @@ export interface Drafts {
   /** 10.1. sort: card → bucket. picks: actions done now; skip: actions left for later. */
   forecast: { sort: Record<string, string | null>; picks: string[]; skip: string[] }
   /** 10.2. missed: places found missing from the old plan. on: places with power. tried: the last tap the step did not allow, or null. */
-  'power-grid': { missed: string[]; on: string[]; tried: string | null }
+  /** 10.2. shown: the sharing step on screen (engine's; 'must' when missing). It moves on only with the event `p.<id>.next`. */
+  'power-grid': { missed: string[]; on: string[]; tried: string | null; shown?: 'must' | 'needs' | 'spare' }
   /** 10.3. placed: piece → where its first cell is and its turn. turns: each piece's turn in the tray. pick: the piece picked. */
   tiling: { placed: Record<string, { r: number; c: number; turn: number } | null>; turns: Record<string, number>; pick: string | null }
   /** 10.4. starts: job → start hour, or null when not on the plan. pick: the job picked. */
@@ -318,7 +321,7 @@ export interface Drafts {
   /** 10.6. heights: rows back to front, columns left to right. */
   views: { heights: number[][] }
   /** 10.7. code typed; settings: rule → option; ran: the settings of the last test run (the engine sets it on Check). */
-  /** 10.7. at: the rule shown now (engine's); ran: rule → the option last tested for it (engine's). Only the shown rule's setting can change. */
+  /** 10.7. at: the rule shown now (engine's; -1 right after the code, until `p.<id>.next`); ran: rule → the option last tested for it (engine's). Only the shown rule's setting can change. */
   override: { code: string; settings: Record<string, string>; ran: Record<string, string> | null; at: number }
   /** 10.8. round: index of the current round (-1 before the night starts). picks: round → option. fixed: problem keys fixed. answer: the debrief. All but answer are the engine's. */
   crisis: { round: number; picks: Record<string, string>; fixed: string[]; answer: string }

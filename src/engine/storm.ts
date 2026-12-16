@@ -61,6 +61,13 @@ export function forecastDeciding(p: ForecastPuzzle, picks: string[], skip: strin
 
 // ---------- 10.2
 /** 10.2 'share': which part of the sharing the child is on, from the places switched on. */
+/** 10.2 'share': the step on screen. It only moves on when the player taps Next (see `gridNext`). */
+export const gridShown = (d: Drafts['power-grid']) => d.shown ?? 'must'
+/** 10.2 'share': the step the places switched on have reached, if it is past the one on screen. */
+export function gridNext(p: PowerGridPuzzle, d: Drafts['power-grid']): 'needs' | 'spare' | null {
+  const order = ['must', 'needs', 'spare'], reached = gridStep(p, d.on)
+  return order.indexOf(reached) > order.indexOf(gridShown(d)) ? reached as 'needs' | 'spare' : null
+}
 export function gridStep(p: PowerGridPuzzle, on: string[]): 'must' | 'needs' | 'spare' {
   if (p.places.some(x => x.kind && !on.includes(x.id))) return 'must'
   return gridUse(p, on).unmet.length ? 'needs' : 'spare'
@@ -69,7 +76,7 @@ export function gridStep(p: PowerGridPuzzle, on: string[]): 'must' | 'needs' | '
 export function gridTap(p: PowerGridPuzzle, d: Drafts['power-grid'], id: string): { draft: Drafts['power-grid']; say: string[] } {
   const place = p.places.find(x => x.id === id)
   if (!place) return { draft: d, say: [] }
-  const step = gridStep(p, d.on)
+  const step = gridShown(d)
   const turningOn = !d.on.includes(id)
   const no = (why: string) => ({ draft: { ...d, tried: id }, say: [why] })
   if (!turningOn) {
@@ -81,8 +88,8 @@ export function gridTap(p: PowerGridPuzzle, d: Drafts['power-grid'], id: string)
   if (step === 'needs' && !gridUse(p, d.on).unmet.some(u => p.places.find(x => x.id === u)!.needs === id)) return no('not-needed')
   if (step === 'spare' && place.units > gridUse(p, d.on).spare) return no('full')
   const on = p.places.filter(x => x.id === id || d.on.includes(x.id)).map(x => x.id)
-  const now = gridStep(p, on)
-  return { draft: { ...d, on, tried: null }, say: [`on:${id}`, ...(now !== step ? [`step:${now}`] : [])] }
+  // A finished step waits for Next; its new step is explained then
+  return { draft: { ...d, on, tried: null }, say: [`on:${id}`] }
 }
 export function gridUse(p: PowerGridPuzzle, on: string[]) {
   const used = p.places.filter(x => on.includes(x.id)).reduce((n, x) => n + x.units, 0)
@@ -192,7 +199,7 @@ export function viewsOf(heights: number[][]) {
 // ---------- 10.7
 /** The shown rule (draft `at`), its test and whether its setting now has been tested and passed. */
 export function overrideStep(p: OverridePuzzle, d: Drafts['override']) {
-  const at = Math.min(d.at ?? 0, p.rules.length - 1), rule = p.rules[at]
+  const at = Math.max(0, Math.min(d.at ?? 0, p.rules.length - 1)), rule = p.rules[at]
   const test = p.tests.find(t => t.rule === rule.id)!
   const tested = d.ran?.[rule.id] === d.settings[rule.id]
   return { at, rule, test, tested, passed: tested && test.outcomes[d.settings[rule.id]]?.[0] === true, last: at === p.rules.length - 1 }
@@ -271,13 +278,13 @@ export function stormCanSubmit(p: StormPuzzle, draft: unknown, stage: string | u
     case 'power-grid': {
       const d = draft as Drafts['power-grid']
       // Each place is answered when it is tapped; the button waits for the end of the step
-      return stage === 'spot' ? p.solution.missed.every(id => d.missed.includes(id)) : stage === 'done' || gridStep(p, d.on) === 'spare'
+      return stage === 'spot' ? p.solution.missed.every(id => d.missed.includes(id)) : stage === 'done' || (gridShown(d) === 'spare' && gridStep(p, d.on) === 'spare')
     }
     case 'tiling': return Object.entries((draft as Drafts['tiling']).placed).some(([id, at]) => at && !p.given?.[id])
     case 'schedule': return true
     case 'coverage': return (draft as Drafts['coverage']).sites.length > 0
     case 'views': return (draft as Drafts['views']).heights.flat().some(h => h > 0)
-    case 'override': return stage === 'code' ? (draft as Drafts['override']).code.length === p.code.length : true
+    case 'override': return stage === 'code' ? (draft as Drafts['override']).code.length === p.code.length : ((draft as Drafts['override']).at ?? 0) >= 0
     case 'crisis': {
       if (stage === 'debrief') return true
       const d = draft as Drafts['crisis']
@@ -355,8 +362,8 @@ export function stormContext(p: StormPuzzle, s: Save, draft: unknown, stage: str
         : { step: 'prepare', forecast: forecastOutcome(p, d.picks), deciding: forecastDeciding(p, d.picks, d.skip) }
     }
     case 'power-grid': {
-      const on = (draft as Drafts['power-grid']).on
-      return { grid: gridUse(p, on), step: stage === 'spot' ? 'spot' : stage === 'done' ? 'spare' : gridStep(p, on) }
+      const d = draft as Drafts['power-grid']
+      return { grid: gridUse(p, d.on), step: stage === 'spot' ? 'spot' : stage === 'done' ? 'spare' : gridShown(d), ...(stage === 'share' && gridNext(p, d) ? { stepDone: true } : {}) }
     }
     case 'tiling': return { tiles: tileCover(p, (draft as Drafts['tiling']).placed) }
     case 'schedule': return { jobs: jobProblems(p, (draft as Drafts['schedule']).starts) }

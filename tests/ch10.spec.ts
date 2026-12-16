@@ -70,10 +70,15 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await expect(page.getByText(/^Everyone is talking about the storm/)).toBeVisible()
   await skipDialogue(page)
   const sort = { flare: 'seen', needles: 'seen', arrive: 'forecast', phones: 'forecast', dec1: 'old', strength: 'forecast' }
-  // One card at a time: a wrong box gets a clue at once, the right box moves on; Continue after the last one
+  // One card at a time: a wrong box gets a clue at once; a right box stays on screen until Next; Continue after the last one
   await id(page, 'sort-flare-old').click()
   await expect(page.getByText("Hmm. Did this already happen, or is it about later? Look for 'this morning'.").first()).toBeVisible()
-  for (const [card, bucket] of Object.entries(sort)) await id(page, `sort-${card}-${bucket}`).click()
+  for (const [card, bucket] of Object.entries(sort)) {
+    await id(page, `sort-${card}-${bucket}`).click()
+    await expect(id(page, `card-${card}`)).toContainText('✓ Right')
+    if (card === 'flare') await shot(page, 'sort-right')
+    await id(page, 'fc-next').click()
+  }
   await expect(page.getByText('All six cards are in the right boxes. Tap Continue.').first()).toBeVisible()
   await shot(page, 'sort')
   await skipDialogue(page)
@@ -90,6 +95,7 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   for (const [idea, choice] of ideas) {
     if (idea === 'off') await shot(page, 'prepare')
     await id(page, `${choice}-${idea}`).click()
+    await id(page, 'fc-next').click()
   }
   await expect(page.getByText('Every idea is decided, and the strong-storm list is all green. Tap Check.').first()).toBeVisible()
   await skipDialogue(page)
@@ -107,8 +113,14 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   await id(page, 'on-mall').click()
   await expect(page.getByText('Does anyone get medical help or sleep there tonight? Look for a place where they do.').first()).toBeVisible()
   for (const place of ['hospital', 'harbor', 'shelter']) await id(page, `on-${place}`).click()
+  // A finished step waits for Next
+  await skipDialogue(page)
+  await shot(page, 'grid-step-done')
+  await id(page, 'grid-next').click()
   await skipDialogue(page)
   for (const place of ['water', 'radio']) await id(page, `on-${place}`).click()
+  await skipDialogue(page)
+  await id(page, 'grid-next').click()
   await skipDialogue(page)
   await expect(id(page, 'grid-meter')).toContainText('Used 9 of 10 · Left 1')
   // Using the last unit on the street lights leaves no spare power for tonight (checked at 20:00)
@@ -198,6 +210,7 @@ test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) 
   // 10.7
   for (const k of '134387') await id(page, `key-${k}`).click()
   await check(page, 'AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.')
+  await id(page, 'rules-start').click()
   // One rule at a time: NAVIGATOR's own goal fails its test, a better one passes, then Next rule
   await expect(id(page, 'rule-goal-plan')).toContainText('NAVIGATOR')
   await check(page, 'That test went wrong. Read what happened, then pick a different setting and test it again.')

@@ -69,7 +69,8 @@ const tapPlace = (g: ReturnType<typeof play>, id: string) => g.draft<Drafts['pow
 const PLACE_ORDER = ['hospital', 'harbor', 'shelter', 'water', 'radio', 'lights', 'mall']
 const solveGrid = (g: ReturnType<typeof play>, on = ['hospital', 'water', 'shelter', 'radio', 'harbor']) => {
   tapPlace(g, 'harbor'); tapPlace(g, 'water'); g.listen().submit().listen()
-  for (const id of PLACE_ORDER.filter(x => on.includes(x))) tapPlace(g, id)
+  // Each finished sharing step waits for Next
+  for (const id of PLACE_ORDER.filter(x => on.includes(x))) { tapPlace(g, id); if (g.ctx().stepDone) g.ev('p.10.2.next').listen() }
   return g.listen().submit()
 }
 const LAYOUT: Drafts['tiling']['placed'] = {
@@ -85,7 +86,7 @@ const RULES = { goal: 'safe', warn: 'alone', switch: 'ask', log: 'never', more: 
 const RULE_ORDER = ['goal', 'warn', 'switch', 'log', 'more', 'sure', 'end', 'pause']
 /** 10.7: the code, then each rule in turn: pick, test, Next rule (the last test solves). */
 const solveOverride = (g: ReturnType<typeof play>, rules: Record<string, string> = RULES) => {
-  g.draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit().listen()
+  g.draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit().listen().ev('p.10.7.next')
   for (const r of RULE_ORDER) {
     g.draft<Drafts['override']>(d => ({ ...d, settings: { ...d.settings, [r]: rules[r] } })).submit()
     if (r !== 'pause') g.listen().submit()
@@ -259,6 +260,11 @@ describe('chapter 10 engine', () => {
     tapPlace(g, 'hospital')
     expect(g.line()).toBe('Keep that one on. People need it tonight.')
     tapPlace(g, 'harbor'); tapPlace(g, 'shelter')
+    // The finished step waits for Next; a tap meant for the next step is not taken yet
+    expect(g.ctx()).toMatchObject({ step: 'must', stepDone: true })
+    tapPlace(g, 'water')
+    expect(g.line()).toBe('Does anyone get medical help or sleep there tonight? Look for a place where they do.')
+    g.ev('p.10.2.next')
     expect(g.ctx().step).toBe('needs')
     expect(g.v.puzzle!.listening).toBe(true)
     g.listen()
@@ -266,6 +272,9 @@ describe('chapter 10 engine', () => {
     tapPlace(g, 'mall')
     expect(g.line()).toBe("The places with power don't need that one. Read what the hospital and the tent need.")
     tapPlace(g, 'water'); tapPlace(g, 'radio')
+    expect(g.ctx().stepDone).toBe(true)
+    expect(g.v.puzzle!.submit.enabled).toBe(false)
+    g.ev('p.10.2.next')
     expect(g.ctx().step).toBe('spare')
     g.listen()
     expect(g.ctx().grid).toEqual({ used: 9, spare: 1, unmet: [] })
@@ -363,6 +372,10 @@ describe('chapter 10 engine', () => {
     g.draft<Drafts['override']>(d => ({ ...d, code: '134387' })).submit()
     expect(g.line()).toBe('AUTHORIZED. GLOBAL INTEGRATION PROTOCOL PAUSED.')
     g.listen()
+    // The rules wait behind the AUTHORIZED screen until Next
+    expect((g.v.puzzle!.draft as Drafts['override']).at).toBe(-1)
+    expect(g.v.puzzle?.submit.enabled).toBe(false)
+    g.ev('p.10.7.next')
     // One rule at a time, starting with NAVIGATOR's own setting
     expect(g.v.puzzle?.submit.label).toBe('Test this rule')
     expect(g.ctx().tests).toBeNull()

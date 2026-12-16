@@ -7,7 +7,7 @@ import type { Beat, CallerCheckPuzzle, Chapter, CrisisPuzzle, Condition, Hotspot
 import type { Action, Drafts } from '../contracts/view'
 import { applyRule, canSubmit, check, emptyDraft, movePose, reefAnswer, reefDecision, reefPasses, routeCost, routeWalk, sameCell, stackChecks, stackCounts, talkStep, turnCube } from './puzzles'
 import { emptySave, type DialogueLine, type Save } from './save'
-import { crisisOptions, earlierOf, isStorm, overrideStep, stormDraftGuard, stormSays, type StormPuzzle } from './storm'
+import { crisisOptions, earlierOf, gridNext, isStorm, overrideStep, stormDraftGuard, stormSays, type StormPuzzle } from './storm'
 
 /** The opening call and the ending call (Chapter.ending: `chapter.end`) use the full-screen call layout. */
 const FULL_SCREEN_EVENTS = /^(chapter\.start|chapter\.end$|choice:b\.open:)/
@@ -558,6 +558,15 @@ function widgetEvent(ch: Chapter, s: Save, name: string): Save {
   }
   if (p?.type === 'caller-check' && name.startsWith(`p.${p.id}.ask:`)) return askCaller(ch, s, p, name.slice(`p.${p.id}.ask:`.length))
   if (p?.type === 'crisis' && name.startsWith(`p.${p.id}.`)) return crisisEvent(ch, s, p, name.slice(`p.${p.id}.`.length))
+  if (p?.type === 'override' && name === `p.${p.id}.next` && puzzleStage(ch, s, p.id) === 'rules') {
+    const d = s.drafts[p.id] as Drafts['override']
+    return (d.at ?? 0) < 0 ? { ...s, drafts: { ...s.drafts, [p.id]: { ...d, at: 0 } } } : s
+  }
+  if (p?.type === 'power-grid' && name === `p.${p.id}.next` && puzzleStage(ch, s, p.id) === 'share') {
+    // 10.2: the player finished a sharing step and taps Next; NOVA explains the next one
+    const d = s.drafts[p.id] as Drafts['power-grid'], next = gridNext(p, d)
+    return next ? fire(ch, dropUnplayed({ ...s, drafts: { ...s.drafts, [p.id]: { ...d, shown: next } } }), `p.${p.id}.step:${next}`) : s
+  }
   if (p?.type === 'reef-sim' && (name === `p.${p.id}.next` || name === `p.${p.id}.skip`)) return reefStep(ch, s, p, name.endsWith('.skip'))
   if (p?.type === 'negotiation' && name.startsWith(`p.${p.id}.card:`)) return talkCard(ch, s, p, name.slice(`p.${p.id}.card:`.length))
   if (p?.type === 'cube-key' && name.startsWith(`p.${p.id}.roll:`)) {
@@ -955,6 +964,8 @@ function apply(ch: Chapter, s: Save, a: Action, now: Date): Save {
       const next = step[`${p.type}:${stage}`]
       // 9.1: the next step starts with an empty checklist
       if (next && p.type === 'layer-stack') s = { ...s, drafts: { ...s.drafts, [p.id]: { ...(draft as Drafts['layer-stack']), checked: null } } }
+      // 10.7: once authorized, the rules wait behind an AUTHORIZED screen until the player taps Next (draft at -1)
+      if (next && p.type === 'override') s = { ...s, drafts: { ...s.drafts, [p.id]: { ...(draft as Drafts['override']), at: -1 } } }
       // A new step: what the last step still had queued is old news (like a solve)
       if (next) return fire(ch, dropUnplayed({ ...s, flags: add(s.flags, `${next[0]}:${p.id}`) }), `p.${p.id}.${next[1]}`)
       if (p.type === 'compass-repair' && stage === 'plan') {

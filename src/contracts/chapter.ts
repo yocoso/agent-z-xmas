@@ -618,7 +618,7 @@ export interface ForecastPuzzle extends PuzzleBase {
  * `p.<id>.all-spotted` fires and Continue sets `spotted:<id>` (`p.<id>.spotted`).
  * 'share' starts with every switch off. 'must': turn on the places where people get medical help or sleep (`kind`).
  * 'needs': turn on what those places need. 'spare': anything that fits in what is left. A right tap fires
- * `p.<id>.on:<place>`; moving to the next step fires `p.<id>.step:needs` or `p.<id>.step:spare`. A tap the step does
+ * `p.<id>.on:<place>`. A finished step waits: the event `p.<id>.next` moves on and fires `p.<id>.step:needs` or `p.<id>.step:spare`. A tap the step does
  * not allow changes nothing and fires `p.<id>.not-must`, `not-needed`, `keep` (switching off a place that must stay
  * on) or `full` (not enough units left). Check is enabled in 'spare'; reasons 'over', 'must', 'needs' stay as a
  * safety net. Every allocation that keeps the must-stay-on places and what they need, within the total, passes.

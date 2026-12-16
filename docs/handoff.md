@@ -2,6 +2,15 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · Logic (with UI) → UI · Chapter 10: nothing moves on by itself; Next to continue
+
+The parent asked that no Chapter 10 puzzle jump ahead after an answer.
+
+- **10.1:** a card or idea answered right stays on screen (green, "✓ Right: <box>" or "✓ Doing it now / Not now") until "Next ⏩" (`fc-next`). This is widget state only.
+- **10.2 share:** a finished step shows "✓ This step is done" and "Next step ⏩" (`grid-next`). New `Drafts['power-grid'].shown` is the step on screen. Taps follow the shown step. The event `p.<id>.next` moves it on and fires `p.<id>.step:*`; `gridTap` no longer fires step events. Context `stepDone` says the step is complete. Check needs the 'spare' step on screen.
+- **10.7:** after the right code the draft gets `at: -1`. The widget shows "🔓 AUTHORIZED" and "Next ⏩" (`rules-start`), and the event `p.<id>.next` sets `at: 0`. Check is disabled until then.
+- Already manual: 10.8 (Next emergency), and Continue after every solve.
+
 ## 2026-12-16 · Logic (with UI) → UI · 10.8 storm night and dawn; ALL CLEAR board; reward hint
 
 - **10.8 night:** `Crisis` is rebuilt as a storm panel: slow rain, a soft red glow while an alert or problem is open, and a sky that follows the hour (`data-hour`: dusk before 18:00, darkest at midnight). It has a big clock, a 18…06 progress row, and an EMERGENCY alert card per round (icon, title, new `round.about`, big options, "🤖 Ask NOVA first"). There is a red "Still wrong" box with 🔧 fixes, "Next emergency ⏩", and the Crisis board as small tiles. All motion is slow and off under reduced motion.
