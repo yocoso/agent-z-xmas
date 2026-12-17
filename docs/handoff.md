@@ -2,6 +2,12 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · UI → Logic · Full-screen classified Pause
+
+ChapterView opens an opaque native modal over the masthead and keeps the current panel and puzzle mounted. Resume restores playing narration and leaves paused narration alone. The static file cover has a soft coral stamp and mint lock. HoldButton spans the parent label and still leads to Parent code and Jump to….
+
+Typecheck, 238 unit tests and all 12 chapter Playwright tests passed, including ch03. Extra Chrome checks covered Items, unsent dial values and narration on resume, with reduced-motion layouts at 360×800, 768×1024 and 800×360.
+
 ## 2026-12-16 · Logic (with UI, at the parent's request) · Parent code before Parent controls
 
 Holding the parent button now opens a "Parent code" keypad (`src/ui/ParentPin.tsx`, own CSS in `parent-pin.css`) before Parent controls. The code is 6206 (`PARENT_PIN`). It is a child lock only, because it can be read in the app's code. A wrong code clears the dots and shows "Wrong code. Try again."; Cancel returns to the game. Test IDs: `pin-0` to `pin-9`, `pin-cancel`, `pin-dots`. `/?debug&parent` (tests only) still opens Parent controls without the code.

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import registry from '../../content/assets.json'
 import campaign from '../../content/campaign.json'
 import type { Action, ViewModel } from '../contracts/view'
-import { enableNarrationFromGesture, isNarrating, playNarration, stopAudio, toggleNarration, useNarrationState } from '../audio'
+import { pauseNarration, resumeNarration, enableNarrationFromGesture, isNarrating, playNarration, stopAudio, toggleNarration, useNarrationState } from '../audio'
 import { HoldButton } from '../HoldButton'
 import { Avatar, ToolIcon } from './Avatar'
 import { MissionBriefing, todayIso } from './BriefingArt'
@@ -91,7 +91,22 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   revealAnswer?: (puzzleId: string) => string
 }) {
   const { dialogue, puzzle, closeup, rewardCards, milestone, scene, topBar } = view
-  const [panel, setPanel] = useState<'journal' | 'items' | 'pause' | 'missions' | 'briefing'>()
+  const [panel, setPanel] = useState<'journal' | 'items' | 'missions' | 'briefing'>()
+  const pauseScreen = useRef<HTMLDialogElement>(null)
+  const [paused, setPaused] = useState(false)
+  const resumeVoice = useRef(false)
+  function pause() {
+    resumeVoice.current = narration.status === 'playing'
+    if (resumeVoice.current) pauseNarration()
+    pauseScreen.current?.showModal()
+    setPaused(true)
+  }
+  function resume() {
+    pauseScreen.current?.close()
+    setPaused(false)
+    if (resumeVoice.current) resumeNarration()
+    resumeVoice.current = false
+  }
   // Which mission's briefing is open (from the mission list)
   const [briefing, setBriefing] = useState(1)
   const [sound, setSound] = useState(false)
@@ -150,7 +165,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
   const puzzleId = puzzle?.puzzle.id
   const stage = puzzle?.context.stage
   useEffect(() => {
-    if (preview || panel || hasMarks || !(puzzleId === '1.2' || puzzleId === '1.3' && stage === 'challenge')) return
+    if (preview || paused || panel || hasMarks || !(puzzleId === '1.2' || puzzleId === '1.3' && stage === 'challenge')) return
     let id: number
     function idle() {
       if (busy.current || document.hidden) { id = window.setTimeout(idle, 500); return }
@@ -158,7 +173,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
     }
     id = window.setTimeout(idle, 30_000)
     return () => window.clearTimeout(id)
-  }, [puzzleId, stage, hasMarks, preview, panel])
+  }, [puzzleId, stage, hasMarks, preview, panel, paused])
 
   const choices = dialogue.choices.map(choice => <button key={choice.id}
     className={dialogue.fullScreen ? 'call-answer' : 'primary'} data-testid={`choice-${choice.id}`}
@@ -270,7 +285,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           data-testid="items" onClick={() => setPanel('items')}>
           <ToolIcon name="items" />{topBar.itemsAlert && <span className="items-alert" aria-hidden="true" />}
         </button>
-        <button className="masthead-icon" aria-label="Pause" aria-pressed={panel === 'pause'} onClick={() => setPanel('pause')}>
+        <button className="masthead-icon" aria-label="Pause" aria-haspopup="dialog" onClick={pause}>
           <ToolIcon name="pause" />
         </button>
       </nav>
@@ -321,10 +336,7 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
         : panel === 'briefing' && briefed ? <section className="ch-briefing-panel">
           <MissionBriefing chapter={briefed} objective={briefed.briefing ?? ''} />
           <button className="primary" onClick={() => setPanel('missions')}>Back to missions</button>
-        </section> : panel === 'pause' ? <section><h2>Paused</h2><div className="row">
-          <button className="primary" onClick={() => setPanel(undefined)}>Resume</button>
-          {onParent && <HoldButton onHold={onParent} />}
-        </div></section> : panel ? <section className="ch-journal"><h2>{panel === 'journal' ? 'Journal' : 'Items'}</h2>
+        </section> : panel ? <section className="ch-journal"><h2>{panel === 'journal' ? 'Journal' : 'Items'}</h2>
           {cards.length ? cards.map(card => <div key={card.id} className={card.opens ? 'ch-item-open' : undefined}><AssetCard {...card} />
             {card.opens && <button className="primary" data-testid={`open-${card.id}`} onClick={() => { setPanel(undefined); dispatch({ type: "useItem", id: card.id }) }}>Open</button>}
           </div>) : <p>{panel === 'journal' ? 'Nothing in your journal yet. Look around.' : 'No items yet.'}</p>}
@@ -426,5 +438,31 @@ export function ChapterView({ view, dispatch, preview = false, onParent, revealA
           </>}
       </footer>}
     </div>
+    <dialog ref={pauseScreen} className="ch-vault" aria-label="Paused" onCancel={event => { event.preventDefault(); resume() }}>
+      <div className="ch-vault-layout">
+        <section className="ch-dossier">
+          <div className="ch-dossier-tab">TOP SECRET · AGENT Z</div>
+          <h2>CLASSIFIED</h2>
+          <div className="ch-vault-band" aria-hidden="true">
+            <svg viewBox="0 0 160 160" fill="none" stroke="currentColor">
+              <circle cx="80" cy="80" r="77" fill="#0a2025" strokeWidth="2" />
+              <circle cx="80" cy="80" r="69" strokeDasharray="1 5.02" strokeWidth="7" />
+              <circle cx="80" cy="80" r="59" fill="#153d40" />
+              <path d="M60 75V61a20 20 0 0 1 40 0v14" strokeWidth="8" />
+              <rect x="48" y="70" width="64" height="48" rx="7" fill="currentColor" />
+              <path d="M77 94a7 7 0 1 1 6 0l2 12H75Z" fill="#133539" stroke="none" />
+            </svg>
+          </div>
+          <p>Files secured</p>
+          <button className="primary" type="button" onClick={resume}>
+            <span aria-hidden="true">▶</span> Resume
+          </button>
+        </section>
+        {onParent && <div className="ch-vault-parent">
+          <HoldButton onHold={onParent} />
+          <span>Hold for parent settings</span>
+        </div>}
+      </div>
+    </dialog>
   </div>
 }

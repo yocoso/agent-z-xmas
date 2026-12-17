@@ -2013,3 +2013,63 @@ article.ch-talk-offer p { margin: .15rem 0 0; }
 @keyframes ch-fc-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes ch-fc-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @media (prefers-reduced-motion: reduce) { .ch-fc-card, .ch-fc-card[data-tried] { animation: none; } }
+
+/* The native modal keeps the underlying case and its scroll position intact. */
+html:has(.ch-vault[open]) { overflow: hidden; }
+.ch-shell:has(.ch-vault[open]) > :not(.ch-vault) { visibility: hidden; }
+.ch-vault::backdrop { background: #061417; }
+dialog.ch-vault {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0; border-radius: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none; overscroll-behavior: contain;
+  background: radial-gradient(ellipse at center, #153e42, #07191e 70%);
+}
+.ch-vault-layout {
+  min-height: 100%; display: grid; justify-items: center; align-content: center; gap: 1.4rem;
+  padding: calc(3rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+.ch-dossier {
+  position: relative; width: min(100%, 26rem); text-align: center;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #ffffff03 3px 4px),
+    linear-gradient(125deg, #21484a, #102f34 70%);
+  border: 1px solid #68908a; border-radius: 0 .8rem .8rem .8rem;
+  box-shadow: inset 0 0 0 6px #143337, inset 0 0 0 7px #a8d5bc42, 0 1.4rem 3rem #0006;
+  padding: clamp(2rem, 6dvh, 3.7rem) 0 2rem;
+}
+.ch-dossier-tab {
+  position: absolute; bottom: 100%; left: -1px; background: #264f50; color: #c1ded5;
+  border: 1px solid #68908a; border-bottom: 0; border-radius: .55rem .55rem 0 0;
+  padding: .65rem 1rem; font: 700 .78rem ui-monospace, monospace; letter-spacing: .1em;
+}
+.ch-dossier h2 {
+  display: inline-block; margin: 0; padding: .25em .42em .25em .52em; transform: rotate(-4deg);
+  color: #edab9c; border: 4px double; border-radius: .15em;
+  font: 900 clamp(1.45rem, 7.6vw, 2.25rem)/1.1 ui-monospace, monospace; letter-spacing: .1em;
+}
+.ch-vault-band { position: relative; margin: clamp(1.5rem, 5dvh, 3rem) 0 1rem; color: var(--mint); }
+.ch-vault-band::before {
+  content: ''; position: absolute; inset: 35% -4px; background: #0a2429;
+  border-block: 1px solid #638782; outline: 1px dashed #65868188; outline-offset: -6px;
+  box-shadow: 0 5px 8px #05151566;
+}
+.ch-vault-band svg { position: relative; display: block; margin: auto; width: clamp(6rem, 19dvh, 10rem); filter: drop-shadow(0 5px 4px #0006); }
+.ch-dossier p { margin: 0 0 1.6rem; color: var(--mint); font: 700 1.15rem ui-monospace, monospace; }
+.ch-shell .ch-dossier button.primary { width: 80%; min-height: 3.75rem; font-size: 1.2rem; }
+.ch-dossier button span { font-size: .8em; margin-right: .45rem; }
+.ch-vault-parent { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 1rem 0 3rem; color: var(--dim); font-size: .9rem; }
+.ch-shell .ch-vault-parent button.hold-parent {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: flex-start;
+  padding-left: .75rem; border-radius: 2rem; background: transparent; border: 1px solid #96daca40;
+}
+.ch-vault-parent button span { font-size: 1.25rem; }
+.ch-vault-parent > span { pointer-events: none; }
+@media (max-height: 540px) {
+  .ch-vault-layout { gap: .5rem; }
+  .ch-dossier { padding: 1rem 0; }
+  .ch-dossier h2 { font-size: 1.3rem; }
+  .ch-vault-band { margin: .65rem 0 .4rem; }
+  .ch-vault-band svg { width: 4.5rem; }
+  .ch-dossier p { margin-bottom: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-vault .hold-parent.holding::after { animation: none; }
+}
