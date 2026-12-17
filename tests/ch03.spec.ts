@@ -189,12 +189,17 @@ test('the debug switch skips the 3.1 time lock for testing', async ({ page }) =>
   await id(page, 'deck-6').click()
   await id(page, 'submit').click()
   await expect(id(page, 'submit')).toBeDisabled()
-  // Parent controls (pause, hold the parent button) → Jump to → Skip time locks
+  // Parent controls (pause, hold the parent button, parent code) → Jump to → Skip time locks
   await page.locator('button.masthead-icon[aria-label="Pause"]').click()
   await page.getByRole('button', { name: /Parent.*hold to open/i }).focus()
   await page.keyboard.down('Space')
-  await expect(page.getByRole('heading', { name: 'Parent controls' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Parent code' })).toBeVisible()
   await page.keyboard.up('Space')
+  // A wrong code clears and says so; the right one (6206) opens Parent controls
+  for (const d of '1111') await id(page, `pin-${d}`).click()
+  await expect(page.getByText('Wrong code. Try again.')).toBeVisible()
+  for (const d of '6206') await id(page, `pin-${d}`).click()
+  await expect(page.getByRole('heading', { name: 'Parent controls' })).toBeVisible()
   await id(page, 'jump-to').locator('summary').click()
   await id(page, 'debug-skip-time').check()
   await page.getByRole('button', { name: 'Close' }).click()

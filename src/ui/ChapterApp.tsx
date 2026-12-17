@@ -4,11 +4,12 @@ import { createSession, SKIP_TIME_LOCKS_KEY, type Session } from '../engine/sess
 import { prepareOffline } from '../offline'
 import { ChapterView } from './ChapterView'
 import { ParentPanel } from './ParentPanel'
+import { ParentPin } from './ParentPin'
 import { chapterContent, missions, type MissionInfo } from './chapters'
 
 /** While testing: debug answers on puzzles. Shown on the dev server, or with ?debug in the address. */
 const debug = import.meta.env.DEV || new URLSearchParams(location.search).has('debug')
-/** Tests open the parent controls straight away with ?debug&parent (the call screen has no parent button). */
+/** Tests open the parent controls straight away with ?debug&parent, without the code (the call screen has no parent button). */
 const openParentAtStart = debug && new URLSearchParams(location.search).has('parent')
 if (openParentAtStart) {
   // Only once: a reload goes back to the game
@@ -40,7 +41,8 @@ export default function ChapterApp() {
     return saved && chapterContent[saved] ? saved : missions[0].id
   })
   const [view, setView] = useState<ViewModel>(() => session(active).view())
-  const [parent, setParent] = useState(openParentAtStart)
+  // Holding the parent button asks for the parent code ('pin') before Parent controls (true)
+  const [parent, setParent] = useState<boolean | 'pin'>(openParentAtStart)
   // Back to the game at the top of the page (the parent controls may have been scrolled down)
   useEffect(() => { if (!parent) window.scrollTo(0, 0) }, [parent])
   // Install the offline files quietly; the result is not shown on screen
@@ -81,9 +83,10 @@ export default function ChapterApp() {
     switchTo(day, s => (end === 'complete' ? s.debugComplete() : s.restart()))
     closeParent()
   }
-  return parent ? <ParentPanel session={current} onView={setView} close={closeParent}
+  return parent === 'pin' ? <ParentPin onUnlock={() => setParent(true)} onCancel={closeParent} /> :
+    parent ? <ParentPanel session={current} onView={setView} close={closeParent}
       jumpTo={<JumpTo missions={info} onJump={jump} onRefresh={() => setView(session(active).view())} />} /> :
-    <ChapterView key={active} view={view} dispatch={action => setView(current.dispatch(action))} onParent={() => setParent(true)}
+    <ChapterView key={active} view={view} dispatch={action => setView(current.dispatch(action))} onParent={() => setParent('pin')}
       revealAnswer={debug ? id => current.revealAnswer(id) : undefined}
       missions={info} activeDay={active}
       onEnterChapter={day => switchTo(day)}

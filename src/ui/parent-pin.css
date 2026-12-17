@@ -1,0 +1,10 @@
+/* Parent code: a centred keypad with large keys */
+.ch-pin { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: .6rem; text-align: center; }
+.ch-pin h2 { margin: 0; }
+.ch-pin-dots { display: flex; gap: .8rem; margin: .4rem 0 0; }
+.ch-pin-dots span { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--mint, #96daca); }
+.ch-pin-dots span.on { background: var(--mint, #96daca); }
+.ch-pin-msg { margin: 0; min-height: 1.5em; color: var(--dim, #9fb3b8); }
+.ch-pin-pad { display: grid; grid-template-columns: repeat(3, 4.5rem); gap: .6rem; margin-top: .4rem; }
+.ch-shell.ch-pin .ch-pin-pad button { min-height: 4.5rem; border-radius: 50%; font-size: 1.6rem; background: #23393e; color: var(--ink, #e8f4f1); }
+.ch-shell.ch-pin .ch-pin-pad button.ch-pin-side { background: transparent; font-size: 1rem; }
