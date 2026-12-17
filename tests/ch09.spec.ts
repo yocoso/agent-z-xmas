@@ -28,8 +28,8 @@ async function place(page: Page, layer: string, slot: number) {
 }
 
 test('plays Chapter 9 from the call to the chapter-end page', async ({ page }) => {
-  await page.goto('/?debug')
-  await id(page, 'debug-menu').click()
+  await page.goto('/?debug&parent')
+  await page.getByTestId('jump-to').locator('summary').click()
   await id(page, 'debug-start-9').click()
 
   await expect(page.getByRole('heading', { name: 'Good morning, Agent Z.' })).toBeVisible()

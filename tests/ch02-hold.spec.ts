@@ -4,8 +4,8 @@
  */
 import { expect, test } from '@playwright/test'
 test('2.3 Sign: a short press explains itself, a two-second touch hold signs', async ({ page }) => {
-  await page.goto('/?debug')
-  await page.getByTestId('debug-menu').click()
+  await page.goto('/?debug&parent')
+  await page.getByTestId('jump-to').locator('summary').click()
   await page.getByTestId('debug-start-2').click()
   await page.getByTestId('answer-call').click()
   const fwd = async () => { for (let i = 0; i < 30; i++) { if (await page.locator('[data-testid^="choice-"]').count()) return; const f = page.getByTestId('dialogue-forward'); if (!(await f.count()) || !(await f.isEnabled())) return; await f.click() } }

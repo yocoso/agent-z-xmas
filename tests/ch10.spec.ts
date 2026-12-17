@@ -56,8 +56,8 @@ async function check(page: Page, line: string) {
 
 test('plays Chapter 10 from the call to the chapter-end page', async ({ page }) => {
   test.setTimeout(120_000)
-  await page.goto('/?debug')
-  await id(page, 'debug-menu').click()
+  await page.goto('/?debug&parent')
+  await page.getByTestId('jump-to').locator('summary').click()
   await id(page, 'debug-start-10').click()
   await expect(page.getByRole('heading', { name: 'Agent Z, the storm is coming.' })).toBeVisible()
   await id(page, 'answer-call').click()

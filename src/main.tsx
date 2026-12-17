@@ -347,7 +347,6 @@ function App() {
         }}><option value={0.85}>Slow</option><option value={1}>Normal</option><option value={1.15}>Fast</option></select></label>
         <p>Adult use. Skipping opens the next lead. Resetting a puzzle also resets any puzzles and rewards it unlocked.</p>
         <div className="row">
-          <button onClick={() => void prepareOffline(setOffline)}>Check offline files</button>
           <button onClick={exportSave}>Export progress</button>
           <label className="button file">Import progress<input type="file" accept=".json,application/json"
             onChange={async event => {

@@ -71,8 +71,6 @@
 }
 .ch-parent { padding: .75rem; }
 .ch-parent textarea { display: block; max-width: 100%; width: 100%; overflow-wrap: anywhere; }
-.ch-offline { max-width: 72rem; margin: auto; padding: 0 .75rem .75rem; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
-.ch-offline button { min-height: 44px; }
 .ch-card-image { position: relative; }
 .ch-card-overlay .ch-card-image p {
   position: absolute; inset: auto 12% 12%; margin: 0; padding: .45rem .65rem;
@@ -618,17 +616,14 @@
 .ch-file-details .ch-file-big-stamp { position: static; justify-self: start; transform: rotate(-6deg); margin: .45rem 0 .2rem .2rem;
   padding: .1rem .7rem; font-size: clamp(1.2rem, 5vw, 1.6rem); letter-spacing: .16em; mix-blend-mode: normal; opacity: .9; }
 
-/* Debug menu: fixed bottom-right, only on the dev server or with ?debug */
-.ch-debug { position: fixed; right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); z-index: 100;
-  display: grid; justify-items: end; gap: .4rem; }
-.ch-debug button { min-height: 44px; border-radius: .5rem; font-size: .9rem; }
-.ch-debug-toggle { padding: 0 .9rem; background: #5a1f1f; color: #ffd9d4; border: 1px solid #ff7161; }
+/* Jump to: a folding section in Parent controls */
+.ch-jump summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+.ch-jump .ch-debug-menu { max-height: none; margin-top: .3rem; }
+.ch-debug-menu button { min-height: 44px; border-radius: .5rem; font-size: .9rem; }
 .ch-debug-menu { display: grid; gap: .3rem; padding: .5rem; border-radius: .6rem; background: #1b2a2f; border: 1px solid #ff716188; box-shadow: 0 8px 24px #000a; }
 .ch-debug-menu button { text-align: left; padding: 0 .8rem; background: #23393e; color: var(--ink); }
-.ch-debug-done { padding: .3rem .6rem; border-radius: .4rem; background: #1f6b54; color: #e8fff4; font-size: .85rem; }
 
 .ch-debug-menu { max-height: 70dvh; overflow-y: auto; min-width: 15rem; }
-.ch-debug-title { margin: 0 0 .2rem; color: #ffb4a8; font: 700 .75rem ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
 .ch-debug-chapter { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .3rem; padding: .15rem 0; }
 .ch-debug-chapter span { color: var(--ink); font-size: .9rem; }
 .ch-debug-chapter button { padding: 0 .7rem; }
@@ -646,7 +641,6 @@
 .ch-file-side .ch-file-big-stamp { position: static; margin: 0 0 .25rem; padding: .05rem .5rem; font-size: .85rem; letter-spacing: .14em;
   border-width: 2px; transform: rotate(-6deg); }
 .ch-file-when { line-height: 1.35; }
-.ch-debug-spacer { height: 4.5rem; }
 
 /* Evidence and next-mission briefing stack on narrow phones. */
 .ch-milestone-columns { display: grid; gap: .9rem; align-items: start; }
@@ -685,7 +679,6 @@
 /* No underline on hover (parent request); the row's "› " label is enough */
 .ch-file-open:hover .ch-file-details h3, .ch-file-open:focus-visible .ch-file-details h3 { text-decoration: none; }
 .ch-file-open:hover .ch-file-go { color: var(--ink); }
-.ch-debug { z-index: 5000; }
 
 
 .ch-milestone .ch-briefing { border: 1px solid #56706f; border-radius: .3rem; box-shadow: none; background: #13232a; }

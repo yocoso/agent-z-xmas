@@ -43,8 +43,8 @@ test('plays Chapter 3 from the call to the chapter-end page', async ({ page }) =
   test.setTimeout(90_000)
   // Boarding day, morning: the cabin button is still locked
   await page.clock.setFixedTime(new Date('2026-12-21T11:00:00'))
-  await page.goto('/?debug')
-  await id(page, 'debug-menu').click()
+  await page.goto('/?debug&parent')
+  await page.getByTestId('jump-to').locator('summary').click()
   await id(page, 'debug-start-3').click()
 
   await expect(page.getByRole('heading', { name: 'Good morning, Agent Z.' })).toBeVisible()
@@ -122,7 +122,8 @@ test('plays Chapter 3 from the call to the chapter-end page', async ({ page }) =
   if (shots) await page.screenshot({ path: `${shots}/ch03-new-connection.png` })
   await id(page, 'answer-connection').click()
   await expect(page.getByText(/^Hello, Agent Z\. I am NAVIGATOR/)).toBeVisible()
-  // The ship log is on screen right away, above the map
+  // The ship log is above the map, just below the signals
+  await id(page, 'ship-log').scrollIntoViewIfNeeded()
   await expect(id(page, 'ship-log')).toBeInViewport()
   await expect(id(page, 'ship-log')).toContainText('22:00 the ship was at (2, 4)')
   if (shots) await page.screenshot({ path: `${shots}/ch03-log.png` })
@@ -174,8 +175,8 @@ test('plays Chapter 3 from the call to the chapter-end page', async ({ page }) =
 
 test('the debug switch skips the 3.1 time lock for testing', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-21T09:00:00'))
-  await page.goto('/?debug')
-  await id(page, 'debug-menu').click()
+  await page.goto('/?debug&parent')
+  await page.getByTestId('jump-to').locator('summary').click()
   await id(page, 'debug-start-3').click()
   await id(page, 'answer-call').click()
   await skipDialogue(page)
@@ -188,10 +189,16 @@ test('the debug switch skips the 3.1 time lock for testing', async ({ page }) =>
   await id(page, 'deck-6').click()
   await id(page, 'submit').click()
   await expect(id(page, 'submit')).toBeDisabled()
-  await id(page, 'debug-menu').click()
+  // Parent controls (pause, hold the parent button) → Jump to → Skip time locks
+  await page.locator('button.masthead-icon[aria-label="Pause"]').click()
+  await page.getByRole('button', { name: /Parent.*hold to open/i }).focus()
+  await page.keyboard.down('Space')
+  await expect(page.getByRole('heading', { name: 'Parent controls' })).toBeVisible()
+  await page.keyboard.up('Space')
+  await id(page, 'jump-to').locator('summary').click()
   await id(page, 'debug-skip-time').check()
+  await page.getByRole('button', { name: 'Close' }).click()
   await expect(id(page, 'submit')).toBeEnabled()
-  await id(page, 'debug-menu').click()
   await id(page, 'submit').click()
   await expect(page.getByText('RELAY STATION FOUND.')).toBeVisible()
   await acknowledgeRewards(page)

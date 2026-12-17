@@ -43,8 +43,8 @@ async function order(page: Page) {
 }
 
 test('plays Chapter 6 from the call to the chapter-end page', async ({ page }) => {
-  await page.goto('/?debug')
-  await id(page, 'debug-menu').click()
+  await page.goto('/?debug&parent')
+  await page.getByTestId('jump-to').locator('summary').click()
   await id(page, 'debug-start-6').click()
 
   await expect(page.getByRole('heading', { name: 'Good morning, Agent Z.' })).toBeVisible()

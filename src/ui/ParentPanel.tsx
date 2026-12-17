@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Session } from '../engine/session'
 import type { ViewModel } from '../contracts/view'
 
-export function ParentPanel({ session, onView, close }: {
+export function ParentPanel({ session, onView, close, jumpTo }: {
   session: Session
+  /** The Jump to menu (any chapter's start or end, fresh game, skip time locks) */
+  jumpTo?: ReactNode
   onView: (view: ViewModel) => void
   close: () => void
 }) {
@@ -33,10 +35,11 @@ export function ParentPanel({ session, onView, close }: {
       <h3>{parent.chapterTitle}</h3>
       <div className="row">
         <button disabled={pending} onClick={() => {
-          if (window.confirm('Restart Chapter 1?')) apply(session.restart())
+          if (window.confirm(`Restart ${parent.chapterTitle}?`)) apply(session.restart())
         }}>Restart chapter</button>
         {parent.hasBackup && <button disabled={pending} onClick={() => apply(session.restoreBackup())}>Restore previous progress</button>}
       </div>
+      {jumpTo}
       <details><summary>Puzzle progress</summary>
         {parent.puzzles.map(puzzle => <article className="ch-tray" key={puzzle.id}>
           <h4>{puzzle.id} · {puzzle.title}</h4>

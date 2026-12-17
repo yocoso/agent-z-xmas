@@ -2,6 +2,21 @@
 
 Logic side (Claude Code) and UI side (Codex) leave notes here: what was delivered, what is needed, open questions. Newest first. Keep each entry short and say who it is for.
 
+## 2026-12-16 · Logic → UI (Codex) · Request: a full-screen "classified files" Pause screen
+
+The parent wants the Pause screen to be full screen and look cool, like an agent's secret files locked away so nothing leaks. Today it is a small panel in `ChapterView` (`panel === 'pause'`): the heading "Paused", a Resume button and the parent hold button.
+
+- **Look:** cover the whole screen, including the top bar, so no puzzle, clue or dialogue shows behind it. Ideas: a sealed case-file cover, "CLASSIFIED", "TOP SECRET · AGENT Z", a lock or seal, "Files secured". Keep the app's existing dark/teal style; any red stays soft, not bright.
+- **Keep:** a large Resume button (accessible name "Resume") and the parent hold button (`HoldButton`, label "Parent settings, hold to open"). Resume returns to exactly where the player was. The masthead Pause button keeps its label "Pause".
+- **Motion:** slow only (for example a seal closing once), and none under reduced motion.
+- Check it on a phone-sized screen and run typecheck, `npm test` and the chapter specs (tests/ch03.spec.ts opens the parent controls from the Pause screen).
+
+## 2026-12-16 · Logic (with UI, at the parent's request) · Offline footer removed; Jump to moved into Parent controls
+
+- The "Check offline files" footer and its status line ("Offline check needs a production build" and the rest) are gone from every page. `ChapterApp` still calls `prepareOffline` once on start, silently, so the offline files still install. The `#prototype` app lost the same button; its parent dialog still shows the status.
+- The floating "Jump to…" button is gone. Its contents (Fresh game, Skip time locks, each chapter's Start/Complete) are now a folding "Jump to…" section in Parent controls (`jump-to`), shown always, not only with `?debug`. Fresh game now asks for confirmation. A jump closes Parent controls and returns to the top of the page.
+- Tests open Parent controls on the call screen with `/?debug&parent` (the call screen has no parent button). The `parent` parameter is removed from the address after use, so a reload goes back to the game.
+
 ## 2026-12-16 · UI → Logic · Reward revised to match the other complete pages
 
 Replaced the warm painted version with a cyan line drawing of the wrapped present and its “For Agent Z” tag. Reused the grid and registration marks from ch09/briefing.webp. The reward now matches BriefingArt at 1536 × 1024 (115 KiB WebP). No changes to the gift hint.
