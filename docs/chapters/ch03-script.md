@@ -27,7 +27,7 @@
 
 - （触发：点邮轮）**NOVA**：That's our ship! Somewhere inside is Dr. Orion's relay station.
 - （触发：点甲板图）**NOVA**：A map of the ship. Each floor on a ship is called a deck.
-- （触发：点行李牌（第 2 步之前））**NOVA**：Our luggage tag. The cabin number is still blank.
+- （触发：点行李牌（第 2 步之前））**NOVA**：Our luggage tag. It's ready for the ship.
 - （触发：点行李牌（第 2 步之后））**NOVA**：Cabin 6656 on deck 6. That's where we're going.
 - （触发：点书桌抽屉（还没拿卡））**NOVA**：An envelope that says For Agent Z! There's a card inside.
 - （触发：没有中继卡时点电视）**NOVA**：The screen says it needs a card.
@@ -38,7 +38,7 @@
 
 - Voyager of the Seas：This is Voyager of the Seas. / It is about as long as three football fields.
 - Deck plan：Each floor on a ship is called a deck. / The bigger the number, the higher the deck.
-- Luggage tag：Cabin: ____（之后：Cabin 6656 · Deck 6）
+- Luggage tag：Voyager of the Seas · Guest: Agent Z（之后：Cabin 6656 · Deck 6）
 - Desk drawer：For Agent Z（之后：For Agent Z / The envelope is empty now.）
 - Window：Los Angeles is getting smaller behind the ship.
 - Items 里的星盘：Your Star Compass is blinking. It has a new message.（解锁后：The message is unlocked: cabin 6656.；3.1 完成后：Basic mode is on. It found the relay station in cabin 6656.）
@@ -70,7 +70,7 @@
 
 ### 互动
 
-- 任务目标（题目顶部一行）：Unlock the message, find the cabin, and lead your family there.
+- 任务目标（题目顶部一行）：Unlock the message and find the relay station.
 - 入口：顶栏 Items 里的星盘在闪（Items 图标上有一个小红点）。孩子打开 Items，星盘卡片上有 Open 按钮，点开进入星盘屏幕。码头场景里也有三个物件可以点（邮轮、甲板图、行李牌）。
 - 第 1 步，解锁消息：星盘屏幕上写着 RELAY STATION ABOARD. LOCATION LOCKED.，下面三张线索卡和四个数字转盘（和 1.6 保险箱一样，每个转盘有上下箭头）。孩子转好四位数按 Check。
 - 答错时每张线索卡旁边出现 ✓ 或 ✗，告诉孩子这串数字符合哪几条、不符合哪几条；转盘框变红；NOVA 每次都回应一句，指出第一条不符合的线索（例如 "Clue 2 doesn't fit. Your digits add up to 21, not 23."）。改动转盘后红色和 ✓/✗ 消失。
@@ -149,7 +149,7 @@
 - 星盘消息（游戏内文字）：RELAY STATION ABOARD. LOCATION LOCKED.
 - 线索卡：Clue 1 · Three digits are the same. / Clue 2 · The digits add up to 23. / Clue 3 · The only odd digit is the third one.
 - 甲板图：船的侧面图，Deck 2 到 Deck 14 一层一行（UI 用 HTML 画层号），每层可以点。
-- 行李牌（游戏内文字）：解开前 Cabin: ____；第 2 步之后 Cabin 6656 · Deck 6。
+- 行李牌（游戏内文字）：解开前 Voyager of the Seas · Guest: Agent Z；第 2 步之后 Cabin 6656 · Deck 6。
 - 错误回应：按线索顺序找第一条不符合的，NOVA 说那一条（Clue 1：How many digits are the same? We need three. / Clue 2：Your digits add up to X, not 23. / Clue 3：Look at the odd digits. There should be just one, and it goes third.）。
 - 按钮时间锁：2026-12-21 13:30（设备本地时间）以前按钮锁着。万一提前触发，NOVA 说：Not yet! Press the button once we're inside the cabin.
 

@@ -63,7 +63,7 @@
        "status": "available",
        "closeup": "art.tag",
        "lines": [
-        "Cabin: ____"
+        "Voyager of the Seas · Guest: Agent Z"
        ]
       }
      ]
@@ -181,7 +181,7 @@
    "requires": {
     "all": []
    },
-   "goal": "Unlock the message, find the cabin, and lead your family there.",
+   "goal": "Unlock the message and find the relay station.",
    "recap": "Cabin 6656 on deck 6. The relay station was in our cabin.",
    "reward": {
     "evidence": [
@@ -541,7 +541,7 @@
     {
      "id": "l.3.tap.tag.6",
      "speaker": "NOVA",
-     "text": "Our luggage tag. The cabin number is still blank."
+     "text": "Our luggage tag. It's ready for the ship."
     }
    ]
   },
